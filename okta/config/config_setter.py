@@ -74,7 +74,12 @@ class ConfigSetter:
         Returns:
             dict -- Deep copy of the client configuration dictionary
         """
-        return copy.deepcopy(self._config)
+        memo = {}
+        # clientAssertionProvider is copied by reference since it's a callable.
+        provider = self._config.get("client", {}).get("clientAssertionProvider")
+        if provider is not None:
+            memo[id(provider)] = provider
+        return copy.deepcopy(self._config, memo)
 
     def _prune_config(self, config):
         """
