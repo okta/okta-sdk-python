@@ -7,7 +7,7 @@ pydantic==2.14.1
 pydash==8.1.0
 PyJWT==2.15.1
 python-dateutil==2.9.0.post0
-PyYAML==6.0.3
+PyYAML==6.0.4
 requests==2.34.2
 xmltodict==1.0.4
 
