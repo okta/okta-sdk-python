@@ -17,6 +17,7 @@ hand-written logic for DPoP support.  Safe to edit for DPoP-related changes.
 """
 
 import asyncio
+import inspect
 import json
 import logging
 import time
@@ -104,6 +105,30 @@ class OAuth:
 
         return JWT.create_token(org_url, client_id, private_key, kid)
 
+    async def get_client_assertion(self) -> str:
+        """
+        Returns a fresh client assertion JWT for one token request.
+
+        Uses ``clientAssertionProvider`` (sync or async callable) when
+        configured; otherwise signs one locally with ``privateKey``.
+
+        Returns:
+            str: Signed client assertion JWT
+        """
+        provider = self._config["client"].get("clientAssertionProvider")
+        if provider is None:
+            return self.get_JWT()
+
+        assertion = provider()
+        if inspect.isawaitable(assertion):
+            assertion = await assertion
+        if not isinstance(assertion, str) or not assertion:
+            raise ValueError(
+                "clientAssertionProvider must return a non-empty client "
+                f"assertion JWT string, got {type(assertion).__name__}"
+            )
+        return assertion
+
     @staticmethod
     def _parse_json_response(
         res_body: Optional[str], res_details: Optional[Any]
@@ -188,7 +213,7 @@ class OAuth:
                 return (self._access_token, self._token_type, None)
 
             # --- Generate new token ---
-            jwt_assertion = self.get_JWT()
+            jwt_assertion = await self.get_client_assertion()
             parameters = {
                 "grant_type": "client_credentials",
                 "scope": " ".join(self._config["client"]["scopes"]),
@@ -376,8 +401,8 @@ class OAuth:
             ``jti`` (unique ID) on **every** request, including requests that
             return ``400 use_dpop_nonce``.  Reusing the same JWT on a retry
             would cause ``401 invalid_client -- The client_assertion token has
-            already been used``.  Therefore each retry generates a fresh JWT
-            via ``self.get_JWT()``.
+            already been used``.  Therefore each retry obtains a fresh JWT
+            via ``self.get_client_assertion()``.
 
         Args:
             initial_nonce: Nonce from the server's ``dpop-nonce`` header.
@@ -417,7 +442,7 @@ class OAuth:
 
             # Generate fresh client assertion JWT — Okta consumes the jti on
             # every request (even 400 responses), so we MUST use a new one.
-            parameters["client_assertion"] = self.get_JWT()
+            parameters["client_assertion"] = await self.get_client_assertion()
 
             # Generate new DPoP proof with nonce
             dpop_proof = self._dpop_generator.generate_proof_jwt(

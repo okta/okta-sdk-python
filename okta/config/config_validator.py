@@ -79,10 +79,12 @@ class ConfigValidator:
             client_fields = [
                 "clientId",
                 "scopes",
-                "privateKey",
+                # The provider stands in for privateKey in the scopes/key check
+                "clientAssertionProvider" if client.get("clientAssertionProvider") else "privateKey",
                 "oauthTokenRenewalOffset",
             ]
             client_fields_values = [client.get(field, "") for field in client_fields]
+            errors += self._validate_client_assertion_provider(client)
             errors += self._validate_client_fields(*client_fields_values)
             # Validate DPoP configuration if enabled
             errors += self._validate_dpop_config(client)
@@ -136,6 +138,27 @@ class ConfigValidator:
             )
 
         return client_fields_errors
+
+    def _validate_client_assertion_provider(self, client):
+        """
+        Validate ``clientAssertionProvider``: it must be callable and is
+        mutually exclusive with ``privateKey``.
+        """
+        provider = client.get("clientAssertionProvider")
+        if provider is None:
+            return []
+        if not callable(provider):
+            return [
+                "clientAssertionProvider must be a callable returning a "
+                "client assertion JWT string (or an awaitable of one), "
+                f"but got {type(provider).__name__}"
+            ]
+        if client.get("privateKey"):
+            return [
+                "Provide either 'okta.client.privateKey' or "
+                "'okta.client.clientAssertionProvider', not both"
+            ]
+        return []
 
     def _validate_token(self, token: str):
         # remove whitespaces and lowercase token for comparisons

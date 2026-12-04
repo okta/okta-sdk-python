@@ -79,7 +79,8 @@ class Client(
         if self._authorization_mode == 'PrivateKey':
             self._client_id = self._config["client"]["clientId"]
             self._scopes = self._config["client"]["scopes"]
-            self._private_key = self._config["client"]["privateKey"]
+            # Absent when a clientAssertionProvider signs the assertion instead
+            self._private_key = self._config["client"].get("privateKey")
             self._oauth_token_renewal_offset = self._config["client"]["oauthTokenRenewalOffset"]
 
         # Setup logging for the SDK

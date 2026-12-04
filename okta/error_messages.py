@@ -58,7 +58,8 @@ ERROR_MESSAGE_CLIENT_ID_DEFAULT = (
 
 ERROR_MESSAGE_SCOPES_PK_MISSING = (
     "When using authorization mode &#39;PrivateKey&#39;, you must supply "
-    "&#39;okta.client.scopes&#39; and &#39;okta.client.privateKey&#39;"
+    "&#39;okta.client.scopes&#39; and &#39;okta.client.privateKey&#39; "
+    "(or &#39;okta.client.clientAssertionProvider&#39;)"
 )
 
 ERROR_MESSAGE_429_MISSING_DATE_X_RESET = (

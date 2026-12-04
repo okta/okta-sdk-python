@@ -273,6 +273,32 @@ sgMcp0F3ZQaMbg35K9rSgZE=
 
 > Using a Python dictionary to hard-code the Okta domain and API token is encouraged for development; In production, you should use a more secure way of storing these values. This library supports a few different configuration sources, covered in the [configuration reference](#configuration-reference) section.
 
+#### Supplying the client assertion from outside the SDK
+
+If the private key is not available to the client, pass `clientAssertionProvider` instead of `privateKey`. It is a callable, sync or async, that returns a freshly signed `client_assertion` JWT each time it is called. The SDK calls it for every token request, including each retry after a `use_dpop_nonce` challenge, because Okta accepts each assertion's `jti` only once.
+
+The assertion must be signed with a key registered on the service app, with `iss` and `sub` set to the client ID, `aud` set to `https://{yourOktaDomain}/oauth2/v1/token`, a unique `jti` and a short `exp`. `privateKey` and `clientAssertionProvider` cannot both be set, and the provider can only be passed in the Python config dict, not through YAML or environment variables.
+
+```py
+from okta.client import Client as OktaClient
+
+
+async def sign_client_assertion():
+    # Ask the system that holds the private key for a short-lived assertion.
+    return await vault.sign_okta_client_assertion(client_id='{yourClientId}')
+
+
+config = {
+    'orgUrl': 'https://{yourOktaDomain}',
+    'authorizationMode': 'PrivateKey',
+    'clientId': '{yourClientId}',
+    'scopes': ['okta.users.read'],
+    'clientAssertionProvider': sign_client_assertion,
+    'dpopEnabled': True,
+}
+okta_client = OktaClient(config)
+```
+
 ### Extending the Client
 
 When creating a new client, we allow for you to pass custom instances of `okta.request_executor`, `okta.http_client` and `okta.cache.cache`.
