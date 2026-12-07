@@ -9,7 +9,7 @@ PyJWT==2.15.1
 python-dateutil==2.9.0.post0
 PyYAML==6.0.3
 requests==2.34.2
-xmltodict==1.0.4
+xmltodict==1.0.5
 
 # Development & Testing Tools
 flake8==7.4.1
