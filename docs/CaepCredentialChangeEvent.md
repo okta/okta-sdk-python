@@ -7,7 +7,7 @@ The credential was created, changed, revoked or deleted
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **change_type** | **str** | The type of action done towards the credential | 
-**credential_type** | **str** | The credential type of the changed credential. It will one of the supported enum values or any other credential type supported mutually by the Transmitter and the Receiver. | 
+**credential_type** | **str** | The credential type of the changed credential. It&#39;s one of the supported enum values or any other credential type supported mutually by the transmitter and the receiver. | 
 **event_timestamp** | **int** | The time of the event (UNIX timestamp) | [optional] 
 **fido2_aaguid** | **str** | FIDO2 Authenticator Attestation GUID | [optional] 
 **friendly_name** | **str** | Credential friendly name | [optional] 

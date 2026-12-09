@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -41,9 +40,9 @@ from okta.models.zoom_us_application_settings import ZoomUsApplicationSettings
 
 class ZoomUsApplication(BaseModel):
     """
-    Schema for the Zoom app (key name: `zoomus`)  To create a Zoom app, use the [Create an Application](
-    /openapi/okta-management/management/tag/Application/#tag/Application/operation/createApplication) request with the
-    following parameters in the request body. > **Note:** The Zoom app only supports `SAML_2_0` sign-on mode.
+    Schema for the Zoom app (key name: `zoomus`)  To create a Zoom app, use the [Create an
+    Application](/openapi/okta-management/management/tags/application/other/createapplication) request with the following
+    parameters in the request body. > **Note:** The Zoom app only supports `SAML_2_0` sign-on mode.
     """  # noqa: E501
 
     accessibility: Optional[ApplicationAccessibility] = None
@@ -54,7 +53,7 @@ class ZoomUsApplication(BaseModel):
     profile: Optional[Dict[str, Dict[str, Any]]] = Field(
         default=None,
         description="Contains any valid JSON schema for specifying properties that can be referenced from a request (only "
-        "available to OAuth 2.0 client apps)",
+                    "available to OAuth 2.0 client apps)",
     )
     sign_on_mode: Optional[StrictStr] = Field(default=None, alias="signOnMode")
     status: Optional[ApplicationLifecycleStatus] = None
@@ -72,6 +71,13 @@ class ZoomUsApplication(BaseModel):
         "visibility",
         "settings",
     ]
+
+    @field_validator("name")
+    def name_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(["zoomus"]):
+            raise ValueError("must be one of enum values ('zoomus')")
+        return value
 
     @field_validator("sign_on_mode")
     def sign_on_mode_validate_enum(cls, value):
@@ -184,7 +190,7 @@ class ZoomUsApplication(BaseModel):
                     if obj.get("licensing") is not None
                     else None
                 ),
-                "name": obj.get("name") if obj.get("name") is not None else "zoomus",
+                "name": obj.get("name"),
                 "profile": obj.get("profile"),
                 "signOnMode": obj.get("signOnMode"),
                 "status": obj.get("status"),

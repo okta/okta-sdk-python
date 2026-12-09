@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,8 +30,8 @@ from typing_extensions import Self
 
 class OpenIdConnectApplicationType(str, Enum):
     """
-    The type of client app Specific `grant_types` are valid for each `application_type`. See [Create a Client Application](
-    /openapi/okta-oauth/oauth/tag/Client/#tag/Client/operation/createClient).
+    The type of client app      Specific `grant_types` are valid for each `application_type`. See [Create a Client
+    Application](/openapi/okta-oauth/oauth/client/createclient).
     """
 
     """

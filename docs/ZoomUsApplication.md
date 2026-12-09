@@ -1,6 +1,6 @@
 # ZoomUsApplication
 
-Schema for the Zoom app (key name: `zoomus`)  To create a Zoom app, use the [Create an Application](/openapi/okta-management/management/tag/Application/#tag/Application/operation/createApplication) request with the following parameters in the request body. > **Note:** The Zoom app only supports `SAML_2_0` sign-on mode. 
+Schema for the Zoom app (key name: `zoomus`)  To create a Zoom app, use the [Create an Application](/openapi/okta-management/management/tags/application/other/createapplication) request with the following parameters in the request body. > **Note:** The Zoom app only supports `SAML_2_0` sign-on mode. 
 
 ## Properties
 
@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **credentials** | [**SchemeApplicationCredentials**](SchemeApplicationCredentials.md) |  | [optional] 
 **label** | **str** | User-defined display name for app | 
 **licensing** | [**ApplicationLicensing**](ApplicationLicensing.md) |  | [optional] 
-**name** | **str** |  | [default to 'zoomus']
+**name** | **str** |  | 
 **profile** | **Dict[str, object]** | Contains any valid JSON schema for specifying properties that can be referenced from a request (only available to OAuth 2.0 client apps) | [optional] 
 **sign_on_mode** | **str** |  | [optional] 
 **status** | [**ApplicationLifecycleStatus**](ApplicationLifecycleStatus.md) |  | [optional] 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,47 +25,100 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
 
 from okta.models.aaguid_group_object import AAGUIDGroupObject
-from okta.models.user_verification_enum import UserVerificationEnum
+from okta.models.user_verification_enum_enrollment import UserVerificationEnumEnrollment
+from okta.models.user_verification_enum_for_verify import UserVerificationEnumForVerify
 from okta.models.web_authn_attachment_enum import WebAuthnAttachmentEnum
 from okta.models.web_authn_rp_id import WebAuthnRpId
+from okta.models.web_authn_setting_resident_key_requirement import (
+    WebAuthnSettingResidentKeyRequirement,
+)
 
 
 class AuthenticatorMethodWebAuthnAllOfSettings(BaseModel):
     """
-    The settings for the WebAuthn authenticator method
+    The settings for the Passkey (FIDO2 WebAuthn) authenticator method
     """  # noqa: E501
 
     aaguid_groups: Optional[List[AAGUIDGroupObject]] = Field(
         default=None,
-        description="The FIDO2 Authenticator Attestation Global Unique Identifiers (AAGUID) groups available to the WebAuthn "
-        "authenticator",
+        description="The FIDO2 Authenticator Attestation Global Unique Identifiers (AAGUID) groups available to the Passkey "
+                    "(FIDO2 WebAuthn) authenticator",
         alias="aaguidGroups",
     )
-    user_verification: Optional[UserVerificationEnum] = Field(
+    user_verification: Optional[UserVerificationEnumEnrollment] = Field(
         default=None, alias="userVerification"
+    )
+    user_verification_for_verify: Optional[UserVerificationEnumForVerify] = Field(
+        default=None, alias="userVerificationForVerify"
     )
     attachment: Optional[WebAuthnAttachmentEnum] = None
     rp_id: Optional[WebAuthnRpId] = Field(default=None, alias="rpId")
     enable_autofill_ui: Optional[StrictBool] = Field(
         default=False,
         description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Enables the '
-        'passkeys autofill UI to display available WebAuthn discoverable credentials ("resident key") from the '
-        "Sign-In Widget username field",
+                    'passkeys autofill UI to display available WebAuthn discoverable credentials ("resident key") from the '
+                    'Sign-In Widget username field',
         alias="enableAutofillUI",
+    )
+    resident_key_requirement: Optional[WebAuthnSettingResidentKeyRequirement] = Field(
+        default=WebAuthnSettingResidentKeyRequirement.REQUIRED,
+        alias="residentKeyRequirement",
+    )
+    show_sign_in_with_a_passkey_button: Optional[StrictBool] = Field(
+        default=None,
+        description="Indicates whether the **Sign in with a passkey** button on the Sign-In Widget is shown. This property is "
+                    "deprecated. Use the "
+                    "[`passkey.showSignInButton`](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/"
+                    "policy/other/createpolicyrule#other/createpolicyrule/t=request&path=&d=12/actions/useridentification/"
+                    "settings/securitymethods/passkey/showsigninbutton) property in a user identification policy rule to show "
+                    "or hide the button instead. This property is omitted from GET responses. PUT requests that include it "
+                    "are rejected.",
+        alias="showSignInWithAPasskeyButton",
+    )
+    cert_based_attestation_validation: Optional[StrictBool] = Field(
+        default=False,
+        description="Indicates whether certificate-based attestation validation is enabled. When enabled, the authenticator's "
+                    "attestation certificate is validated against known root certificates (custom AAGUIDs with associated "
+                    "certificates or the [FIDO Metadata Service](https://fidoalliance.org/metadata/)) to ensure its validity.",
+        alias="certBasedAttestationValidation",
+    )
+    hardware_protected: Optional[StrictBool] = Field(
+        default=False,
+        description="Indicates whether the authenticator is required to store the private key on a hardware component",
+        alias="hardwareProtected",
+    )
+    fips_compliant: Optional[StrictBool] = Field(
+        default=False,
+        description="Indicates whether the authenticator is required to be [Federal Information Processing Standards "
+                    "(FIPS)](https://csrc.nist.gov/glossary/term/federal_information_processing_standard) compliant",
+        alias="fipsCompliant",
+    )
+    allow_syncable_passkeys: Optional[StrictBool] = Field(
+        default=True,
+        description="Indicates whether syncable passkeys are allowed. When enabled, users can register passkeys that are "
+                    "synchronized across their devices by using platform-specific mechanisms (such as iCloud Keychain for "
+                    "Apple devices or Google Password Manager for Android devices).",
+        alias="allowSyncablePasskeys",
     )
     __properties: ClassVar[List[str]] = [
         "aaguidGroups",
         "userVerification",
+        "userVerificationForVerify",
         "attachment",
         "rpId",
         "enableAutofillUI",
+        "residentKeyRequirement",
+        "showSignInWithAPasskeyButton",
+        "certBasedAttestationValidation",
+        "hardwareProtected",
+        "fipsCompliant",
+        "allowSyncablePasskeys",
     ]
 
     model_config = ConfigDict(
@@ -141,6 +194,7 @@ class AuthenticatorMethodWebAuthnAllOfSettings(BaseModel):
                     else None
                 ),
                 "userVerification": obj.get("userVerification"),
+                "userVerificationForVerify": obj.get("userVerificationForVerify"),
                 "attachment": obj.get("attachment"),
                 "rpId": (
                     WebAuthnRpId.from_dict(obj["rpId"])
@@ -151,6 +205,28 @@ class AuthenticatorMethodWebAuthnAllOfSettings(BaseModel):
                     obj.get("enableAutofillUI")
                     if obj.get("enableAutofillUI") is not None
                     else False
+                ),
+                "residentKeyRequirement": obj.get("residentKeyRequirement"),
+                "showSignInWithAPasskeyButton": obj.get("showSignInWithAPasskeyButton"),
+                "certBasedAttestationValidation": (
+                    obj.get("certBasedAttestationValidation")
+                    if obj.get("certBasedAttestationValidation") is not None
+                    else False
+                ),
+                "hardwareProtected": (
+                    obj.get("hardwareProtected")
+                    if obj.get("hardwareProtected") is not None
+                    else False
+                ),
+                "fipsCompliant": (
+                    obj.get("fipsCompliant")
+                    if obj.get("fipsCompliant") is not None
+                    else False
+                ),
+                "allowSyncablePasskeys": (
+                    obj.get("allowSyncablePasskeys")
+                    if obj.get("allowSyncablePasskeys") is not None
+                    else True
                 ),
             }
         )

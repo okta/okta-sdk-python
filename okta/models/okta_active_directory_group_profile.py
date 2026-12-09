@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,17 +25,22 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 
 class OktaActiveDirectoryGroupProfile(BaseModel):
     """
     Profile for a group that is imported from Active Directory.  The `objectClass` for such groups is
-    `okta:windows_security_principal`.
+    `okta:windows_security_principal`.  You can extend group profiles with custom properties, but you must first add the
+    properties to the group profile schema before you can reference them. Use the Profile Editor in the Admin Console or the
+    [Schemas API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/) to manage schema
+    extensions.  Custom properties can contain HTML tags. It is the client's responsibility to escape or encode this data
+    before displaying it. Use
+    [best-practices](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) to
+    prevent cross-site scripting.
     """  # noqa: E501
 
     description: Optional[StrictStr] = Field(
@@ -49,31 +54,8 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         description="Base-64 encoded GUID (`objectGUID`) of the Windows group",
         alias="externalId",
     )
-    group_scope: Optional[StrictStr] = Field(
-        default=None,
-        description="The scope of the Windows group (DomainLocal, Global, or Universal)",
-        alias="groupScope",
-    )
-    group_type: Optional[StrictStr] = Field(
-        default=None,
-        description="The type of the Windows group (Security or Distribution)",
-        alias="groupType",
-    )
-    managed_by: Optional[StrictStr] = Field(
-        default=None,
-        description="Distinguished name of the group that manages this group",
-        alias="managedBy",
-    )
     name: Optional[StrictStr] = Field(
         default=None, description="Name of the Windows group"
-    )
-    object_class: Optional[StrictStr] = Field(
-        default=None, description="The object class type", alias="objectClass"
-    )
-    object_sid: Optional[StrictStr] = Field(
-        default=None,
-        description="The Windows Security Identifier (SID) for the group",
-        alias="objectSid",
     )
     sam_account_name: Optional[StrictStr] = Field(
         default=None,
@@ -85,32 +67,14 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         description="Fully qualified name of the Windows group",
         alias="windowsDomainQualifiedName",
     )
-    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "description",
         "dn",
         "externalId",
-        "groupScope",
-        "groupType",
-        "managedBy",
         "name",
-        "objectClass",
-        "objectSid",
         "samAccountName",
         "windowsDomainQualifiedName",
     ]
-
-    @field_validator("object_class")
-    def object_class_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["okta:windows_security_principal"]):
-            raise ValueError(
-                "must be one of enum values ('okta:windows_security_principal')"
-            )
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -141,31 +105,14 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * Fields in `self.additional_properties` are added to the output dict.
         """
-        excluded_fields: Set[str] = set(
-            [
-                "object_class",
-                "additional_properties",
-            ]
-        )
+        excluded_fields: Set[str] = set([])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # puts key-value pairs in additional_properties in the top level
-        if self.additional_properties is not None:
-            for _key, _value in self.additional_properties.items():
-                _dict[_key] = _value
-
-        # set to None if managed_by (nullable) is None
-        # and model_fields_set contains the field
-        if self.managed_by is None and "managed_by" in self.model_fields_set:
-            _dict["managedBy"] = None
-
         return _dict
 
     @classmethod
@@ -182,19 +129,9 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
                 "description": obj.get("description"),
                 "dn": obj.get("dn"),
                 "externalId": obj.get("externalId"),
-                "groupScope": obj.get("groupScope"),
-                "groupType": obj.get("groupType"),
-                "managedBy": obj.get("managedBy"),
                 "name": obj.get("name"),
-                "objectClass": obj.get("objectClass"),
-                "objectSid": obj.get("objectSid"),
                 "samAccountName": obj.get("samAccountName"),
                 "windowsDomainQualifiedName": obj.get("windowsDomainQualifiedName"),
             }
         )
-        # store additional fields in additional_properties
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                _obj.additional_properties[_key] = obj.get(_key)
-
         return _obj

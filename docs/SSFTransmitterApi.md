@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_ssf_stream**](SSFTransmitterApi.md#create_ssf_stream) | **POST** /api/v1/ssf/stream | Create an SSF stream
 [**delete_ssf_stream**](SSFTransmitterApi.md#delete_ssf_stream) | **DELETE** /api/v1/ssf/stream | Delete an SSF stream
-[**get_ssf_stream_status**](SSFTransmitterApi.md#get_ssf_stream_status) | **GET** /api/v1/ssf/stream/status | Retrieve the SSF Stream status
+[**get_ssf_stream_status**](SSFTransmitterApi.md#get_ssf_stream_status) | **GET** /api/v1/ssf/stream/status | Retrieve the SSF stream status
 [**get_ssf_streams**](SSFTransmitterApi.md#get_ssf_streams) | **GET** /api/v1/ssf/stream | Retrieve the SSF stream configuration(s)
 [**get_wellknown_ssf_metadata**](SSFTransmitterApi.md#get_wellknown_ssf_metadata) | **GET** /.well-known/ssf-configuration | Retrieve the SSF transmitter metadata
 [**replace_ssf_stream**](SSFTransmitterApi.md#replace_ssf_stream) | **PUT** /api/v1/ssf/stream | Replace an SSF stream
@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 Create an SSF stream
 
-Creates an SSF Stream for an event receiver to start receiving security events in the form of Security Event Tokens (SETs) from Okta.  An SSF Stream is associated with the Client ID of the OAuth 2.0 access token used to create the stream. The Client ID is provided by Okta for an [OAuth 2.0 app integration](https://help.okta.com/okta_help.htm?id=ext_Apps_App_Integration_Wizard-oidc). One SSF Stream is allowed for each Client ID, hence, one SSF Stream is allowed for each app integration in Okta.  A maximum of 10 SSF Stream configurations can be created for one org.
+Creates an SSF stream for an event receiver to start receiving security events in the form of Security Event Tokens (SETs) from Okta.  An SSF stream is associated with the client ID of the OAuth 2.0 access token used to create the stream. The client ID is provided by Okta for an [OAuth 2.0 app integration](https://help.okta.com/okta_help.htm?id=ext_Apps_App_Integration_Wizard-oidc). One SSF stream is allowed for each client ID, hence, one SSF stream is allowed for each app integration in Okta.  You can create a maximum of 10 SSF stream configurations for one org.
 
 ### Example
 
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 
 Delete an SSF stream
 
-Deletes the specified SSF Stream.  If the `stream_id` is not provided in the query string, the associated stream with the Client ID (through the request OAuth 2.0 access token) is deleted. Otherwise, the SSF Stream with the `stream_id` is deleted, if found.
+Deletes the specified SSF stream.  If the `stream_id` is not provided in the query string, the associated stream with the client ID (through the request OAuth 2.0 access token) is deleted. Otherwise, the SSF stream with the `stream_id` is deleted, if found.
 
 ### Example
 
@@ -175,9 +175,9 @@ void (empty response body)
 # **get_ssf_stream_status**
 > StreamStatus get_ssf_stream_status(stream_id)
 
-Retrieve the SSF Stream status
+Retrieve the SSF stream status
 
-Retrieves the status of an SSF Stream. The status indicates whether the transmitter is able to transmit events over the stream.
+Retrieves the status of an SSF stream. The status indicates whether the transmitter is able to transmit events over the stream.
 
 ### Example
 
@@ -206,10 +206,10 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFTransmitterApi(api_client)
-    stream_id = 'esc1k235GIIztAuGK0g5' # str | The ID of the specified SSF Stream configuration
+    stream_id = 'esc1k235GIIztAuGK0g5' # str | The ID of the specified SSF stream configuration
 
     try:
-        # Retrieve the SSF Stream status
+        # Retrieve the SSF stream status
         api_response = api_instance.get_ssf_stream_status(stream_id)
         print("The response of SSFTransmitterApi->get_ssf_stream_status:\n")
         pprint(api_response)
@@ -224,7 +224,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| The ID of the specified SSF Stream configuration | 
+ **stream_id** | **str**| The ID of the specified SSF stream configuration | 
 
 ### Return type
 
@@ -257,7 +257,7 @@ Name | Type | Description  | Notes
 
 Retrieve the SSF stream configuration(s)
 
-Retrieves either a list of all known SSF Stream configurations or the individual configuration if specified by ID.  As Stream configurations are tied to a Client ID, only the Stream associated with the Client ID of the request OAuth 2.0 access token can be viewed.
+Retrieves either a list of all known SSF stream configurations or the individual configuration if specified by ID.  As stream configurations are tied to a client ID, you can only view the stream associated with the client ID of the request OAuth 2.0 access token.
 
 ### Example
 
@@ -286,7 +286,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFTransmitterApi(api_client)
-    stream_id = 'esc1k235GIIztAuGK0g5' # str | The ID of the specified SSF Stream configuration (optional)
+    stream_id = 'esc1k235GIIztAuGK0g5' # str | The ID of the specified SSF stream configuration (optional)
 
     try:
         # Retrieve the SSF stream configuration(s)
@@ -304,7 +304,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **stream_id** | **str**| The ID of the specified SSF Stream configuration | [optional] 
+ **stream_id** | **str**| The ID of the specified SSF stream configuration | [optional] 
 
 ### Return type
 
@@ -336,7 +336,7 @@ Name | Type | Description  | Notes
 
 Retrieve the SSF transmitter metadata
 
-Retrieves SSF Transmitter configuration metadata. This includes all supported endpoints and key information about certain properties of the Okta org as the transmitter, such as `delivery_methods_supported`, `issuer`, and `jwks_uri`.
+Retrieves SSF transmitter configuration metadata. This includes all supported endpoints and key information about certain properties of the Okta org as the transmitter, such as `delivery_methods_supported`, `issuer`, and `jwks_uri`.
 
 ### Example
 
@@ -404,7 +404,7 @@ No authorization required
 
 Replace an SSF stream
 
-Replaces all properties for an existing SSF Stream configuration.  If the `stream_id` isn't provided in the request body, the associated stream with the Client ID (through the request OAuth 2.0 access token) is replaced.
+Replaces all properties for an existing SSF stream configuration.  If the `stream_id` isn't provided in the request body, the associated stream with the client ID (through the request OAuth 2.0 access token) is replaced.
 
 ### Example
 
@@ -484,7 +484,7 @@ Name | Type | Description  | Notes
 
 Update an SSF stream
 
-Updates properties for an existing SSF Stream configuration.  If the `stream_id` isn't provided in the request body, the associated stream with the Client ID (through the request OAuth 2.0 access token) is updated.
+Updates properties for an existing SSF stream configuration.  If the `stream_id` isn't provided in the request body, the associated stream with the client ID (through the request OAuth 2.0 access token) is updated.
 
 ### Example
 
@@ -564,7 +564,7 @@ Name | Type | Description  | Notes
 
 Verify an SSF stream
 
-Verifies an SSF Stream by publishing a Verification Event requested by a Security Events Provider.  > **Note:** A successful response doesn't indicate that the Verification Event     was transmitted successfully, only that Okta has transmitted the event or will     at some point in the future. The SSF Receiver is responsible for validating and acknowledging     successful transmission of the request by responding with HTTP Response Status Code 202.
+Verifies an SSF stream by publishing a verification event requested by a security events provider.  > **Note:** A successful response doesn't indicate that the verification event     was transmitted successfully, only that Okta has transmitted the event or will     at some point in the future. The SSF receiver is responsible for validating and acknowledging     successful transmission of the request by responding with HTTP Response Status Code 202.
 
 ### Example
 

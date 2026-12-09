@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **id** | **str** | For OAuth requests, this is the ID of the OAuth [client](https://datatracker.ietf.org/doc/html/rfc6749#section-1.1) making the request. For SSWS token requests, this is the ID of the agent making the request. | [optional] [readonly] 
 **ip_address** | **str** | IP address that the client is making its request from | [optional] [readonly] 
 **user_agent** | [**LogUserAgent**](LogUserAgent.md) |  | [optional] 
-**zone** | **str** | The &#x60;name&#x60; of the [Zone](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/NetworkZone/#tag/NetworkZone/operation/getNetworkZone) that the client&#39;s location is mapped to | [optional] [readonly] 
+**zone** | **str** | The &#x60;name&#x60; of the [Zone](https://developer.okta.com/docs/api/openapi/okta-management/management/networkzone/#tag/NetworkZone/operation/getNetworkZone) that the client&#39;s location is mapped to | [optional] [readonly] 
 
 ## Example
 

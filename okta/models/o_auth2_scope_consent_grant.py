@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -64,7 +63,7 @@ class OAuth2ScopeConsentGrant(BaseModel):
     )
     scope_id: StrictStr = Field(
         description="The name of the [Okta scope](https://developer.okta.com/docs/api/oauth2/#oauth-20-scopes) for which "
-        "consent is granted",
+                    "consent is granted",
         alias="scopeId",
     )
     source: Optional[OAuth2ScopeConsentGrantSource] = None

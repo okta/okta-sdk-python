@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**domains** | **List[str]** | List of Okta domains to failback | [optional] 
+**domains** | **List[str]** | The Okta domain to failback | [optional] 
 
 ## Example
 

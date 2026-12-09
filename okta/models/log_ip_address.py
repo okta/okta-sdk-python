@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,13 +25,13 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 from okta.models.log_geographical_context import LogGeographicalContext
+from okta.models.log_ip_details import LogIpDetails
 
 
 class LogIpAddress(BaseModel):
@@ -43,6 +43,7 @@ class LogIpAddress(BaseModel):
         default=None, alias="geographicalContext"
     )
     ip: Optional[StrictStr] = Field(default=None, description="IP address")
+    ip_details: Optional[LogIpDetails] = Field(default=None, alias="ipDetails")
     source: Optional[StrictStr] = Field(
         default=None, description="Details regarding the source"
     )
@@ -50,6 +51,7 @@ class LogIpAddress(BaseModel):
     __properties: ClassVar[List[str]] = [
         "geographicalContext",
         "ip",
+        "ipDetails",
         "source",
         "version",
     ]
@@ -107,6 +109,18 @@ class LogIpAddress(BaseModel):
             else:
                 _dict["geographicalContext"] = self.geographical_context
 
+        # override the default output from pydantic by calling `to_dict()` of ip_details
+        if self.ip_details:
+            if not isinstance(self.ip_details, dict):
+                _dict["ipDetails"] = self.ip_details.to_dict()
+            else:
+                _dict["ipDetails"] = self.ip_details
+
+        # set to None if ip_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.ip_details is None and "ip_details" in self.model_fields_set:
+            _dict["ipDetails"] = None
+
         return _dict
 
     @classmethod
@@ -126,6 +140,11 @@ class LogIpAddress(BaseModel):
                     else None
                 ),
                 "ip": obj.get("ip"),
+                "ipDetails": (
+                    LogIpDetails.from_dict(obj["ipDetails"])
+                    if obj.get("ipDetails") is not None
+                    else None
+                ),
                 "source": obj.get("source"),
                 "version": obj.get("version"),
             }

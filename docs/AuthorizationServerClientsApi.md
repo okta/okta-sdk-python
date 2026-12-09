@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 
 List all client resources for an authorization server
 
-Lists all client resources for which the specified authorization server has tokens.  > **Note:** To list a specific user's client resources for which they have tokens or grants, use the [List all clients endpoint in the User Resources API](/openapi/okta-management/management/tag/UserResources/#tag/UserResources/operation/listUserClients).
+Lists all client resources for which the specified authorization server has tokens.  > **Note:** To list a specific user's client resources for which they have tokens or grants, use the [List all clients endpoint in the User Resources API](/openapi/okta-management/management/tags/userresources/other/listuserclients).
 
 ### Example
 

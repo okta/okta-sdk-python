@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,42 +25,98 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
-from okta.models.o_auth2_client_json_signing_key_response import (
-    OAuth2ClientJsonSigningKeyResponse,
-)
 from okta.models.o_auth_client_secret_links import OAuthClientSecretLinks
 
 
-class OAuth2ClientJsonWebKeyRsaResponse(OAuth2ClientJsonSigningKeyResponse):
+class OAuth2ClientJsonWebKeyRsaResponse(BaseModel):
     """
     An RSA signing key
     """  # noqa: E501
 
+    kid: Optional[StrictStr] = Field(
+        default=None,
+        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
+    )
+    status: Optional[StrictStr] = Field(
+        default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
+    )
+    created: Optional[StrictStr] = Field(
+        default=None,
+        description="Timestamp when the OAuth 2.0 client JSON Web Key was created",
+    )
+    id: Optional[StrictStr] = Field(
+        default=None, description="The unique ID of the OAuth client JSON Web Key"
+    )
+    last_updated: Optional[StrictStr] = Field(
+        default=None,
+        description="Timestamp when the OAuth 2.0 client JSON Web Key was updated",
+        alias="lastUpdated",
+    )
+    links: Optional[OAuthClientSecretLinks] = Field(default=None, alias="_links")
     e: Optional[StrictStr] = Field(
         default=None, description="RSA key value (exponent) for key binding"
+    )
+    kty: Optional[StrictStr] = Field(
+        default=None,
+        description="Cryptographic algorithm family for the certificate's key pair",
     )
     n: Optional[StrictStr] = Field(
         default=None, description="RSA key value (modulus) for key binding"
     )
+    alg: Optional[StrictStr] = Field(
+        default=None, description="Algorithm used in the key"
+    )
+    use: Optional[StrictStr] = Field(
+        default=None, description="Acceptable use of the JSON Web Key"
+    )
     __properties: ClassVar[List[str]] = [
-        "id",
-        "created",
-        "lastUpdated",
-        "_links",
         "kid",
         "status",
+        "created",
+        "id",
+        "lastUpdated",
+        "_links",
+        "e",
         "kty",
+        "n",
         "alg",
         "use",
-        "e",
-        "n",
     ]
+
+    @field_validator("status")
+    def status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["ACTIVE", "INACTIVE"]):
+            raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
+        return value
+
+    @field_validator("kty")
+    def kty_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["RSA"]):
+            raise ValueError("must be one of enum values ('RSA')")
+        return value
+
+    @field_validator("use")
+    def use_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["sig"]):
+            raise ValueError("must be one of enum values ('sig')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,8 +147,17 @@ class OAuth2ClientJsonWebKeyRsaResponse(OAuth2ClientJsonSigningKeyResponse):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
-        excluded_fields: Set[str] = set([])
+        excluded_fields: Set[str] = set(
+            [
+                "created",
+                "id",
+                "last_updated",
+            ]
+        )
 
         _dict = self.model_dump(
             by_alias=True,
@@ -106,6 +171,11 @@ class OAuth2ClientJsonWebKeyRsaResponse(OAuth2ClientJsonSigningKeyResponse):
             else:
                 _dict["_links"] = self.links
 
+        # set to None if kid (nullable) is None
+        # and model_fields_set contains the field
+        if self.kid is None and "kid" in self.model_fields_set:
+            _dict["kid"] = None
+
         # set to None if created (nullable) is None
         # and model_fields_set contains the field
         if self.created is None and "created" in self.model_fields_set:
@@ -116,10 +186,15 @@ class OAuth2ClientJsonWebKeyRsaResponse(OAuth2ClientJsonSigningKeyResponse):
         if self.last_updated is None and "last_updated" in self.model_fields_set:
             _dict["lastUpdated"] = None
 
-        # set to None if kid (nullable) is None
+        # set to None if e (nullable) is None
         # and model_fields_set contains the field
-        if self.kid is None and "kid" in self.model_fields_set:
-            _dict["kid"] = None
+        if self.e is None and "e" in self.model_fields_set:
+            _dict["e"] = None
+
+        # set to None if n (nullable) is None
+        # and model_fields_set contains the field
+        if self.n is None and "n" in self.model_fields_set:
+            _dict["n"] = None
 
         # set to None if alg (nullable) is None
         # and model_fields_set contains the field
@@ -130,16 +205,6 @@ class OAuth2ClientJsonWebKeyRsaResponse(OAuth2ClientJsonSigningKeyResponse):
         # and model_fields_set contains the field
         if self.use is None and "use" in self.model_fields_set:
             _dict["use"] = None
-
-        # set to None if e (nullable) is None
-        # and model_fields_set contains the field
-        if self.e is None and "e" in self.model_fields_set:
-            _dict["e"] = None
-
-        # set to None if n (nullable) is None
-        # and model_fields_set contains the field
-        if self.n is None and "n" in self.model_fields_set:
-            _dict["n"] = None
 
         return _dict
 
@@ -154,21 +219,23 @@ class OAuth2ClientJsonWebKeyRsaResponse(OAuth2ClientJsonSigningKeyResponse):
 
         _obj = cls.model_validate(
             {
-                "id": obj.get("id"),
+                "kid": obj.get("kid"),
+                "status": (
+                    obj.get("status") if obj.get("status") is not None else "ACTIVE"
+                ),
                 "created": obj.get("created"),
+                "id": obj.get("id"),
                 "lastUpdated": obj.get("lastUpdated"),
                 "_links": (
                     OAuthClientSecretLinks.from_dict(obj["_links"])
                     if obj.get("_links") is not None
                     else None
                 ),
-                "kid": obj.get("kid"),
-                "status": obj.get("status"),
+                "e": obj.get("e"),
                 "kty": obj.get("kty"),
+                "n": obj.get("n"),
                 "alg": obj.get("alg"),
                 "use": obj.get("use"),
-                "e": obj.get("e"),
-                "n": obj.get("n"),
             }
         )
         return _obj

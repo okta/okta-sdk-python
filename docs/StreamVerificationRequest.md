@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**state** | **str** | An arbitrary string that Okta as a transmitter must echo back to the Event Receiver in the Verification Event&#39;s payload | [optional] 
-**stream_id** | **str** | The ID of the SSF Stream Configuration | 
+**state** | **str** | An arbitrary string that Okta as a transmitter must echo back to the event receiver in the verification event&#39;s payload | [optional] 
+**stream_id** | **str** | The ID of the SSF stream configuration | 
 
 ## Example
 

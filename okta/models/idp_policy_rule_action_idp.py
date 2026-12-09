@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
 
 from okta.models.idp_policy_rule_action_match_criteria import (
@@ -46,8 +45,8 @@ class IdpPolicyRuleActionIdp(BaseModel):
     providers: Optional[List[IdpPolicyRuleActionProvider]] = Field(
         default=None,
         description="List of configured identity providers that a given rule can route to. Ability to define multiple "
-        "providers is a part of the Identity Engine. This allows users to choose a provider when they sign in. "
-        "Contact support for information on the Identity Engine.",
+                    "providers is a part of the Identity Engine. This allows users to choose a provider when they sign in. "
+                    "Contact support for information on the Identity Engine.",
     )
     idp_selection_type: Optional[IdpSelectionType] = Field(
         default=None, alias="idpSelectionType"
@@ -57,10 +56,18 @@ class IdpPolicyRuleActionIdp(BaseModel):
         description="Required if `idpSelectionType` is set to `DYNAMIC`",
         alias="matchCriteria",
     )
+    should_fall_back_to_okta: Optional[StrictBool] = Field(
+        default=False,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle> <x-lifecycle '
+                    'class="oie"></x-lifecycle></x-lifecycle-container>Specifies whether to fall back to `OKTA` if '
+                    'authentication with the configured identity provider fails',
+        alias="shouldFallBackToOkta",
+    )
     __properties: ClassVar[List[str]] = [
         "providers",
         "idpSelectionType",
         "matchCriteria",
+        "shouldFallBackToOkta",
     ]
 
     model_config = ConfigDict(
@@ -143,6 +150,11 @@ class IdpPolicyRuleActionIdp(BaseModel):
                     ]
                     if obj.get("matchCriteria") is not None
                     else None
+                ),
+                "shouldFallBackToOkta": (
+                    obj.get("shouldFallBackToOkta")
+                    if obj.get("shouldFallBackToOkta") is not None
+                    else False
                 ),
             }
         )

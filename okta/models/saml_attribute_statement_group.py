@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -49,8 +48,8 @@ class SamlAttributeStatementGroup(BaseModel):
     )
     name: Optional[StrictStr] = Field(
         default=None,
-        description="The name of the group attribute in your app. The attribute name must be unique across all user and "
-        "group attribute statements.",
+        description="The name of the group attribute in your app. The attribute name must be unique across all user and group "
+                    "attribute statements.",
     )
     namespace: Optional[StrictStr] = Field(
         default=None,
@@ -96,16 +95,6 @@ class SamlAttributeStatementGroup(BaseModel):
                 "must be one of enum values ('urn:oasis:names:tc:SAML:2.0:attrname-format:basic', "
                 "'urn:oasis:names:tc:SAML:2.0:attrname-format:uri', 'urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified')"
             )
-        return value
-
-    @field_validator("type")
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["GROUP"]):
-            raise ValueError("must be one of enum values ('GROUP')")
         return value
 
     model_config = ConfigDict(

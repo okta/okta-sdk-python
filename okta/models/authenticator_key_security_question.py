@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict
 from typing_extensions import Self
@@ -46,6 +45,7 @@ class AuthenticatorKeySecurityQuestion(AuthenticatorSimple):
     settings: Optional[AuthenticatorKeyPhoneAllOfSettings] = None
     __properties: ClassVar[List[str]] = [
         "created",
+        "description",
         "id",
         "key",
         "lastUpdated",
@@ -121,6 +121,7 @@ class AuthenticatorKeySecurityQuestion(AuthenticatorSimple):
         _obj = cls.model_validate(
             {
                 "created": obj.get("created"),
+                "description": obj.get("description"),
                 "id": obj.get("id"),
                 "key": obj.get("key"),
                 "lastUpdated": obj.get("lastUpdated"),

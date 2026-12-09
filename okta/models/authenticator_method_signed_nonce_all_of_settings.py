@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -46,7 +45,15 @@ class AuthenticatorMethodSignedNonceAllOfSettings(BaseModel):
         default=None, alias="keyProtection"
     )
     show_sign_in_with_ov: Optional[ShowSignInWithOV] = Field(
-        default=None, alias="showSignInWithOV"
+        default=None,
+        description="Controls whether to show the **Sign in with Okta Verify** button on the Sign-In Widget. This property is "
+                    "deprecated. Use the "
+                    "[`fastpass.showSignInButton`](https://developer.okta.com/docs/api/openapi/okta-management/management/"
+                    "tags/policy/other/createpolicyrule#other/createpolicyrule/t=request&path=&d=12/actions/"
+                    "useridentification/settings/securitymethods/fastpass/showsigninbutton) property in a user identification "
+                    "policy rule to show or hide the button instead. This property is omitted from GET responses. PUT "
+                    "requests that include it are rejected.",
+        alias="showSignInWithOV",
     )
     __properties: ClassVar[List[str]] = [
         "algorithms",

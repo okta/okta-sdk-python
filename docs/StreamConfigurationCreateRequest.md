@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **delivery** | [**StreamConfigurationDelivery**](StreamConfigurationDelivery.md) |  | 
 **events_requested** | **List[str]** | The events (mapped by the array of event type URIs) that the receiver wants to receive | 
-**format** | **str** | The Subject Identifier format expected for any SET transmitted. | [optional] 
+**format** | **str** | The subject identifier format expected for any SET transmitted. | [optional] 
 
 ## Example
 

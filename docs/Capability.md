@@ -1,5 +1,6 @@
 # Capability
 
+Capabilities supported by the OIN
 
 ## Properties
 

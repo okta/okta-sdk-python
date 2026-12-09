@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -47,8 +46,8 @@ class CapabilitiesImportRulesUserCreateAndMatchObject(BaseModel):
     allow_partial_match: Optional[StrictBool] = Field(
         default=None,
         description="Allows user import upon partial matching. Partial matching occurs when the first and last names of an "
-        "imported user match those of an existing Okta user, even if the username or email attributes don't "
-        "match.",
+                    "imported user match those of an existing Okta user, even if the username or email attributes don't "
+                    "match.",
         alias="allowPartialMatch",
     )
     auto_activate_new_users: Optional[StrictBool] = Field(
@@ -59,19 +58,19 @@ class CapabilitiesImportRulesUserCreateAndMatchObject(BaseModel):
     auto_confirm_exact_match: Optional[StrictBool] = Field(
         default=None,
         description="If set to `true`, exact-matched users are automatically confirmed on activation. If set to `false`, "
-        "exact-matched users need to be confirmed manually.",
+                    "exact-matched users need to be confirmed manually.",
         alias="autoConfirmExactMatch",
     )
     auto_confirm_new_users: Optional[StrictBool] = Field(
         default=None,
         description="If set to `true`, imported new users are automatically confirmed on activation. This doesn't apply to "
-        "imported users that already exist in Okta.",
+                    "imported users that already exist in Okta.",
         alias="autoConfirmNewUsers",
     )
     auto_confirm_partial_match: Optional[StrictBool] = Field(
         default=None,
         description="If set to `true`, partially matched users are automatically confirmed on activation. If set to `false`, "
-        "partially matched users need to be confirmed manually.",
+                    "partially matched users need to be confirmed manually.",
         alias="autoConfirmPartialMatch",
     )
     exact_match_criteria: Optional[StrictStr] = Field(

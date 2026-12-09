@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,20 +25,18 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class OrgCreationAdminProfile(BaseModel):
     """
     Specifies the profile attributes for the first super admin user. The minimal set of required attributes are `email`,
-    `firstName`, `lastName`, and `login`. See [profile](
-    /openapi/okta-management/management/tag/User/#tag/User/operation/getUser!c=200&path=profile&t=response) for additional
-    profile attributes.
+    `firstName`, `lastName`, and `login`. See
+    [profile](/openapi/okta-management/management/tags/user/other/getuser#user/getuser/t=response&c=200&path=profile) for
+    additional profile attributes.
     """  # noqa: E501
 
     first_name: Optional[
@@ -50,8 +48,8 @@ class OrgCreationAdminProfile(BaseModel):
         description="The family name of the User (`familyName`)", alias="lastName"
     )
     email: Annotated[str, Field(min_length=5, strict=True, max_length=100)] = Field(
-        description="The primary email address of the User. For validation, see [RFC 5322 Section 3.2.3]("
-        "https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3)."
+        description="The primary email address of the User. For validation, see [RFC 5322 Section "
+                    "3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3)."
     )
     login: Annotated[str, Field(strict=True, max_length=100)] = Field(
         description="The unique identifier for the User (`username`)"

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -48,14 +47,14 @@ class PossessionConstraint(BaseModel):
 
     authentication_methods: Optional[List[AuthenticationMethodObject]] = Field(
         default=None,
-        description="This property specifies the precise authenticator and method for authentication. <x-lifecycle "
-        'class="oie"></x-lifecycle>',
+        description='This property specifies the precise authenticator and method for authentication. <x-lifecycle '
+                    'class="oie"></x-lifecycle>',
         alias="authenticationMethods",
     )
     excluded_authentication_methods: Optional[List[AuthenticationMethodObject]] = Field(
         default=None,
-        description="This property specifies the precise authenticator and method to exclude from authentication. "
-        '<x-lifecycle class="oie"></x-lifecycle>',
+        description='This property specifies the precise authenticator and method to exclude from authentication. '
+                    '<x-lifecycle class="oie"></x-lifecycle>',
         alias="excludedAuthenticationMethods",
     )
     methods: Optional[List[StrictStr]] = Field(
@@ -64,16 +63,16 @@ class PossessionConstraint(BaseModel):
     reauthenticate_in: Optional[StrictStr] = Field(
         default=None,
         description="The duration after which the user must re-authenticate regardless of user activity. This "
-        "re-authentication interval overrides the Verification Method object's `reauthenticateIn` interval. The "
-        "supported values use ISO 8601 period format for recurring time intervals (for example, `PT1H`).",
+                    "re-authentication interval overrides the Verification Method object's `reauthenticateIn` interval. The "
+                    "supported values use ISO 8601 period format for recurring time intervals (for example, `PT1H`).",
         alias="reauthenticateIn",
     )
     required: Optional[StrictBool] = Field(
         default=None,
-        description="This property indicates whether the knowledge or possession factor is required by the assurance. It's "
-        "optional in the request, but is always returned in the response. By default, this field is `true`. If "
-        "the knowledge or possession constraint has values for `excludedAuthenticationMethods` the `required` "
-        'value is false. <x-lifecycle class="oie"></x-lifecycle>',
+        description='This property indicates whether the knowledge or possession factor is required by the assurance. It\'s '
+                    'optional in the request, but is always returned in the response. By default, this field is `true`. If '
+                    'the knowledge or possession constraint has values for `excludedAuthenticationMethods` the `required` '
+                    'value is false. <x-lifecycle class="oie"></x-lifecycle>',
     )
     types: Optional[List[StrictStr]] = Field(
         default=None, description="The authenticator types that are permitted"
@@ -86,31 +85,31 @@ class PossessionConstraint(BaseModel):
     hardware_protection: Optional[StrictStr] = Field(
         default="OPTIONAL",
         description="Indicates if any secrets or private keys used during authentication must be hardware protected and not "
-        "exportable. This property is only set for `POSSESSION` constraints.",
+                    "exportable. This property is only set for `POSSESSION` constraints.",
         alias="hardwareProtection",
     )
     phishing_resistant: Optional[StrictStr] = Field(
         default="OPTIONAL",
         description="Indicates if phishing-resistant Factors are required. This property is only set for `POSSESSION` "
-        "constraints.",
+                    "constraints.",
         alias="phishingResistant",
     )
     user_presence: Optional[StrictStr] = Field(
         default="REQUIRED",
         description="Indicates if the user needs to approve an Okta Verify prompt or provide biometrics (meets NIST AAL2 "
-        "requirements). This property is only set for `POSSESSION` constraints.",
+                    "requirements). This property is only set for `POSSESSION` constraints.",
         alias="userPresence",
     )
     user_verification: Optional[StrictStr] = Field(
         default="OPTIONAL",
         description="Indicates the user interaction requirement (PIN or biometrics) to ensure verification of a possession "
-        "factor",
+                    "factor",
         alias="userVerification",
     )
     user_verification_methods: Optional[List[StrictStr]] = Field(
         default=None,
         description="Indicates which methods can be used for user verification. `userVerificationMethods` can only be used "
-        "when `userVerification` is `REQUIRED`. `BIOMETRICS` is currently the only supported method.",
+                    "when `userVerification` is `REQUIRED`. `BIOMETRICS` is currently the only supported method.",
         alias="userVerificationMethods",
     )
     __properties: ClassVar[List[str]] = [
@@ -177,8 +176,8 @@ class PossessionConstraint(BaseModel):
                 ]
             ):
                 raise ValueError(
-                    "each list item must be one of ('security_key', 'phone', 'email', 'password', 'security_question', "
-                    "'app', 'federated')"
+                    "each list item must be one of ('security_key', 'phone', 'email', 'password', 'security_question', 'app', "
+                    "'federated')"
                 )
         return value
 
@@ -287,8 +286,8 @@ class PossessionConstraint(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict["authenticationMethods"] = _items
-        # override the default output from pydantic by calling `to_dict()` of each item in excluded_authentication_methods (
-        # list)
+        # override the default output from pydantic by calling `to_dict()` of each item in excluded_authentication_methods
+        # (list)
         _items = []
         if self.excluded_authentication_methods:
             for _item in self.excluded_authentication_methods:

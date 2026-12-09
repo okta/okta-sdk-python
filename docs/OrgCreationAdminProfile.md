@@ -1,6 +1,6 @@
 # OrgCreationAdminProfile
 
-Specifies the profile attributes for the first super admin user. The minimal set of required attributes are `email`, `firstName`, `lastName`, and `login`. See [profile](/openapi/okta-management/management/tag/User/#tag/User/operation/getUser!c=200&path=profile&t=response) for additional profile attributes.
+Specifies the profile attributes for the first super admin user. The minimal set of required attributes are `email`, `firstName`, `lastName`, and `login`. See [profile](/openapi/okta-management/management/tags/user/other/getuser#user/getuser/t=response&c=200&path=profile) for additional profile attributes.
 
 ## Properties
 

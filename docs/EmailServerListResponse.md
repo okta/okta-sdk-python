@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**email_servers** | [**List[EmailServerResponse]**](EmailServerResponse.md) |  | [optional] 
+**email_servers** | [**List[BaseEmailServer]**](BaseEmailServer.md) | List of enrolled SMTP servers | [optional] 
 
 ## Example
 

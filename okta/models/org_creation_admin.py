@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -37,10 +36,10 @@ from okta.models.org_creation_admin_profile import OrgCreationAdminProfile
 
 class OrgCreationAdmin(BaseModel):
     """
-    Profile and credential information for the first super admin user of the child org. If you plan to configure and manage
-    the org programmatically, create a system user with a dedicated email address and a strong password. > **Note:** If you
-    don't provide `credentials`, the super admin user is prompted to set up their credentials when they sign in to the org
-    for the first time.
+    Profile and credential information for the first super admin user of the child org. If you plan to configure and manage the
+    org programmatically, create a system user with a dedicated email address and a strong password. > **Note:** If you don't
+    provide `credentials`, the super admin user is prompted to set up their credentials when they sign in to the org for the
+    first time.
     """  # noqa: E501
 
     credentials: Optional[OrgCreationAdminCredentials] = None

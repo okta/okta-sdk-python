@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -37,8 +36,8 @@ from okta.models.saml_signing_algorithm import SamlSigningAlgorithm
 
 class SamlRequestSignatureAlgorithm(BaseModel):
     """
-    XML digital Signature Algorithm settings for signing `<AuthnRequest>` messages sent to the IdP > **Note:**  The
-    `algorithm` property is ignored when you disable request signatures (`scope` set as `NONE`).
+    XML digital Signature Algorithm settings for signing `<AuthnRequest>` messages sent to the IdP > **Note:**  The `algorithm`
+    property is ignored when you disable request signatures (`scope` set as `NONE`).
     """  # noqa: E501
 
     algorithm: Optional[SamlSigningAlgorithm] = None

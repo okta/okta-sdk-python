@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **serial_number** | **str** | Serial number of the device | [optional] 
 **sid** | **str** | Windows Security identifier of the device | [optional] 
 **tpm_public_key_hash** | **str** | Windows Trusted Platform Module hash value | [optional] 
-**udid** | **str** | macOS Unique device identifier of the device | [optional] 
+**udid** | **str** | macOS unique device identifier (UDID) of the device. This must be the device&#39;s full, unique hardware identifier.  When a device is managed, this value is populated from the MDM managed app configuration. A truncated or otherwise non-unique UDID—typically the result of a misconfigured MDM managed app configuration—causes multiple physical devices to be collapsed onto a single device record that shares one &#x60;id&#x60;. See the &#x60;id&#x60; property for the effects of a shared device identifier. | [optional] 
 
 ## Example
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -36,8 +35,8 @@ from okta.models.resource_server_json_web_key import ResourceServerJsonWebKey
 
 class ResourceServerJsonWebKeys(BaseModel):
     """
-    <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>A [JSON Web Key Set](
-    https://tools.ietf.org/html/rfc7517#section-5) for encrypting JWTs minted by the custom authorization server
+    A [JSON Web Key Set](https://tools.ietf.org/html/rfc7517#section-5) for encrypting JWTs minted by the custom authorization
+    server
     """  # noqa: E501
 
     keys: Optional[List[ResourceServerJsonWebKey]] = None

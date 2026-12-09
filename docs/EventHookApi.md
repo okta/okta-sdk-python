@@ -437,7 +437,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_event_hooks**
-> List[EventHook] list_event_hooks()
+> List[EventHook] list_event_hooks(status=status, category=category)
 
 List all event hooks
 
@@ -451,6 +451,8 @@ Lists all event hooks
 ```python
 import okta
 from okta.models.event_hook import EventHook
+from okta.models.event_hook_category import EventHookCategory
+from okta.models.event_hook_status import EventHookStatus
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -477,10 +479,12 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.EventHookApi(api_client)
+    status = okta.EventHookStatus() # EventHookStatus | Filters event hooks by `status`. If you don't specify a value, event hooks with any status are returned. (optional)
+    category = HOOK # EventHookCategory | Filters event hooks by `category`. If you don't specify a value, only event hooks in the `HOOK` category are returned. (optional) (default to HOOK)
 
     try:
         # List all event hooks
-        api_response = api_instance.list_event_hooks()
+        api_response = api_instance.list_event_hooks(status=status, category=category)
         print("The response of EventHookApi->list_event_hooks:\n")
         pprint(api_response)
     except Exception as e:
@@ -491,7 +495,11 @@ with okta.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | [**EventHookStatus**](.md)| Filters event hooks by &#x60;status&#x60;. If you don&#39;t specify a value, event hooks with any status are returned. | [optional] 
+ **category** | [**EventHookCategory**](.md)| Filters event hooks by &#x60;category&#x60;. If you don&#39;t specify a value, only event hooks in the &#x60;HOOK&#x60; category are returned. | [optional] [default to HOOK]
 
 ### Return type
 

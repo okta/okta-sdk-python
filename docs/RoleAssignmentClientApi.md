@@ -11,11 +11,11 @@ Method | HTTP request | Description
 
 
 # **assign_role_to_client**
-> AssignRoleToClient200Response assign_role_to_client(client_id, assign_role_to_client_request)
+> ListRolesForClient200ResponseInner assign_role_to_client(client_id, assign_role_to_client_request)
 
 Assign a client role
 
-Assigns a [standard role](/openapi/okta-management/guides/roles/#standard-roles) to a client app.  You can also assign a custom role to a client app, but the preferred method to assign a custom role to a client is to create a binding between the custom role, the resource set, and the client app. See [Create a role resource set binding](/openapi/okta-management/management/tag/RoleDResourceSetBinding/#tag/RoleDResourceSetBinding/operation/createResourceSetBinding).  > **Notes:** > * The request payload is different for standard and custom role assignments. > * For IAM-based standard role assignments, use the request payload for standard roles. However, the response payload for IAM-based role assignments is similar to the custom role's assignment response.
+Assigns a [standard role](/openapi/okta-management/guides/roles/#standard-roles) to a client app.  You can also assign a custom role to a client app, but the preferred method to assign a custom role to a client is to create a binding between the custom role, the resource set, and the client app. See [Create a role resource set binding](/openapi/okta-management/management/tags/roledresourcesetbinding/other/createresourcesetbinding).  > **Notes:** > * The request payload is different for standard and custom role assignments. > * For IAM-based standard role assignments, use the request payload for standard roles. However, the response payload for IAM-based role assignments is similar to the custom role's assignment response.
 
 ### Example
 
@@ -24,8 +24,8 @@ Assigns a [standard role](/openapi/okta-management/guides/roles/#standard-roles)
 
 ```python
 import okta
-from okta.models.assign_role_to_client200_response import AssignRoleToClient200Response
 from okta.models.assign_role_to_client_request import AssignRoleToClientRequest
+from okta.models.list_roles_for_client200_response_inner import ListRolesForClient200ResponseInner
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AssignRoleToClient200Response**](AssignRoleToClient200Response.md)
+[**ListRolesForClient200ResponseInner**](ListRolesForClient200ResponseInner.md)
 
 ### Authorization
 
@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **retrieve_client_role**
-> AssignRoleToClient200Response retrieve_client_role(client_id, role_assignment_id)
+> ListRolesForClient200ResponseInner retrieve_client_role(client_id, role_assignment_id)
 
 Retrieve a client role
 
@@ -281,7 +281,7 @@ Retrieves a role assignment (identified by `roleAssignmentId`) for a client app 
 
 ```python
 import okta
-from okta.models.assign_role_to_client200_response import AssignRoleToClient200Response
+from okta.models.list_roles_for_client200_response_inner import ListRolesForClient200ResponseInner
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -332,7 +332,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AssignRoleToClient200Response**](AssignRoleToClient200Response.md)
+[**ListRolesForClient200ResponseInner**](ListRolesForClient200ResponseInner.md)
 
 ### Authorization
 

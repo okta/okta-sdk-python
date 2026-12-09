@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,25 +25,26 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
 
-from okta.models.platform_policy_rule_condition import PlatformPolicyRuleCondition
+from okta.models.device_signal_collection_platform_policy_rule_condition import (
+    DeviceSignalCollectionPlatformPolicyRuleCondition,
+)
 from okta.models.policy_network_condition import PolicyNetworkCondition
 
 
 class DeviceSignalCollectionPolicyRuleConditions(BaseModel):
     """
     <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Specifies conditions that must be
-    met during policy evaluation to apply the rule. All policy conditions, as well as conditions for at least one rule must
-    be met to apply the settings specified in the policy and the associated rule.
+    met during policy evaluation to apply the rule. All policy conditions, as well as conditions for at least one rule must be
+    met to apply the settings specified in the policy and the associated rule.
     """  # noqa: E501
 
     network: Optional[PolicyNetworkCondition] = None
-    platform: Optional[PlatformPolicyRuleCondition] = None
+    platform: Optional[DeviceSignalCollectionPlatformPolicyRuleCondition] = None
     __properties: ClassVar[List[str]] = ["network", "platform"]
 
     model_config = ConfigDict(
@@ -116,7 +117,9 @@ class DeviceSignalCollectionPolicyRuleConditions(BaseModel):
                     else None
                 ),
                 "platform": (
-                    PlatformPolicyRuleCondition.from_dict(obj["platform"])
+                    DeviceSignalCollectionPlatformPolicyRuleCondition.from_dict(
+                        obj["platform"]
+                    )
                     if obj.get("platform") is not None
                     else None
                 ),

@@ -7,7 +7,7 @@ Details of the token request
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **client_id** | **str** | The ID of the client associated with the token | [optional] 
-**grant_type** | [**GrantType**](GrantType.md) |  | [optional] 
+**grant_type** | [**TokenInlineHookGrantType**](TokenInlineHookGrantType.md) |  | [optional] 
 **redirect_uri** | **str** | Specifies the callback location where the authorization was sent | [optional] 
 **response_mode** | **str** | The authorization response mode | [optional] 
 **response_type** | **str** | The authorization response type | [optional] 

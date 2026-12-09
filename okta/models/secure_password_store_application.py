@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -55,11 +54,12 @@ class SecurePasswordStoreApplication(Application):
     credentials: Optional[SchemeApplicationCredentials] = None
     name: StrictStr = Field(
         description="`template_sps` is the key name for a SWA app instance that uses HTTP POST and doesn't require a browser "
-        "plugin"
+                    "plugin"
     )
     settings: SecurePasswordStoreApplicationSettings
     __properties: ClassVar[List[str]] = [
         "accessibility",
+        "authenticationPipeline",
         "created",
         "expressConfiguration",
         "features",
@@ -198,6 +198,11 @@ class SecurePasswordStoreApplication(Application):
                     if obj.get("accessibility") is not None
                     else None
                 ),
+                "authenticationPipeline": (
+                    obj.get("authenticationPipeline")
+                    if obj.get("authenticationPipeline") is not None
+                    else "ORG_DEFAULT"
+                ),
                 "created": obj.get("created"),
                 "expressConfiguration": (
                     ApplicationExpressConfiguration.from_dict(
@@ -244,7 +249,9 @@ class SecurePasswordStoreApplication(Application):
                     if obj.get("credentials") is not None
                     else None
                 ),
-                "name": obj.get("name"),
+                "name": (
+                    obj.get("name") if obj.get("name") is not None else "template_sps"
+                ),
                 "settings": (
                     SecurePasswordStoreApplicationSettings.from_dict(obj["settings"])
                     if obj.get("settings") is not None

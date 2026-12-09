@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -67,7 +66,7 @@ class EnrollmentActivationRequest(BaseModel):
     yubico_signing_jwks: Optional[List[ECKeyJWK]] = Field(
         default=None,
         description="List of usable signing keys from Yubico (in JSON Web Key Sets (JWKS) format). The signing keys are used "
-        "to verify the JSON Web Signature (JWS) inside the JWE.",
+                    "to verify the JSON Web Signature (JWS) inside the JWE.",
         alias="yubicoSigningJwks",
     )
     __properties: ClassVar[List[str]] = [

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,22 +26,20 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, StrictStr
 
 if TYPE_CHECKING:
     from okta.models.app_config_active_directory import AppConfigActiveDirectory
+    from okta.models.app_config_office365 import AppConfigOffice365
 
 
-class AppConfig(BaseModel):
+class AppConfig(BaseModel):  # noqa: F811  # fmt: skip
     """
-    Additional app configuration for group push mappings. Currently only required for Active Directory.
+    Additional app configuration for group push mappings. Currently only required for Active Directory or Office 365.
     """  # noqa: E501
-
-    type: Optional[StrictStr] = None
+    type: StrictStr
     __properties: ClassVar[List[str]] = ["type"]
 
     model_config = ConfigDict(
@@ -55,7 +53,8 @@ class AppConfig(BaseModel):
 
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
-        "ACTIVE_DIRECTORY": "AppConfigActiveDirectory"
+        "ACTIVE_DIRECTORY": "AppConfigActiveDirectory",
+        "OFFICE365": "AppConfigOffice365",
     }
 
     @classmethod
@@ -77,7 +76,9 @@ class AppConfig(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> Optional[Union[AppConfigActiveDirectory]]:
+    def from_json(
+        cls, json_str: str
+    ) -> Optional[Union[AppConfigActiveDirectory, AppConfigOffice365]]:
         """Create an instance of AppConfig from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
@@ -103,7 +104,7 @@ class AppConfig(BaseModel):
     @classmethod
     def from_dict(
         cls, obj: Dict[str, Any]
-    ) -> Optional[Union[AppConfigActiveDirectory]]:
+    ) -> Optional[Union[AppConfigActiveDirectory, AppConfigOffice365]]:
         """Create an instance of AppConfig from a dict"""
         # look up the object type based on discriminator mapping
         object_type = cls.get_discriminator_value(obj)
@@ -114,6 +115,11 @@ class AppConfig(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AppConfigActiveDirectory.from_dict(obj)
+        if object_type == "AppConfigOffice365":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AppConfigOffice365.from_dict(obj)
 
         raise ValueError(
             "AppConfig failed to lookup discriminator value from "

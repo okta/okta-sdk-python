@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.o_auth2_client_json_encryption_key_response import (
@@ -69,8 +63,6 @@ class GetJwk200Response(BaseModel):
         validate_assignment=True,
         protected_namespaces=(),
     )
-
-    discriminator_value_class_map: Dict[str, str] = {}
 
     def __init__(self, *args, **kwargs) -> None:
         if args:
@@ -131,41 +123,6 @@ class GetJwk200Response(BaseModel):
         instance = cls.model_construct()
         error_messages = []
         match = 0
-
-        # use oneOf discriminator to lookup the data type
-        _data_type = json.loads(json_str).get("use")
-        if not _data_type:
-            raise ValueError(
-                "Failed to lookup data type from the field `use` in the input."
-            )
-
-        # check if data type is `OAuth2ClientJsonEncryptionKeyResponse`
-        if _data_type == "enc":
-            instance.actual_instance = OAuth2ClientJsonEncryptionKeyResponse.from_json(
-                json_str
-            )
-            return instance
-
-        # check if data type is `OAuth2ClientJsonSigningKeyResponse`
-        if _data_type == "sig":
-            instance.actual_instance = OAuth2ClientJsonSigningKeyResponse.from_json(
-                json_str
-            )
-            return instance
-
-        # check if data type is `OAuth2ClientJsonEncryptionKeyResponse`
-        if _data_type == "OAuth2ClientJsonEncryptionKeyResponse":
-            instance.actual_instance = OAuth2ClientJsonEncryptionKeyResponse.from_json(
-                json_str
-            )
-            return instance
-
-        # check if data type is `OAuth2ClientJsonSigningKeyResponse`
-        if _data_type == "OAuth2ClientJsonSigningKeyResponse":
-            instance.actual_instance = OAuth2ClientJsonSigningKeyResponse.from_json(
-                json_str
-            )
-            return instance
 
         # deserialize data into OAuth2ClientJsonSigningKeyResponse
         try:

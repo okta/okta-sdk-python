@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,8 +43,8 @@ class AssuranceMethod(VerificationMethod):
     constraints: Optional[List[AccessPolicyConstraints]] = Field(
         default=None,
         description="Specifies constraints for the authenticator. Constraints are logically evaluated such that only one "
-        "constraint object needs to be satisfied. But, within a constraint object, each constraint property must "
-        "be satisfied.",
+                    "constraint object needs to be satisfied. But, within a constraint object, each constraint property must "
+                    "be satisfied.",
     )
     factor_mode: Optional[AssuranceMethodFactorMode] = Field(
         default=None, alias="factorMode"
@@ -53,14 +52,14 @@ class AssuranceMethod(VerificationMethod):
     inactivity_period: Optional[StrictStr] = Field(
         default=None,
         description="The inactivity duration after which the user must re-authenticate. Use the ISO 8601 period format (for "
-        "example, PT2H).",
+                    "example, PT2H).",
         alias="inactivityPeriod",
     )
     reauthenticate_in: Optional[StrictStr] = Field(
         default=None,
         description="The duration after which the user must re-authenticate, regardless of user activity. Keep in mind that "
-        "the re-authentication intervals for constraints take precedent over this value. Use the ISO 8601 period "
-        "format for recurring time intervals (for example, PT2H, PT0S, PT43800H, and so on).",
+                    "the re-authentication intervals for constraints take precedent over this value. Use the ISO 8601 period "
+                    "format for recurring time intervals (for example, PT2H, PT0S, PT43800H, and so on).",
         alias="reauthenticateIn",
     )
     __properties: ClassVar[List[str]] = [

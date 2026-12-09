@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
 
@@ -38,10 +37,21 @@ class PolicyContextRisk(BaseModel):
     """  # noqa: E501
 
     level: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["level"]
+    min_risk_level: Optional[StrictStr] = Field(default=None, alias="minRiskLevel")
+    __properties: ClassVar[List[str]] = ["level", "minRiskLevel"]
 
     @field_validator("level")
     def level_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["LOW", "MEDIUM", "HIGH"]):
+            raise ValueError("must be one of enum values ('LOW', 'MEDIUM', 'HIGH')")
+        return value
+
+    @field_validator("min_risk_level")
+    def min_risk_level_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
@@ -98,5 +108,7 @@ class PolicyContextRisk(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"level": obj.get("level")})
+        _obj = cls.model_validate(
+            {"level": obj.get("level"), "minRiskLevel": obj.get("minRiskLevel")}
+        )
         return _obj

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **client_secret** | **str** | The OAuth 2.0 client secret string | [optional] 
-**status** | **str** | Status of the OAuth 2.0 Client Secret | [optional] 
+**status** | **str** | Status of the OAuth 2.0 client secret | [optional] 
 
 ## Example
 

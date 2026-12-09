@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -45,9 +44,9 @@ class AuthenticatorKeyCustomAppAllOfSettings(BaseModel):
     app_instance_id: Optional[StrictStr] = Field(
         default=None,
         description="The application instance ID. For custom_app, you need to create an OIDC native app using the [Apps "
-        "API](https://developer.okta.com/docs/reference/api/apps/) with `Authorization Code` and `Refresh Token` "
-        "grant types. You can leave both `Sign-in redirect URIs` and `Sign-out redirect URIs` as the default "
-        "values.",
+                    "API](https://developer.okta.com/docs/reference/api/apps/) with `Authorization Code` and `Refresh Token` "
+                    "grant types. You can leave both `Sign-in redirect URIs` and `Sign-out redirect URIs` as the default "
+                    "values.",
         alias="appInstanceId",
     )
     __properties: ClassVar[List[str]] = ["userVerification", "appInstanceId"]

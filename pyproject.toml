@@ -1,12 +1,12 @@
 [tool.poetry]
 name = "okta"
-version = "3.4.7"
-description = "Okta Admin Management"
+version = "4.0.0"
+description = "Okta Admin Management API"
 authors = ["Okta Developer Team <devex-public@okta.com>"]
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/GIT_USER_ID/GIT_REPO_ID"
-keywords = ["OpenAPI", "OpenAPI-Generator", "Okta Admin Management"]
+keywords = ["OpenAPI", "OpenAPI-Generator", "Okta Admin Management API"]
 include = ["okta/py.typed"]
 
 [tool.poetry.dependencies]
@@ -14,6 +14,7 @@ python = "^3.10"
 
 urllib3 = ">= 2.8.0"
 python-dateutil = ">=2.9.0.post0"
+aiohttp = ">= 3.14.5"
 pydantic = ">=2.14.1"
 typing-extensions = ">=4.16.0"
 

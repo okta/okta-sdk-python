@@ -7,7 +7,7 @@ The resources of a grant
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **resources** | [**List[RoleGovernanceResource]**](RoleGovernanceResource.md) |  | [optional] 
-**links** | [**AIAgentOperationListResponseLinks**](AIAgentOperationListResponseLinks.md) |  | [optional] 
+**links** | [**RoleGovernanceResourcesLinks**](RoleGovernanceResourcesLinks.md) |  | [optional] 
 
 ## Example
 

@@ -5,7 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**factor_type** | **object** |  | [optional] 
 **profile** | [**UserFactorTokenProfile**](UserFactorTokenProfile.md) |  | [optional] 
+**provider** | **str** |  | [optional] 
 **verify** | [**UserFactorTokenAllOfVerify**](UserFactorTokenAllOfVerify.md) |  | [optional] 
 
 ## Example

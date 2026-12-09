@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -43,11 +42,11 @@ class SAMLHookResponse(BaseModel):
     commands: Optional[List[SAMLHookResponseCommandsInner]] = Field(
         default=None,
         description="The `commands` object is where you tell Okta to add additional claims to the assertion or to modify the "
-        "existing assertion statements.  `commands` is an array, allowing you to send multiple commands. In each "
-        "array element, include a `type` property and a `value` property. The `type` property is where you "
-        "specify which of the supported commands you want to execute, and `value` is where you supply an operand "
-        "for that command. In the case of the SAML assertion inline hook, the `value` property is itself a "
-        "nested object, in which you specify a particular operation, a path to act on, and a value.",
+                    "existing assertion statements.  `commands` is an array, allowing you to send multiple commands. In each "
+                    "array element, include a `type` property and a `value` property. The `type` property is where you "
+                    "specify which of the supported commands you want to execute, and `value` is where you supply an operand "
+                    "for that command. In the case of the SAML assertion inline hook, the `value` property is itself a nested "
+                    "object, in which you specify a particular operation, a path to act on, and a value.",
     )
     error: Optional[SAMLHookResponseError] = None
     __properties: ClassVar[List[str]] = ["commands", "error"]

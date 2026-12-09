@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,8 +22,7 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -263,6 +262,7 @@ class CustomDomainApi(ApiClient):
             "204": None,
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "429": "Error",
         }
 
@@ -720,6 +720,7 @@ class CustomDomainApi(ApiClient):
             "400": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "429": "Error",
         }
 
@@ -864,10 +865,10 @@ class CustomDomainApi(ApiClient):
         """Upsert the custom domain's certificate
 
         Upserts (creates or renews) the `MANUAL` certificate for the custom domain  > **Notes:** > * If the existing
-        `certificateSourceType` is `OKTA_MANAGED`, this operation changes the source type to `MANUAL`. Okta no longer
-        manages and renews certificates for this domain after you provide a user-managed certificate. > * Okta supports TLS
-        certificates and private keys that are PEM-encoded and 2048, 3072, or 4096 bits. See the [Custom domain guide](
-        https://developer.okta.com/docs/guides/custom-url-domain/main/) for more details.
+        `certificateSourceType` is `OKTA_MANAGED`, this operation changes the source type to `MANUAL`. Okta no longer manages
+        and renews certificates for this domain after you provide a user-managed certificate. > * Okta supports TLS
+        certificates and private keys that are PEM-encoded and 2048, 3072, or 4096 bits. See the [Custom domain
+        guide](https://developer.okta.com/docs/guides/custom-url-domain/main/) for more details.
 
         :param domain_id: `id` of the Domain (required)
         :type domain_id: str
@@ -1029,19 +1030,18 @@ class CustomDomainApi(ApiClient):
     ) -> DomainResponse:
         """Verify a custom domain
 
-        Verifies the custom domain and validity of DNS records by `domainId`. Verify your custom domain to confirm that you
-        own or control the domain and that you have properly configured the required DNS records. Furthermore,
-        if the `certificateSourceType` in the domain is `OKTA_MANAGED`, then an attempt is made to obtain and install a
-        certificate. After a certificate is obtained and installed by Okta, Okta manages the certificate including
-        certificate renewal.  Verify your custom domain after you've [created it](
-        https://developer.okta.com/docs/api/openapi/okta-management/management/tag/CustomDomain/#tag/CustomDomain/operation
-        /createCustomDomain) and after you've added your TXT and CNAME records to your domain provider. Okta doesn't verify
-        your domain automatically. You must use the API to verify your custom domain if you change your DNS records or if
-        you encounter issues with domain validation.  > **Note:** DNS record changes can take time to propagate. If you
-        recently updated your DNS records, you may need to wait before verifying your custom domain. If you encounter issues
-        with domain verification, double-check your DNS records and ensure that they're correctly configured. See [Update
-        your DNS TXT](https://developer.okta.com/docs/guides/custom-url-domain/main/#update-your-dns-txt) for more
-        information about verifying your custom domain.
+        Verifies the custom domain and validity of DNS records by `domainId`. Verify your custom domain to confirm that you own
+        or control the domain and that you have properly configured the required DNS records. Furthermore, if the
+        `certificateSourceType` in the domain is `OKTA_MANAGED`, then an attempt is made to obtain and install a certificate.
+        After a certificate is obtained and installed by Okta, Okta manages the certificate including certificate renewal.
+        Verify your custom domain after you've [created
+        it](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/CustomDomain/#tag/CustomDomain/operation/createCustomDomain)
+        and after you've added your DNS records to your domain provider. Okta doesn't verify your domain automatically. You
+        must use the API to verify your custom domain if you change your DNS records or if you encounter issues with domain
+        validation.  > **Note:** DNS record changes can take time to propagate. If you recently updated your DNS records, you
+        may need to wait before verifying your custom domain. If you encounter issues with domain verification, double-check
+        your DNS records and ensure that they're correctly configured. See [Update your DNS
+        records](https://developer.okta.com/docs/guides/custom-url-domain/main/#update-your-dns-txt).
 
         :param domain_id: `id` of the Domain (required)
         :type domain_id: str

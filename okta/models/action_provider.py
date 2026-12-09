@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
@@ -38,18 +36,16 @@ if TYPE_CHECKING:
     from okta.models.workflow_action_provider import WorkflowActionProvider
 
 
-class ActionProvider(BaseModel):
+class ActionProvider(BaseModel):  # noqa: F811  # fmt: skip
     """
     ActionProvider
     """  # noqa: E501
-
     external_id: StrictStr = Field(
         description="The unique identifier of the action flow in the provider system",
         alias="externalId",
     )
     type: ActionProviderPayloadType
-    url: StrictStr = Field(description="The URL to the action flow")
-    __properties: ClassVar[List[str]] = ["externalId", "type", "url"]
+    __properties: ClassVar[List[str]] = ["externalId", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,

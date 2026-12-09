@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -39,8 +38,8 @@ from okta.models.oidc_jwks_endpoint import OidcJwksEndpoint
 
 class IDVEndpoints(BaseModel):
     """
-    Contains endpoints for the IDV vendor. When you create an `IDV_STANDARD` IdP, you must include the `par`,
-    `authorization`, `token`, and `jwks` endpoints in the request body.
+    Contains endpoints for the IDV vendor. When you create an `IDV_STANDARD` IdP, you must include the `par`, `authorization`,
+    `token`, and `jwks` endpoints in the request body.
     """  # noqa: E501
 
     authorization: IDVAuthorizationEndpoint

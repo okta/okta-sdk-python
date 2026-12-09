@@ -54,7 +54,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerPoliciesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Activate a policy
@@ -71,7 +71,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -226,7 +226,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerPoliciesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Deactivate a policy
@@ -243,7 +243,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -310,7 +310,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerPoliciesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Delete a policy
@@ -327,7 +327,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -395,7 +395,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerPoliciesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Retrieve a policy
@@ -414,7 +414,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -567,7 +567,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerPoliciesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     policy = okta.AuthorizationServerPolicy() # AuthorizationServerPolicy | 
 
     try:
@@ -587,7 +587,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **policy** | [**AuthorizationServerPolicy**](AuthorizationServerPolicy.md)|  | 
 
 ### Return type

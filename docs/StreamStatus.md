@@ -1,13 +1,13 @@
 # StreamStatus
 
-Status corresponding to the `stream_id` of the SSF Stream
+Status corresponding to the `stream_id` of the SSF stream
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** | The status of the SSF Stream configuration | [optional] 
-**stream_id** | **str** | The ID of the SSF Stream configuration. This corresponds to the value in the query parameter of the request. | [optional] 
+**status** | **str** | The status of the SSF stream configuration | [optional] 
+**stream_id** | **str** | The ID of the SSF stream configuration. This corresponds to the value in the query parameter of the request. | [optional] 
 
 ## Example
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -50,17 +49,17 @@ class AppUserAssignRequest(BaseModel):
     external_id: Optional[StrictStr] = Field(
         default=None,
         description="The ID of the user in the target app that's linked to the Okta application user object. This value is "
-        "the native app-specific identifier or primary key for the user in the target app.  The `externalId` is "
-        "set during import when the user is confirmed (reconciled) or during provisioning when the user is "
-        "created in the target app. This value isn't populated for SSO app assignments (for example, "
-        "SAML or SWA) because it isn't synchronized with a target app.",
+                    "the native app-specific identifier or primary key for the user in the target app.  The `externalId` is "
+                    "set during import when the user is confirmed (reconciled) or during provisioning when the user is "
+                    "created in the target app. This value isn't populated for SSO app assignments (for example, SAML or SWA) "
+                    "because it isn't synchronized with a target app.",
         alias="externalId",
     )
     id: StrictStr = Field(description="Unique identifier for the Okta user")
     last_sync: Optional[datetime] = Field(
         default=None,
         description="Timestamp of the last synchronization operation. This value is only updated for apps with the "
-        "`IMPORT_PROFILE_UPDATES` or `PUSH PROFILE_UPDATES` feature.",
+                    "`IMPORT_PROFILE_UPDATES` or `PUSH PROFILE_UPDATES` feature.",
         alias="lastSync",
     )
     last_updated: Optional[datetime] = Field(
@@ -75,15 +74,16 @@ class AppUserAssignRequest(BaseModel):
     )
     profile: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="Specifies the default and custom profile properties for a user. Properties that are visible in the "
-        "Admin Console for an app assignment can also be assigned through the API. Some properties are reference "
-        "properties that are imported from the target app and can't be configured. See [profile]("
-        "/openapi/okta-management/management/tag/User/#tag/User/operation/getUser!c=200&path=profile&t=response"
-        "). ",
+        description="Specifies the default and custom profile properties for a user. Properties that are visible in the Admin "
+                    "Console for an app assignment can also be assigned through the API. Some properties are reference "
+                    "properties that are imported from the target app and can't be configured. See "
+                    "[profile](/openapi/okta-management/management/tags/user/other/getuser#user/getuser/"
+                    "t=response&c=200&path=profile). ",
     )
     scope: Optional[StrictStr] = Field(
         default=None,
-        description="Indicates if the assignment is direct (`USER`) or by group membership (`GROUP`).",
+        description="Indicates if the assignment is direct (`USER`) or by group membership (`GROUP`). If not specified, Okta "
+                    "tries to determine the scope based on the assignment type.",
     )
     status: Optional[AppUserStatus] = None
     status_changed: Optional[datetime] = Field(
@@ -94,8 +94,8 @@ class AppUserAssignRequest(BaseModel):
     sync_state: Optional[AppUserSyncState] = Field(default=None, alias="syncState")
     embedded: Optional[Dict[str, Dict[str, Any]]] = Field(
         default=None,
-        description="Embedded resources related to the application user using the [JSON Hypertext Application Language]("
-        "https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification",
+        description="Embedded resources related to the application user using the [JSON Hypertext Application "
+                    "Language](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification",
         alias="_embedded",
     )
     links: Optional[LinksAppAndUser] = Field(default=None, alias="_links")

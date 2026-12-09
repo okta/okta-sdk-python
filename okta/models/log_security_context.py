@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,27 +25,30 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing_extensions import Self
 
+from okta.models.log_bot_protection import LogBotProtection
+from okta.models.log_ip_details import LogIpDetails
+from okta.models.log_risk import LogRisk
+from okta.models.log_tls_fingerprint import LogTlsFingerprint
 from okta.models.log_user_behavior import LogUserBehavior
 
 
 class LogSecurityContext(BaseModel):
     """
     The `securityContext` object provides security information that is directly related to the evaluation of the event's IP
-    reputation. IP reputation is a trustworthiness rating that evaluates how likely a sender is to be malicious and is based
-    on the sender's IP address. As the name implies, the `securityContext` object is useful for security
-    applications-flagging and inspecting suspicious events.
+    reputation. IP reputation is a trustworthiness rating that evaluates how likely a sender is to be malicious and is based on
+    the sender's IP address. As the name implies, the `securityContext` object is useful for security applications-flagging and
+    inspecting suspicious events.
     """  # noqa: E501
 
     as_number: Optional[StrictInt] = Field(
         default=None,
         description="The [Autonomous system](https://docs.telemetry.mozilla.org/datasets/other/asn_aggregates/reference) "
-        "number that's associated with the autonomous system the event request was sourced to",
+                    "number that's associated with the autonomous system the event request was sourced to",
         alias="asNumber",
     )
     as_org: Optional[StrictStr] = Field(
@@ -53,10 +56,14 @@ class LogSecurityContext(BaseModel):
         description="The organization that is associated with the autonomous system that the event request is sourced to",
         alias="asOrg",
     )
+    bot_protection: Optional[LogBotProtection] = Field(
+        default=None, alias="botProtection"
+    )
     domain: Optional[StrictStr] = Field(
         default=None,
         description="The domain name that's associated with the IP address of the inbound event request",
     )
+    ip_details: Optional[LogIpDetails] = Field(default=None, alias="ipDetails")
     isp: Optional[StrictStr] = Field(
         default=None,
         description="The Internet service provider that's used to send the event's request",
@@ -66,6 +73,10 @@ class LogSecurityContext(BaseModel):
         description="Specifies whether an event's request is from a known proxy",
         alias="isProxy",
     )
+    risk: Optional[LogRisk] = None
+    tls_fingerprint: Optional[LogTlsFingerprint] = Field(
+        default=None, alias="tlsFingerprint"
+    )
     user_behaviors: Optional[List[LogUserBehavior]] = Field(
         default=None,
         description="The result of the user behavior detection models associated with the event",
@@ -74,9 +85,13 @@ class LogSecurityContext(BaseModel):
     __properties: ClassVar[List[str]] = [
         "asNumber",
         "asOrg",
+        "botProtection",
         "domain",
+        "ipDetails",
         "isp",
         "isProxy",
+        "risk",
+        "tlsFingerprint",
         "userBehaviors",
     ]
 
@@ -132,6 +147,34 @@ class LogSecurityContext(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of bot_protection
+        if self.bot_protection:
+            if not isinstance(self.bot_protection, dict):
+                _dict["botProtection"] = self.bot_protection.to_dict()
+            else:
+                _dict["botProtection"] = self.bot_protection
+
+        # override the default output from pydantic by calling `to_dict()` of ip_details
+        if self.ip_details:
+            if not isinstance(self.ip_details, dict):
+                _dict["ipDetails"] = self.ip_details.to_dict()
+            else:
+                _dict["ipDetails"] = self.ip_details
+
+        # override the default output from pydantic by calling `to_dict()` of risk
+        if self.risk:
+            if not isinstance(self.risk, dict):
+                _dict["risk"] = self.risk.to_dict()
+            else:
+                _dict["risk"] = self.risk
+
+        # override the default output from pydantic by calling `to_dict()` of tls_fingerprint
+        if self.tls_fingerprint:
+            if not isinstance(self.tls_fingerprint, dict):
+                _dict["tlsFingerprint"] = self.tls_fingerprint.to_dict()
+            else:
+                _dict["tlsFingerprint"] = self.tls_fingerprint
+
         # override the default output from pydantic by calling `to_dict()` of each item in user_behaviors (list)
         _items = []
         if self.user_behaviors:
@@ -149,10 +192,20 @@ class LogSecurityContext(BaseModel):
         if self.as_org is None and "as_org" in self.model_fields_set:
             _dict["asOrg"] = None
 
+        # set to None if bot_protection (nullable) is None
+        # and model_fields_set contains the field
+        if self.bot_protection is None and "bot_protection" in self.model_fields_set:
+            _dict["botProtection"] = None
+
         # set to None if domain (nullable) is None
         # and model_fields_set contains the field
         if self.domain is None and "domain" in self.model_fields_set:
             _dict["domain"] = None
+
+        # set to None if ip_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.ip_details is None and "ip_details" in self.model_fields_set:
+            _dict["ipDetails"] = None
 
         # set to None if isp (nullable) is None
         # and model_fields_set contains the field
@@ -163,6 +216,21 @@ class LogSecurityContext(BaseModel):
         # and model_fields_set contains the field
         if self.is_proxy is None and "is_proxy" in self.model_fields_set:
             _dict["isProxy"] = None
+
+        # set to None if risk (nullable) is None
+        # and model_fields_set contains the field
+        if self.risk is None and "risk" in self.model_fields_set:
+            _dict["risk"] = None
+
+        # set to None if tls_fingerprint (nullable) is None
+        # and model_fields_set contains the field
+        if self.tls_fingerprint is None and "tls_fingerprint" in self.model_fields_set:
+            _dict["tlsFingerprint"] = None
+
+        # set to None if user_behaviors (nullable) is None
+        # and model_fields_set contains the field
+        if self.user_behaviors is None and "user_behaviors" in self.model_fields_set:
+            _dict["userBehaviors"] = None
 
         return _dict
 
@@ -179,9 +247,29 @@ class LogSecurityContext(BaseModel):
             {
                 "asNumber": obj.get("asNumber"),
                 "asOrg": obj.get("asOrg"),
+                "botProtection": (
+                    LogBotProtection.from_dict(obj["botProtection"])
+                    if obj.get("botProtection") is not None
+                    else None
+                ),
                 "domain": obj.get("domain"),
+                "ipDetails": (
+                    LogIpDetails.from_dict(obj["ipDetails"])
+                    if obj.get("ipDetails") is not None
+                    else None
+                ),
                 "isp": obj.get("isp"),
                 "isProxy": obj.get("isProxy"),
+                "risk": (
+                    LogRisk.from_dict(obj["risk"])
+                    if obj.get("risk") is not None
+                    else None
+                ),
+                "tlsFingerprint": (
+                    LogTlsFingerprint.from_dict(obj["tlsFingerprint"])
+                    if obj.get("tlsFingerprint") is not None
+                    else None
+                ),
                 "userBehaviors": (
                     [LogUserBehavior.from_dict(_item) for _item in obj["userBehaviors"]]
                     if obj.get("userBehaviors") is not None

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -44,19 +43,19 @@ class ApplicationCredentialsUsernameTemplate(BaseModel):
     )
     template: Optional[StrictStr] = Field(
         default="${source.login}",
-        description="Mapping expression used to generate usernames.  The following are supported mapping expressions that "
-        "are used with the `BUILT_IN` template type:  | Name                            | Template Expression    "
-        "                        | | ------------------------------- | "
-        "---------------------------------------------- | | AD Employee ID                  | `${"
-        "source.employeeID}`                         | | AD SAM Account Name             | `${"
-        "source.samAccountName}`                     | | AD SAM Account Name (lowercase) | `${fn:toLowerCase("
-        "source.samAccountName)}`     | | AD User Principal Name          | `${source.userName}`                 "
-        '          | | AD User Principal Name prefix   | `${fn:substringBefore(source.userName, "@")}`  | | '
-        "Email                           | `${source.email}`                              | | Email (lowercase)  "
-        "             | `${fn:toLowerCase(source.email)}`              | | Email prefix                    | `${"
-        'fn:substringBefore(source.email, "@")}`     | | LDAP UID + custom suffix        | `${source.userName}${'
-        "instance.userSuffix}`     | | Okta username                   | `${source.login}`                       "
-        '       | | Okta username prefix            | `${fn:substringBefore(source.login, "@")}`     |',
+        description='Mapping expression used to generate usernames.  The following are supported mapping expressions that are '
+                    'used with the `BUILT_IN` template type:  | Name                            | Template Expression         '
+                    '                   | | ------------------------------- | ---------------------------------------------- '
+                    '| | AD Employee ID                  | `${source.employeeID}`                         | | AD SAM Account '
+                    'Name             | `${source.samAccountName}`                     | | AD SAM Account Name (lowercase) | '
+                    '`${fn:toLowerCase(source.samAccountName)}`     | | AD User Principal Name          | '
+                    '`${source.userName}`                           | | AD User Principal Name prefix   | '
+                    '`${fn:substringBefore(source.userName, "@")}`  | | Email                           | `${source.email}`   '
+                    '                           | | Email (lowercase)               | `${fn:toLowerCase(source.email)}`       '
+                    '       | | Email prefix                    | `${fn:substringBefore(source.email, "@")}`     | | LDAP UID '
+                    '+ custom suffix        | `${source.userName}${instance.userSuffix}`     | | Okta username                '
+                    '   | `${source.login}`                              | | Okta username prefix            | '
+                    '`${fn:substringBefore(source.login, "@")}`     |',
     )
     type: Optional[StrictStr] = Field(
         default="BUILT_IN",

@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **name** | **str** | The user-defined name for the app service account | 
 **owner_group_ids** | **List[str]** | A list of IDs of the Okta groups who own the app service account | [optional] 
 **owner_user_ids** | **List[str]** | A list of IDs of the Okta users who own the app service account | [optional] 
-**password** | **str** | The app service account password. Required for apps that don&#39;t have provisioning enabled or don&#39;t support password synchronization. | [optional] 
+**password** | **str** | The app service account password | 
 **status** | [**ServiceAccountStatus**](ServiceAccountStatus.md) |  | [optional] 
 **status_detail** | [**ServiceAccountStatusDetail**](ServiceAccountStatusDetail.md) |  | [optional] 
 **username** | **str** | The username that serves as the direct link to your managed app account. Ensure that this value precisely matches the identifier of the target app account. | 

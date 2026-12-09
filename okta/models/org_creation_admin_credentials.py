@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -39,8 +38,8 @@ from okta.models.recovery_question_credential import RecoveryQuestionCredential
 
 class OrgCreationAdminCredentials(BaseModel):
     """
-    Specifies primary authentication and recovery credentials for a user. Credential types and requirements vary depending
-    on the provider and security policy of the org.
+    Specifies primary authentication and recovery credentials for a user. Credential types and requirements vary depending on
+    the provider and security policy of the org.
     """  # noqa: E501
 
     password: Optional[OrgCreationAdminCredentialsPassword] = None

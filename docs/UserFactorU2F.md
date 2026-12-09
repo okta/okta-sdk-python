@@ -5,7 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**factor_type** | **object** |  | [optional] 
 **profile** | [**UserFactorU2FProfile**](UserFactorU2FProfile.md) |  | [optional] 
+**provider** | **str** |  | [optional] 
 
 ## Example
 

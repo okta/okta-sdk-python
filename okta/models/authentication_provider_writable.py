@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -38,9 +37,9 @@ from okta.models.authentication_provider_type_writable import (
 
 class AuthenticationProviderWritable(BaseModel):
     """
-    Specifies the authentication provider that validates the user password credential. The user's current provider is
-    managed by the **Delegated Authentication** settings in your org. See [Create user with authentication provider](
-    /openapi/okta-management/management/tag/User/#create-user-with-authentication-provider).
+    Specifies the authentication provider that validates the user password credential. The user's current provider is managed
+    by the **Delegated Authentication** settings in your org. See [Create user with authentication
+    provider](/openapi/okta-management/management/tags/user#user/Create-user-with-authentication-provider).
     """  # noqa: E501
 
     name: Optional[StrictStr] = Field(

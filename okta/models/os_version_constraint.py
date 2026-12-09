@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -45,12 +44,11 @@ class OSVersionConstraint(BaseModel):
         OSVersionConstraintDynamicVersionRequirement
     ] = Field(default=None, alias="dynamicVersionRequirement")
     major_version_constraint: StrictStr = Field(
-        description="Indicates the Windows major version",
-        alias="majorVersionConstraint",
+        description="Indicates the major OS version", alias="majorVersionConstraint"
     )
     minimum: Optional[StrictStr] = Field(
         default=None,
-        description="The Windows device version must be equal to or newer than the specified version",
+        description="The device version must be equal to or newer than the specified version",
     )
     __properties: ClassVar[List[str]] = [
         "dynamicVersionRequirement",

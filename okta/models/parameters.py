@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,27 +33,23 @@ from typing_extensions import Self
 
 class Parameters(BaseModel):
     """
-    Attributes used for processing Active Directory group membership update
+    Attributes used for processing Active Directory or LDAP group membership update
     """  # noqa: E501
 
-    action: Optional[StrictStr] = Field(
-        default=None, description="The update action to take"
+    action: StrictStr = Field(description="The update action to take")
+    attribute: StrictStr = Field(
+        description="The attribute that tracks group memberships in Active Directory or LDAP. For Active Directory, use "
+                    "`member`. For LDAP, use the appropriate attribute found in the LDAP server such as, but not limited to, "
+                    "`uniqueMember` or `member`."
     )
-    attribute: Optional[StrictStr] = Field(
-        default=None,
-        description="The attribute that tracks group memberships in Active Directory. For Active Directory, use `member`.",
-    )
-    values: Optional[List[StrictStr]] = Field(
-        default=None, description="List of user IDs whose group memberships to update"
+    values: List[StrictStr] = Field(
+        description="List of user IDs whose group memberships to update"
     )
     __properties: ClassVar[List[str]] = ["action", "attribute", "values"]
 
     @field_validator("action")
     def action_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set(["ADD", "REMOVE"]):
             raise ValueError("must be one of enum values ('ADD', 'REMOVE')")
         return value

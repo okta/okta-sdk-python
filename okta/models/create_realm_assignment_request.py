@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing_extensions import Self
@@ -46,8 +45,8 @@ class CreateRealmAssignmentRequest(BaseModel):
     priority: Optional[StrictInt] = Field(
         default=None,
         description="The priority of the realm assignment. The lower the number, the higher the priority. This helps resolve "
-        "conflicts between realm assignments. > **Note:** When you create realm assignments in bulk, "
-        "realm assignment priorities must be unique.",
+                    "conflicts between realm assignments. > **Note:** When you create realm assignments in bulk, realm "
+                    "assignment priorities must be unique.",
     )
     __properties: ClassVar[List[str]] = ["actions", "conditions", "name", "priority"]
 

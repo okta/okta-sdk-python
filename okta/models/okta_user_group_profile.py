@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,38 +25,29 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 
 class OktaUserGroupProfile(BaseModel):
     """
-    Profile for any group that is not imported from Active Directory. Specifies the standard and custom profile properties
-    for a group.  The `objectClass` for these groups is `okta:user_group`.
+    Profile for any group that is not imported from Active Directory. Specifies the standard and custom profile properties for
+    a group.  The `objectClass` for these groups is `okta:user_group`.  You can extend group profiles with custom properties,
+    but you must first add the properties to the group profile schema before you can reference them. Use the Profile Editor in
+    the Admin Console or the [Schemas API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/)
+    to manage schema extensions.  Custom properties can contain HTML tags. It is the client's responsibility to escape or
+    encode this data before displaying it. Use
+    [best-practices](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) to
+    prevent cross-site scripting.
     """  # noqa: E501
 
     description: Optional[StrictStr] = Field(
         default=None, description="Description of the group"
     )
     name: Optional[StrictStr] = Field(default=None, description="Name of the group")
-    object_class: Optional[StrictStr] = Field(
-        default=None, description="The object class type", alias="objectClass"
-    )
-    additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["description", "name", "objectClass"]
-
-    @field_validator("object_class")
-    def object_class_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["okta:user_group"]):
-            raise ValueError("must be one of enum values ('okta:user_group')")
-        return value
+    __properties: ClassVar[List[str]] = ["description", "name"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,26 +78,14 @@ class OktaUserGroupProfile(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * Fields in `self.additional_properties` are added to the output dict.
         """
-        excluded_fields: Set[str] = set(
-            [
-                "object_class",
-                "additional_properties",
-            ]
-        )
+        excluded_fields: Set[str] = set([])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # puts key-value pairs in additional_properties in the top level
-        if self.additional_properties is not None:
-            for _key, _value in self.additional_properties.items():
-                _dict[_key] = _value
-
         return _dict
 
     @classmethod
@@ -119,15 +98,6 @@ class OktaUserGroupProfile(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate(
-            {
-                "description": obj.get("description"),
-                "name": obj.get("name"),
-                "objectClass": obj.get("objectClass"),
-            }
+            {"description": obj.get("description"), "name": obj.get("name")}
         )
-        # store additional fields in additional_properties
-        for _key in obj.keys():
-            if _key not in cls.__properties:
-                _obj.additional_properties[_key] = obj.get(_key)
-
         return _obj

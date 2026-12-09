@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,18 +26,16 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class HookKey(BaseModel):
     """
     The `id` property in the response as `id` serves as the unique ID for the key, which you can specify when invoking other
-    CRUD operations.  The `keyId` provided in the response is the alias of the public key that you can use to get details of
+    CRUD operations.   The `keyId` provided in the response is the alias of the public key that you can use to get details of
     the public key data in a separate call.
     """  # noqa: E501
 

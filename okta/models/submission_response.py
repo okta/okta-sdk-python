@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,25 +25,23 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing_extensions import Annotated, Self
 
+from okta.models.api_service import ApiService
+from okta.models.app_instance_property import AppInstanceProperty
 from okta.models.auth_settings import AuthSettings
+from okta.models.global_token_revocation import GlobalTokenRevocation
+from okta.models.idv import Idv
 from okta.models.provisioning_details import ProvisioningDetails
 from okta.models.sso import Sso
-from okta.models.submission_action import SubmissionAction
-from okta.models.submission_capability import SubmissionCapability
+from okta.models.submission_capability_enhanced import SubmissionCapabilityEnhanced
 from okta.models.submission_response_app_contact_details_inner import (
     SubmissionResponseAppContactDetailsInner,
 )
-from okta.models.submission_response_config_inner import SubmissionResponseConfigInner
-from okta.models.submission_response_global_token_revocation import (
-    SubmissionResponseGlobalTokenRevocation,
-)
+from okta.models.xaa import Xaa
 
 
 class SubmissionResponse(BaseModel):
@@ -51,9 +49,7 @@ class SubmissionResponse(BaseModel):
     SubmissionResponse
     """  # noqa: E501
 
-    actions: Optional[List[SubmissionAction]] = Field(
-        default=None, description="List of actions supported by this integration"
-    )
+    api_service: Optional[ApiService] = Field(default=None, alias="apiService")
     app_contact_details: Optional[List[SubmissionResponseAppContactDetailsInner]] = (
         Field(
             default=None,
@@ -64,13 +60,26 @@ class SubmissionResponse(BaseModel):
     var_auth_settings: Optional[AuthSettings] = Field(
         default=None, alias="authSettings"
     )
-    capabilities: Optional[List[SubmissionCapability]] = Field(
-        default=None, description="List of capabilities supported by this integration"
+    capabilities: Optional[List[SubmissionCapabilityEnhanced]] = Field(
+        default=None,
+        description="List of capabilities supported by this integration with embedded protocol configurations",
     )
-    config: Optional[List[SubmissionResponseConfigInner]] = Field(
+    case_last_updated: Optional[StrictStr] = Field(
+        default=None,
+        description="The most recent date and time when a Salesforce case associated with the OIN integration was updated",
+        alias="caseLastUpdated",
+    )
+    config: Optional[List[AppInstanceProperty]] = Field(
         default=None,
         description="List of org-level variables for the customer per-tenant configuration. For example, a `subdomain` "
-        "variable can be used in the ACS URL: `https://${org.subdomain}.example.com/saml/login`",
+                    "variable can be used in the ACS URL: `https://${org.subdomain}.example.com/saml/login`",
+    )
+    default_logo: Optional[StrictBool] = Field(
+        default=False,
+        description="Indicates whether the app submission uses a default logo or a custom-uploaded logo: * If `true`: Uses "
+                    "the default Okta-provided placeholder logo. * If `false`: Uses a custom logo type other than the default "
+                    "logo. ",
+        alias="defaultLogo",
     )
     description: Optional[
         Annotated[str, Field(min_length=1, strict=True, max_length=1024)]
@@ -78,10 +87,20 @@ class SubmissionResponse(BaseModel):
         default=None,
         description="A general description of your application and the benefits provided to your customers",
     )
-    global_token_revocation: Optional[SubmissionResponseGlobalTokenRevocation] = Field(
+    global_token_revocation: Optional[GlobalTokenRevocation] = Field(
         default=None, alias="globalTokenRevocation"
     )
-    id: Optional[StrictStr] = Field(default=None, description="OIN Integration ID")
+    id: Optional[StrictStr] = Field(default=None, description="OIN integration ID")
+    idv: Optional[Idv] = None
+    is_non_functional_only_submission: Optional[StrictBool] = Field(
+        default=False,
+        description="Indicates whether the OIN integration submission update is limited to non-functional metadata fields, "
+                    "such as the app description, logo, or contact details. * If `true`: The submission modifies only "
+                    "non-functional metadata and does not change the functional configuration. * If `false`: The submission "
+                    "includes functional changes (such as SSO, provisioning, or capability updates) or is not classified as "
+                    "non-functional. ",
+        alias="isNonFunctionalOnlySubmission",
+    )
     last_published: Optional[StrictStr] = Field(
         default=None,
         description="Timestamp when the OIN Integration was last published",
@@ -89,20 +108,19 @@ class SubmissionResponse(BaseModel):
     )
     last_updated: Optional[StrictStr] = Field(
         default=None,
-        description="Timestamp when the OIN Integration instance was last updated",
+        description="Timestamp when the OIN integration instance was last updated",
         alias="lastUpdated",
-    )
-    last_updated_by: Optional[StrictStr] = Field(
-        default=None,
-        description="ID of the user who made the last update",
-        alias="lastUpdatedBy",
     )
     logo: Optional[StrictStr] = Field(
         default=None,
-        description="URL to an uploaded application logo. This logo appears next to your app integration name in the OIN "
-        "catalog. You must first [Upload an OIN Integration logo]("
-        "/openapi/okta-management/management/tag/YourOinIntegrations/#tag/YourOinIntegrations/operation"
-        "/uploadSubmissionLogo) to obtain the logo URL before you can specify this value.",
+        description="The URL to a custom app logo. This logo appears next to your app integration name in the OIN catalog. * "
+                    "For public OIN submissions, this property is required before you can submit your submission. You must "
+                    "first use the [Upload an OIN Integration "
+                    "logo](/openapi/okta-management/management/tags/youroinintegrations#tag/YourOinIntegrations/operation/"
+                    "uploadSubmissionLogo) request to obtain the logo URL before you can specify this value. You don't have "
+                    "to specify this value on creation (`POST /submission`), however, you must specify it in a subsequent "
+                    "submission update (`PUT /submission`). * For private Okta Integration Wizard (OIW) submissions, this "
+                    "property is optional. The default logo is used if you don't specify a custom app logo URL. ",
     )
     name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = (
         Field(
@@ -110,28 +128,53 @@ class SubmissionResponse(BaseModel):
             description="The app integration name. This is the main title used for your integration in the OIN catalog.",
         )
     )
+    oin_features: Optional[StrictStr] = Field(
+        default=None,
+        description="Type of feature supported by the OIN integration",
+        alias="oinFeatures",
+    )
     provisioning: Optional[ProvisioningDetails] = None
     sso: Optional[Sso] = None
     status: Optional[StrictStr] = Field(
-        default=None, description="Status of the OIN Integration submission"
+        default=None, description="Status of the OIN integration submission"
     )
+    updated_by: Optional[StrictStr] = Field(
+        default=None,
+        description="ID of the user who made the last update",
+        alias="updatedBy",
+    )
+    use_cases: Optional[List[StrictStr]] = Field(
+        default=None,
+        description="List of use cases that describe the integration's purpose in the OIN catalog. For example, use cases can "
+                    "indicate the type of functionality the integration provides, such as single sign-on, user provisioning, "
+                    "or lifecycle management.",
+        alias="useCases",
+    )
+    xaa: Optional[Xaa] = None
     __properties: ClassVar[List[str]] = [
-        "actions",
+        "apiService",
         "appContactDetails",
         "authSettings",
         "capabilities",
+        "caseLastUpdated",
         "config",
+        "defaultLogo",
         "description",
         "globalTokenRevocation",
         "id",
+        "idv",
+        "isNonFunctionalOnlySubmission",
         "lastPublished",
         "lastUpdated",
-        "lastUpdatedBy",
         "logo",
         "name",
+        "oinFeatures",
         "provisioning",
         "sso",
         "status",
+        "updatedBy",
+        "useCases",
+        "xaa",
     ]
 
     model_config = ConfigDict(
@@ -168,14 +211,20 @@ class SubmissionResponse(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set(
             [
+                "case_last_updated",
                 "id",
+                "is_non_functional_only_submission",
                 "last_published",
                 "last_updated",
-                "last_updated_by",
+                "oin_features",
                 "status",
+                "updated_by",
             ]
         )
 
@@ -184,13 +233,13 @@ class SubmissionResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in actions (list)
-        _items = []
-        if self.actions:
-            for _item in self.actions:
-                if _item:
-                    _items.append(_item.to_dict())
-            _dict["actions"] = _items
+        # override the default output from pydantic by calling `to_dict()` of api_service
+        if self.api_service:
+            if not isinstance(self.api_service, dict):
+                _dict["apiService"] = self.api_service.to_dict()
+            else:
+                _dict["apiService"] = self.api_service
+
         # override the default output from pydantic by calling `to_dict()` of each item in app_contact_details (list)
         _items = []
         if self.app_contact_details:
@@ -226,6 +275,13 @@ class SubmissionResponse(BaseModel):
             else:
                 _dict["globalTokenRevocation"] = self.global_token_revocation
 
+        # override the default output from pydantic by calling `to_dict()` of idv
+        if self.idv:
+            if not isinstance(self.idv, dict):
+                _dict["idv"] = self.idv.to_dict()
+            else:
+                _dict["idv"] = self.idv
+
         # override the default output from pydantic by calling `to_dict()` of provisioning
         if self.provisioning:
             if not isinstance(self.provisioning, dict):
@@ -240,6 +296,13 @@ class SubmissionResponse(BaseModel):
             else:
                 _dict["sso"] = self.sso
 
+        # override the default output from pydantic by calling `to_dict()` of xaa
+        if self.xaa:
+            if not isinstance(self.xaa, dict):
+                _dict["xaa"] = self.xaa.to_dict()
+            else:
+                _dict["xaa"] = self.xaa
+
         return _dict
 
     @classmethod
@@ -253,9 +316,9 @@ class SubmissionResponse(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "actions": (
-                    [SubmissionAction.from_dict(_item) for _item in obj["actions"]]
-                    if obj.get("actions") is not None
+                "apiService": (
+                    ApiService.from_dict(obj["apiService"])
+                    if obj.get("apiService") is not None
                     else None
                 ),
                 "appContactDetails": (
@@ -273,34 +336,43 @@ class SubmissionResponse(BaseModel):
                 ),
                 "capabilities": (
                     [
-                        SubmissionCapability.from_dict(_item)
+                        SubmissionCapabilityEnhanced.from_dict(_item)
                         for _item in obj["capabilities"]
                     ]
                     if obj.get("capabilities") is not None
                     else None
                 ),
+                "caseLastUpdated": obj.get("caseLastUpdated"),
                 "config": (
-                    [
-                        SubmissionResponseConfigInner.from_dict(_item)
-                        for _item in obj["config"]
-                    ]
+                    [AppInstanceProperty.from_dict(_item) for _item in obj["config"]]
                     if obj.get("config") is not None
                     else None
                 ),
+                "defaultLogo": (
+                    obj.get("defaultLogo")
+                    if obj.get("defaultLogo") is not None
+                    else False
+                ),
                 "description": obj.get("description"),
                 "globalTokenRevocation": (
-                    SubmissionResponseGlobalTokenRevocation.from_dict(
-                        obj["globalTokenRevocation"]
-                    )
+                    GlobalTokenRevocation.from_dict(obj["globalTokenRevocation"])
                     if obj.get("globalTokenRevocation") is not None
                     else None
                 ),
                 "id": obj.get("id"),
+                "idv": (
+                    Idv.from_dict(obj["idv"]) if obj.get("idv") is not None else None
+                ),
+                "isNonFunctionalOnlySubmission": (
+                    obj.get("isNonFunctionalOnlySubmission")
+                    if obj.get("isNonFunctionalOnlySubmission") is not None
+                    else False
+                ),
                 "lastPublished": obj.get("lastPublished"),
                 "lastUpdated": obj.get("lastUpdated"),
-                "lastUpdatedBy": obj.get("lastUpdatedBy"),
                 "logo": obj.get("logo"),
                 "name": obj.get("name"),
+                "oinFeatures": obj.get("oinFeatures"),
                 "provisioning": (
                     ProvisioningDetails.from_dict(obj["provisioning"])
                     if obj.get("provisioning") is not None
@@ -310,6 +382,11 @@ class SubmissionResponse(BaseModel):
                     Sso.from_dict(obj["sso"]) if obj.get("sso") is not None else None
                 ),
                 "status": obj.get("status"),
+                "updatedBy": obj.get("updatedBy"),
+                "useCases": obj.get("useCases"),
+                "xaa": (
+                    Xaa.from_dict(obj["xaa"]) if obj.get("xaa") is not None else None
+                ),
             }
         )
         return _obj

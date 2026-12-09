@@ -21,9 +21,10 @@ if TYPE_CHECKING:
     from {{packageName}}.models.{{model.classVarName}} import {{modelName}}
 {{/mappedModels}}
 
+
 {{/discriminator}}
 {{/hasChildren}}
-class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}):
+class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}):{{#hasChildren}}{{#discriminator}}  # noqa: F811  # fmt: skip{{/discriminator}}{{/hasChildren}}
     """
     {{#description}}{{{description}}}{{/description}}{{^description}}{{{classname}}}{{/description}}
     """ # noqa: E501

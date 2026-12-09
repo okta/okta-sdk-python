@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **dynamic_version_requirement** | [**OSVersionConstraintDynamicVersionRequirement**](OSVersionConstraintDynamicVersionRequirement.md) |  | [optional] 
-**major_version_constraint** | **str** | Indicates the Windows major version | 
-**minimum** | **str** | The Windows device version must be equal to or newer than the specified version | [optional] 
+**major_version_constraint** | **str** | Indicates the major OS version | 
+**minimum** | **str** | The device version must be equal to or newer than the specified version | [optional] 
 
 ## Example
 

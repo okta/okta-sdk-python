@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,11 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.password_dictionary import PasswordDictionary
 
@@ -43,13 +42,21 @@ class PasswordPolicyPasswordSettingsComplexity(BaseModel):
     exclude_attributes: Optional[List[StrictStr]] = Field(
         default=None,
         description="The User profile attributes whose values must be excluded from the password: currently only supports "
-        "`firstName` and `lastName`",
+                    "`firstName` and `lastName`",
         alias="excludeAttributes",
     )
     exclude_username: Optional[StrictBool] = Field(
         default=True,
         description="Indicates if the Username must be excluded from the password",
         alias="excludeUsername",
+    )
+    max_consecutive_repeating_characters: Optional[
+        Annotated[int, Field(le=72, strict=True, ge=1)]
+    ] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>Specifies the '
+                    'maximum number of consecutive repeating characters that can be used in a password',
+        alias="maxConsecutiveRepeatingCharacters",
     )
     min_length: Optional[StrictInt] = Field(
         default=8, description="Minimum password length", alias="minLength"
@@ -66,8 +73,8 @@ class PasswordPolicyPasswordSettingsComplexity(BaseModel):
     )
     min_symbol: Optional[StrictInt] = Field(
         default=1,
-        description="Indicates if a password must contain at least one symbol (For example: !@#$%^&*): `0` indicates no, "
-        "`1` indicates yes",
+        description="Indicates if a password must contain at least one symbol (For example: !@#$%^&*): `0` indicates no, `1` "
+                    "indicates yes",
         alias="minSymbol",
     )
     min_upper_case: Optional[StrictInt] = Field(
@@ -77,17 +84,17 @@ class PasswordPolicyPasswordSettingsComplexity(BaseModel):
     )
     oel_statement: Optional[StrictStr] = Field(
         default=None,
-        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle> <x-lifecycle '
-        'class="oie"></x-lifecycle></x-lifecycle-container>Use an [Expression Language]('
-        "https://developer.okta.com/docs/reference/okta-expression-language-in-identity-engine/) expression to "
-        "block a word from being used in a password. You can only block one word per expression. Use the `OR` "
-        "operator to connect multiple expressions to block multiple words.",
+        description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>Use an [Expression '
+                    'Language](https://developer.okta.com/docs/reference/okta-expression-language-in-identity-engine/) '
+                    'expression to block a word from being used in a password. You can only block one word per expression. '
+                    'Use the `OR` operator to connect multiple expressions to block multiple words.',
         alias="oelStatement",
     )
     __properties: ClassVar[List[str]] = [
         "dictionary",
         "excludeAttributes",
         "excludeUsername",
+        "maxConsecutiveRepeatingCharacters",
         "minLength",
         "minLowerCase",
         "minNumber",
@@ -163,6 +170,9 @@ class PasswordPolicyPasswordSettingsComplexity(BaseModel):
                     obj.get("excludeUsername")
                     if obj.get("excludeUsername") is not None
                     else True
+                ),
+                "maxConsecutiveRepeatingCharacters": obj.get(
+                    "maxConsecutiveRepeatingCharacters"
                 ),
                 "minLength": (
                     obj.get("minLength") if obj.get("minLength") is not None else 8

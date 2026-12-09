@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,8 +30,10 @@ from typing_extensions import Self
 
 class AuthenticatorEnrollmentPolicySettingsType(str, Enum):
     """
-    Type of policy configuration object  <x-lifecycle class=\"oie\"></x-lifecycle> The `type` property in the policy
-    `settings` is only applicable to the authenticator enrollment policy available in Identity Engine.
+    Type of policy configuration object. The value determines which property that the policy uses to configure authenticators.
+    Set this value when you create or replace the policy. Okta doesn't infer it from the other properties in the request.
+    <x-lifecycle class=\"oie\"></x-lifecycle> The `type` property in the policy `settings` is only applicable to the
+    authenticator enrollment policy available in Identity Engine.
     """
 
     """
@@ -39,6 +41,7 @@ class AuthenticatorEnrollmentPolicySettingsType(str, Enum):
     """
     AUTHENTICATORS = "AUTHENTICATORS"
     FACTORS = "FACTORS"
+    AUTHENTICATOR_GROUPS = "AUTHENTICATOR_GROUPS"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

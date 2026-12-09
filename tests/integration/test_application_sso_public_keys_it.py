@@ -174,14 +174,15 @@ class TestApplicationSSOPublicKeysResource:
 
             # Create a test RSA 2048-bit public key in JWK format
             # This is a valid 2048-bit RSA public key for testing
-            signing_key = models.OAuth2ClientJsonSigningKeyRequest(
+            # v4: OAuth2ClientJsonSigningKeyRequest is a oneOf of the RSA and EC request models
+            rsa_key = models.OAuth2ClientJsonWebKeyRsaRequest(
                 kty="RSA",
-                use="sig",
                 kid="test-key-2048",
                 e="AQAB",
                 n="pjdss8ZaDfEH6K6U7GeW2nxDqR4IP049fk1fK0lndimbMMVBdPv_hSpm8T8EtBDxrUdi1OHZfMhUixGaut-3nQ4GG9nM249oxhCtxqqNvEXrmQRGqczyLxuh-fKn9Fq-UqMYfYDGm0CfmWXPP8yA-9C5z0FI7CLucTpwEU7pJJWkKPBkILSZpk86lY1nI0xDp9pPQLCHgZT5UQCRJLqLKWLQmBNCvzcQR6uI8C0Y7xt8DPR9Xws7d7f0SiFw6-F2HhZ7JZvvU0bPbC-0EvOOg0qMpb2xk0g1SFrqHrHYUcPPB8YvHxGJM-QRmCgSxXhMOWX9e6VjrGlO3eEBL0tTWg"
             )
 
+            signing_key = models.OAuth2ClientJsonSigningKeyRequest(actual_instance=rsa_key)
             jwk_request = models.AddJwkRequest(actual_instance=signing_key)
 
             added_key, _, err = await client.add_jwk(app_id, jwk_request)

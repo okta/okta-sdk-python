@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,21 +43,21 @@ class Saml11ApplicationSettingsSignOn(BaseModel):
     )
     default_relay_state: Optional[StrictStr] = Field(
         default=None,
-        description="The URL of the resource to direct users after they successfully sign in to the SP using SAML. See the "
-        "SP documentation to check if you need to specify a RelayState. In most instances, you can leave this "
-        "field blank.",
+        description="The URL of the resource to direct users after they successfully sign in to the SP using SAML. See the SP "
+                    "documentation to check if you need to specify a RelayState. In most instances, you can leave this field "
+                    "blank.",
         alias="defaultRelayState",
     )
     recipient_override: Optional[StrictStr] = Field(
         default=None,
-        description="The location where the application can present the SAML assertion. This is usually the Single Sign-On ("
-        "SSO) URL.",
+        description="The location where the application can present the SAML assertion. This is usually the Single Sign-On "
+                    "(SSO) URL.",
         alias="recipientOverride",
     )
     sso_acs_url_override: Optional[StrictStr] = Field(
         default=None,
         description="Assertion Consumer Services (ACS) URL value for the Service Provider (SP). This URL is always used for "
-        "Identity Provider (IdP) initiated sign-on requests.",
+                    "Identity Provider (IdP) initiated sign-on requests.",
         alias="ssoAcsUrlOverride",
     )
     __properties: ClassVar[List[str]] = [

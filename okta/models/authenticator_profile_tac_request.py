@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -40,14 +39,14 @@ class AuthenticatorProfileTacRequest(BaseModel):
     multi_use: Optional[StrictBool] = Field(
         default=None,
         description="Determines whether the enrollment can be used more than once. To enable multi-use, the org-level "
-        "authenticator’s configuration must allow multi-use.",
+                    "authenticator’s configuration must allow multi-use.",
         alias="multiUse",
     )
     ttl: Optional[StrictStr] = Field(
         default=None,
         description="Time-to-live (TTL) in minutes.  Specifies how long the TAC enrollment is valid after it's created and "
-        "activated. The configured value must be between 10 minutes (`10`) and 10 days (`14400`), inclusive. The "
-        "actual allowed range depends on the org-level authenticator configuration.",
+                    "activated. The configured value must be between 10 minutes (`10`) and 10 days (`14400`), inclusive. The "
+                    "actual allowed range depends on the org-level authenticator configuration.",
     )
     __properties: ClassVar[List[str]] = ["multiUse", "ttl"]
 

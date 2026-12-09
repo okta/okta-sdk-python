@@ -1,8 +1,11 @@
 templateDir: ./templates
 outputDir: ..
 packageName: okta
-packageVersion: 3.4.7
+packageVersion: 4.0.0
 useOneOfDiscriminatorLookup: true
+# Keep the full enum member name in property defaults (e.g. SamlNameIdFormat.URN_COLON_OASIS_...).
+# With the generator default (true), defaults reference a prefix-stripped member that doesn't exist.
+removeEnumValuePrefix: false
 files:
   okta/okta_configuration.mustache:
     destinationFilename: okta/okta_configuration.py
@@ -48,83 +51,6 @@ files:
 modelPackage: models
 apiPackage: api
 additionalProperties:
-  app_sign_on_to_model:
-  - key: "AUTO_LOGIN"
-    value: "AutoLoginApplication"
-  - key: "BASIC_AUTH"
-    value: "BasicAuthApplication"
-  - key: "BOOKMARK"
-    value: "BookmarkApplication"
-  - key: "BROWSER_PLUGIN"
-    value: "BrowserPluginApplication"
-  - key: "OPENID_CONNECT"
-    value: "OpenIdConnectApplication"
-  - key: "SAML_1_1"
-    value: "SamlApplication"
-  - key: "SAML_2_0"
-    value: "SamlApplication"
-  - key: "SECURE_PASSWORD_STORE"
-    value: "SecurePasswordStoreApplication"
-  - key: "WS_FEDERATION"
-    value: "WsFederationApplication"
-  factor_type_to_factor:
-  - key: "CALL"
-    value: "CallUserFactor"
-  - key: "EMAIL"
-    value: "EmailUserFactor"
-  - key: "PUSH"
-    value: "PushUserFactor"
-  - key: "QUESTION"
-    value: "SecurityQuestionUserFactor"
-  - key: "SMS"
-    value: "SmsUserFactor"
-  - key: "TOKEN"
-    value: "TokenUserFactor"
-  - key: "TOKEN_COLON_HARDWARE"
-    value: "HardwareUserFactor"
-  - key: "TOKEN_COLON_HOTP"
-    value: "CustomHotpUserFactor"
-  - key: "TOKEN_COLON_SOFTWARE_COLON_TOTP"
-    value: "TotpUserFactor"
-  - key: "U2F"
-    value: "U2fUserFactor"
-  - key: "WEB"
-    value: "WebUserFactor"
-  - key: "WEBAUTHN"
-    value: "WebAuthnUserFactor"
-  - key: "HOTP"
-    value: "CustomHotpUserFactor"
-  policy_type_to_model:
-  - key: "ACCESS_POLICY"
-    value: "AccessPolicy"
-  - key: "IDP_DISCOVERY"
-    value: "IdpDiscoveryPolicy"
-  - key: "MFA_ENROLL"
-    value: "MultifactorEnrollmentPolicy"
-  - key: "OKTA_SIGN_ON"
-    value: "OktaSignOnPolicy"
-  - key: "PASSWORD"
-    value: "PasswordPolicy"
-  - key: "PROFILE_ENROLLMENT"
-    value: "ProfileEnrollmentPolicy"
-  policy_rule_type_to_model:
-  - key: ACCESS_POLICY
-    value: AccessPolicyRule
-  - key: PASSWORD
-    value: PasswordPolicyRule
-  - key: PROFILE_ENROLLMENT
-    value: ProfileEnrollmentPolicyRule
-  - key: RESOURCE_ACCESS
-    value: AuthorizationServerPolicyRule
-  - key: SIGN_ON
-    value: OktaSignOnPolicyRule
-  - key: IDP_DISCOVERY
-    value: IdpDiscoveryPolicyRule
-  app_name_to_model:
-  - key: template_swa
-    value: SwaApplication
-  - key: template_swa3field
-    value: SwaThreeFieldApplication
   error_messages:
   - name: ERROR_MESSAGE_ORG_URL_MISSING
     value: 'Your Okta URL is missing. You can copy your domain from the Okta Developer
@@ -173,16 +99,3 @@ additionalProperties:
       is required
   - name: ERROR_MESSAGE_PROXY_INVALID_PORT
     value: Proxy port number must be a number, and between 1 and 65535 (inclusive)
-  policy_rule_to_model:
-  - key: "ACCESS_POLICY"
-    value: "AccessPolicyRule"
-  - key: "PASSWORD"
-    value: "PasswordPolicyRule"
-  - key: "PROFILE_ENROLLMENT"
-    value: "ProfileEnrollmentPolicyRule"
-  - key: "RESOURCE_ACCESS"
-    value: "AuthorizationServerPolicyRule"
-  - key: "SIGN_ON"
-    value: "OktaSignOnPolicyRule"
-  - key: "IDP_DISCOVERY"
-    value: "IdpDiscoveryPolicyRule"

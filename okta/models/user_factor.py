@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
@@ -53,11 +51,10 @@ if TYPE_CHECKING:
     from okta.models.user_factor_web_authn import UserFactorWebAuthn
 
 
-class UserFactor(BaseModel):
+class UserFactor(BaseModel):  # noqa: F811  # fmt: skip
     """
     UserFactor
     """  # noqa: E501
-
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the factor was enrolled"
     )
@@ -78,8 +75,8 @@ class UserFactor(BaseModel):
     status: Optional[UserFactorStatus] = None
     vendor_name: Optional[StrictStr] = Field(
         default=None,
-        description="Name of the factor vendor. This is usually the same as the provider except for On-Prem MFA, "
-        "which depends on admin settings.",
+        description="Name of the factor vendor. This is usually the same as the provider except for On-Prem MFA, which "
+                    "depends on admin settings.",
         alias="vendorName",
     )
     embedded: Optional[Dict[str, Dict[str, Any]]] = Field(

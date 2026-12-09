@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,14 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Self
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing_extensions import Annotated, Self
 
+from okta.models.device_integrations_claim_lifetime_unit import (
+    DeviceIntegrationsClaimLifetimeUnit,
+)
 from okta.models.device_integrations_metadata import DeviceIntegrationsMetadata
 from okta.models.device_integrations_name import DeviceIntegrationsName
 from okta.models.device_integrations_platform import DeviceIntegrationsPlatform
@@ -43,6 +45,17 @@ class DeviceIntegrations(BaseModel):
     DeviceIntegrations
     """  # noqa: E501
 
+    claim_lifetime: Optional[Annotated[str, Field(strict=True)]] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>The duration of a '
+                    'valid Device Posture Provider claims for the org, specified as an [ISO 8601 '
+                    'duration](https://en.wikipedia.org/wiki/ISO_8601#Durations). Only returned for the `com.okta.deviceidp` '
+                    'device integration, and omitted when the value isn\'t configured for the org.',
+        alias="claimLifetime",
+    )
+    claim_lifetime_unit: Optional[DeviceIntegrationsClaimLifetimeUnit] = Field(
+        default=None, alias="claimLifetimeUnit"
+    )
     display_name: Optional[StrictStr] = Field(
         default=None,
         description="The display name of the device integration",
@@ -57,6 +70,8 @@ class DeviceIntegrations(BaseModel):
     status: Optional[DeviceIntegrationsStatus] = None
     links: Optional[LinksSelfAndLifecycle] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
+        "claimLifetime",
+        "claimLifetimeUnit",
         "displayName",
         "id",
         "metadata",
@@ -65,6 +80,20 @@ class DeviceIntegrations(BaseModel):
         "status",
         "_links",
     ]
+
+    @field_validator("claim_lifetime")
+    def claim_lifetime_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(
+            r"^P(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(\d+H)?(\d+M)?(\d+S)?)?$", value
+        ):
+            raise ValueError(
+                r"must validate the regular expression /^P(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(\d+H)?(\d+M)?(\d+S)?)?$/"
+            )
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -135,6 +164,8 @@ class DeviceIntegrations(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "claimLifetime": obj.get("claimLifetime"),
+                "claimLifetimeUnit": obj.get("claimLifetimeUnit"),
                 "displayName": obj.get("displayName"),
                 "id": obj.get("id"),
                 "metadata": (

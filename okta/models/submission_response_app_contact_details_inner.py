@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -39,9 +38,9 @@ class SubmissionResponseAppContactDetailsInner(BaseModel):
 
     contact_type: StrictStr = Field(
         description="Type of contact * `CUSTOMER_SUPPORT` - Public support contact details visible on your OIN catalog page "
-        "for end users needing assistance with your integration. * `ESCALATION_SUPPORT` - Private support "
-        "contact used by Okta to reach your organization during emergencies or escalations post-publication of "
-        "the app (not shared with customers). ",
+                    "for end users needing assistance with your integration. * `ESCALATION_SUPPORT` - Private support contact "
+                    "used by Okta to reach your organization during emergencies or escalations post-publication of the app "
+                    "(not shared with customers). ",
         alias="contactType",
     )
     contact_value_type: StrictStr = Field(

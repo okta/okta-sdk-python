@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,13 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Union, Any, Set, TYPE_CHECKING, Optional, Dict
+from typing import TYPE_CHECKING, Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.okta_active_directory_group_profile import (
@@ -47,14 +43,7 @@ GROUPPROFILE_ANY_OF_SCHEMAS = [
 
 class GroupProfile(BaseModel):
     """
-    Specifies required and optional properties for a group. The `objectClass` of a group determines which additional
-    properties are available.  You can extend group profiles with custom properties, but you must first add the properties
-    to the group profile schema before you can reference them. Use the Profile Editor in the Admin Console or the [Schemas
-    API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/) to manage schema extensions.
-    Custom properties can contain HTML tags. It is the client's responsibility to escape or encode this data before
-    displaying it. Use [best-practices](
-    https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) to prevent cross-site
-    scripting.
+    GroupProfile
     """
 
     # data type: OktaUserGroupProfile

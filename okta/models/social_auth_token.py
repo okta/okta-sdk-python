@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -56,8 +55,8 @@ class SocialAuthToken(BaseModel):
     )
     token_type: Optional[StrictStr] = Field(
         default=None,
-        description="The type of token defined by the [OAuth Token Exchange Spec]("
-        "https://tools.ietf.org/html/draft-ietf-oauth-token-exchange-07#section-3)",
+        description="The type of token defined by the [OAuth Token Exchange "
+                    "Spec](https://tools.ietf.org/html/draft-ietf-oauth-token-exchange-07#section-3)",
         alias="tokenType",
     )
     __properties: ClassVar[List[str]] = [

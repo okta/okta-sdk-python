@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.device_platform import DevicePlatform
 from okta.models.disk_encryption_type_def import DiskEncryptionTypeDef
@@ -95,7 +93,12 @@ class DeviceProfile(BaseModel):
         alias="tpmPublicKeyHash",
     )
     udid: Optional[Annotated[str, Field(strict=True, max_length=47)]] = Field(
-        default=None, description="macOS Unique device identifier of the device"
+        default=None,
+        description="macOS unique device identifier (UDID) of the device. This must be the device's full, unique hardware "
+                    "identifier.  When a device is managed, this value is populated from the MDM managed app configuration. A "
+                    "truncated or otherwise non-unique UDID—typically the result of a misconfigured MDM managed app "
+                    "configuration—causes multiple physical devices to be collapsed onto a single device record that shares "
+                    "one `id`. See the `id` property for the effects of a shared device identifier.",
     )
     __properties: ClassVar[List[str]] = [
         "diskEncryptionType",

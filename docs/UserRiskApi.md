@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 Upsert the user's risk
 
-Upserts (creates or updates) the user risk object for a user ID
+Upserts (creates or updates) the user risk object for a user ID. You can optionally provide a `riskReason` to describe why the risk level is being changed. If `riskReason` isn't provided, the reason defaults to `override.by.admin`.
 
 ### Example
 

@@ -6,10 +6,13 @@ If the group is sourced from an app, this object contains information about that
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The ID of the &#x60;AppInstance&#x60; | [optional] 
-**name** | **str** | The name of the &#x60;AppInstance&#x60; | [optional] 
-**label** | **str** | The user-facing display name of the &#x60;AppInstance&#x60; | [optional] 
-**sign_on_mode** | **str** | The configured sign-on mode for the &#x60;AppInstance&#x60; | [optional] 
+**id** | **str** | The ID of the app instance | [optional] 
+**name** | **str** | The name of the app instance | [optional] 
+**label** | **str** | The user-facing display name of the app instance | [optional] 
+**sign_on_mode** | **str** | The configured sign-on mode for the app instance | [optional] 
+**account_reconciliation_enabled** | **bool** | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;Indicates if account reconciliation is enabled for the app instance | [optional] [readonly] 
+**import_unmanaged_accounts_enabled** | **bool** | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;Indicates if the app instance imports deactivated and incomplete accounts. | [optional] [readonly] 
+**em_opt_in_status** | **str** | The entitlement management opt-in status for the app instance | [optional] [readonly] 
 
 ## Example
 

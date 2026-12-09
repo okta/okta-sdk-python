@@ -1,5 +1,6 @@
 # AuthType
 
+Authentication mode
 
 ## Properties
 

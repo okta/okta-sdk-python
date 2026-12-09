@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,23 +25,35 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 from okta.models.validation_detail_provider import ValidationDetailProvider
-from okta.models.workflows_validation_error_type import WorkflowsValidationErrorType
 
 
 class WorkflowsValidationDetailProvider(ValidationDetailProvider):
     """
-    WorkflowsValidationDetailProvider
+    Workflows-specific validation details for action flows
     """  # noqa: E501
 
-    result: WorkflowsValidationErrorType
-    __properties: ClassVar[List[str]] = ["externalId", "type"]
+    code: StrictStr = Field(description="Error code identifying the validation issue")
+    flow_name: StrictStr = Field(
+        description="The name of the action flow", alias="flowName"
+    )
+    link: StrictStr = Field(
+        description="The URL to the action flow interface in Workflows platform"
+    )
+    message: StrictStr = Field(description="Validation error message")
+    __properties: ClassVar[List[str]] = [
+        "externalId",
+        "type",
+        "code",
+        "flowName",
+        "link",
+        "message",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +104,13 @@ class WorkflowsValidationDetailProvider(ValidationDetailProvider):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate(
-            {"externalId": obj.get("externalId"), "type": obj.get("type")}
+            {
+                "externalId": obj.get("externalId"),
+                "type": obj.get("type"),
+                "code": obj.get("code"),
+                "flowName": obj.get("flowName"),
+                "link": obj.get("link"),
+                "message": obj.get("message"),
+            }
         )
         return _obj

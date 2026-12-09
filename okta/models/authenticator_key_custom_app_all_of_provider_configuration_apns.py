@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,19 +38,19 @@ class AuthenticatorKeyCustomAppAllOfProviderConfigurationApns(BaseModel):
 
     id: Optional[StrictStr] = Field(
         default=None,
-        description="ID of the APNs (Apple Push Notification Service) [configurations]("
-        "https://developer.okta.com/docs/reference/api/push-providers/)",
+        description="ID of the APNs (Apple Push Notification Service) "
+                    "[configurations](https://developer.okta.com/docs/reference/api/push-providers/)",
     )
     app_bundle_id: Optional[StrictStr] = Field(
         default=None,
-        description="AppBundleId of the APNs (Apple Push Notification Service) [configurations]("
-        "https://developer.okta.com/docs/reference/api/push-providers/)",
+        description="AppBundleId of the APNs (Apple Push Notification Service) "
+                    "[configurations](https://developer.okta.com/docs/reference/api/push-providers/)",
         alias="appBundleId",
     )
     debug_app_bundle_id: Optional[StrictStr] = Field(
         default=None,
-        description="DebugAppBundleId of the APNs (Apple Push Notification Service) [configurations]("
-        "https://developer.okta.com/docs/reference/api/push-providers/)",
+        description="DebugAppBundleId of the APNs (Apple Push Notification Service) "
+                    "[configurations](https://developer.okta.com/docs/reference/api/push-providers/)",
         alias="debugAppBundleId",
     )
     __properties: ClassVar[List[str]] = ["id", "appBundleId", "debugAppBundleId"]

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
@@ -36,15 +34,22 @@ if TYPE_CHECKING:
     from okta.models.by_date_time_authenticator_grace_period_expiry import (
         ByDateTimeAuthenticatorGracePeriodExpiry,
     )
+    from okta.models.by_skip_count_authenticator_grace_period import (
+        BySkipCountAuthenticatorGracePeriod,
+    )
 
 
-class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):
+class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):  # noqa: F811  # fmt: skip
     """
-    <x-lifecycle-container><x-lifecycle class=\"oie\"></x-lifecycle></x-lifecycle-container>Specifies the time period
-    required to complete an authenticator enrollment or setup
+    Specifies the [grace period](https://developer.okta.com/docs/concepts/policies/#authenticator-enrollment-policies)
+    configuration for completing an authenticator enrollment or setup
     """  # noqa: E501
-
-    type: Optional[StrictStr] = Field(default=None, description="Grace period type")
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="Grace period type  * `BY_DATE_TIME`: The grace period is defined by a specific date and time. * "
+                    "`BY_SKIP_COUNT`: The grace period is defined by the number of times the user can skip enrolling the "
+                    "corresponding authenticator.",
+    )
     __properties: ClassVar[List[str]] = ["type"]
 
     @field_validator("type")
@@ -53,8 +58,10 @@ class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):
         if value is None:
             return value
 
-        if value not in set(["BY_DATE_TIME"]):
-            raise ValueError("must be one of enum values ('BY_DATE_TIME')")
+        if value not in set(["BY_DATE_TIME", "BY_SKIP_COUNT"]):
+            raise ValueError(
+                "must be one of enum values ('BY_DATE_TIME', 'BY_SKIP_COUNT')"
+            )
         return value
 
     model_config = ConfigDict(
@@ -68,7 +75,8 @@ class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):
 
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
-        "BY_DATE_TIME": "ByDateTimeAuthenticatorGracePeriodExpiry"
+        "BY_DATE_TIME": "ByDateTimeAuthenticatorGracePeriodExpiry",
+        "BY_SKIP_COUNT": "BySkipCountAuthenticatorGracePeriod",
     }
 
     @classmethod
@@ -90,9 +98,12 @@ class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(
-        cls, json_str: str
-    ) -> Optional[Union[ByDateTimeAuthenticatorGracePeriodExpiry]]:
+    def from_json(cls, json_str: str) -> Optional[
+        Union[
+            ByDateTimeAuthenticatorGracePeriodExpiry,
+            BySkipCountAuthenticatorGracePeriod,
+        ]
+    ]:
         """Create an instance of EnrollmentPolicyAuthenticatorGracePeriod from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
@@ -116,9 +127,12 @@ class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(
-        cls, obj: Dict[str, Any]
-    ) -> Optional[Union[ByDateTimeAuthenticatorGracePeriodExpiry]]:
+    def from_dict(cls, obj: Dict[str, Any]) -> Optional[
+        Union[
+            ByDateTimeAuthenticatorGracePeriodExpiry,
+            BySkipCountAuthenticatorGracePeriod,
+        ]
+    ]:
         """Create an instance of EnrollmentPolicyAuthenticatorGracePeriod from a dict"""
         # look up the object type based on discriminator mapping
         object_type = cls.get_discriminator_value(obj)
@@ -129,6 +143,11 @@ class EnrollmentPolicyAuthenticatorGracePeriod(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.ByDateTimeAuthenticatorGracePeriodExpiry.from_dict(obj)
+        if object_type == "BySkipCountAuthenticatorGracePeriod":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.BySkipCountAuthenticatorGracePeriod.from_dict(obj)
 
         raise ValueError(
             "EnrollmentPolicyAuthenticatorGracePeriod failed to lookup discriminator value from "

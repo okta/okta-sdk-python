@@ -8,9 +8,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **as_number** | **int** | The [Autonomous system](https://docs.telemetry.mozilla.org/datasets/other/asn_aggregates/reference) number that&#39;s associated with the autonomous system the event request was sourced to | [optional] [readonly] 
 **as_org** | **str** | The organization that is associated with the autonomous system that the event request is sourced to | [optional] [readonly] 
+**bot_protection** | [**LogBotProtection**](LogBotProtection.md) |  | [optional] 
 **domain** | **str** | The domain name that&#39;s associated with the IP address of the inbound event request | [optional] [readonly] 
+**ip_details** | [**LogIpDetails**](LogIpDetails.md) |  | [optional] 
 **isp** | **str** | The Internet service provider that&#39;s used to send the event&#39;s request | [optional] [readonly] 
 **is_proxy** | **bool** | Specifies whether an event&#39;s request is from a known proxy | [optional] [readonly] 
+**risk** | [**LogRisk**](LogRisk.md) |  | [optional] 
+**tls_fingerprint** | [**LogTlsFingerprint**](LogTlsFingerprint.md) |  | [optional] 
 **user_behaviors** | [**List[LogUserBehavior]**](LogUserBehavior.md) | The result of the user behavior detection models associated with the event | [optional] [readonly] 
 
 ## Example

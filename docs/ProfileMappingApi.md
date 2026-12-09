@@ -136,7 +136,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ProfileMappingApi(api_client)
     after = 'after_example' # str | Mapping `id` that specifies the pagination cursor for the next page of mappings (optional)
-    limit = 20 # int | Specifies the number of results per page (optional) (default to 20)
+    limit = 20 # int | Specifies the number of results per page > **Note:** If you encounter timeout errors with larger values, reduce the limit (for example, `50`) and use pagination with the `after` parameter to retrieve the results. (optional) (default to 20)
     source_id = 'source_id_example' # str | The user type or app instance ID that acts as the source of expressions in a mapping. If this parameter is included, all returned mappings have this as their `source.id`. (optional)
     target_id = 'target_id_example' # str | The user type or app instance ID that acts as the target of expressions in a mapping. If this parameter is included, all returned mappings have this as their `target.id`. (optional)
 
@@ -157,7 +157,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **after** | **str**| Mapping &#x60;id&#x60; that specifies the pagination cursor for the next page of mappings | [optional] 
- **limit** | **int**| Specifies the number of results per page | [optional] [default to 20]
+ **limit** | **int**| Specifies the number of results per page &gt; **Note:** If you encounter timeout errors with larger values, reduce the limit (for example, &#x60;50&#x60;) and use pagination with the &#x60;after&#x60; parameter to retrieve the results. | [optional] [default to 20]
  **source_id** | **str**| The user type or app instance ID that acts as the source of expressions in a mapping. If this parameter is included, all returned mappings have this as their &#x60;source.id&#x60;. | [optional] 
  **target_id** | **str**| The user type or app instance ID that acts as the target of expressions in a mapping. If this parameter is included, all returned mappings have this as their &#x60;target.id&#x60;. | [optional] 
 

@@ -7,7 +7,7 @@ The optional filter defined on a specific event type  > **Note:** Event hook fil
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **event_filter_map** | [**List[EventHookFilterMapObject]**](EventHookFilterMapObject.md) | The object that maps the filter to the event type | [optional] 
-**type** | **str** | The type of filter. Currently only supports &#x60;EXPRESSION_LANGUAGE&#x60; | [optional] [readonly] 
+**type** | **str** | The type of filter. Currently only supports &#x60;EXPRESSION_LANGUAGE&#x60; | [optional] 
 
 ## Example
 

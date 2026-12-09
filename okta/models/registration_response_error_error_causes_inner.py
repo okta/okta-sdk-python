@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,8 +43,8 @@ class RegistrationResponseErrorErrorCausesInner(BaseModel):
     )
     reason: Optional[StrictStr] = Field(
         default=None,
-        description="A brief, enum-like string that indicates the nature of the error. For example, `UNIQUE_CONSTRAINT` for "
-        "a property uniqueness violation.",
+        description="A brief, enum-like string that indicates the nature of the error. For example, `UNIQUE_CONSTRAINT` for a "
+                    "property uniqueness violation.",
     )
     location_type: Optional[StrictStr] = Field(
         default=None,
@@ -55,12 +54,12 @@ class RegistrationResponseErrorErrorCausesInner(BaseModel):
     location: Optional[StrictStr] = Field(
         default=None,
         description="The valid JSON path to the location of the error. For example, if there was an error in the user's "
-        "`login` field, the `location` might be `data.userProfile.login`.",
+                    "`login` field, the `location` might be `data.userProfile.login`.",
     )
     domain: Optional[StrictStr] = Field(
         default=None,
         description="Indicates the source of the error. If the error was in the user's profile, for example, you might use "
-        "`end-user`. If the error occurred in the external service, you might use `external-service`.",
+                    "`end-user`. If the error occurred in the external service, you might use `external-service`.",
     )
     __properties: ClassVar[List[str]] = [
         "errorSummary",

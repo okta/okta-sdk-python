@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.group_schema_attribute_enum_inner import GroupSchemaAttributeEnumInner
 from okta.models.user_schema_attribute_enum import UserSchemaAttributeEnum
@@ -56,7 +54,7 @@ class GroupSchemaAttribute(BaseModel):
     enum: Optional[List[GroupSchemaAttributeEnumInner]] = Field(
         default=None,
         description="Enumerated value of the property.  The value of the property is limited to one of the values specified "
-        "in the enum definition. The list of values for the enum must consist of unique elements.",
+                    "in the enum definition. The list of values for the enum must consist of unique elements.",
     )
     external_name: Optional[StrictStr] = Field(
         default=None,
@@ -91,13 +89,13 @@ class GroupSchemaAttribute(BaseModel):
     )
     one_of: Optional[List[UserSchemaAttributeEnum]] = Field(
         default=None,
-        description="Non-empty array of valid JSON schemas.  The `oneOf` key is only supported in conjunction with `enum` "
-        "and provides a mechanism to return a display name for the `enum` value.<br> Each schema has the "
-        'following format:  ``` {   "const": "enumValue",   "title": "display name" } ```  When `enum` is used '
-        "in conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br> For "
-        'example:  ``` "enum": ["S","M","L","XL"], "oneOf": [     {"const": "S", "title": "Small"},     '
-        '{"const": "M", "title": "Medium"},     {"const": "L", "title": "Large"},     {"const": "XL", '
-        '"title": "Extra Large"}   ] ```',
+        description='Non-empty array of valid JSON schemas.  The `oneOf` key is only supported in conjunction with `enum` and '
+                    'provides a mechanism to return a display name for the `enum` value.<br> Each schema has the following '
+                    'format:  ``` {   "const": "enumValue",   "title": "display name" } ```  When `enum` is used in '
+                    'conjunction with `oneOf`, you must keep the set of enumerated values and their order.<br> For example:  '
+                    '``` "enum": ["S","M","L","XL"], "oneOf": [     {"const": "S", "title": "Small"},     {"const": "M", '
+                    '"title": "Medium"},     {"const": "L", "title": "Large"},     {"const": "XL", "title": "Extra Large"}   '
+                    '] ```',
         alias="oneOf",
     )
     permissions: Optional[List[UserSchemaAttributePermission]] = Field(

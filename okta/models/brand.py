@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -54,6 +53,13 @@ class Brand(BaseModel):
         default=None, description="The ID of the email domain", alias="emailDomainId"
     )
     id: Optional[StrictStr] = Field(default=None, description="The Brand ID")
+    is_classic: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>If `true`, the '
+                    'brand is a classic brand that was created during the OIE upgrade process. These brands are '
+                    'system-managed and can\'t be created or deleted through the API.',
+        alias="isClassic",
+    )
     is_default: Optional[StrictBool] = Field(
         default=None,
         description="If `true`, the Brand is used for the Okta subdomain",
@@ -67,7 +73,7 @@ class Brand(BaseModel):
     remove_powered_by_okta: Optional[StrictBool] = Field(
         default=False,
         description='Removes "Powered by Okta" from the sign-in page in redirect authentication deployments, and "© [current '
-        'year] Okta, Inc." from the Okta End-User Dashboard',
+                    'year] Okta, Inc." from the Okta End-User Dashboard',
         alias="removePoweredByOkta",
     )
     __properties: ClassVar[List[str]] = [
@@ -76,6 +82,7 @@ class Brand(BaseModel):
         "defaultApp",
         "emailDomainId",
         "id",
+        "isClassic",
         "isDefault",
         "locale",
         "name",
@@ -113,10 +120,12 @@ class Brand(BaseModel):
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set(
             [
                 "id",
+                "is_classic",
                 "is_default",
             ]
         )
@@ -155,6 +164,7 @@ class Brand(BaseModel):
                 ),
                 "emailDomainId": obj.get("emailDomainId"),
                 "id": obj.get("id"),
+                "isClassic": obj.get("isClassic"),
                 "isDefault": obj.get("isDefault"),
                 "locale": obj.get("locale"),
                 "name": obj.get("name"),

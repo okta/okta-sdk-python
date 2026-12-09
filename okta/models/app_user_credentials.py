@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,23 +25,21 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.app_user_password_credential import AppUserPasswordCredential
 
 
 class AppUserCredentials(BaseModel):
     """
-    Specifies a user's credentials for the app. This parameter can be omitted for apps with [sign-on mode](
-    /openapi/okta-management/management/tag/Application/#tag/Application/operation/getApplication!c=200&path=0/signOnMode&t
-    =response) (`signOnMode`) or [authentication schemes](
-    /openapi/okta-management/management/tag/Application/#tag/Application/operation/getApplication!c=200&path=0/credentials
-    /scheme&t=response) (`credentials.scheme`) that don't require credentials.
+    Specifies a user's credentials for the app. This parameter can be omitted for apps with [sign-on
+    mode](/openapi/okta-management/management/tags/application/other/getapplication#application/getapplication/t=response&c=200&path=&d=0/signonmode)
+    (`signOnMode`) or [authentication
+    schemes](/openapi/okta-management/management/tags/application/other/getapplication#application/getapplication/t=response&c=200&path=&d=0/credentials/scheme)
+    (`credentials.scheme`) that don't require credentials.
     """  # noqa: E501
 
     password: Optional[AppUserPasswordCredential] = None
@@ -49,14 +47,14 @@ class AppUserCredentials(BaseModel):
         Annotated[str, Field(min_length=1, strict=True, max_length=100)]
     ] = Field(
         default=None,
-        description="The user's username in the app  > **Note:** The [userNameTemplate]("
-        "/openapi/okta-management/management/tag/Application/#tag/Application/operation/createApplication!path=0"
-        "/credentials/userNameTemplate&t=request) in the application object defines the default username "
-        "generated when a user is assigned to that app. > If you attempt to assign a username or password to an "
-        "app with an incompatible [authentication scheme]("
-        "/openapi/okta-management/management/tag/Application/#tag/Application/operation/createApplication!path=0"
-        '/credentials/scheme&t=request), the following error is returned: > "Credentials should not be set on '
-        'this resource based on the scheme."',
+        description='The user\'s username in the app  > **Note:** The '
+                    '[userNameTemplate](/openapi/okta-management/management/tags/application/other/createapplication#'
+                    'application/createapplication/t=response&c=200&path=&d=0/credentials/usernametemplate) in the '
+                    'application object defines the default username generated when a user is assigned to that app. > If you '
+                    'attempt to assign a username or password to an app with an incompatible [authentication '
+                    'scheme](/openapi/okta-management/management/tags/application/other/createapplication#application/'
+                    'createapplication/t=response&c=200&path=&d=0/credentials/scheme), the following error is returned: > '
+                    '"Credentials should not be set on this resource based on the scheme."',
         alias="userName",
     )
     __properties: ClassVar[List[str]] = ["password", "userName"]

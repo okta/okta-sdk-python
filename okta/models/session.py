@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -49,11 +48,11 @@ class Session(BaseModel):
     created_at: Optional[datetime] = Field(default=None, alias="createdAt")
     expires_at: Optional[datetime] = Field(
         default=None,
-        description="A timestamp when the Session expires",
+        description="A timestamp when the session expires",
         alias="expiresAt",
     )
     id: Optional[StrictStr] = Field(
-        default=None, description="A unique key for the Session"
+        default=None, description="A unique key for the session"
     )
     idp: Optional[SessionIdentityProvider] = None
     last_factor_verification: Optional[datetime] = Field(

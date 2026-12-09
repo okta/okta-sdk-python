@@ -389,7 +389,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.GroupRuleApi(api_client)
     group_rule_id = '0pr3f7zMZZHPgUoWO0g4' # str | The `id` of the group rule
-    expand = 'expand_example' # str | If specified as `groupIdToGroupNameMap`, then show group names (optional)
+    expand = 'expand_example' # str | If specified, returns the mapping of group IDs to group names in the `_embedded` object. (optional)
 
     try:
         # Retrieve a group rule
@@ -408,7 +408,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **group_rule_id** | **str**| The &#x60;id&#x60; of the group rule | 
- **expand** | **str**| If specified as &#x60;groupIdToGroupNameMap&#x60;, then show group names | [optional] 
+ **expand** | **str**| If specified, returns the mapping of group IDs to group names in the &#x60;_embedded&#x60; object. | [optional] 
 
 ### Return type
 
@@ -478,7 +478,7 @@ with okta.ApiClient(configuration) as api_client:
     limit = 50 # int | Specifies the number of rule results in a page (optional) (default to 50)
     after = 'after_example' # str | Specifies the pagination cursor for the next page of rules (optional)
     search = 'search_example' # str | Specifies the keyword to search rules for (optional)
-    expand = 'expand_example' # str | If specified as `groupIdToGroupNameMap`, then displays group names (optional)
+    expand = 'expand_example' # str | If specified, returns the mapping of group IDs to group names in the `_embedded` object. (optional)
 
     try:
         # List all group rules
@@ -499,7 +499,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Specifies the number of rule results in a page | [optional] [default to 50]
  **after** | **str**| Specifies the pagination cursor for the next page of rules | [optional] 
  **search** | **str**| Specifies the keyword to search rules for | [optional] 
- **expand** | **str**| If specified as &#x60;groupIdToGroupNameMap&#x60;, then displays group names | [optional] 
+ **expand** | **str**| If specified, returns the mapping of group IDs to group names in the &#x60;_embedded&#x60; object. | [optional] 
 
 ### Return type
 
@@ -529,7 +529,7 @@ Name | Type | Description  | Notes
 
 Replace a group rule
 
-Replaces a group rule > **Notes:** You can only update rules with a group whose status is set to `INACTIVE`. > > You currently can't update the `actions` section.
+Replaces a group rule > **Note:** You can only update group rules that have their status set to `INACTIVE`.
 
 ### Example
 

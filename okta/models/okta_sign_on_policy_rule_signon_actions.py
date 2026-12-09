@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -61,7 +60,7 @@ class OktaSignOnPolicyRuleSignonActions(BaseModel):
     factor_lifetime: Optional[StrictInt] = Field(
         default=None,
         description="Interval of time that must elapse before the user is challenged for MFA, if the factor prompt mode is "
-        "set to `SESSION`  > **Note:** Required only if `requireFactor` is `true`. ",
+                    "set to `SESSION`  > **Note:** Required only if `requireFactor` is `true`. ",
         alias="factorLifetime",
     )
     factor_prompt_mode: Optional[OktaSignOnPolicyFactorPromptMode] = Field(

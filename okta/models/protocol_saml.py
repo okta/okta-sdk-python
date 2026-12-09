@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -40,8 +39,8 @@ from okta.models.saml_settings import SamlSettings
 
 class ProtocolSaml(BaseModel):
     """
-    Protocol settings for the [SAML 2.0 Authentication Request Protocol](
-    http://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)
+    Protocol settings for the [SAML 2.0 Authentication Request
+    Protocol](http://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf)
     """  # noqa: E501
 
     algorithms: Optional[SamlAlgorithms] = None

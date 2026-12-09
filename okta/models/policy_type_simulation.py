@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -40,6 +40,7 @@ class PolicyTypeSimulation(str, Enum):
     MFA_ENROLL = "MFA_ENROLL"
     OKTA_SIGN_ON = "OKTA_SIGN_ON"
     PROFILE_ENROLLMENT = "PROFILE_ENROLLMENT"
+    USER_IDENTIFICATION = "USER_IDENTIFICATION"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

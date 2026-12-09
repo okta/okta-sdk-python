@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
@@ -40,13 +38,24 @@ from okta.models.lifecycle_status import LifecycleStatus
 
 if TYPE_CHECKING:
     from okta.models.authenticator_key_custom_app import AuthenticatorKeyCustomApp
+    from okta.models.authenticator_key_custom_otp import AuthenticatorKeyCustomOtp
     from okta.models.authenticator_key_duo import AuthenticatorKeyDuo
+    from okta.models.authenticator_key_email import AuthenticatorKeyEmail
     from okta.models.authenticator_key_external_idp import AuthenticatorKeyExternalIdp
     from okta.models.authenticator_key_google_otp import AuthenticatorKeyGoogleOtp
-    from okta.models.authenticator_key_email import AuthenticatorKeyEmail
-    from okta.models.authenticator_key_password import AuthenticatorKeyPassword
+    from okta.models.authenticator_key_nfc import AuthenticatorKeyNfc
     from okta.models.authenticator_key_okta_verify import AuthenticatorKeyOktaVerify
+    from okta.models.authenticator_key_okta_verify_fastpass import (
+        AuthenticatorKeyOktaVerifyFastpass,
+    )
+    from okta.models.authenticator_key_okta_verify_push import (
+        AuthenticatorKeyOktaVerifyPush,
+    )
+    from okta.models.authenticator_key_okta_verify_totp import (
+        AuthenticatorKeyOktaVerifyTotp,
+    )
     from okta.models.authenticator_key_onprem import AuthenticatorKeyOnprem
+    from okta.models.authenticator_key_password import AuthenticatorKeyPassword
     from okta.models.authenticator_key_phone import AuthenticatorKeyPhone
     from okta.models.authenticator_key_security_key import AuthenticatorKeySecurityKey
     from okta.models.authenticator_key_security_question import (
@@ -60,13 +69,17 @@ if TYPE_CHECKING:
     from okta.models.authenticator_simple import AuthenticatorSimple
 
 
-class AuthenticatorBase(BaseModel):
+class AuthenticatorBase(BaseModel):  # noqa: F811  # fmt: skip
     """
     AuthenticatorBase
     """  # noqa: E501
-
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the authenticator was created"
+    )
+    description: Optional[StrictStr] = Field(
+        default=None,
+        description="The description of the authenticator. This setting is only available for the `webauthn` authenticator "
+                    "type (Passkeys).",
     )
     id: Optional[StrictStr] = Field(
         default=None, description="A unique identifier for the authenticator"
@@ -85,6 +98,7 @@ class AuthenticatorBase(BaseModel):
     links: Optional[AuthenticatorLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
         "created",
+        "description",
         "id",
         "key",
         "lastUpdated",
@@ -106,12 +120,17 @@ class AuthenticatorBase(BaseModel):
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
         "custom_app": "AuthenticatorKeyCustomApp",
+        "custom_otp": "AuthenticatorKeyCustomOtp",
         "duo": "AuthenticatorKeyDuo",
         "external_idp": "AuthenticatorKeyExternalIdp",
         "google_otp": "AuthenticatorKeyGoogleOtp",
+        "nfc_pin": "AuthenticatorKeyNfc",
         "okta_email": "AuthenticatorKeyEmail",
         "okta_password": "AuthenticatorKeyPassword",
         "okta_verify": "AuthenticatorKeyOktaVerify",
+        "okta_verify_fastpass": "AuthenticatorKeyOktaVerifyFastpass",
+        "okta_verify_push": "AuthenticatorKeyOktaVerifyPush",
+        "okta_verify_totp": "AuthenticatorKeyOktaVerifyTotp",
         "onprem_mfa": "AuthenticatorKeyOnprem",
         "phone_number": "AuthenticatorKeyPhone",
         "security_key": "AuthenticatorKeySecurityKey",
@@ -146,12 +165,17 @@ class AuthenticatorBase(BaseModel):
     def from_json(cls, json_str: str) -> Optional[
         Union[
             AuthenticatorKeyCustomApp,
+            AuthenticatorKeyCustomOtp,
             AuthenticatorKeyDuo,
             AuthenticatorKeyExternalIdp,
             AuthenticatorKeyGoogleOtp,
+            AuthenticatorKeyNfc,
             AuthenticatorKeyEmail,
             AuthenticatorKeyPassword,
             AuthenticatorKeyOktaVerify,
+            AuthenticatorKeyOktaVerifyFastpass,
+            AuthenticatorKeyOktaVerifyPush,
+            AuthenticatorKeyOktaVerifyTotp,
             AuthenticatorKeyOnprem,
             AuthenticatorKeyPhone,
             AuthenticatorKeySecurityKey,
@@ -206,12 +230,17 @@ class AuthenticatorBase(BaseModel):
     def from_dict(cls, obj: Dict[str, Any]) -> Optional[
         Union[
             AuthenticatorKeyCustomApp,
+            AuthenticatorKeyCustomOtp,
             AuthenticatorKeyDuo,
             AuthenticatorKeyExternalIdp,
             AuthenticatorKeyGoogleOtp,
+            AuthenticatorKeyNfc,
             AuthenticatorKeyEmail,
             AuthenticatorKeyPassword,
             AuthenticatorKeyOktaVerify,
+            AuthenticatorKeyOktaVerifyFastpass,
+            AuthenticatorKeyOktaVerifyPush,
+            AuthenticatorKeyOktaVerifyTotp,
             AuthenticatorKeyOnprem,
             AuthenticatorKeyPhone,
             AuthenticatorKeySecurityKey,
@@ -234,6 +263,11 @@ class AuthenticatorBase(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AuthenticatorKeyCustomApp.from_dict(obj)
+        if object_type == "AuthenticatorKeyCustomOtp":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AuthenticatorKeyCustomOtp.from_dict(obj)
         if object_type == "AuthenticatorKeyDuo":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -249,6 +283,11 @@ class AuthenticatorBase(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AuthenticatorKeyGoogleOtp.from_dict(obj)
+        if object_type == "AuthenticatorKeyNfc":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AuthenticatorKeyNfc.from_dict(obj)
         if object_type == "AuthenticatorKeyEmail":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -264,6 +303,21 @@ class AuthenticatorBase(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AuthenticatorKeyOktaVerify.from_dict(obj)
+        if object_type == "AuthenticatorKeyOktaVerifyFastpass":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AuthenticatorKeyOktaVerifyFastpass.from_dict(obj)
+        if object_type == "AuthenticatorKeyOktaVerifyPush":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AuthenticatorKeyOktaVerifyPush.from_dict(obj)
+        if object_type == "AuthenticatorKeyOktaVerifyTotp":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AuthenticatorKeyOktaVerifyTotp.from_dict(obj)
         if object_type == "AuthenticatorKeyOnprem":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:

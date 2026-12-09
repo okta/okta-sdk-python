@@ -1,6 +1,6 @@
 # UserImportRequestDataUser
 
-Provides information on the Okta user profile currently set to be used for the user who is being imported, based on the matching rules and attribute mappings that were applied.
+Provides information on the Okta user profile currently set to be used for the user who is being imported, based on the matching  rules and attribute mappings that were applied.
 
 ## Properties
 

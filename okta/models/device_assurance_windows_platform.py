@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictBool
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.device_assurance import DeviceAssurance
 from okta.models.device_assurance_android_platform_all_of_screen_lock_type import (
@@ -42,7 +40,6 @@ from okta.models.device_assurance_mac_os_platform_all_of_disk_encryption_type im
 from okta.models.device_assurance_windows_platform_all_of_third_party_signal_providers import (
     DeviceAssuranceWindowsPlatformAllOfThirdPartySignalProviders,
 )
-from okta.models.device_posture_checks import DevicePostureChecks
 from okta.models.grace_period import GracePeriod
 from okta.models.links_self import LinksSelf
 from okta.models.os_version_constraint import OSVersionConstraint
@@ -64,19 +61,13 @@ class DeviceAssuranceWindowsPlatform(DeviceAssurance):
         Annotated[List[OSVersionConstraint], Field(min_length=1, max_length=2)]
     ] = Field(
         default=None,
-        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Specifies the '
-        "Windows version requirements for the assurance policy. Each requirement must correspond to a different "
-        "major version (Windows 11 or Windows 10). If a requirement isn't specified for a major version, "
-        "then devices on that major version satisfy the condition.  There are two types of OS requirements: * "
-        "**Static**: A specific Windows version requirement that doesn't change until you update the policy. A "
-        "static OS Windows requirement is specified with `majorVersionConstraint` and `minimum`. * **Dynamic**: "
-        "A Windows version requirement that is relative to the latest major release and security patch. A "
-        "dynamic OS Windows requirement is specified with `majorVersionConstraint` and "
-        "`dynamicVersionRequirement`.  > **Note:** Dynamic OS requirements are available only if the **Dynamic "
-        "OS version compliance** [self-service EA]("
-        "/openapi/okta-management/guides/release-lifecycle/#early-access-ea) feature is enabled. The "
-        "`osVersionConstraints` property is only supported for the Windows platform. You can't specify both "
-        "`osVersion.minimum` and `osVersionConstraints` properties at the same time. ",
+        description="Specifies the OS version requirements. Each requirement must correspond to a major version. If a "
+                    "requirement isn't specified for a major version, then devices on that major version will bypass the "
+                    "requirement.  There are two types of OS version requirements: * **Static**: It doesn't change until you "
+                    "update the policy. It is specified with `majorVersionConstraint` and `minimum` properties. * "
+                    "**Dynamic**: It is relative to the latest major OS release and security patch. It is specified with "
+                    "`majorVersionConstraint` and `dynamicVersionRequirement` properties.  > **Note:** You can't specify both "
+                    "`osVersion.minimum` and `osVersionConstraints` properties at the same time. ",
         alias="osVersionConstraints",
     )
     screen_lock_type: Optional[DeviceAssuranceAndroidPlatformAllOfScreenLockType] = (
@@ -91,7 +82,6 @@ class DeviceAssuranceWindowsPlatform(DeviceAssurance):
     __properties: ClassVar[List[str]] = [
         "createdBy",
         "createdDate",
-        "devicePostureChecks",
         "displayRemediationMode",
         "gracePeriod",
         "id",
@@ -145,13 +135,6 @@ class DeviceAssuranceWindowsPlatform(DeviceAssurance):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of device_posture_checks
-        if self.device_posture_checks:
-            if not isinstance(self.device_posture_checks, dict):
-                _dict["devicePostureChecks"] = self.device_posture_checks.to_dict()
-            else:
-                _dict["devicePostureChecks"] = self.device_posture_checks
-
         # override the default output from pydantic by calling `to_dict()` of grace_period
         if self.grace_period:
             if not isinstance(self.grace_period, dict):
@@ -218,11 +201,6 @@ class DeviceAssuranceWindowsPlatform(DeviceAssurance):
             {
                 "createdBy": obj.get("createdBy"),
                 "createdDate": obj.get("createdDate"),
-                "devicePostureChecks": (
-                    DevicePostureChecks.from_dict(obj["devicePostureChecks"])
-                    if obj.get("devicePostureChecks") is not None
-                    else None
-                ),
                 "displayRemediationMode": obj.get("displayRemediationMode"),
                 "gracePeriod": (
                     GracePeriod.from_dict(obj["gracePeriod"])

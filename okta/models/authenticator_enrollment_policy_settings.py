@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -37,31 +36,47 @@ from okta.models.authenticator_enrollment_policy_authenticator_settings import (
 from okta.models.authenticator_enrollment_policy_settings_type import (
     AuthenticatorEnrollmentPolicySettingsType,
 )
+from okta.models.authenticator_group_reference import AuthenticatorGroupReference
 
 
 class AuthenticatorEnrollmentPolicySettings(BaseModel):
     """
     Specifies the policy level settings  > **Note:** In Identity Engine, the Multifactor (MFA) Enrollment policy name has
-    changed to authenticator enrollment policy. The policy type of `MFA_ENROLL` remains unchanged. However, the `settings`
-    data is updated for authenticators. Policy `settings` are included only for those authenticators that are enabled.
+    changed to authenticator enrollment policy. The policy type of `MFA_ENROLL` remains unchanged. However, the `settings` data
+    is updated for authenticators. Policy `settings` are included only for those authenticators that are enabled.
     """  # noqa: E501
 
+    authenticator_groups: Optional[List[AuthenticatorGroupReference]] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>List of references '
+                    'to authenticator groups. Each authenticator group has enrollment requirements (`criteria`) and an '
+                    'optional grace period (`gracePeriod`). This array of settings is used only when `settings.type` is set '
+                    'to `AUTHENTICATOR_GROUPS`.    A policy with `settings.type` set to `AUTHENTICATORS` doesn\'t use this '
+                    'array. Configure its authenticators through `settings.authenticators` instead.',
+        alias="authenticatorGroups",
+    )
     authenticators: Optional[
         List[AuthenticatorEnrollmentPolicyAuthenticatorSettings]
     ] = Field(
         default=None,
-        description='List of authenticator policy settings  <x-lifecycle class="oie"></x-lifecycle> For orgs with the '
-        "Authenticator enrollment policy feature enabled, the new default authenticator enrollment policy "
-        "created by Okta contains the `authenticators` property in the policy settings. Existing default "
-        "authenticator enrollment policies from a migrated Classic Engine org remain unchanged. The policies "
-        "still use the `factors` property in their settings. The `authenticators` parameter allows you to "
-        "configure all available authenticators, including authentication and recovery. The `factors` parameter "
-        "only allows you to configure multifactor authentication. ",
+        description='List of authenticator policy settings.  This array of settings is used only when `settings.type` is '
+                    '`AUTHENTICATORS`. A policy with `settings.type` set to `AUTHENTICATOR_GROUPS` doesn\'t use this '
+                    'property. Configure its authenticators through `settings.authenticatorGroups` instead.  <x-lifecycle '
+                    'class="oie"></x-lifecycle> For orgs with the Authenticator enrollment policy feature enabled, the new '
+                    'default authenticator enrollment policy created by Okta contains the `authenticators` property in the '
+                    'policy settings. Existing default authenticator enrollment policies from a migrated Classic Engine org '
+                    'remain unchanged. The policies still use the `factors` property in their settings. The `authenticators` '
+                    'parameter allows you to configure all available authenticators, including authentication and recovery. '
+                    'The `factors` parameter only allows you to configure multifactor authentication. ',
     )
     type: Optional[AuthenticatorEnrollmentPolicySettingsType] = (
         AuthenticatorEnrollmentPolicySettingsType.FACTORS
     )
-    __properties: ClassVar[List[str]] = ["authenticators", "type"]
+    __properties: ClassVar[List[str]] = [
+        "authenticatorGroups",
+        "authenticators",
+        "type",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +115,13 @@ class AuthenticatorEnrollmentPolicySettings(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in authenticator_groups (list)
+        _items = []
+        if self.authenticator_groups:
+            for _item in self.authenticator_groups:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict["authenticatorGroups"] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in authenticators (list)
         _items = []
         if self.authenticators:
@@ -120,6 +142,14 @@ class AuthenticatorEnrollmentPolicySettings(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "authenticatorGroups": (
+                    [
+                        AuthenticatorGroupReference.from_dict(_item)
+                        for _item in obj["authenticatorGroups"]
+                    ]
+                    if obj.get("authenticatorGroups") is not None
+                    else None
+                ),
                 "authenticators": (
                     [
                         AuthenticatorEnrollmentPolicyAuthenticatorSettings.from_dict(

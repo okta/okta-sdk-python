@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **widget_generation** | [**WidgetGeneration**](WidgetGeneration.md) |  | [optional] 
 **post_auth_keep_me_signed_in_prompt** | [**PostAuthKeepMeSignedInPrompt**](PostAuthKeepMeSignedInPrompt.md) |  | [optional] 
 **classic_footer_help_title** | **str** | The title of the footer link on the sign-in page. Only applicable for Classic Engine orgs. | [optional] 
+**grace_period_required_soon** | [**GracePeriodRequiredSoon**](GracePeriodRequiredSoon.md) |  | [optional] 
 
 ## Example
 

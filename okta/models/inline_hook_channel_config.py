@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.inline_hook_channel_config_headers import (
     InlineHookChannelConfigHeaders,
@@ -45,7 +43,7 @@ class InlineHookChannelConfig(BaseModel):
     headers: Optional[List[InlineHookChannelConfigHeaders]] = Field(
         default=None,
         description="An optional list of key/value pairs for headers that you can send with the request to the external "
-        "service",
+                    "service",
     )
     method: Optional[StrictStr] = Field(
         default=None, description="The method of the Okta inline hook request"
@@ -53,7 +51,7 @@ class InlineHookChannelConfig(BaseModel):
     uri: Optional[Annotated[str, Field(strict=True)]] = Field(
         default=None,
         description="The external service endpoint that executes the inline hook handler. It must begin with `https://` and "
-        "be reachable by Okta. No white space is allowed in the URI.",
+                    "be reachable by Okta. No white space is allowed in the URI.",
     )
     __properties: ClassVar[List[str]] = ["headers", "method", "uri"]
 

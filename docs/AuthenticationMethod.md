@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **hardware_protection** | **str** | Indicates if any secrets or private keys used during authentication must be hardware protected and not exportable. This property is only set for &#x60;POSSESSION&#x60; constraints. | [optional] [default to 'OPTIONAL']
 **id** | **str** | An ID that identifies the authenticator | [optional] 
-**key** | **str** | A label that identifies the authenticator | 
+**key** | **str** | A label that identifies the authenticator.   &gt; &lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt; **Note:** When the Flexible Okta Verify authenticator configuration feature is enabled, &#x60;okta_verify&#x60; is no longer accepted. Use &#x60;okta_verify_totp&#x60;, &#x60;okta_verify_push&#x60;, or &#x60;okta_verify_fastpass&#x60; instead. | 
 **method** | **str** | Specifies the method used for the authenticator | 
 **phishing_resistant** | **str** | Indicates if phishing-resistant Factors are required. This property is only set for &#x60;POSSESSION&#x60; constraints | [optional] [default to 'OPTIONAL']
 **user_verification** | **str** | Indicates if a user is required to be verified with a verification method. | [optional] [default to 'OPTIONAL']

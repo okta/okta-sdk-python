@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -40,7 +39,7 @@ class AAGUIDAuthenticatorCharacteristics(BaseModel):
     fips_compliant: Optional[StrictBool] = Field(
         default=None,
         description="Indicates whether the authenticator meets Federal Information Processing Standards (FIPS) compliance "
-        "requirements",
+                    "requirements",
         alias="fipsCompliant",
     )
     hardware_protected: Optional[StrictBool] = Field(
@@ -51,7 +50,7 @@ class AAGUIDAuthenticatorCharacteristics(BaseModel):
     platform_attached: Optional[StrictBool] = Field(
         default=None,
         description="Indicates whether the custom AAGUID is built into the authenticator (`true`) or if it's a separate, "
-        "external authenticator",
+                    "external authenticator",
         alias="platformAttached",
     )
     __properties: ClassVar[List[str]] = [

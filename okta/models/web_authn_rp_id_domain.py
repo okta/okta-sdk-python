@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -45,12 +44,11 @@ class WebAuthnRpIdDomain(BaseModel):
     name: Optional[StrictStr] = Field(
         default=None,
         description="The [RP ID](https://www.w3.org/TR/webauthn/#relying-party-identifier) domain value to be used for all "
-        "WebAuthn operations.  If it isn't specified, the `domain` object isn't included in the request, "
-        "and the domain value defaults to the domain of the current page (the domain of your org or a custom "
-        "domain, for example).  > **Note:** If you don't use a custom RP ID (the default behavior), "
-        "the domain value defaults to the end user's current page. The domain value defaults to the full domain "
-        "name of the page that the end user is on when they're attempting the WebAuthn credential operation ("
-        "enrollment or verification).",
+                    "WebAuthn operations.  If it isn't specified, the `domain` object isn't included in the request, and the "
+                    "domain value defaults to the domain of the current page (the domain of your org or a custom domain, for "
+                    "example).  > **Note:** If you don't use a custom RP ID (the default behavior), the domain value defaults "
+                    "to the end user's current page. The domain value defaults to the full domain name of the page that the "
+                    "end user is on when they're attempting the WebAuthn credential operation (enrollment or verification).",
     )
     validation_status: Optional[StrictStr] = Field(
         default=None,

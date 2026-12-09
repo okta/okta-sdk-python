@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -37,10 +36,10 @@ from okta.models.log_user_agent import LogUserAgent
 
 class LogClient(BaseModel):
     """
-    When an event is triggered by an HTTP request, the `client` object describes the [client](
-    https://datatracker.ietf.org/doc/html/rfc2616) that issues the HTTP request. For instance, the web browser is the client
-    when a user accesses Okta. When this request is received and processed, a sign-in event is fired. When the event isn't
-    sourced to an HTTP request, such as an automatic update, the `client` object field is blank.
+    When an event is triggered by an HTTP request, the `client` object describes the
+    [client](https://datatracker.ietf.org/doc/html/rfc2616) that issues the HTTP request. For instance, the web browser is the
+    client when a user accesses Okta. When this request is received and processed, a sign-in event is fired. When the event
+    isn't sourced to an HTTP request, such as an automatic update, the `client` object field is blank.
     """  # noqa: E501
 
     device: Optional[StrictStr] = Field(
@@ -52,9 +51,9 @@ class LogClient(BaseModel):
     )
     id: Optional[StrictStr] = Field(
         default=None,
-        description="For OAuth requests, this is the ID of the OAuth [client]("
-        "https://datatracker.ietf.org/doc/html/rfc6749#section-1.1) making the request. For SSWS token requests, "
-        "this is the ID of the agent making the request.",
+        description="For OAuth requests, this is the ID of the OAuth "
+                    "[client](https://datatracker.ietf.org/doc/html/rfc6749#section-1.1) making the request. For SSWS token "
+                    "requests, this is the ID of the agent making the request.",
     )
     ip_address: Optional[StrictStr] = Field(
         default=None,
@@ -64,8 +63,8 @@ class LogClient(BaseModel):
     user_agent: Optional[LogUserAgent] = Field(default=None, alias="userAgent")
     zone: Optional[StrictStr] = Field(
         default=None,
-        description="The `name` of the [Zone](https://developer.okta.com/docs/api/openapi/okta-management/management/tag"
-        "/NetworkZone/#tag/NetworkZone/operation/getNetworkZone) that the client's location is mapped to",
+        description="The `name` of the [Zone](https://developer.okta.com/docs/api/openapi/okta-management/management/"
+                    "networkzone/#tag/NetworkZone/operation/getNetworkZone) that the client's location is mapped to",
     )
     __properties: ClassVar[List[str]] = [
         "device",

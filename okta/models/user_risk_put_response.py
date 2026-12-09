@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -41,7 +40,9 @@ class UserRiskPutResponse(BaseModel):
     """  # noqa: E501
 
     reason: Optional[StrictStr] = Field(
-        default=None, description="Describes the risk level for the user"
+        default=None,
+        description="The reason for the user's current risk level. Defaults to `override.by.admin` when set by an admin "
+                    "without a custom reason.",
     )
     risk_level: Optional[UserRiskLevelPut] = Field(default=None, alias="riskLevel")
     links: Optional[UserRiskGetResponseLinks] = Field(default=None, alias="_links")

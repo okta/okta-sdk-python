@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,14 +43,14 @@ class TokenHookResponseCommandsInner(BaseModel):
     type: Optional[StrictStr] = Field(
         default=None,
         description="One of the supported commands:   `com.okta.identity.patch`: Modify an ID token   "
-        "`com.okta.access.patch`: Modify an access token > **Note:** The `commands` array should only contain "
-        "commands that can be applied to the requested tokens. For example, if only an ID token is requested, "
-        "the `commands` array shouldn't contain commands of the type `com.okta.access.patch`.",
+                    "`com.okta.access.patch`: Modify an access token > **Note:** The `commands` array should only contain "
+                    "commands that can be applied to the requested tokens. For example, if only an ID token is requested, the "
+                    "`commands` array shouldn't contain commands of the type `com.okta.access.patch`.",
     )
     value: Optional[List[TokenHookResponseCommandsInnerValueInner]] = Field(
         default=None,
         description="The `value` object is where you specify the operation to perform. It's an array, which allows you to "
-        "request more than one operation.",
+                    "request more than one operation.",
     )
     __properties: ClassVar[List[str]] = ["type", "value"]
 

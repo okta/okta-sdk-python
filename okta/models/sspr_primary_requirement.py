@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -42,13 +41,13 @@ class SsprPrimaryRequirement(BaseModel):
     method_constraints: Optional[List[AuthenticatorMethodConstraint]] = Field(
         default=None,
         description="Constraints on the values specified in the `methods` array. Specifying a constraint limits methods to "
-        "specific authenticator(s). Currently, Google OTP is the only accepted constraint.",
+                    "specific authenticator(s). Currently, Google OTP is the only accepted constraint.",
         alias="methodConstraints",
     )
     methods: Optional[List[StrictStr]] = Field(
         default=None,
         description="Authenticator methods allowed for the initial authentication step of password recovery. Method `otp` "
-        "requires a constraint limiting it to a Google authenticator.",
+                    "requires a constraint limiting it to a Google authenticator.",
     )
     __properties: ClassVar[List[str]] = ["methodConstraints", "methods"]
 

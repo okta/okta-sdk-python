@@ -1,6 +1,6 @@
 # SecurityEventTokenJwtHeader
 
-JSON Web Token header for a Security Event Token sent by the SSF Transmitter
+JSON web token header for a security event token sent by the SSF transmitter
 
 ## Properties
 

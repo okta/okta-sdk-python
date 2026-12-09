@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,33 +26,30 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
 if TYPE_CHECKING:
+    from okta.models.user_factor_push_transaction import UserFactorPushTransaction
     from okta.models.user_factor_push_transaction_rejected import (
         UserFactorPushTransactionRejected,
     )
-    from okta.models.user_factor_push_transaction import UserFactorPushTransaction
     from okta.models.user_factor_push_transaction_timeout import (
         UserFactorPushTransactionTimeout,
-    )
-    from okta.models.user_factor_push_transaction_waiting_no_nmc import (
-        UserFactorPushTransactionWaitingNoNMC,
     )
     from okta.models.user_factor_push_transaction_waiting_nmc import (
         UserFactorPushTransactionWaitingNMC,
     )
+    from okta.models.user_factor_push_transaction_waiting_no_nmc import (
+        UserFactorPushTransactionWaitingNoNMC,
+    )
 
 
-class UserFactorPushTransaction(BaseModel):  # noqa: F811
+class UserFactorPushTransaction(BaseModel):  # noqa: F811  # fmt: skip
     """
     UserFactorPushTransaction
     """  # noqa: E501
-
     factor_result: Optional[StrictStr] = Field(
         default=None,
         description="Result of the verification transaction",

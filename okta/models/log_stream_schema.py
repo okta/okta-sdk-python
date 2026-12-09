@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -45,8 +44,8 @@ class LogStreamSchema(BaseModel):
     )
     error_message: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="A collection of error messages for individual properties in the schema. Okta implements a subset of ["
-        "ajv-errors](https://github.com/ajv-validator/ajv-errors).",
+        description="A collection of error messages for individual properties in the schema. Okta implements a subset of "
+                    "[ajv-errors](https://github.com/ajv-validator/ajv-errors).",
         alias="errorMessage",
     )
     id: Optional[StrictStr] = Field(
@@ -54,15 +53,15 @@ class LogStreamSchema(BaseModel):
     )
     one_of: Optional[List[UserSchemaAttributeEnum]] = Field(
         default=None,
-        description="Non-empty array of valid JSON schemas.  Okta only supports `oneOf` for specifying display names for an "
-        '`enum`. Each schema has the following format:  ``` {   "const": "enumValue",   "title": "display name" '
-        "} ```",
+        description='Non-empty array of valid JSON schemas.  Okta only supports `oneOf` for specifying display names for an '
+                    '`enum`. Each schema has the following format:  ``` {   "const": "enumValue",   "title": "display name" } '
+                    '```',
         alias="oneOf",
     )
     pattern: Optional[StrictStr] = Field(
         default=None,
         description="For `string` log stream schema property type, specifies the regular expression used to validate the "
-        "property",
+                    "property",
     )
     properties: Optional[Dict[str, Any]] = Field(
         default=None, description="log stream schema properties object"

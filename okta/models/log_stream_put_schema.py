@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
@@ -39,11 +37,10 @@ if TYPE_CHECKING:
     from okta.models.log_stream_splunk_put_schema import LogStreamSplunkPutSchema
 
 
-class LogStreamPutSchema(BaseModel):
+class LogStreamPutSchema(BaseModel):  # noqa: F811  # fmt: skip
     """
     LogStreamPutSchema
     """  # noqa: E501
-
     name: StrictStr = Field(description="Unique name for the log stream object")
     type: LogStreamType
     __properties: ClassVar[List[str]] = ["name", "type"]

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**profile** | [**IdentitySourceUserProfileForUpsert**](IdentitySourceUserProfileForUpsert.md) |  | [optional] 
+**profile** | [**IdentitySourceUserProfileForUpsertRequired**](IdentitySourceUserProfileForUpsertRequired.md) |  | [optional] 
 
 ## Example
 

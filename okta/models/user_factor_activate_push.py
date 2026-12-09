@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -37,8 +36,8 @@ from okta.models.user_factor_activate_push_result import UserFactorActivatePushR
 
 class UserFactorActivatePush(BaseModel):
     """
-    Activation requests have a short lifetime and expire if the activation isn't completed before the indicated timestamp.
-    If the activation expires, use the returned `activate` link to restart the process.
+    Activation requests have a short lifetime and expire if the activation isn't completed before the indicated timestamp. If
+    the activation expires, use the returned `activate` link to restart the process.
     """  # noqa: E501
 
     expires_at: Optional[datetime] = Field(

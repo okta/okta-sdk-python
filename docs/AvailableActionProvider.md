@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **action_name** | **str** | The name of the action flow | 
 **external_id** | **str** | The unique identifier of the action flow in the provider system | 
+**link** | **str** | The URL to the action flow interface in Workflows platform | 
 **type** | [**ActionProviderPayloadType**](ActionProviderPayloadType.md) |  | 
-**url** | **str** | The URL to the action flow | 
 
 ## Example
 

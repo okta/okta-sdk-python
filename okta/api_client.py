@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -29,7 +29,7 @@ import os
 import re
 import tempfile
 from enum import Enum
-from typing import Tuple, Optional, List, Dict, Union
+from typing import Dict, List, Optional, Tuple, Union
 from urllib.parse import quote
 
 from blinker import signal
@@ -39,13 +39,14 @@ from pydash.strings import camel_case
 
 import okta.models
 from okta import rest
-from okta.api_response import ApiResponse, T as ApiResponseT
+from okta.api_response import ApiResponse
+from okta.api_response import T as ApiResponseT
 from okta.call_info import CallInfo
 from okta.configuration import Configuration
 from okta.constants import LOGGER_NAME
 from okta.exceptions.exceptions import (
-    ApiValueError,
     ApiException,
+    ApiValueError,
 )
 
 RequestSerialized = Tuple[str, str, Dict[str, str], Optional[str], List[str]]
@@ -95,9 +96,13 @@ class ApiClient:
         # Build Configuration with DPoP support if present
         config_params = {
             "host": configuration["client"]["orgUrl"],
-            "access_token": configuration["client"].get("token", None),  # Use .get() to handle PrivateKey mode
+            "access_token": configuration["client"].get(
+                "token", None
+            ),  # Use .get() to handle PrivateKey mode
             "api_key": configuration["client"].get("privateKey", None),
-            "authorization_mode": configuration["client"].get("authorizationMode", "SSWS"),
+            "authorization_mode": configuration["client"].get(
+                "authorizationMode", "SSWS"
+            ),
         }
 
         # Store DPoP parameters in Configuration for completeness.
@@ -106,11 +111,15 @@ class ApiClient:
         # The Configuration object stores these values but they are NOT
         # consumed by the synchronous urllib3/RESTClientObject path.
         if configuration["client"].get("dpopEnabled", False):
-            config_params.update({
-                "dpop_enabled": True,
-                "dpop_private_key": configuration["client"].get("privateKey"),
-                "dpop_key_rotation_interval": configuration["client"].get("dpopKeyRotationInterval", 86400),
-            })
+            config_params.update(
+                {
+                    "dpop_enabled": True,
+                    "dpop_private_key": configuration["client"].get("privateKey"),
+                    "dpop_key_rotation_interval": configuration["client"].get(
+                        "dpopKeyRotationInterval", 86400
+                    ),
+                }
+            )
 
         self.configuration = Configuration(**config_params)
 
@@ -576,7 +585,9 @@ class ApiClient:
                 with open(v, "rb") as f:
                     filename = os.path.basename(f.name)
                     filedata = f.read()
-                mimetype = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+                mimetype = (
+                    mimetypes.guess_type(filename)[0] or "application/octet-stream"
+                )
             elif isinstance(v, bytes):
                 filedata = v
 
@@ -584,13 +595,15 @@ class ApiClient:
                 # Note: This is client-side detection for correct Content-Type
                 # assignment. Okta API performs server-side image validation
                 # as the security boundary.
-                if filedata.startswith(b'\x89PNG\r\n\x1a\n'):
+                if filedata.startswith(b"\x89PNG\r\n\x1a\n"):
                     filename = f"{k}.png"
                     mimetype = "image/png"
-                elif filedata.startswith(b'\xFF\xD8'):  # All JPEG variants start with SOI marker
+                elif filedata.startswith(
+                    b"\xff\xd8"
+                ):  # All JPEG variants start with SOI marker
                     filename = f"{k}.jpg"
                     mimetype = "image/jpeg"
-                elif filedata.startswith(b'GIF87a') or filedata.startswith(b'GIF89a'):
+                elif filedata.startswith(b"GIF87a") or filedata.startswith(b"GIF89a"):
                     filename = f"{k}.gif"
                     mimetype = "image/gif"
                 else:
@@ -598,11 +611,14 @@ class ApiClient:
                     pil_validated = False
                     try:
                         from PIL import Image  # Lazy import — Pillow is optional
+
                         img = Image.open(io.BytesIO(filedata))
-                        img_format = img.format  # Read format before verify() resets the object
+                        img_format = (
+                            img.format
+                        )  # Read format before verify() resets the object
                         img.verify()  # Verify it's actually a valid image
-                        format_to_ext = {'PNG': 'png', 'JPEG': 'jpg', 'GIF': 'gif'}
-                        ext = format_to_ext.get(img_format, 'png')
+                        format_to_ext = {"PNG": "png", "JPEG": "jpg", "GIF": "gif"}
+                        ext = format_to_ext.get(img_format, "png")
                         filename = f"{k}.{ext}"
                         mimetype = f"image/{ext if ext != 'jpg' else 'jpeg'}"
                         pil_validated = True

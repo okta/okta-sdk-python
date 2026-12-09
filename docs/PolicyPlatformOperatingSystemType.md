@@ -1,5 +1,6 @@
 # PolicyPlatformOperatingSystemType
 
+The type of operating system
 
 ## Properties
 

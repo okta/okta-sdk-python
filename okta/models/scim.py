@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -40,21 +39,12 @@ class Scim(BaseModel):
     SCIM configuration details
     """  # noqa: E501
 
-    auth_mode: StrictStr = Field(
-        description="The authentication mode for requests to your SCIM server  | authMode | Description | | -------- | "
-        "----------- | | `header` | Uses authorization header with a customer-provided token value in the "
-        "following format: `Authorization: {API token}` | | `bearer` | Uses authorization header with a "
-        "customer-provided bearer token in the following format: `Authorization: Bearer {API token}` | | {"
-        "authModeId} | The ID of the auth mode object that contains OAuth 2.0 credentials. <br> **Note:** Use "
-        "the `/integrations/api/v1/internal/authModes` endpoint to create the auth mode object. |",
-        alias="authMode",
-    )
     base_uri: StrictStr = Field(
         description="The base URL that Okta uses to send outbound calls to your SCIM server. Only the HTTPS protocol is "
-        "supported. You can use the app-level variables defined in the `config` array for the base URL. For "
-        "example, if you have a `subdomain` variable defined in the `config` array and the URL to retrieve SCIM "
-        "users for your integration is `https://${subdomain}.example.com/scim/v2/Users`, then specify the "
-        "following base URL: `'https://' + app.subdomain + '.example.com/scim/v2'`.",
+                    "supported. You can use the app-level variables defined in the `config` array for the base URL. For "
+                    "example, if you have a `subdomain` variable defined in the `config` array and the URL to retrieve SCIM "
+                    "users for your integration is `https://${subdomain}.example.com/scim/v2/Users`, then specify the "
+                    "following base URL: `'https://' + app.subdomain + '.example.com/scim/v2'`.",
         alias="baseUri",
     )
     entitlement_types: Optional[List[EntitlementTypesInner]] = Field(
@@ -63,15 +53,15 @@ class Scim(BaseModel):
         alias="entitlementTypes",
     )
     scim_server_config: ScimScimServerConfig = Field(alias="scimServerConfig")
-    setup_instructions_uri: StrictStr = Field(
+    setup_instructions_uri: Optional[StrictStr] = Field(
+        default=None,
         description="The URL to your customer-facing instructions for configuring your SCIM integration. See [Customer "
-        "configuration document guidelines]("
-        "https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-document"
-        "-guidelines).",
+                    "configuration document "
+                    "guidelines](https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-"
+                    "document-guidelines).",
         alias="setupInstructionsUri",
     )
     __properties: ClassVar[List[str]] = [
-        "authMode",
         "baseUri",
         "entitlementTypes",
         "scimServerConfig",
@@ -142,7 +132,6 @@ class Scim(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "authMode": obj.get("authMode"),
                 "baseUri": obj.get("baseUri"),
                 "entitlementTypes": (
                     [

@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import time
+import warnings
 from http import HTTPStatus
 from typing import Any, Dict
 
@@ -185,6 +186,14 @@ class RequestExecutor:
                     access_token, token_type = cached_value
                 else:
                     # Legacy format: just the token string
+                    # Deprecated in v4.0.0; support will be removed in v5.0.0.
+                    warnings.warn(
+                        "A legacy string-format OAuth token was found in the cache. "
+                        "Support for this format is deprecated and will be removed in "
+                        "v5.0.0; cache entries must be (token, token_type) tuples.",
+                        DeprecationWarning,
+                        stacklevel=2,
+                    )
                     # If DPoP is enabled, we cannot safely assume this is a Bearer token
                     # Invalidate cache and fetch fresh token to avoid auth failures
                     if self._oauth.is_dpop_enabled():

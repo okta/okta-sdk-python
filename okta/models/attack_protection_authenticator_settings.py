@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -40,7 +39,7 @@ class AttackProtectionAuthenticatorSettings(BaseModel):
     verify_knowledge_second_when2fa_required: Optional[StrictBool] = Field(
         default=False,
         description="If true, requires users to verify a possession factor before verifying a knowledge factor when the "
-        "assurance requires two-factor authentication (2FA).",
+                    "assurance requires two-factor authentication (2FA).",
         alias="verifyKnowledgeSecondWhen2faRequired",
     )
     __properties: ClassVar[List[str]] = ["verifyKnowledgeSecondWhen2faRequired"]

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -36,8 +35,8 @@ from okta.models.list_jwk200_response_inner import ListJwk200ResponseInner
 
 class OpenIdConnectApplicationSettingsClientKeys(BaseModel):
     """
-    A [JSON Web Key Set](https://tools.ietf.org/html/rfc7517#section-5) for validating JWTs presented to Okta or for
-    encrypting ID tokens minted by Okta for the client
+    A [JSON Web Key Set](https://tools.ietf.org/html/rfc7517#section-5) for validating JWTs presented to Okta or for encrypting
+    ID tokens minted by Okta for the client
     """  # noqa: E501
 
     keys: Optional[List[ListJwk200ResponseInner]] = None

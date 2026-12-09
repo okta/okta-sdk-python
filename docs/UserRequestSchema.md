@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **external_id** | **str** | The external ID of the user in the identity source | [optional] 
-**profile** | [**IdentitySourceUserProfileForUpsert**](IdentitySourceUserProfileForUpsert.md) |  | [optional] 
+**profile** | [**IdentitySourceUserProfileForUpsertRequired**](IdentitySourceUserProfileForUpsertRequired.md) |  | [optional] 
 
 ## Example
 

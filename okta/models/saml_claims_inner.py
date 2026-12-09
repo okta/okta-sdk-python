@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -37,9 +36,9 @@ class SamlClaimsInner(BaseModel):
     SamlClaimsInner
     """  # noqa: E501
 
-    name: Optional[StrictStr] = Field(default=None, description="The attribute name")
-    values: Optional[List[StrictStr]] = Field(
-        default=None, description="The Okta values inserted in the attribute statement"
+    name: StrictStr = Field(description="The attribute name")
+    values: List[StrictStr] = Field(
+        description="The Okta values inserted in the attribute statement"
     )
     __properties: ClassVar[List[str]] = ["name", "values"]
 

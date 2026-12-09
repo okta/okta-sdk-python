@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,22 +25,28 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
+from okta.models.cimd_client_condition import CimdClientCondition
+
 
 class ClientPolicyCondition(BaseModel):
     """
-    Specifies which clients are included in the Policy
+    Specifies which clients are included in the policy
     """  # noqa: E501
 
-    include: Optional[List[StrictStr]] = Field(
-        default=None, description="Which clients are included in the Policy"
+    cimd: Optional[List[CimdClientCondition]] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>The '
+                    'CIMD-registered apps or AI agents to include in the policy, identified by type and ID',
     )
-    __properties: ClassVar[List[str]] = ["include"]
+    include: Optional[List[StrictStr]] = Field(
+        default=None, description="Which clients are included in the policy"
+    )
+    __properties: ClassVar[List[str]] = ["cimd", "include"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +85,13 @@ class ClientPolicyCondition(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in cimd (list)
+        _items = []
+        if self.cimd:
+            for _item in self.cimd:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict["cimd"] = _items
         return _dict
 
     @classmethod
@@ -90,5 +103,14 @@ class ClientPolicyCondition(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"include": obj.get("include")})
+        _obj = cls.model_validate(
+            {
+                "cimd": (
+                    [CimdClientCondition.from_dict(_item) for _item in obj["cimd"]]
+                    if obj.get("cimd") is not None
+                    else None
+                ),
+                "include": obj.get("include"),
+            }
+        )
         return _obj

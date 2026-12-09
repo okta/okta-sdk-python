@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.protocol_endpoint_binding import ProtocolEndpointBinding
 
@@ -44,16 +42,16 @@ class SamlSsoEndpoint(BaseModel):
     destination: Optional[Annotated[str, Field(strict=True, max_length=512)]] = Field(
         default=None,
         description="URI reference that indicates the address to which the `<AuthnRequest>` message is sent. The "
-        "`destination` property is required if request signatures are specified. See [SAML 2.0 Request Algorithm "
-        "object](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/IdentityProvider"
-        "/#tag/IdentityProvider/operation/createIdentityProvider!path=protocol/0/algorithms/request&t=request).",
+                    "`destination` property is required if request signatures are specified. See [SAML 2.0 Request Algorithm "
+                    "object](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/IdentityProvider/#tag/"
+                    "IdentityProvider/operation/createIdentityProvider!path=protocol/0/algorithms/request&t=request).",
     )
     url: Optional[Annotated[str, Field(strict=True, max_length=1014)]] = Field(
         default=None,
         description="URL of the binding-specific endpoint to send an `<AuthnRequest>` message to the IdP. The value of `url` "
-        "defaults to the same value as the `sso` endpoint if omitted during creation of a new IdP instance. The "
-        "`url` should be the same value as the `Location` attribute for a published binding in the IdP's SAML "
-        "Metadata `IDPSSODescriptor`.",
+                    "defaults to the same value as the `sso` endpoint if omitted during creation of a new IdP instance. The "
+                    "`url` should be the same value as the `Location` attribute for a published binding in the IdP's SAML "
+                    "Metadata `IDPSSODescriptor`.",
     )
     __properties: ClassVar[List[str]] = ["binding", "destination", "url"]
 

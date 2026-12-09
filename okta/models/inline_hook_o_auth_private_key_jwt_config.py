@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.inline_hook_channel_config_headers import (
     InlineHookChannelConfigHeaders,
@@ -42,24 +40,25 @@ class InlineHookOAuthPrivateKeyJwtConfig(BaseModel):
     InlineHookOAuthPrivateKeyJwtConfig
     """  # noqa: E501
 
-    auth_scheme: Optional[StrictStr] = Field(
-        default=None, description="Not applicable. Must be `null`.", alias="authScheme"
-    )
-    hook_key_id: Optional[StrictStr] = Field(
+    headers: Optional[List[InlineHookChannelConfigHeaders]] = Field(
         default=None,
-        description="An ID value of the hook key pair generated from the [Hook Keys API]("
-        "https://developer.okta.com/docs/api/openapi/okta-management/management/tag/HookKey/#tag/HookKey)",
-        alias="hookKeyId",
+        description="An optional list of key/value pairs for headers that you can send with the request to the external "
+                    "service",
     )
     method: Optional[StrictStr] = Field(
         default=None,
         description="The method of the Okta inline hook request. Only accepts `POST`.",
     )
+    uri: Optional[Annotated[str, Field(strict=True)]] = Field(
+        default=None,
+        description="The external service endpoint that executes the inline hook handler. It must begin with `https://` and "
+                    "be reachable by Okta. No white space is allowed in the URI.",
+    )
     auth_type: Optional[StrictStr] = Field(default=None, alias="authType")
     client_id: Optional[StrictStr] = Field(
         default=None,
         description="A publicly exposed string provided by the service that's used to identify the OAuth app and build "
-        "authorization URLs",
+                    "authorization URLs",
         alias="clientId",
     )
     scope: Optional[StrictStr] = Field(
@@ -71,24 +70,25 @@ class InlineHookOAuthPrivateKeyJwtConfig(BaseModel):
         description="The URI where inline hooks can exchange an authorization code for access and refresh tokens",
         alias="tokenUrl",
     )
-    headers: Optional[List[InlineHookChannelConfigHeaders]] = Field(
-        default=None,
-        description="An optional list of key/value pairs for headers that you can send with the request to the external "
-        "service",
+    auth_scheme: Optional[StrictStr] = Field(
+        default=None, description="Not applicable. Must be `null`.", alias="authScheme"
     )
-    uri: Optional[Annotated[str, Field(strict=True)]] = Field(
+    hook_key_id: Optional[StrictStr] = Field(
         default=None,
-        description="The external service endpoint that executes the inline hook handler. It must begin with `https://` and "
-        "be reachable by Okta. No white space is allowed in the URI.",
+        description="An ID value of the hook key pair generated from the [Hook Keys "
+                    "API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/HookKey/#tag/HookKey)",
+        alias="hookKeyId",
     )
     __properties: ClassVar[List[str]] = [
+        "headers",
+        "method",
+        "uri",
         "authType",
         "clientId",
         "scope",
         "tokenUrl",
-        "headers",
-        "method",
-        "uri",
+        "authScheme",
+        "hookKeyId",
     ]
 
     model_config = ConfigDict(
@@ -135,6 +135,11 @@ class InlineHookOAuthPrivateKeyJwtConfig(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict["headers"] = _items
+        # set to None if auth_scheme (nullable) is None
+        # and model_fields_set contains the field
+        if self.auth_scheme is None and "auth_scheme" in self.model_fields_set:
+            _dict["authScheme"] = None
+
         return _dict
 
     @classmethod
@@ -148,10 +153,6 @@ class InlineHookOAuthPrivateKeyJwtConfig(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "authType": obj.get("authType"),
-                "clientId": obj.get("clientId"),
-                "scope": obj.get("scope"),
-                "tokenUrl": obj.get("tokenUrl"),
                 "headers": (
                     [
                         InlineHookChannelConfigHeaders.from_dict(_item)
@@ -162,6 +163,12 @@ class InlineHookOAuthPrivateKeyJwtConfig(BaseModel):
                 ),
                 "method": obj.get("method"),
                 "uri": obj.get("uri"),
+                "authType": obj.get("authType"),
+                "clientId": obj.get("clientId"),
+                "scope": obj.get("scope"),
+                "tokenUrl": obj.get("tokenUrl"),
+                "authScheme": obj.get("authScheme"),
+                "hookKeyId": obj.get("hookKeyId"),
             }
         )
         return _obj

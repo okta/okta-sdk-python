@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -43,8 +42,8 @@ class OpenIdConnectApplicationIdpInitiatedLogin(BaseModel):
     )
     mode: StrictStr = Field(
         description="The mode to use for the IdP-initiated sign-in flow. For `OKTA` or `SPEC` modes, the client must have an "
-        "`initiate_login_uri` registered. > **Note:** For web and SPA apps, if the mode is `SPEC` or `OKTA`, "
-        "you must set `grant_types` to `authorization_code`, `implicit`, or `interaction_code`. "
+                    "`initiate_login_uri` registered. > **Note:** For web and SPA apps, if the mode is `SPEC` or `OKTA`, you "
+                    "must set `grant_types` to `authorization_code`, `implicit`, or `interaction_code`. "
     )
     __properties: ClassVar[List[str]] = ["default_scope", "mode"]
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.custom_role_assignment_schema import CustomRoleAssignmentSchema
@@ -226,8 +220,8 @@ class AssignRoleToClientRequest(BaseModel):
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when deserializing the JSON string into AssignRoleToClientRequest with oneOf "
-                "schemas: CustomRoleAssignmentSchema, StandardRoleAssignmentSchema. Details: "
+                "Multiple matches found when deserializing the JSON string into AssignRoleToClientRequest with oneOf schemas: "
+                "CustomRoleAssignmentSchema, StandardRoleAssignmentSchema. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:

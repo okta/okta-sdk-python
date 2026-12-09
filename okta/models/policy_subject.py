@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.policy_subject_match_type import PolicySubjectMatchType
 from okta.models.policy_user_name_template import PolicyUserNameTemplate
@@ -43,21 +41,21 @@ class PolicySubject(BaseModel):
 
     filter: Optional[Annotated[str, Field(strict=True, max_length=1024)]] = Field(
         default=None,
-        description="Optional [regular expression pattern]("
-        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions) used to filter "
-        "untrusted IdP usernames. * As a best security practice, you should define a regular expression pattern "
-        "to filter untrusted IdP usernames. This is especially important if multiple IdPs are connected to your "
-        "org. The filter prevents an IdP from issuing an assertion for any user, including partners or directory "
-        "users in your Okta org. * For example, the filter pattern `(\\S+@example\\.com)` allows only Users that "
-        "have an `@example.com` username suffix. It rejects assertions that have any other suffix such as "
-        "`@corp.example.com` or `@partner.com`. * Only `SAML2` and `OIDC` IdP providers support the `filter` "
-        "property.",
+        description="Optional [regular expression "
+                    "pattern](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions) used to "
+                    "filter untrusted IdP usernames. * As a best security practice, you should define a regular expression "
+                    "pattern to filter untrusted IdP usernames. This is especially important if multiple IdPs are connected "
+                    "to your org. The filter prevents an IdP from issuing an assertion for any user, including partners or "
+                    "directory users in your Okta org. * For example, the filter pattern `(\\S+@example\\.com)` allows only "
+                    "Users that have an `@example.com` username suffix. It rejects assertions that have any other suffix such "
+                    "as `@corp.example.com` or `@partner.com`. * Only `SAML2` and `OIDC` IdP providers support the `filter` "
+                    "property.",
     )
     match_attribute: Optional[StrictStr] = Field(
         default=None,
         description="Okta user profile attribute for matching a transformed IdP username. Only for matchType "
-        "`CUSTOM_ATTRIBUTE`. The `matchAttribute` must be a valid Okta user profile attribute of one of the "
-        "following types: * String (with no format or 'email' format only) * Integer * Number",
+                    "`CUSTOM_ATTRIBUTE`. The `matchAttribute` must be a valid Okta user profile attribute of one of the "
+                    "following types: * String (with no format or 'email' format only) * Integer * Number",
         alias="matchAttribute",
     )
     match_type: Optional[PolicySubjectMatchType] = Field(

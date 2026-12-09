@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,8 +33,8 @@ from typing_extensions import Self
 
 class IDVCredentialsClient(BaseModel):
     """
-    <x-lifecycle-container><x-lifecycle class=\"oie\"></x-lifecycle></x-lifecycle-container>Client credentials for
-    `IDV_CLEAR` and `IDV_INCODE` IdP types
+    <x-lifecycle-container><x-lifecycle class=\"oie\"></x-lifecycle></x-lifecycle-container>Client credentials for `IDV_CLEAR`,
+    `IDV_INCODE`, `IDV_STANDARD`, and `IDV_INTEGRATOR-7184229_PERSONAIDV_1` IdP types
     """  # noqa: E501
 
     client_id: StrictStr = Field(

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -47,6 +46,10 @@ class UserFactorSignedNonceProfile(BaseModel):
     device_type: Optional[StrictStr] = Field(
         default=None, description="Type of device", alias="deviceType"
     )
+    keys: Optional[List[UserFactorSignedNonceProfileKey]] = Field(
+        default=None,
+        description="Cryptographic keys associated with the signed nonce factor",
+    )
     name: Optional[StrictStr] = Field(default=None, description="Name of the device")
     platform: Optional[StrictStr] = Field(
         default=None, description="OS platform of the associated device"
@@ -54,17 +57,13 @@ class UserFactorSignedNonceProfile(BaseModel):
     version: Optional[StrictStr] = Field(
         default=None, description="OS version of the associated device"
     )
-    keys: Optional[List[UserFactorSignedNonceProfileKey]] = Field(
-        default=None,
-        description="Cryptographic keys associated with the signed nonce factor",
-    )
     __properties: ClassVar[List[str]] = [
         "credentialId",
         "deviceType",
+        "keys",
         "name",
         "platform",
         "version",
-        "keys",
     ]
 
     model_config = ConfigDict(
@@ -126,9 +125,6 @@ class UserFactorSignedNonceProfile(BaseModel):
             {
                 "credentialId": obj.get("credentialId"),
                 "deviceType": obj.get("deviceType"),
-                "name": obj.get("name"),
-                "platform": obj.get("platform"),
-                "version": obj.get("version"),
                 "keys": (
                     [
                         UserFactorSignedNonceProfileKey.from_dict(_item)
@@ -137,6 +133,9 @@ class UserFactorSignedNonceProfile(BaseModel):
                     if obj.get("keys") is not None
                     else None
                 ),
+                "name": obj.get("name"),
+                "platform": obj.get("platform"),
+                "version": obj.get("version"),
             }
         )
         return _obj

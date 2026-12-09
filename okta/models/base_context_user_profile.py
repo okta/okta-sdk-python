@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -50,10 +49,11 @@ class BaseContextUserProfile(BaseModel):
     locale: Optional[StrictStr] = Field(
         default=None,
         description="The user's default location for purposes of localizing items such as currency, date time format, "
-        "numerical representations, and so on. A locale value is a concatenation of the [ISO 639-1]("
-        "https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) two-letter language code, an underscore, "
-        "and the [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) two-letter country code. For "
-        "example, `en_US` specifies the language English and country US. This value is `en_US` by default.",
+                    "numerical representations, and so on. A locale value is a concatenation of the [ISO "
+                    "639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) two-letter language code, an "
+                    "underscore, and the [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) two-letter country "
+                    "code. For example, `en_US` specifies the language English and country US. This value is `en_US` by "
+                    "default.",
     )
     time_zone: Optional[StrictStr] = Field(
         default=None, description="The user's timezone", alias="timeZone"
