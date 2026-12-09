@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -45,9 +44,9 @@ class IdpPolicyRuleActionMatchCriteria(BaseModel):
     provider_expression: Optional[StrictStr] = Field(
         default=None,
         description="You can provide an Okta Expression Language expression with the Login Context that's evaluated with the "
-        "IdP. For example, the value `login.identifier` refers to the user's username. If the user is signing in "
-        "with the username `john.doe@mycompany.com`, the expression `login.identifier.substringAfter(@))` is "
-        "evaluated to the domain name of the user, for example: `mycompany.com`. ",
+                    "IdP. For example, the value `login.identifier` refers to the user's username. If the user is signing in "
+                    "with the username `john.doe@mycompany.com`, the expression `login.identifier.substringAfter(@))` is "
+                    "evaluated to the domain name of the user, for example: `mycompany.com`. ",
         alias="providerExpression",
     )
     __properties: ClassVar[List[str]] = ["propertyName", "providerExpression"]

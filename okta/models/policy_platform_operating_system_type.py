@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,7 +30,7 @@ from typing_extensions import Self
 
 class PolicyPlatformOperatingSystemType(str, Enum):
     """
-    PolicyPlatformOperatingSystemType
+    The type of operating system
     """
 
     """
@@ -38,10 +38,12 @@ class PolicyPlatformOperatingSystemType(str, Enum):
     """
     ANDROID = "ANDROID"
     ANY = "ANY"
+    CHROMEOS = "CHROMEOS"
     IOS = "IOS"
-    OSX = "OSX"
+    MACOS = "MACOS"
     OTHER = "OTHER"
     WINDOWS = "WINDOWS"
+    LINUX = "LINUX"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

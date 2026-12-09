@@ -20,9 +20,10 @@ import asyncio
 import json
 import logging
 import time
+import warnings
 from typing import Any, Dict, Optional, Tuple
 
-from okta.constants import LOGGER_NAME, MAX_DPOP_NONCE_RETRIES, MAX_DPOP_BACKOFF_DELAY
+from okta.constants import LOGGER_NAME, MAX_DPOP_BACKOFF_DELAY, MAX_DPOP_NONCE_RETRIES
 
 # Try to import DPoP — may fail if crypto libraries not installed.
 # None on success means the import succeeded; a non-None string means it failed.
@@ -152,7 +153,17 @@ class OAuth:
 
         Returns:
             tuple: (access_token, error) - Legacy 2-tuple for backward compatibility
+
+        .. deprecated:: 4.0.0
+            Use :meth:`get_oauth_token` instead. ``get_access_token`` will be
+            removed in v5.0.0.
         """
+        warnings.warn(
+            "OAuth.get_access_token() is deprecated and will be removed in v5.0.0. "
+            "Use get_oauth_token(), which returns (token, token_type, error).",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         access_token, token_type, error = await self.get_oauth_token()
         if self._dpop_enabled and token_type == "DPoP":
             if not OAuth._access_token_dpop_warned:
@@ -210,20 +221,25 @@ class OAuth:
             # Add DPoP header if enabled (first attempt without nonce)
             if self._dpop_enabled:
                 dpop_proof = self._dpop_generator.generate_proof_jwt(
-                    http_method="POST", http_url=url,
+                    http_method="POST",
+                    http_url=url,
                 )
                 headers["DPoP"] = dpop_proof
                 logger.debug("Added DPoP proof to token request")
 
             # Make initial request
             oauth_req, err = await self._request_executor.create_request(
-                "POST", url, form=parameters, headers=headers, oauth=True,
+                "POST",
+                url,
+                form=parameters,
+                headers=headers,
+                oauth=True,
             )
             if err:
                 return (None, "Bearer", err)
 
-            _, res_details, res_body, err = (
-                await self._request_executor.fire_request(oauth_req)
+            _, res_details, res_body, err = await self._request_executor.fire_request(
+                oauth_req
             )
 
             # Parse response body once (avoid double-parsing)
@@ -247,7 +263,9 @@ class OAuth:
                         if dpop_nonce and self._dpop_enabled:
                             # Retry with server-provided nonce (extracted method)
                             result = await self._retry_token_with_dpop_nonce(
-                                dpop_nonce, url, parameters,
+                                dpop_nonce,
+                                url,
+                                parameters,
                             )
                             parsed_response, res_details, res_body, err = result
                             if err:
@@ -256,21 +274,21 @@ class OAuth:
                     else:
                         # Non-retryable DPoP error — provide helpful message
                         error_msg = get_dpop_error_message(error_code)
-                        error_description = parsed_response.get(
-                            "error_description", ""
-                        )
+                        error_description = parsed_response.get("error_description", "")
                         if error_description:
                             error_msg += f"\n\nServer error: {error_description}"
 
                         logger.error(
                             "DPoP Error (%s): %s",
-                            error_code, error_msg,
+                            error_code,
+                            error_msg,
                         )
                         return (
                             None,
                             "Bearer",
                             OktaAPIError(
-                                url, res_details,
+                                url,
+                                res_details,
                                 {
                                     "errorCode": error_code,
                                     "errorSummary": error_msg,
@@ -303,14 +321,17 @@ class OAuth:
                         "errorCauses": parsed_response.get("errorCauses", []),
                     }
                     return (
-                        None, "Bearer",
+                        None,
+                        "Bearer",
                         OktaAPIError(url, res_details, error_body),
                     )
                 # Success — parsed_response contains the token data
             else:
                 # Edge case: non-JSON response
                 parsed_response, err = HTTPClient.check_response_for_error(
-                    url, res_details, res_body,
+                    url,
+                    res_details,
+                    res_body,
                 )
                 if err:
                     return (None, "Bearer", err)
@@ -339,9 +360,7 @@ class OAuth:
                 and res_details
                 and "dpop-nonce" in res_details.headers
             ):
-                self._dpop_generator.set_nonce(
-                    res_details.headers["dpop-nonce"]
-                )
+                self._dpop_generator.set_nonce(res_details.headers["dpop-nonce"])
                 logger.debug("Stored nonce from successful token response")
 
             # Log appropriate message based on token type
@@ -401,7 +420,8 @@ class OAuth:
         for retry_attempt in range(MAX_DPOP_NONCE_RETRIES):
             logger.debug(
                 "DPoP nonce challenge retry (attempt %d/%d)",
-                retry_attempt + 1, MAX_DPOP_NONCE_RETRIES,
+                retry_attempt + 1,
+                MAX_DPOP_NONCE_RETRIES,
             )
 
             # Store nonce for future requests
@@ -409,7 +429,7 @@ class OAuth:
 
             # Exponential backoff on every retry: 0.1 s, 0.2 s, …
             backoff_delay = min(
-                0.1 * (2 ** retry_attempt),
+                0.1 * (2**retry_attempt),
                 MAX_DPOP_BACKOFF_DELAY,
             )
             logger.debug("Backing off for %.2fs before nonce retry", backoff_delay)
@@ -435,13 +455,17 @@ class OAuth:
 
             # Retry request
             oauth_req, err = await self._request_executor.create_request(
-                "POST", url, form=parameters, headers=retry_headers, oauth=True,
+                "POST",
+                url,
+                form=parameters,
+                headers=retry_headers,
+                oauth=True,
             )
             if err:
                 return (None, None, None, err)
 
-            _, res_details, res_body, err = (
-                await self._request_executor.fire_request(oauth_req)
+            _, res_details, res_body, err = await self._request_executor.fire_request(
+                oauth_req
             )
             parsed_response = self._parse_json_response(res_body, res_details)
 
@@ -470,9 +494,12 @@ class OAuth:
                 )
                 logger.error(error_msg)
                 return (
-                    None, res_details, res_body,
+                    None,
+                    res_details,
+                    res_body,
                     OktaAPIError(
-                        url, res_details,
+                        url,
+                        res_details,
                         {
                             "errorCode": "dpop_nonce_exhausted",
                             "errorSummary": error_msg,
@@ -487,9 +514,12 @@ class OAuth:
             return (parsed_response, res_details, res_body, err)
 
         # Defensive fallback (loop should always return)
-        return (None, None, None, Exception(
-            "DPoP nonce retry loop exited unexpectedly"
-        ))
+        return (
+            None,
+            None,
+            None,
+            Exception("DPoP nonce retry loop exited unexpectedly"),
+        )
 
     def clear_access_token(self) -> None:
         """

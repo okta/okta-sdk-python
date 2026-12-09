@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 
@@ -39,25 +37,36 @@ from okta.models.policy_rule_type import PolicyRuleType
 
 if TYPE_CHECKING:
     from okta.models.access_policy_rule import AccessPolicyRule
+    from okta.models.attack_protection_policy_rule import AttackProtectionPolicyRule
+    from okta.models.authenticator_enrollment_policy_rule import (
+        AuthenticatorEnrollmentPolicyRule,
+    )
+    from okta.models.client_update_policy_rule import ClientUpdatePolicyRule
     from okta.models.device_signal_collection_policy_rule import (
         DeviceSignalCollectionPolicyRule,
     )
     from okta.models.entity_risk_policy_rule import EntityRiskPolicyRule
-    from okta.models.idp_discovery_policy_rule import IdpDiscoveryPolicyRule
-    from okta.models.authenticator_enrollment_policy_rule import (
-        AuthenticatorEnrollmentPolicyRule,
+    from okta.models.identity_claim_sourcing_policy_rule import (
+        IdentityClaimSourcingPolicyRule,
     )
+    from okta.models.idp_discovery_policy_rule import IdpDiscoveryPolicyRule
+    from okta.models.okta_sign_on_policy_rule import OktaSignOnPolicyRule
     from okta.models.password_policy_rule import PasswordPolicyRule
     from okta.models.post_auth_session_policy_rule import PostAuthSessionPolicyRule
     from okta.models.profile_enrollment_policy_rule import ProfileEnrollmentPolicyRule
-    from okta.models.okta_sign_on_policy_rule import OktaSignOnPolicyRule
+    from okta.models.self_service_registration_policy_rule import (
+        SelfServiceRegistrationPolicyRule,
+    )
+    from okta.models.session_violation_detection_policy_rule import (
+        SessionViolationDetectionPolicyRule,
+    )
+    from okta.models.user_identification_policy_rule import UserIdentificationPolicyRule
 
 
-class PolicyRule(BaseModel):
+class PolicyRule(BaseModel):  # noqa: F811  # fmt: skip
     """
     PolicyRule
     """  # noqa: E501
-
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the rule was created"
     )
@@ -75,7 +84,7 @@ class PolicyRule(BaseModel):
     system: Optional[StrictBool] = Field(
         default=False,
         description="Specifies whether Okta created the policy rule (`system=true`). You can't delete policy rules that have "
-        "`system` set to `true`.",
+                    "`system` set to `true`.",
     )
     type: Optional[PolicyRuleType] = None
     links: Optional[PolicyLinks] = Field(default=None, alias="_links")
@@ -103,14 +112,20 @@ class PolicyRule(BaseModel):
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
         "ACCESS_POLICY": "AccessPolicyRule",
+        "ATTACK_PROTECTION": "AttackProtectionPolicyRule",
+        "CLIENT_UPDATE": "ClientUpdatePolicyRule",
         "DEVICE_SIGNAL_COLLECTION": "DeviceSignalCollectionPolicyRule",
         "ENTITY_RISK": "EntityRiskPolicyRule",
+        "IDENTITY_CLAIM_SOURCING": "IdentityClaimSourcingPolicyRule",
         "IDP_DISCOVERY": "IdpDiscoveryPolicyRule",
         "MFA_ENROLL": "AuthenticatorEnrollmentPolicyRule",
         "PASSWORD": "PasswordPolicyRule",
         "POST_AUTH_SESSION": "PostAuthSessionPolicyRule",
         "PROFILE_ENROLLMENT": "ProfileEnrollmentPolicyRule",
+        "SELF_SERVICE_REGISTRATION": "SelfServiceRegistrationPolicyRule",
+        "SESSION_VIOLATION_DETECTION": "SessionViolationDetectionPolicyRule",
         "SIGN_ON": "OktaSignOnPolicyRule",
+        "USER_IDENTIFICATION": "UserIdentificationPolicyRule",
     }
 
     @classmethod
@@ -135,14 +150,20 @@ class PolicyRule(BaseModel):
     def from_json(cls, json_str: str) -> Optional[
         Union[
             AccessPolicyRule,
+            AttackProtectionPolicyRule,
+            ClientUpdatePolicyRule,
             DeviceSignalCollectionPolicyRule,
             EntityRiskPolicyRule,
+            IdentityClaimSourcingPolicyRule,
             IdpDiscoveryPolicyRule,
             AuthenticatorEnrollmentPolicyRule,
             PasswordPolicyRule,
             PostAuthSessionPolicyRule,
             ProfileEnrollmentPolicyRule,
+            SelfServiceRegistrationPolicyRule,
+            SessionViolationDetectionPolicyRule,
             OktaSignOnPolicyRule,
+            UserIdentificationPolicyRule,
         ]
     ]:
         """Create an instance of PolicyRule from a JSON string"""
@@ -202,14 +223,20 @@ class PolicyRule(BaseModel):
     def from_dict(cls, obj: Dict[str, Any]) -> Optional[
         Union[
             AccessPolicyRule,
+            AttackProtectionPolicyRule,
+            ClientUpdatePolicyRule,
             DeviceSignalCollectionPolicyRule,
             EntityRiskPolicyRule,
+            IdentityClaimSourcingPolicyRule,
             IdpDiscoveryPolicyRule,
             AuthenticatorEnrollmentPolicyRule,
             PasswordPolicyRule,
             PostAuthSessionPolicyRule,
             ProfileEnrollmentPolicyRule,
+            SelfServiceRegistrationPolicyRule,
+            SessionViolationDetectionPolicyRule,
             OktaSignOnPolicyRule,
+            UserIdentificationPolicyRule,
         ]
     ]:
         """Create an instance of PolicyRule from a dict"""
@@ -222,6 +249,16 @@ class PolicyRule(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AccessPolicyRule.from_dict(obj)
+        if object_type == "AttackProtectionPolicyRule":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AttackProtectionPolicyRule.from_dict(obj)
+        if object_type == "ClientUpdatePolicyRule":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.ClientUpdatePolicyRule.from_dict(obj)
         if object_type == "DeviceSignalCollectionPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -232,6 +269,11 @@ class PolicyRule(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.EntityRiskPolicyRule.from_dict(obj)
+        if object_type == "IdentityClaimSourcingPolicyRule":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.IdentityClaimSourcingPolicyRule.from_dict(obj)
         if object_type == "IdpDiscoveryPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -257,11 +299,26 @@ class PolicyRule(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.ProfileEnrollmentPolicyRule.from_dict(obj)
+        if object_type == "SelfServiceRegistrationPolicyRule":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.SelfServiceRegistrationPolicyRule.from_dict(obj)
+        if object_type == "SessionViolationDetectionPolicyRule":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.SessionViolationDetectionPolicyRule.from_dict(obj)
         if object_type == "OktaSignOnPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.OktaSignOnPolicyRule.from_dict(obj)
+        if object_type == "UserIdentificationPolicyRule":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.UserIdentificationPolicyRule.from_dict(obj)
 
         raise ValueError(
             "PolicyRule failed to lookup discriminator value from "

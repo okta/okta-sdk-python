@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class NetworkZoneLocation(BaseModel):
@@ -43,13 +41,13 @@ class NetworkZoneLocation(BaseModel):
     ] = Field(
         default=None,
         description="The two-character ISO 3166-1 country code. Don't use continent codes since they are treated as generic "
-        "codes for undesignated countries. <br>For example: `US`",
+                    "codes for undesignated countries. <br>For example: `US`",
     )
     region: Optional[StrictStr] = Field(
         default=None,
-        description="(Optional) The ISO 3166-2 region code appended to the country code (`countryCode-regionCode`), "
-        "or `null` if empty. Don't use continent codes since they are treated as generic codes for undesignated "
-        "regions. <br>For example: `CA` (for `US-CA` country and region code)",
+        description="(Optional) The ISO 3166-2 region code appended to the country code (`countryCode-regionCode`), or `null` "
+                    "if empty. Don't use continent codes since they are treated as generic codes for undesignated regions. "
+                    "<br>For example: `CA` (for `US-CA` country and region code)",
     )
     __properties: ClassVar[List[str]] = ["country", "region"]
 

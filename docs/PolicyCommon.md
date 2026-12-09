@@ -6,13 +6,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created** | **datetime** | Timestamp when the policy was created | [optional] [readonly] 
-**description** | **str** | Description of the Policy | [optional] 
-**id** | **str** | Identifier of the Policy | [optional] [readonly] [default to 'Assigned']
+**description** | **str** | Description of the policy | [optional] 
+**id** | **str** | Identifier of the policy | [optional] [readonly] [default to 'Assigned']
 **last_updated** | **datetime** | Timestamp when the policy was last modified | [optional] [readonly] 
 **name** | **str** | Name of the policy | 
 **priority** | **int** | Specifies the order in which this policy is evaluated in relation to the other policies | [optional] 
 **status** | [**LifecycleStatus**](LifecycleStatus.md) |  | [optional] 
-**system** | **bool** | Specifies whether Okta created the Policy | [optional] [default to False]
+**system** | **bool** | Specifies whether Okta created the policy | [optional] [default to False]
 **type** | [**PolicyType**](PolicyType.md) |  | 
 **embedded** | **Dict[str, object]** |  | [optional] [readonly] 
 **links** | [**PolicyLinks**](PolicyLinks.md) |  | [optional] 

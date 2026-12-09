@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,9 +38,9 @@ from okta.models.profile_mapping_target import ProfileMappingTarget
 
 class ProfileMapping(BaseModel):
     """
-    The profile mapping object describes a mapping between an Okta user's and an app user's properties using [JSON Schema
-    Draft 4](https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04).  > **Note:** Same type source/target mappings
-    aren't supported by this API. Profile mappings must be between Okta and an app.
+    The profile mapping object describes a mapping between an Okta user's and an app user's properties using [JSON Schema Draft
+    4](https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04).  > **Note:** Same type source/target mappings aren't
+    supported by this API. Profile mappings must be between Okta and an app.
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(

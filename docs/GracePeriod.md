@@ -1,6 +1,6 @@
 # GracePeriod
 
-<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Represents the Grace Period configuration for the device assurance policy
+Represents the Grace Period configuration for the device assurance policy
 
 ## Properties
 

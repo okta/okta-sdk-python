@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
 
+from okta.models.saml_request_digest_algorithm import SamlRequestDigestAlgorithm
 from okta.models.saml_request_signature_algorithm import SamlRequestSignatureAlgorithm
 
 
@@ -39,8 +39,9 @@ class SamlRequestAlgorithm(BaseModel):
     Algorithm settings used to secure an `<AuthnRequest>` message
     """  # noqa: E501
 
+    digest: Optional[SamlRequestDigestAlgorithm] = None
     signature: Optional[SamlRequestSignatureAlgorithm] = None
-    __properties: ClassVar[List[str]] = ["signature"]
+    __properties: ClassVar[List[str]] = ["digest", "signature"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,11 +100,12 @@ class SamlRequestAlgorithm(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "digest": obj.get("digest"),
                 "signature": (
                     SamlRequestSignatureAlgorithm.from_dict(obj["signature"])
                     if obj.get("signature") is not None
                     else None
-                )
+                ),
             }
         )
         return _obj

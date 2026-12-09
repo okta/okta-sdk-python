@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **credential_id** | **str** | ID for the factor credential | [optional] 
 **device_type** | **str** | Type of device | [optional] 
+**keys** | [**List[UserFactorSignedNonceProfileKey]**](UserFactorSignedNonceProfileKey.md) | Cryptographic keys associated with the signed nonce factor | [optional] 
 **name** | **str** | Name of the device | [optional] 
 **platform** | **str** | OS platform of the associated device | [optional] 
 **version** | **str** | OS version of the associated device | [optional] 
-**keys** | [**List[UserFactorSignedNonceProfileKey]**](UserFactorSignedNonceProfileKey.md) | Cryptographic keys associated with the signed nonce factor | [optional] 
 
 ## Example
 

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **constraints** | [**AuthenticatorEnrollmentPolicyAuthenticatorSettingsConstraints**](AuthenticatorEnrollmentPolicyAuthenticatorSettingsConstraints.md) |  | [optional] 
 **enroll** | [**AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll**](AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll.md) |  | [optional] 
+**id** | **str** | The authenticator ID for &#x60;custom_app&#x60;, &#x60;custom_otp&#x60; or &#x60;external_idp&#x60;. Use this property to select a specific &#x60;custom_app&#x60;, &#x60;custom_otp&#x60; or &#x60;external_idp&#x60; authenticator. | [optional] 
 **key** | [**AuthenticatorEnrollmentPolicyAuthenticatorType**](AuthenticatorEnrollmentPolicyAuthenticatorType.md) |  | [optional] 
 
 ## Example

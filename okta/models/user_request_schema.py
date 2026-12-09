@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,15 +25,13 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
-from okta.models.identity_source_user_profile_for_upsert import (
-    IdentitySourceUserProfileForUpsert,
+from okta.models.identity_source_user_profile_for_upsert_required import (
+    IdentitySourceUserProfileForUpsertRequired,
 )
 
 
@@ -47,7 +45,7 @@ class UserRequestSchema(BaseModel):
         description="The external ID of the user in the identity source",
         alias="externalId",
     )
-    profile: Optional[IdentitySourceUserProfileForUpsert] = None
+    profile: Optional[IdentitySourceUserProfileForUpsertRequired] = None
     __properties: ClassVar[List[str]] = ["externalId", "profile"]
 
     model_config = ConfigDict(
@@ -109,7 +107,7 @@ class UserRequestSchema(BaseModel):
             {
                 "externalId": obj.get("externalId"),
                 "profile": (
-                    IdentitySourceUserProfileForUpsert.from_dict(obj["profile"])
+                    IdentitySourceUserProfileForUpsertRequired.from_dict(obj["profile"])
                     if obj.get("profile") is not None
                     else None
                 ),

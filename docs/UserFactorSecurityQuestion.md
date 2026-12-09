@@ -5,7 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**factor_type** | **object** |  | [optional] 
 **profile** | [**UserFactorSecurityQuestionProfile**](UserFactorSecurityQuestionProfile.md) |  | [optional] 
+**provider** | **str** |  | [optional] 
 
 ## Example
 

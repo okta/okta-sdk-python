@@ -7,7 +7,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **external_id** | **str** | The unique identifier of the action flow in the provider system | 
 **type** | [**ActionProviderPayloadType**](ActionProviderPayloadType.md) |  | 
-**url** | **str** | The URL to the action flow | 
 
 ## Example
 

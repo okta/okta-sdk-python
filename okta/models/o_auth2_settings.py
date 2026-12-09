@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,11 +25,13 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
+
+from okta.models.o_auth2_grant_type import OAuth2GrantType
+from okta.models.o_auth2_settings_public_key import OAuth2SettingsPublicKey
 
 
 class OAuth2Settings(BaseModel):
@@ -37,15 +39,27 @@ class OAuth2Settings(BaseModel):
     OAuth 2.0 configuration used for authType `OAUTH2`
     """  # noqa: E501
 
-    authorize_endpoint: StrictStr = Field(
-        description="The URL to the authorization server's authorization endpoint",
+    authorize_endpoint: Optional[StrictStr] = Field(
+        default=None,
+        description="The URL to the authorization server's authorize endpoint. Not required when `grantType` is "
+                    "`CLIENT_CREDENTIALS`, which has no authorize step.",
         alias="authorizeEndpoint",
     )
-    client_id: StrictStr = Field(
-        description="The OAuth 2.0 client identifier", alias="clientId"
+    client_id: Optional[StrictStr] = Field(
+        default=None,
+        description="The OAuth 2.0 client identifier. This property isn't required if `grantType` is `CLIENT_CREDENTIALS` "
+                    "because client ID is provided from the app instance instead of the app integration.",
+        alias="clientId",
     )
-    client_secret: StrictStr = Field(
-        description="The OAuth 2.0 client secret", alias="clientSecret"
+    client_secret: Optional[StrictStr] = Field(
+        default=None,
+        description="The OAuth 2.0 client secret. This property isn't required if `grantType` is  `CLIENT_CREDENTIALS` "
+                    "because client secret is provided from the app instance instead  of the app integration.",
+        alias="clientSecret",
+    )
+    grant_type: Optional[OAuth2GrantType] = Field(default=None, alias="grantType")
+    public_key: Optional[OAuth2SettingsPublicKey] = Field(
+        default=None, alias="publicKey"
     )
     scopes: Optional[List[StrictStr]] = Field(
         default=None, description="List of OAuth 2.0 scopes"
@@ -58,6 +72,8 @@ class OAuth2Settings(BaseModel):
         "authorizeEndpoint",
         "clientId",
         "clientSecret",
+        "grantType",
+        "publicKey",
         "scopes",
         "tokenEndpoint",
     ]
@@ -99,6 +115,13 @@ class OAuth2Settings(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of public_key
+        if self.public_key:
+            if not isinstance(self.public_key, dict):
+                _dict["publicKey"] = self.public_key.to_dict()
+            else:
+                _dict["publicKey"] = self.public_key
+
         return _dict
 
     @classmethod
@@ -115,6 +138,12 @@ class OAuth2Settings(BaseModel):
                 "authorizeEndpoint": obj.get("authorizeEndpoint"),
                 "clientId": obj.get("clientId"),
                 "clientSecret": obj.get("clientSecret"),
+                "grantType": obj.get("grantType"),
+                "publicKey": (
+                    OAuth2SettingsPublicKey.from_dict(obj["publicKey"])
+                    if obj.get("publicKey") is not None
+                    else None
+                ),
                 "scopes": obj.get("scopes"),
                 "tokenEndpoint": obj.get("tokenEndpoint"),
             }

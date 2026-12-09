@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,13 +25,14 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-
-from okta.models.realm_assignment_operation_response_all_of_assignment_operation_configuration_actions_assign_user_to_realm import RealmAssignmentOperationResponseAllOfAssignmentOperationConfigurationActionsAssignUserToRealm  # noqa: E501
-from typing import Optional, Set
 from typing_extensions import Self
+
+from okta.models.realm_assignment_operation_response_all_of_assignment_operation_configuration_actions_assign_user_to_realm import (  # noqa: E501
+    RealmAssignmentOperationResponseAllOfAssignmentOperationConfigurationActionsAssignUserToRealm,
+)
 
 
 class RealmAssignmentOperationResponseAllOfAssignmentOperationConfigurationActions(

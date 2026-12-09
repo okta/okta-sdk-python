@@ -6,7 +6,7 @@ The object that specifies the default action Okta is set to take
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**result** | **str** | The current default action that results when Okta imports a user. The two possible values are &#x60;CREATE_USER&#x60; and &#x60;LINK_USER&#x60;. You can change the action that is taken by means of the commands object you return. | [optional] 
+**result** | **str** | The current default action that results when Okta imports a user. The two possible values are &#x60;CREATE_USER&#x60; and &#x60;LINK_USER&#x60;. You  can change the action that is taken by means of the commands object you return. | [optional] 
 
 ## Example
 

@@ -1,6 +1,6 @@
 # OSVersionDynamicVersionRequirement
 
-<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Contains the necessary properties for a dynamic version requirement
+Contains the necessary properties for a dynamic OS version requirement
 
 ## Properties
 

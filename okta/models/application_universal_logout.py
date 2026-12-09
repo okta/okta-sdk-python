@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -40,8 +39,8 @@ class ApplicationUniversalLogout(BaseModel):
 
     identity_stack: Optional[StrictStr] = Field(
         default=None,
-        description="Indicates whether the app uses a shared identity stack that may cause the user to sign out of other "
-        "apps by the same company",
+        description="Indicates whether the app uses a shared identity stack that may cause the user to sign out of other apps "
+                    "by the same company",
         alias="identityStack",
     )
     protocol: Optional[StrictStr] = Field(

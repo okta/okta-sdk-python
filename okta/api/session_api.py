@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,8 +22,7 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -46,7 +45,7 @@ class SessionApi(ApiClient):
     @validate_call
     async def get_session(
         self,
-        session_id: Annotated[StrictStr, Field(description="`id` of the Session")],
+        session_id: Annotated[StrictStr, Field(description="`id` of the session")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,9 +60,9 @@ class SessionApi(ApiClient):
     ) -> Session:
         """Retrieve a session
 
-        Retrieves information about the Session specified by the given session ID
+        Retrieves information about the session specified by the given session ID
 
-        :param session_id: `id` of the Session (required)
+        :param session_id: `id` of the session (required)
         :type session_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -203,7 +202,7 @@ class SessionApi(ApiClient):
     @validate_call
     async def refresh_session(
         self,
-        session_id: Annotated[StrictStr, Field(description="`id` of the Session")],
+        session_id: Annotated[StrictStr, Field(description="`id` of the session")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -218,10 +217,10 @@ class SessionApi(ApiClient):
     ) -> Session:
         """Refresh a session
 
-        Refreshes an existing Session using the `id` for that Session. A successful response contains the refreshed Session
+        Refreshes an existing session using the `id` for that session. A successful response contains the refreshed session
         with an updated `expiresAt` timestamp.
 
-        :param session_id: `id` of the Session (required)
+        :param session_id: `id` of the session (required)
         :type session_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -360,7 +359,7 @@ class SessionApi(ApiClient):
     @validate_call
     async def revoke_session(
         self,
-        session_id: Annotated[StrictStr, Field(description="`id` of the Session")],
+        session_id: Annotated[StrictStr, Field(description="`id` of the session")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -375,9 +374,9 @@ class SessionApi(ApiClient):
     ) -> None:
         """Revoke a session
 
-        Revokes the specified Session
+        Revokes the specified session
 
-        :param session_id: `id` of the Session (required)
+        :param session_id: `id` of the session (required)
         :type session_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

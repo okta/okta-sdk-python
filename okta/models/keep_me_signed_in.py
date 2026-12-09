@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class KeepMeSignedIn(BaseModel):
@@ -41,8 +39,8 @@ class KeepMeSignedIn(BaseModel):
 
     post_auth: Optional[StrictStr] = Field(
         default=None,
-        description="Whether the post-authentication [Keep Me Signed In (KMSI)]("
-        "https://help.okta.com/oie/en-us/content/topics/security/stay-signed-in.htm) flow is allowed",
+        description="Whether the post-authentication [Keep Me Signed In "
+                    "(KMSI)](https://help.okta.com/oie/en-us/content/topics/security/stay-signed-in.htm) flow is allowed",
         alias="postAuth",
     )
     post_auth_prompt_frequency: Optional[Annotated[str, Field(strict=True)]] = Field(
@@ -69,11 +67,10 @@ class KeepMeSignedIn(BaseModel):
             return value
 
         if not re.match(
-            r"^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+S)?)?$",
-            value,
+            r"^P(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(\d+H)?(\d+M)?(\d+S)?)?$", value
         ):
             raise ValueError(
-                r"must validate the regular expression /^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+S)?)?$/"
+                r"must validate the regular expression /^P(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(\d+H)?(\d+M)?(\d+S)?)?$/"
             )
         return value
 

@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **profile** | [**UserFactorPushProfile**](UserFactorPushProfile.md) |  | [optional] 
+**provider** | **str** |  | [optional] 
 
 ## Example
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -37,8 +36,8 @@ from okta.models.api_token_network import ApiTokenNetwork
 
 class ApiTokenUpdate(BaseModel):
     """
-    An API Token Update Object for an Okta user. This token is NOT scoped any further and can be used for any API that the
-    user has permissions to call.
+    An API Token Update Object for an Okta user. This token is NOT scoped any further and can be used for any API that the user
+    has permissions to call.
     """  # noqa: E501
 
     client_name: Optional[StrictStr] = Field(

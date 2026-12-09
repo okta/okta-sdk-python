@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -34,16 +33,16 @@ from typing_extensions import Self
 
 class ApplicationEmbedded(BaseModel):
     """
-    Embedded resources related to the app using the [JSON Hypertext Application Language](
-    https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification. If the `expand=user/{userId}` query
-    parameter is specified, then the assigned [Application User](/openapi/okta-management/management/tag/ApplicationUsers/)
-    is embedded.
+    Embedded resources related to the app using the [JSON Hypertext Application
+    Language](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification. If the `expand=user/{userId}` query
+    parameter is specified, then the assigned [Application User](/openapi/okta-management/management/tags/applicationusers) is
+    embedded.
     """  # noqa: E501
 
     user: Optional[Dict[str, Dict[str, Any]]] = Field(
         default=None,
-        description="The specified [Application User](/openapi/okta-management/management/tag/ApplicationUsers/) assigned to "
-        "the app",
+        description="The specified [Application User](/openapi/okta-management/management/tags/applicationusers) assigned to "
+                    "the app",
     )
     __properties: ClassVar[List[str]] = ["user"]
 

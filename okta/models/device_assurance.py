@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,13 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
-from okta.models.device_posture_checks import DevicePostureChecks
 from okta.models.grace_period import GracePeriod
 from okta.models.links_self import LinksSelf
 from okta.models.platform import Platform
@@ -53,21 +50,16 @@ if TYPE_CHECKING:
     )
 
 
-class DeviceAssurance(BaseModel):
+class DeviceAssurance(BaseModel):  # noqa: F811  # fmt: skip
     """
     DeviceAssurance
     """  # noqa: E501
-
     created_by: Optional[StrictStr] = Field(default=None, alias="createdBy")
     created_date: Optional[StrictStr] = Field(default=None, alias="createdDate")
-    device_posture_checks: Optional[DevicePostureChecks] = Field(
-        default=None, alias="devicePostureChecks"
-    )
     display_remediation_mode: Optional[StrictStr] = Field(
         default=None,
-        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Represents the '
-        "remediation mode of this device assurance policy when users are denied access due to device "
-        "noncompliance",
+        description="Represents the remediation mode of this device assurance policy when users are denied access due to "
+                    "device noncompliance",
         alias="displayRemediationMode",
     )
     grace_period: Optional[GracePeriod] = Field(default=None, alias="gracePeriod")
@@ -82,7 +74,6 @@ class DeviceAssurance(BaseModel):
     __properties: ClassVar[List[str]] = [
         "createdBy",
         "createdDate",
-        "devicePostureChecks",
         "displayRemediationMode",
         "gracePeriod",
         "id",
@@ -182,13 +173,6 @@ class DeviceAssurance(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of device_posture_checks
-        if self.device_posture_checks:
-            if not isinstance(self.device_posture_checks, dict):
-                _dict["devicePostureChecks"] = self.device_posture_checks.to_dict()
-            else:
-                _dict["devicePostureChecks"] = self.device_posture_checks
-
         # override the default output from pydantic by calling `to_dict()` of grace_period
         if self.grace_period:
             if not isinstance(self.grace_period, dict):

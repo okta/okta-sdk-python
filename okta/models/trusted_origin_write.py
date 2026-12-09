@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.trusted_origin_scope import TrustedOriginScope
 
@@ -45,8 +43,8 @@ class TrustedOriginWrite(BaseModel):
     )
     origin: Optional[Annotated[str, Field(strict=True)]] = Field(
         default=None,
-        description="Unique origin URL for the trusted origin. The supported schemes for this attribute are HTTP, HTTPS, "
-        "FTP, Ionic 2, and Capacitor.",
+        description="Unique origin URL for the trusted origin. The supported schemes for this attribute are HTTP, HTTPS, FTP, "
+                    "Ionic 2, and Capacitor.",
     )
     scopes: Optional[List[TrustedOriginScope]] = Field(
         default=None,

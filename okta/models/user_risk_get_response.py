@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -40,11 +38,10 @@ if TYPE_CHECKING:
     from okta.models.user_risk_level_none import UserRiskLevelNone
 
 
-class UserRiskGetResponse(BaseModel):
+class UserRiskGetResponse(BaseModel):  # noqa: F811  # fmt: skip
     """
     UserRiskGetResponse
     """  # noqa: E501
-
     risk_level: Optional[UserRiskLevelAll] = Field(default=None, alias="riskLevel")
     links: Optional[UserRiskGetResponseLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = ["riskLevel", "_links"]

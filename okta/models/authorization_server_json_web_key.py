@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -60,10 +59,10 @@ class AuthorizationServerJsonWebKey(BaseModel):
     status: Optional[StrictStr] = Field(
         default=None,
         description="An `ACTIVE` Key is used to sign tokens issued by the authorization server. Supported values: `ACTIVE`, "
-        "`NEXT`, or `EXPIRED`<br> A `NEXT` Key is the next Key that the authorization server uses to sign tokens "
-        "when Keys are rotated. The `NEXT` Key might not be listed if it hasn't been generated. An `EXPIRED` Key "
-        "is the previous Key that the authorization server used to sign tokens. The `EXPIRED` Key might not be "
-        "listed if no Key has expired or the expired Key was deleted.",
+                    "`NEXT`, or `EXPIRED`<br> A `NEXT` Key is the next Key that the authorization server uses to sign tokens "
+                    "when Keys are rotated. The `NEXT` Key might not be listed if it hasn't been generated. An `EXPIRED` Key "
+                    "is the previous Key that the authorization server used to sign tokens. The `EXPIRED` Key might not be "
+                    "listed if no Key has expired or the expired Key was deleted.",
     )
     use: Optional[StrictStr] = Field(
         default=None, description="Acceptable use of the key. Valid value: `sig`"

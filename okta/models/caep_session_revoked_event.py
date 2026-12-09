@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing_extensions import Self
@@ -49,7 +48,7 @@ class CaepSessionRevokedEvent(BaseModel):
         default=None, description="Current IP of the session"
     )
     current_user_agent: Optional[StrictStr] = Field(
-        default=None, description="Current User Agent of the session"
+        default=None, description="Current user agent of the session"
     )
     event_timestamp: StrictInt = Field(
         description="The time of the event (UNIX timestamp)"
@@ -61,7 +60,7 @@ class CaepSessionRevokedEvent(BaseModel):
         default=None, description="Last known IP of the session"
     )
     last_known_user_agent: Optional[StrictStr] = Field(
-        default=None, description="Last known User Agent of the session"
+        default=None, description="Last known user agent of the session"
     )
     reason_admin: Optional[CaepDeviceComplianceChangeEventReasonAdmin] = None
     reason_user: Optional[CaepDeviceComplianceChangeEventReasonUser] = None

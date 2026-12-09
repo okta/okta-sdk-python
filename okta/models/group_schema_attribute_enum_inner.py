@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,15 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Union, Any, Set, TYPE_CHECKING, Optional, Dict
+from typing import TYPE_CHECKING, Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    StrictInt,
-    StrictStr,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, StrictInt, StrictStr, ValidationError, field_validator
 from typing_extensions import Self
 
 GROUPSCHEMAATTRIBUTEENUMINNER_ANY_OF_SCHEMAS = ["int", "str"]
@@ -94,7 +88,8 @@ class GroupSchemaAttributeEnumInner(BaseModel):
             # no match
             raise ValueError(
                 "No match found when setting the actual_instance in GroupSchemaAttributeEnumInner with anyOf schemas: int, "
-                "str. Details: " + ", ".join(error_messages)
+                "str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -131,7 +126,8 @@ class GroupSchemaAttributeEnumInner(BaseModel):
             # no match
             raise ValueError(
                 "No match found when deserializing the JSON string into GroupSchemaAttributeEnumInner with anyOf schemas: "
-                "int, str. Details: " + ", ".join(error_messages)
+                "int, str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return instance

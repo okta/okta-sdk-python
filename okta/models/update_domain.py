@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -41,7 +40,17 @@ class UpdateDomain(BaseModel):
         description="The `id` of the brand used to replace the existing brand.",
         alias="brandId",
     )
-    __properties: ClassVar[List[str]] = ["brandId"]
+    classic_brand_id: Optional[StrictStr] = Field(
+        default=None,
+        description="<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>The ID of the "
+                    "classic brand to associate with this domain. Must reference a classic brand and not a normal brand. Only "
+                    "applicable for orgs with the `OIE_CLASSIC_INTEROP` feature enabled.  > **Note:** `classicBrandId` can "
+                    "only be updated on classic domains — domains that existed prior to the OIE upgrade and already have a "
+                    "classic brand association. It can't be set on newly created custom domains and can't be removed once "
+                    "set.",
+        alias="classicBrandId",
+    )
+    __properties: ClassVar[List[str]] = ["brandId", "classicBrandId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,5 +100,7 @@ class UpdateDomain(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"brandId": obj.get("brandId")})
+        _obj = cls.model_validate(
+            {"brandId": obj.get("brandId"), "classicBrandId": obj.get("classicBrandId")}
+        )
         return _obj

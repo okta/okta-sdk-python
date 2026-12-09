@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -47,7 +46,7 @@ class WsFederationApplicationSettingsApplication(BaseModel):
     attribute_statements: Optional[StrictStr] = Field(
         default=None,
         description="You can federate user attributes such as Okta profile fields, LDAP, Active Directory, and Workday "
-        "values. The SP uses the federated WS-Fed attribute values accordingly.",
+                    "values. The SP uses the federated WS-Fed attribute values accordingly.",
         alias="attributeStatements",
     )
     audience_restriction: StrictStr = Field(
@@ -61,22 +60,22 @@ class WsFederationApplicationSettingsApplication(BaseModel):
     group_filter: Optional[StrictStr] = Field(
         default=None,
         description="A regular expression that filters for the User Groups you want included with the `groupName` attribute. "
-        "If the matching User Group has a corresponding AD group, then the attribute statement includes the "
-        "value of the attribute specified by `groupValueFormat`. If the matching User Group doesn't contain a "
-        "corresponding AD group, then the `groupName` is used in the attribute statement.",
+                    "If the matching User Group has a corresponding AD group, then the attribute statement includes the value "
+                    "of the attribute specified by `groupValueFormat`. If the matching User Group doesn't contain a "
+                    "corresponding AD group, then the `groupName` is used in the attribute statement.",
         alias="groupFilter",
     )
     group_name: Optional[StrictStr] = Field(
         default=None,
         description="The group name to include in the WS-Fed response attribute statement. This property is used in "
-        "conjunction with the `groupFilter` property.  Groups that are filtered through the `groupFilter` "
-        "expression are included with the `groupName` in the attribute statement. Any users that belong to the "
-        "group you've filtered are included in the WS-Fed response attribute statement.",
+                    "conjunction with the `groupFilter` property.  Groups that are filtered through the `groupFilter` "
+                    "expression are included with the `groupName` in the attribute statement. Any users that belong to the "
+                    "group you've filtered are included in the WS-Fed response attribute statement.",
         alias="groupName",
     )
     group_value_format: StrictStr = Field(
         description="Specifies the WS-Fed assertion attribute value for filtered groups. This attribute is only applied to "
-        "Active Directory groups.",
+                    "Active Directory groups.",
         alias="groupValueFormat",
     )
     name_id_format: StrictStr = Field(
@@ -85,9 +84,10 @@ class WsFederationApplicationSettingsApplication(BaseModel):
     )
     realm: Optional[StrictStr] = Field(
         default=None,
-        description="The uniform resource identifier (URI) of the WS-Fed app that's used to share resources securely within "
-        "a domain. It's the identity that's sent to the Okta IdP when signing in. See [Realm name]("
-        "https://help.okta.com/okta_help.htm?type=oie&id=ext_Apps_Configure_Okta_Template_WS_Federation#Realm).",
+        description="The uniform resource identifier (URI) of the WS-Fed app that's used to share resources securely within a "
+                    "domain. It's the identity that's sent to the Okta IdP when signing in. See [Realm "
+                    "name](https://help.okta.com/okta_help.htm?type=oie&id=ext_Apps_Configure_Okta_Template_WS_Federation#"
+                    "Realm).",
     )
     site_url: StrictStr = Field(
         description="Launch URL for the web app", alias="siteURL"

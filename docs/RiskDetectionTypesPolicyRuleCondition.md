@@ -6,8 +6,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exclude** | [**List[DetectedRiskEvents]**](DetectedRiskEvents.md) | An array of detected risk events to exclude in the entity policy rule | 
-**include** | [**List[DetectedRiskEvents]**](DetectedRiskEvents.md) | An array of detected risk events to include in the entity policy rule | 
+**exclude** | [**List[DetectedRiskEvents]**](DetectedRiskEvents.md) | An array of detected risk events to exclude in the entity policy rule | [optional] 
+**include** | [**List[DetectedRiskEvents]**](DetectedRiskEvents.md) | An array of detected risk events to include in the entity policy rule | [optional] 
 
 ## Example
 

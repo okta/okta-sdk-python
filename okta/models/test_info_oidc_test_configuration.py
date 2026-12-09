@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class TestInfoOidcTestConfiguration(BaseModel):
@@ -40,19 +38,18 @@ class TestInfoOidcTestConfiguration(BaseModel):
 
     idp: Optional[StrictBool] = Field(
         default=None,
-        description="Read only.<br>Indicates if your integration supports IdP-initiated sign-in flows. If ["
-        "`sso.oidc.initiateLoginUri`]("
-        "/openapi/okta-management/management/tag/YourOinIntegrations/#tag/YourOinIntegrations/operation"
-        "/createSubmission!path=sso/oidc/initiateLoginUri&t=request) is specified, this property is set to "
-        "`true`. If [`sso.oidc.initiateLoginUri`]("
-        "/openapi/okta-management/management/tag/YourOinIntegrations/#tag/YourOinIntegrations/operation"
-        "/createSubmission!path=sso/oidc/initiateLoginUri&t=request) isn't set for the integration submission, "
-        "this property is set to `false`",
+        description="Read only.<br>Indicates if your integration supports IdP-initiated sign-in flows. If "
+                    "[`sso.oidc.initiateLoginUri`](/openapi/okta-management/management/tags/youroinintegrations#tag/"
+                    "YourOinIntegrations/operation/createSubmission!path=sso/oidc/initiateLoginUri&t=request) is specified, "
+                    "this property is set to `true`. If "
+                    "[`sso.oidc.initiateLoginUri`](/openapi/okta-management/management/tags/youroinintegrations#tag/"
+                    "YourOinIntegrations/operation/createSubmission!path=sso/oidc/initiateLoginUri&t=request) isn't set for "
+                    "the integration submission, this property is set to `false`",
     )
     sp: Optional[StrictBool] = Field(
         default=None,
         description="Read only.<br>Indicates if your integration supports SP-initiated sign-in flows and is always set to "
-        "`true` for OIDC SSO",
+                    "`true` for OIDC SSO",
     )
     jit: Optional[StrictBool] = Field(
         default=None,

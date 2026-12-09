@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**auth_scheme** | [**InlineHookChannelConfigAuthSchemeResponse**](InlineHookChannelConfigAuthSchemeResponse.md) |  | [optional] 
 **headers** | [**List[InlineHookChannelConfigHeaders]**](InlineHookChannelConfigHeaders.md) | An optional list of key/value pairs for headers that you can send with the request to the external service | [optional] 
 **method** | **str** | The method of the Okta inline hook request | [optional] 
 **uri** | **str** | The external service endpoint that executes the inline hook handler. It must begin with &#x60;https://&#x60; and be reachable by Okta. No white space is allowed in the URI. | [optional] 
+**auth_scheme** | [**InlineHookChannelConfigAuthSchemeResponse**](InlineHookChannelConfigAuthSchemeResponse.md) |  | [optional] 
 
 ## Example
 

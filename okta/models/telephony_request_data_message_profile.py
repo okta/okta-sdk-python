@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
 
 
@@ -46,7 +45,7 @@ class TelephonyRequestDataMessageProfile(BaseModel):
         default=None, description="The Okta's user's phone number", alias="phoneNumber"
     )
     otp_expires: Optional[StrictStr] = Field(
-        default=None, description="The time when OTP expires", alias="otpExpires"
+        default=None, description="The time when the OTP expires", alias="otpExpires"
     )
     delivery_channel: Optional[StrictStr] = Field(
         default=None,
@@ -61,6 +60,20 @@ class TelephonyRequestDataMessageProfile(BaseModel):
     locale: Optional[StrictStr] = Field(
         default=None, description="The locale associated with the Okta user"
     )
+    is_resend: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Indicates whether '
+                    'the OTP request is resent within the same authentication session. This field is present in every '
+                    'telephony hook request.  * In Identity Engine, `true` indicates that a telephony OTP was already sent '
+                    'successfully within the same authentication session. * In Classic Engine, `true` indicates that another '
+                    'code was sent successfully to the same user, phone number, and factor within the last five minutes.  > '
+                    '**Note:** This parameter is part of the **Additional Telephony Inline Hook Payload Fields** feature, a '
+                    '[self-service Early Access '
+                    '(EA)](https://developer.okta.com/docs/concepts/feature-lifecycle-management/#self-service-features) '
+                    'feature. See [Manage Early Access and Beta '
+                    'features](https://help.okta.com/okta_help.htm?id=ext_secur_manage_ea_bata) to enable the feature.',
+        alias="isResend",
+    )
     __properties: ClassVar[List[str]] = [
         "msgTemplate",
         "phoneNumber",
@@ -68,6 +81,7 @@ class TelephonyRequestDataMessageProfile(BaseModel):
         "deliveryChannel",
         "otpCode",
         "locale",
+        "isResend",
     ]
 
     model_config = ConfigDict(
@@ -126,6 +140,7 @@ class TelephonyRequestDataMessageProfile(BaseModel):
                 "deliveryChannel": obj.get("deliveryChannel"),
                 "otpCode": obj.get("otpCode"),
                 "locale": obj.get("locale"),
+                "isResend": obj.get("isResend"),
             }
         )
         return _obj

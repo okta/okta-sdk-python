@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -46,12 +45,18 @@ class EntitlementTypesInner(BaseModel):
     description: Optional[StrictStr] = Field(
         default=None, description="Description of the entitlement type"
     )
+    external_name: Optional[StrictStr] = Field(
+        default=None,
+        description="The name of the entitlement type in the external app, if different from `name`",
+        alias="externalName",
+    )
     endpoint: StrictStr = Field(description="URL of the entitlement type endpoint")
     attributes: EntitlementTypesInnerAttributes
     mappings: EntitlementTypesInnerMappings
     __properties: ClassVar[List[str]] = [
         "name",
         "description",
+        "externalName",
         "endpoint",
         "attributes",
         "mappings",
@@ -123,6 +128,7 @@ class EntitlementTypesInner(BaseModel):
             {
                 "name": obj.get("name"),
                 "description": obj.get("description"),
+                "externalName": obj.get("externalName"),
                 "endpoint": obj.get("endpoint"),
                 "attributes": (
                     EntitlementTypesInnerAttributes.from_dict(obj["attributes"])

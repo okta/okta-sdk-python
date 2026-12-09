@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created** | **str** | Timestamp when the OAuth 2.0 client JSON Web Key was created | [optional] [readonly] 
-**id** | **str** | The unique ID of the OAuth Client JSON Web Key | [optional] [readonly] 
+**id** | **str** | The unique ID of the OAuth client JSON Web Key | [optional] [readonly] 
 **last_updated** | **str** | Timestamp when the OAuth 2.0 client JSON Web Key was updated | [optional] [readonly] 
 **links** | [**OAuthClientSecretLinks**](OAuthClientSecretLinks.md) |  | [optional] 
 

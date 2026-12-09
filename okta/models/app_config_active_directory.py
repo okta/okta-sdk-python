@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -51,7 +50,13 @@ class AppConfigActiveDirectory(AppConfig):
         description="The SAM account name of the group in Active Directory",
         alias="samAccountName",
     )
-    __properties: ClassVar[List[str]] = ["type"]
+    __properties: ClassVar[List[str]] = [
+        "type",
+        "distinguishedName",
+        "groupScope",
+        "groupType",
+        "samAccountName",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,5 +106,13 @@ class AppConfigActiveDirectory(AppConfig):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"type": obj.get("type")})
+        _obj = cls.model_validate(
+            {
+                "type": obj.get("type"),
+                "distinguishedName": obj.get("distinguishedName"),
+                "groupScope": obj.get("groupScope"),
+                "groupType": obj.get("groupType"),
+                "samAccountName": obj.get("samAccountName"),
+            }
+        )
         return _obj

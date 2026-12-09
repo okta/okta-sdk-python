@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,24 +25,23 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 
 class PermissionConditions(BaseModel):
     """
-    Conditions for further restricting a permission. See [Permission conditions](
-    https://help.okta.com/okta_help.htm?type=oie&id=ext-permission-conditions).
+    Conditions for further restricting a permission. See [Permission
+    conditions](https://help.okta.com/okta_help.htm?type=oie&id=ext-permission-conditions).
     """  # noqa: E501
 
-    exclude: Optional[Dict[str, Dict[str, Any]]] = Field(
+    exclude: Optional[Dict[str, List[StrictStr]]] = Field(
         default=None,
         description="Exclude attributes with specific values for the permission",
     )
-    include: Optional[Dict[str, Dict[str, Any]]] = Field(
+    include: Optional[Dict[str, List[StrictStr]]] = Field(
         default=None,
         description="Include attributes with specific values for the permission",
     )

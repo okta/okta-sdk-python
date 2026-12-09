@@ -1,12 +1,12 @@
 # SecurityEventsProviderSettingsSSFCompliant
 
-Security Events Provider with well-known URL setting
+Security events provider with well-known URL setting
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**well_known_url** | **str** | The published well-known URL of the Security Events Provider (the SSF transmitter) | 
+**well_known_url** | **str** | The published well-known URL of the security events provider (the SSF transmitter) | 
 
 ## Example
 

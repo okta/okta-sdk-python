@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,15 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
 
+from okta.models.brand_with_embedded_all_of_embedded import (
+    BrandWithEmbeddedAllOfEmbedded,
+)
+from okta.models.brand_with_embedded_all_of_links import BrandWithEmbeddedAllOfLinks
 from okta.models.default_app import DefaultApp
 
 
@@ -39,8 +42,6 @@ class BrandWithEmbedded(BaseModel):
     BrandWithEmbedded
     """  # noqa: E501
 
-    embedded: Optional[object] = Field(default=None, alias="_embedded")
-    links: Optional[Any] = Field(default=None, alias="_links")
     agree_to_custom_privacy_policy: Optional[StrictBool] = Field(
         default=None,
         description="Consent for updating the custom privacy URL. Not required when resetting the URL.",
@@ -56,6 +57,13 @@ class BrandWithEmbedded(BaseModel):
         default=None, description="The ID of the email domain", alias="emailDomainId"
     )
     id: Optional[StrictStr] = Field(default=None, description="The Brand ID")
+    is_classic: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>If `true`, the '
+                    'brand is a classic brand that was created during the OIE upgrade process. These brands are '
+                    'system-managed and can\'t be created or deleted through the API.',
+        alias="isClassic",
+    )
     is_default: Optional[StrictBool] = Field(
         default=None,
         description="If `true`, the Brand is used for the Okta subdomain",
@@ -69,19 +77,26 @@ class BrandWithEmbedded(BaseModel):
     remove_powered_by_okta: Optional[StrictBool] = Field(
         default=False,
         description='Removes "Powered by Okta" from the sign-in page in redirect authentication deployments, and "© [current '
-        'year] Okta, Inc." from the Okta End-User Dashboard',
+                    'year] Okta, Inc." from the Okta End-User Dashboard',
         alias="removePoweredByOkta",
     )
+    embedded: Optional[BrandWithEmbeddedAllOfEmbedded] = Field(
+        default=None, alias="_embedded"
+    )
+    links: Optional[BrandWithEmbeddedAllOfLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
         "agreeToCustomPrivacyPolicy",
         "customPrivacyPolicyUrl",
         "defaultApp",
         "emailDomainId",
         "id",
+        "isClassic",
         "isDefault",
         "locale",
         "name",
         "removePoweredByOkta",
+        "_embedded",
+        "_links",
     ]
 
     model_config = ConfigDict(
@@ -119,8 +134,8 @@ class BrandWithEmbedded(BaseModel):
         """
         excluded_fields: Set[str] = set(
             [
-                "embedded",
                 "id",
+                "is_classic",
                 "is_default",
             ]
         )
@@ -136,6 +151,20 @@ class BrandWithEmbedded(BaseModel):
                 _dict["defaultApp"] = self.default_app.to_dict()
             else:
                 _dict["defaultApp"] = self.default_app
+
+        # override the default output from pydantic by calling `to_dict()` of embedded
+        if self.embedded:
+            if not isinstance(self.embedded, dict):
+                _dict["_embedded"] = self.embedded.to_dict()
+            else:
+                _dict["_embedded"] = self.embedded
+
+        # override the default output from pydantic by calling `to_dict()` of links
+        if self.links:
+            if not isinstance(self.links, dict):
+                _dict["_links"] = self.links.to_dict()
+            else:
+                _dict["_links"] = self.links
 
         return _dict
 
@@ -159,6 +188,7 @@ class BrandWithEmbedded(BaseModel):
                 ),
                 "emailDomainId": obj.get("emailDomainId"),
                 "id": obj.get("id"),
+                "isClassic": obj.get("isClassic"),
                 "isDefault": obj.get("isDefault"),
                 "locale": obj.get("locale"),
                 "name": obj.get("name"),
@@ -166,6 +196,16 @@ class BrandWithEmbedded(BaseModel):
                     obj.get("removePoweredByOkta")
                     if obj.get("removePoweredByOkta") is not None
                     else False
+                ),
+                "_embedded": (
+                    BrandWithEmbeddedAllOfEmbedded.from_dict(obj["_embedded"])
+                    if obj.get("_embedded") is not None
+                    else None
+                ),
+                "_links": (
+                    BrandWithEmbeddedAllOfLinks.from_dict(obj["_links"])
+                    if obj.get("_links") is not None
+                    else None
                 ),
             }
         )

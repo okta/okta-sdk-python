@@ -5,7 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**risk_level** | **str** | The risk level associated with the user | [optional] 
+**risk_level** | **str** | The risk level associated with the user | 
+**risk_reason** | **str** | The reason for the risk change. If not provided, the reason defaults to &#x60;override.by.admin&#x60;. Only alphanumeric characters, spaces, hyphens, commas, and periods are allowed. | [optional] 
 
 ## Example
 

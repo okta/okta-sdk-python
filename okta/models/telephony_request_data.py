@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,15 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
 
-from okta.models.registration_inline_hook_ssr_data_all_of_data_context import (
-    RegistrationInlineHookSSRDataAllOfDataContext,
-)
+from okta.models.telephony_request_data_context import TelephonyRequestDataContext
 from okta.models.telephony_request_data_message_profile import (
     TelephonyRequestDataMessageProfile,
 )
@@ -47,7 +44,7 @@ class TelephonyRequestData(BaseModel):
     TelephonyRequestData
     """  # noqa: E501
 
-    context: Optional[RegistrationInlineHookSSRDataAllOfDataContext] = None
+    context: Optional[TelephonyRequestDataContext] = None
     message_profile: Optional[TelephonyRequestDataMessageProfile] = Field(
         default=None, alias="messageProfile"
     )
@@ -128,9 +125,7 @@ class TelephonyRequestData(BaseModel):
         _obj = cls.model_validate(
             {
                 "context": (
-                    RegistrationInlineHookSSRDataAllOfDataContext.from_dict(
-                        obj["context"]
-                    )
+                    TelephonyRequestDataContext.from_dict(obj["context"])
                     if obj.get("context") is not None
                     else None
                 ),

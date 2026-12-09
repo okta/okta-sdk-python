@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created** | **datetime** | Timestamp when the object was created | [optional] [readonly] 
 **credential_sync_info** | [**CredentialSyncInfo**](CredentialSyncInfo.md) |  | [optional] 
+**credential_verification_info** | [**CredentialVerificationInfo**](CredentialVerificationInfo.md) |  | [optional] 
 **id** | **str** | ID of the privileged resource | [optional] [readonly] 
 **last_updated** | **datetime** | Timestamp when the object was last updated | [optional] [readonly] 
 **resource_type** | [**PrivilegedResourceType**](PrivilegedResourceType.md) |  | 

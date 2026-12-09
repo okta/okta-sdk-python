@@ -1,5 +1,6 @@
 # AuthSettings
 
+Authentication settings for the integration
 
 ## Properties
 

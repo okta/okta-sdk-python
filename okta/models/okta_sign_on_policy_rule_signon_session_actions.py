@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from typing_extensions import Self
@@ -45,15 +44,15 @@ class OktaSignOnPolicyRuleSignonSessionActions(BaseModel):
     max_session_lifetime_minutes: Optional[StrictInt] = Field(
         default=0,
         description="Maximum number of minutes (from when the user signs in) that a user's session is active. Set this to "
-        "force users to sign in again after the number of specified minutes. Disable by setting to `0`.",
+                    "force users to sign in again after the number of specified minutes. Disable by setting to `0`.",
         alias="maxSessionLifetimeMinutes",
     )
     use_persistent_cookie: Optional[StrictBool] = Field(
         default=False,
         description="If set to `false`, user session cookies only last the length of a browser session. If set to `true`, "
-        "user session cookies last across browser sessions. This setting doesn't impact administrators who can "
-        "never have persistent session cookies. This property is read-only for the default rule of the default "
-        "global session policy.",
+                    "user session cookies last across browser sessions. This setting doesn't impact administrators who can "
+                    "never have persistent session cookies. This property is read-only for the default rule of the default "
+                    "global session policy.",
         alias="usePersistentCookie",
     )
     __properties: ClassVar[List[str]] = [

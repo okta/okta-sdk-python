@@ -6,9 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created** | **datetime** | Timestamp when the device was created | [optional] [readonly] 
-**id** | **str** | Unique key for the device | [optional] [readonly] 
+**id** | **str** | Unique key for the device record. This identifier must be unique across all devices. If two or more physical devices report a non-unique device profile attribute (such as a truncated &#x60;profile.udid&#x60;), Okta may map them to the same device record (shared &#x60;id&#x60;), which can cause unexpected behavior. | [optional] [readonly] 
 **last_updated** | **datetime** | Timestamp when the device record was last updated. Updates occur when Okta collects and saves device signals during authentication, and when the lifecycle state of the device changes. | [optional] [readonly] 
 **profile** | [**DeviceProfile**](DeviceProfile.md) |  | [optional] 
+**registration_grants** | [**List[RegistrationGrant]**](RegistrationGrant.md) | Registration grants associated with this device. Present only when the device was pre-registered. Omitted (not an empty array) if no grants exist for the device. | [optional] 
 **resource_alternate_id** | **str** |  | [optional] [readonly] 
 **resource_display_name** | [**DeviceDisplayName**](DeviceDisplayName.md) |  | [optional] 
 **resource_id** | **str** | Alternate key for the &#x60;id&#x60; | [optional] [readonly] 

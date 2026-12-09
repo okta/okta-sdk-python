@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.links_self_and_lifecycle import LinksSelfAndLifecycle
 from okta.models.security_events_provider_settings_response import (
@@ -40,22 +38,22 @@ from okta.models.security_events_provider_settings_response import (
 
 class SecurityEventsProviderResponse(BaseModel):
     """
-    The Security Events Provider response
+    The security events provider response
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(
         default=None, description="The unique identifier of this instance"
     )
     name: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(
-        default=None, description="The name of the Security Events Provider instance"
+        default=None, description="The name of the security events provider instance"
     )
     settings: Optional[SecurityEventsProviderSettingsResponse] = None
     status: Optional[StrictStr] = Field(
         default=None,
-        description="Indicates whether the Security Events Provider is active or not",
+        description="Indicates whether the security events provider is active or not",
     )
     type: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(
-        default=None, description="The application type of the Security Events Provider"
+        default=None, description="The app type of the security events provider"
     )
     links: Optional[LinksSelfAndLifecycle] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [

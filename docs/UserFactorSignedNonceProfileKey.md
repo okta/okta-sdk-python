@@ -6,16 +6,16 @@ JSON Web Key (JWK) for signed nonce verification
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**kty** | **str** | Key type | [optional] 
-**use** | **str** | Key usage | [optional] 
-**kid** | **str** | Key ID | [optional] 
-**jwk_type** | **str** | Purpose of the key | [optional] 
-**e** | **str** | RSA public exponent (present only for RSA keys) | [optional] 
-**n** | **str** | RSA modulus (present only for RSA keys) | [optional] 
 **crv** | **str** | EC curve name (present only for EC keys) | [optional] 
+**e** | **str** | RSA public exponent (present only for RSA keys) | [optional] 
+**jwk_type** | **str** | Purpose of the key | [optional] 
+**kid** | **str** | Key ID | [optional] 
+**kty** | **str** | Key type | [optional] 
+**n** | **str** | RSA modulus (present only for RSA keys) | [optional] 
+**use** | **str** | Key usage | [optional] 
 **x** | **str** | EC x-coordinate (present only for EC keys) | [optional] 
-**y** | **str** | EC y-coordinate (present only for EC keys) | [optional] 
 **x5c** | **List[str]** | X.509 certificate chain | [optional] 
+**y** | **str** | EC y-coordinate (present only for EC keys) | [optional] 
 
 ## Example
 

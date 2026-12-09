@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -21,11 +21,9 @@ Do not edit the class manually.
 """  # noqa: E501
 
 import warnings
-from typing import Any, Dict, Tuple, Union
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictBool, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictBool, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -35,6 +33,7 @@ from okta.models.policy import Policy
 from okta.models.policy_mapping import PolicyMapping
 from okta.models.policy_mapping_request import PolicyMappingRequest
 from okta.models.policy_rule import PolicyRule
+from okta.models.policy_type import PolicyType
 from okta.models.simulate_policy_body import SimulatePolicyBody
 from okta.models.simulate_policy_evaluations import SimulatePolicyEvaluations
 from okta.models.success import Success
@@ -54,7 +53,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def activate_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -71,7 +70,7 @@ class PolicyApi(ApiClient):
 
         Activates a policy
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -197,7 +196,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def activate_policy_rule(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         rule_id: Annotated[StrictStr, Field(description="`id` of the policy rule")],
         _request_timeout: Union[
             None,
@@ -215,7 +214,7 @@ class PolicyApi(ApiClient):
 
         Activates a policy rule identified by `policyId` and `ruleId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param rule_id: `id` of the policy rule (required)
         :type rule_id: str
@@ -349,7 +348,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def clone_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -366,7 +365,7 @@ class PolicyApi(ApiClient):
 
         Clones an existing policy
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -527,9 +526,9 @@ class PolicyApi(ApiClient):
     ) -> Policy:
         """Create a policy
 
-        Creates a policy. There are many types of policies that you can create. See [Policies](
-        https://developer.okta.com/docs/concepts/policies/) for an overview of the types of policies available and links to
-        more indepth information.
+        Creates a policy. There are many types of policies that you can create. See
+        [Policies](https://developer.okta.com/docs/concepts/policies/) for an overview of the types of policies available and
+        links to more indepth information.
 
         :param policy: (required)
         :type policy: Policy
@@ -645,6 +644,7 @@ class PolicyApi(ApiClient):
         # process the path parameters
         # process the query parameters
         if activate is not None:
+
             _query_params.append(("activate", activate))
 
         # process the header parameters
@@ -687,13 +687,13 @@ class PolicyApi(ApiClient):
     @validate_call
     async def create_policy_rule(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         policy_rule: PolicyRule,
         limit: Annotated[
             Optional[StrictStr],
             Field(
-                description="Defines the number of policy rules returned. See [Pagination]("
-                            "https://developer.okta.com/docs/api/#pagination)."
+                description="Defines the number of policy rules returned. See "
+                            "[Pagination](https://developer.okta.com/docs/api/#pagination)."
             ),
         ] = None,
         activate: Annotated[
@@ -716,15 +716,15 @@ class PolicyApi(ApiClient):
     ) -> PolicyRule:
         """Create a policy rule
 
-        Creates a policy rule  > **Note:** You can't create additional rules for the `PROFILE_ENROLLMENT` or
-        `POST_AUTH_SESSION` policies.
+        Creates a policy rule  > **Note:** You can't create additional rules for the `PROFILE_ENROLLMENT`, `POST_AUTH_SESSION`,
+        `CLIENT_UPDATE`, or <x-lifecycle class=\"ea\"></x-lifecycle> `IDENTITY_CLAIM_SOURCING` policies.
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param policy_rule: (required)
         :type policy_rule: PolicyRule
-        :param limit: Defines the number of policy rules returned. See [Pagination](
-        https://developer.okta.com/docs/api/#pagination).
+        :param limit: Defines the number of policy rules returned. See
+        [Pagination](https://developer.okta.com/docs/api/#pagination).
         :type limit: str
         :param activate: Set this parameter to `false` to create an `INACTIVE` rule.
         :type activate: bool
@@ -847,9 +847,11 @@ class PolicyApi(ApiClient):
             _path_params["policyId"] = policy_id
         # process the query parameters
         if limit is not None:
+
             _query_params.append(("limit", limit))
 
         if activate is not None:
+
             _query_params.append(("activate", activate))
 
         # process the header parameters
@@ -915,8 +917,8 @@ class PolicyApi(ApiClient):
         """Create a policy simulation
 
         Creates a policy or policy rule simulation. The access simulation evaluates policy and policy rules based on the
-        existing policy rule configuration. The evaluation result simulates what the real-world authentication flow is and
-        what policy rules have been applied or matched to the authentication flow.
+        existing policy rule configuration. The evaluation result simulates what the real-world authentication flow is and what
+        policy rules have been applied or matched to the authentication flow.
 
         :param simulate_policy: (required)
         :type simulate_policy: List[SimulatePolicyBody]
@@ -1037,6 +1039,7 @@ class PolicyApi(ApiClient):
         # process the path parameters
         # process the query parameters
         if expand is not None:
+
             _query_params.append(("expand", expand))
 
         # process the header parameters
@@ -1079,7 +1082,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def deactivate_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1096,7 +1099,7 @@ class PolicyApi(ApiClient):
 
         Deactivates a policy
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1224,7 +1227,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def deactivate_policy_rule(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         rule_id: Annotated[StrictStr, Field(description="`id` of the policy rule")],
         _request_timeout: Union[
             None,
@@ -1242,7 +1245,7 @@ class PolicyApi(ApiClient):
 
         Deactivates a policy rule identified by `policyId` and `ruleId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param rule_id: `id` of the policy rule (required)
         :type rule_id: str
@@ -1376,7 +1379,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def delete_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1393,7 +1396,7 @@ class PolicyApi(ApiClient):
 
         Deletes a policy
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1519,7 +1522,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def delete_policy_resource_mapping(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         mapping_id: Annotated[
             StrictStr, Field(description="`id` of the policy resource Mapping")
         ],
@@ -1539,7 +1542,7 @@ class PolicyApi(ApiClient):
 
         Deletes the resource mapping for a policy identified by `policyId` and `mappingId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param mapping_id: `id` of the policy resource Mapping (required)
         :type mapping_id: str
@@ -1673,7 +1676,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def delete_policy_rule(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         rule_id: Annotated[StrictStr, Field(description="`id` of the policy rule")],
         _request_timeout: Union[
             None,
@@ -1691,7 +1694,7 @@ class PolicyApi(ApiClient):
 
         Deletes a policy rule identified by `policyId` and `ruleId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param rule_id: `id` of the policy rule (required)
         :type rule_id: str
@@ -1825,7 +1828,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def get_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         expand: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -1843,7 +1846,7 @@ class PolicyApi(ApiClient):
 
         Retrieves a policy
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param expand:
         :type expand: str
@@ -1959,6 +1962,7 @@ class PolicyApi(ApiClient):
             _path_params["policyId"] = policy_id
         # process the query parameters
         if expand is not None:
+
             _query_params.append(("expand", expand))
 
         # process the header parameters
@@ -1989,7 +1993,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def get_policy_mapping(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         mapping_id: Annotated[
             StrictStr, Field(description="`id` of the policy resource Mapping")
         ],
@@ -2009,7 +2013,7 @@ class PolicyApi(ApiClient):
 
         Retrieves a resource mapping for a policy identified by `policyId` and `mappingId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param mapping_id: `id` of the policy resource Mapping (required)
         :type mapping_id: str
@@ -2156,7 +2160,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def get_policy_rule(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         rule_id: Annotated[StrictStr, Field(description="`id` of the policy rule")],
         _request_timeout: Union[
             None,
@@ -2174,7 +2178,7 @@ class PolicyApi(ApiClient):
 
         Retrieves a policy rule
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param rule_id: `id` of the policy rule (required)
         :type rule_id: str
@@ -2320,13 +2324,7 @@ class PolicyApi(ApiClient):
     async def list_policies(
         self,
         type: Annotated[
-            StrictStr,
-            Field(
-                description="Specifies the type of policy to return. The following policy types are available only with the "
-                            "Okta "
-                            'Identity Engine - `ACCESS_POLICY`, <x-lifecycle class="ea"></x-lifecycle> '
-                            "`DEVICE_SIGNAL_COLLECTION`, `PROFILE_ENROLLMENT`, `POST_AUTH_SESSION` and `ENTITY_RISK`."
-            ),
+            PolicyType, Field(description="Specifies the type of policy to return")
         ],
         status: Annotated[
             Optional[StrictStr],
@@ -2350,8 +2348,8 @@ class PolicyApi(ApiClient):
         limit: Annotated[
             Optional[StrictStr],
             Field(
-                description="Defines the number of policies returned, see [Pagination]("
-                            "https://developer.okta.com/docs/api/#pagination)"
+                description="Defines the number of policies returned, see "
+                            "[Pagination](https://developer.okta.com/docs/api/#pagination)"
             ),
         ] = None,
         resource_id: Annotated[
@@ -2380,10 +2378,8 @@ class PolicyApi(ApiClient):
 
         Lists all policies with the specified type
 
-        :param type: Specifies the type of policy to return. The following policy types are available only with the Okta
-        Identity Engine - `ACCESS_POLICY`, <x-lifecycle class=\"ea\"></x-lifecycle> `DEVICE_SIGNAL_COLLECTION`,
-        `PROFILE_ENROLLMENT`, `POST_AUTH_SESSION` and `ENTITY_RISK`. (required)
-        :type type: str
+        :param type: Specifies the type of policy to return (required)
+        :type type: PolicyType
         :param status: Refines the query by the `status` of the policy - `ACTIVE` or `INACTIVE`
         :type status: str
         :param q: Refines the query by policy name prefix (startWith method) passed in as `q=string`
@@ -2392,8 +2388,8 @@ class PolicyApi(ApiClient):
         :type expand: str
         :param sort_by: Refines the query by sorting on the policy `name` in ascending order
         :type sort_by: str
-        :param limit: Defines the number of policies returned, see [Pagination](
-        https://developer.okta.com/docs/api/#pagination)
+        :param limit: Defines the number of policies returned, see
+        [Pagination](https://developer.okta.com/docs/api/#pagination)
         :type limit: str
         :param resource_id: Reference to the associated authorization server
         :type resource_id: str
@@ -2520,27 +2516,35 @@ class PolicyApi(ApiClient):
         # process the path parameters
         # process the query parameters
         if type is not None:
-            _query_params.append(("type", type))
+
+            _query_params.append(("type", type.value))
 
         if status is not None:
+
             _query_params.append(("status", status))
 
         if q is not None:
+
             _query_params.append(("q", q))
 
         if expand is not None:
+
             _query_params.append(("expand", expand))
 
         if sort_by is not None:
+
             _query_params.append(("sortBy", sort_by))
 
         if limit is not None:
+
             _query_params.append(("limit", limit))
 
         if resource_id is not None:
+
             _query_params.append(("resourceId", resource_id))
 
         if after is not None:
+
             _query_params.append(("after", after))
 
         # process the header parameters
@@ -2571,7 +2575,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def list_policy_apps(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2587,10 +2591,10 @@ class PolicyApi(ApiClient):
         """(Deprecated) List all apps mapped to a policy
 
         Lists all applications mapped to a policy identified by `policyId`  > **Note:** Use [List all resources mapped to a
-        Policy](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation
-        /listPolicyMappings) to list all applications mapped to a policy.
+        policy](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/policy/#tag/Policy/operation/listPolicyMappings)
+        to list all applications mapped to a policy.
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2734,7 +2738,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def list_policy_mappings(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2751,7 +2755,7 @@ class PolicyApi(ApiClient):
 
         Lists all resources mapped to a policy identified by `policyId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2892,12 +2896,12 @@ class PolicyApi(ApiClient):
     @validate_call
     async def list_policy_rules(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         limit: Annotated[
             Optional[StrictStr],
             Field(
-                description="Defines the number of policy rules returned. See [Pagination]("
-                            "https://developer.okta.com/docs/api/#pagination)."
+                description="Defines the number of policy rules returned. See "
+                            "[Pagination](https://developer.okta.com/docs/api/#pagination)."
             ),
         ] = None,
         _request_timeout: Union[
@@ -2916,10 +2920,10 @@ class PolicyApi(ApiClient):
 
         Lists all policy rules
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
-        :param limit: Defines the number of policy rules returned. See [Pagination](
-        https://developer.okta.com/docs/api/#pagination).
+        :param limit: Defines the number of policy rules returned. See
+        [Pagination](https://developer.okta.com/docs/api/#pagination).
         :type limit: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3035,6 +3039,7 @@ class PolicyApi(ApiClient):
             _path_params["policyId"] = policy_id
         # process the query parameters
         if limit is not None:
+
             _query_params.append(("limit", limit))
 
         # process the header parameters
@@ -3065,7 +3070,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def map_resource_to_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         policy_mapping_request: PolicyMappingRequest,
         _request_timeout: Union[
             None,
@@ -3081,11 +3086,11 @@ class PolicyApi(ApiClient):
     ) -> PolicyMapping:
         """Map a resource to a policy
 
-        Maps a resource to a policy identified by `policyId`  > **Note:** Use the [Assign an app sign-in policy](
-        https://developer.okta.com/docs/api/openapi/okta-management/management/tag/ApplicationPolicies/#tag
-        /ApplicationPolicies/operation/assignApplicationPolicy) endpoint to assign an app sign-in policy to an app.
+        Maps a resource to a policy identified by `policyId`  > **Note:** Use the [Assign an app sign-in
+        policy](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/ApplicationPolicies/#tag/ApplicationPolicies/operation/assignApplicationPolicy)
+        endpoint to assign an app sign-in policy to an app.
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param policy_mapping_request: (required)
         :type policy_mapping_request: PolicyMappingRequest
@@ -3243,7 +3248,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def replace_policy(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         policy: Policy,
         _request_timeout: Union[
             None,
@@ -3261,7 +3266,7 @@ class PolicyApi(ApiClient):
 
         Replaces the properties of a policy identified by `policyId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param policy: (required)
         :type policy: Policy
@@ -3417,7 +3422,7 @@ class PolicyApi(ApiClient):
     @validate_call
     async def replace_policy_rule(
         self,
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         rule_id: Annotated[StrictStr, Field(description="`id` of the policy rule")],
         policy_rule: PolicyRule,
         _request_timeout: Union[
@@ -3436,7 +3441,7 @@ class PolicyApi(ApiClient):
 
         Replaces the properties for a policy rule identified by `policyId` and `ruleId`
 
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param rule_id: `id` of the policy rule (required)
         :type rule_id: str

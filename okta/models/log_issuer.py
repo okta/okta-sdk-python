@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,14 +33,14 @@ from typing_extensions import Self
 
 class LogIssuer(BaseModel):
     """
-    Describes the issuer of the authorization server when the authentication is performed through OAuth. This is the
-    location where well-known resources regarding the details of the authorization servers are published.
+    Describes the issuer of the authorization server when the authentication is performed through OAuth. This is the location
+    where well-known resources regarding the details of the authorization servers are published.
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(
         default=None,
-        description="Varies depending on the type of authentication. If authentication is SAML 2.0, `id` is the issuer in "
-        "the SAML assertion. For social login, `id` is the issuer of the token.",
+        description="Varies depending on the type of authentication. If authentication is SAML 2.0, `id` is the issuer in the "
+                    "SAML assertion. For social login, `id` is the issuer of the token.",
     )
     type: Optional[StrictStr] = Field(
         default=None,

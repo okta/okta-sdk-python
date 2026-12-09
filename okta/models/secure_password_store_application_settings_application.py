@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -71,7 +70,10 @@ class SecurePasswordStoreApplicationSettingsApplication(BaseModel):
         description="CSS selector for the **Password** field in the sign-in form",
         alias="passwordField",
     )
-    url: StrictStr = Field(description="The URL of the sign-in page for this app")
+    url: StrictStr = Field(
+        description="The URL of the sign-in page for this app > **Note:** Only users with the super admin role can modify "
+                    "this URL after it has been initially set."
+    )
     username_field: StrictStr = Field(
         description="CSS selector for the **Username** field in the sign-in form",
         alias="usernameField",

@@ -1,6 +1,6 @@
 # ServiceAccountStatus
 
-Describes the current status of an app service account
+Describes the current status of a service account
 
 ## Properties
 

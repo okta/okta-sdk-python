@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -36,14 +35,13 @@ from okta.models.href_object import HrefObject
 
 class UserLinks(BaseModel):
     """
-    Specifies link relations (see [Web Linking](https://datatracker.ietf.org/doc/html/rfc8288) available for the current
-    status of a user. The links object is used for dynamic discovery of related resources, lifecycle operations,
-    and credential operations. The links object is read-only.  For an individual user result, the links object contains a
-    full set of link relations available for that user as determined by your policies. For a collection of users,
-    the links object contains only the `self` link. Operations that return a collection of users include [List all users](
-    https://developer.okta.com/docs/api/openapi/okta-management/management/tag/User/#tag/User/operation/listUsers) and [List
-    all group member users](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group/#tag/Group
-    /operation/listGroupUsers).
+    Specifies link relations (see [Web Linking](https://datatracker.ietf.org/doc/html/rfc8288) available for the current status
+    of a user. The links object is used for dynamic discovery of related resources, lifecycle operations, and credential
+    operations. The links object is read-only.  For an individual user result, the links object contains a full set of link
+    relations available for that user as determined by your policies. For a collection of users, the links object contains only
+    the `self` link. Operations that return a collection of users include [List all
+    users](https://developer.okta.com/docs/api/openapi/okta-management/management/user/listusers) and [List all group member
+    users](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group/#tag/Group/operation/listGroupUsers).
     """  # noqa: E501
 
     var_self: Optional[HrefObject] = Field(

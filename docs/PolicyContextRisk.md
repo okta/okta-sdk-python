@@ -7,6 +7,7 @@ The risk rule condition level
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **level** | **str** |  | [optional] 
+**min_risk_level** | **str** |  | [optional] 
 
 ## Example
 

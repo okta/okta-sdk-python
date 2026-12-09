@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -46,12 +45,12 @@ class UIElement(BaseModel):
     scope: Optional[StrictStr] = Field(
         default=None,
         description="Specifies the property bound to the input field. It must follow the format `#/properties/PROPERTY_NAME` "
-        "where `PROPERTY_NAME` is a variable name for an attribute in `profile editor`.",
+                    "where `PROPERTY_NAME` is a variable name for an attribute in `profile editor`.",
     )
     type: Optional[StrictStr] = Field(
         default=None,
         description="Specifies the relationship between this input element and `scope`. The `Control` value specifies that "
-        "this input controls the value represented by `scope`.",
+                    "this input controls the value represented by `scope`.",
     )
     __properties: ClassVar[List[str]] = ["label", "options", "scope", "type"]
 

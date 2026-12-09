@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **geographical_context** | [**LogGeographicalContext**](LogGeographicalContext.md) |  | [optional] 
 **ip** | **str** | IP address | [optional] [readonly] 
+**ip_details** | [**LogIpDetails**](LogIpDetails.md) |  | [optional] 
 **source** | **str** | Details regarding the source | [optional] [readonly] 
 **version** | **str** | IP address version | [optional] [readonly] 
 

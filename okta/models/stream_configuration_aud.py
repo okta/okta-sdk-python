@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,16 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, List, Set, Optional, Dict
+from typing import Any, Dict, List, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
-from pydantic import StrictStr
+from pydantic import BaseModel, ConfigDict, StrictStr, ValidationError, field_validator
 from typing_extensions import Self
 
 STREAMCONFIGURATIONAUD_ONE_OF_SCHEMAS = ["List[str]", "str"]
@@ -92,14 +85,16 @@ class StreamConfigurationAud(BaseModel):
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when setting `actual_instance` in StreamConfigurationAud with oneOf schemas: List["
-                "str], str. Details: " + ", ".join(error_messages)
+                "Multiple matches found when setting `actual_instance` in StreamConfigurationAud with oneOf schemas: "
+                "List[str], str. Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when setting `actual_instance` in StreamConfigurationAud with oneOf schemas: List[str], "
-                "str. Details: " + ", ".join(error_messages)
+                "No match found when setting `actual_instance` in StreamConfigurationAud with oneOf schemas: List[str], str. "
+                "Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -138,13 +133,15 @@ class StreamConfigurationAud(BaseModel):
             # more than 1 match
             raise ValueError(
                 "Multiple matches found when deserializing the JSON string into StreamConfigurationAud with oneOf schemas: "
-                "List[str], str. Details: " + ", ".join(error_messages)
+                "List[str], str. Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when deserializing the JSON string into StreamConfigurationAud with oneOf schemas: List["
-                "str], str. Details: " + ", ".join(error_messages)
+                "No match found when deserializing the JSON string into StreamConfigurationAud with oneOf schemas: List[str], "
+                "str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return instance

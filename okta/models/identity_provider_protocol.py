@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.protocol_id_verification import ProtocolIdVerification
@@ -86,6 +80,8 @@ class IdentityProviderProtocol(BaseModel):
         validate_assignment=True,
         protected_namespaces=(),
     )
+
+    discriminator_value_class_map: Dict[str, str] = {}
 
     def __init__(self, *args, **kwargs) -> None:
         if args:
@@ -167,6 +163,63 @@ class IdentityProviderProtocol(BaseModel):
         instance = cls.model_construct()
         error_messages = []
         match = 0
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError(
+                "Failed to lookup data type from the field `type` in the input."
+            )
+
+        # check if data type is `ProtocolIdVerification`
+        if _data_type == "ID_PROOFING":
+            instance.actual_instance = ProtocolIdVerification.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolMtls`
+        if _data_type == "MTLS":
+            instance.actual_instance = ProtocolMtls.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolOAuth`
+        if _data_type == "OAUTH2":
+            instance.actual_instance = ProtocolOAuth.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolOidc`
+        if _data_type == "OIDC":
+            instance.actual_instance = ProtocolOidc.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolSaml`
+        if _data_type == "SAML2":
+            instance.actual_instance = ProtocolSaml.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolIdVerification`
+        if _data_type == "ProtocolIdVerification":
+            instance.actual_instance = ProtocolIdVerification.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolMtls`
+        if _data_type == "ProtocolMtls":
+            instance.actual_instance = ProtocolMtls.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolOAuth`
+        if _data_type == "ProtocolOAuth":
+            instance.actual_instance = ProtocolOAuth.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolOidc`
+        if _data_type == "ProtocolOidc":
+            instance.actual_instance = ProtocolOidc.from_json(json_str)
+            return instance
+
+        # check if data type is `ProtocolSaml`
+        if _data_type == "ProtocolSaml":
+            instance.actual_instance = ProtocolSaml.from_json(json_str)
+            return instance
 
         # deserialize data into ProtocolSaml
         try:

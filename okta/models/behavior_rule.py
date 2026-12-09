@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Annotated
@@ -38,20 +36,19 @@ from okta.models.lifecycle_status import LifecycleStatus
 from okta.models.links_self import LinksSelf
 
 if TYPE_CHECKING:
-    from okta.models.behavior_rule_asn import BehaviorRuleASN
     from okta.models.behavior_rule_anomalous_device import BehaviorRuleAnomalousDevice
     from okta.models.behavior_rule_anomalous_ip import BehaviorRuleAnomalousIP
     from okta.models.behavior_rule_anomalous_location import (
         BehaviorRuleAnomalousLocation,
     )
+    from okta.models.behavior_rule_asn import BehaviorRuleASN
     from okta.models.behavior_rule_velocity import BehaviorRuleVelocity
 
 
-class BehaviorRule(BaseModel):
+class BehaviorRule(BaseModel):  # noqa: F811  # fmt: skip
     """
     BehaviorRule
     """  # noqa: E501
-
     created: Optional[StrictStr] = Field(
         default=None,
         description="Timestamp when the Behavior Detection Rule was created",
@@ -91,10 +88,10 @@ class BehaviorRule(BaseModel):
 
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
-        "ANOMALOUS_ASN": "BehaviorRuleASN",
         "ANOMALOUS_DEVICE": "BehaviorRuleAnomalousDevice",
         "ANOMALOUS_IP": "BehaviorRuleAnomalousIP",
         "ANOMALOUS_LOCATION": "BehaviorRuleAnomalousLocation",
+        "NEW_ASN": "BehaviorRuleASN",
         "VELOCITY": "BehaviorRuleVelocity",
     }
 
@@ -119,10 +116,10 @@ class BehaviorRule(BaseModel):
     @classmethod
     def from_json(cls, json_str: str) -> Optional[
         Union[
-            BehaviorRuleASN,
             BehaviorRuleAnomalousDevice,
             BehaviorRuleAnomalousIP,
             BehaviorRuleAnomalousLocation,
+            BehaviorRuleASN,
             BehaviorRuleVelocity,
         ]
     ]:
@@ -167,10 +164,10 @@ class BehaviorRule(BaseModel):
     @classmethod
     def from_dict(cls, obj: Dict[str, Any]) -> Optional[
         Union[
-            BehaviorRuleASN,
             BehaviorRuleAnomalousDevice,
             BehaviorRuleAnomalousIP,
             BehaviorRuleAnomalousLocation,
+            BehaviorRuleASN,
             BehaviorRuleVelocity,
         ]
     ]:
@@ -179,11 +176,6 @@ class BehaviorRule(BaseModel):
         object_type = cls.get_discriminator_value(obj)
         # Import from okta.models to ensure class identity consistency with lazy imports
         models = import_module("okta.models")
-        if object_type == "BehaviorRuleASN":
-            # Check if the discriminator maps to the same class to avoid infinite recursion
-            if object_type == cls.__name__:
-                return cls.model_validate(obj)
-            return models.BehaviorRuleASN.from_dict(obj)
         if object_type == "BehaviorRuleAnomalousDevice":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -199,6 +191,11 @@ class BehaviorRule(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.BehaviorRuleAnomalousLocation.from_dict(obj)
+        if object_type == "BehaviorRuleASN":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.BehaviorRuleASN.from_dict(obj)
         if object_type == "BehaviorRuleVelocity":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:

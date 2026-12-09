@@ -6,8 +6,8 @@ Conditions for further restricting a permission. See [Permission conditions](htt
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exclude** | **Dict[str, object]** | Exclude attributes with specific values for the permission | [optional] 
-**include** | **Dict[str, object]** | Include attributes with specific values for the permission | [optional] 
+**exclude** | **Dict[str, List[str]]** | Exclude attributes with specific values for the permission | [optional] 
+**include** | **Dict[str, List[str]]** | Include attributes with specific values for the permission | [optional] 
 
 ## Example
 

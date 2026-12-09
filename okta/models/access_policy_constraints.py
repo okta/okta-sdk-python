@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -37,8 +36,8 @@ from okta.models.possession_constraint import PossessionConstraint
 
 class AccessPolicyConstraints(BaseModel):
     """
-    Specifies constraints for the authenticator. Constraints are logically evaluated such that only one constraint object
-    needs to be satisfied. But, within a constraint object, each constraint property must be satisfied.
+    Specifies constraints for the authenticator. Constraints are logically evaluated such that only one constraint object needs
+    to be satisfied. But, within a constraint object, each constraint property must be satisfied.
     """  # noqa: E501
 
     knowledge: Optional[KnowledgeConstraint] = None

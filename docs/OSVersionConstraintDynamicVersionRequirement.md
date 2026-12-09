@@ -1,14 +1,14 @@
 # OSVersionConstraintDynamicVersionRequirement
 
-Contains the necessary properties for a dynamic Windows version requirement
+Contains the necessary properties for a dynamic OS version requirement
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Indicates the type of the dynamic Windows version requirement | [optional] 
-**distance_from_latest_major** | **int** | Indicates the distance from the latest Windows major version | [optional] 
-**latest_security_patch** | **bool** | Indicates whether the policy requires Windows devices to be on the latest security patch | [optional] 
+**type** | **str** | Indicates the type of the dynamic OS version requirement | [optional] 
+**distance_from_latest_major** | **int** | Indicates the distance from the latest major version | [optional] 
+**latest_security_patch** | **bool** | Indicates whether the device needs to be on the latest security patch | [optional] 
 
 ## Example
 

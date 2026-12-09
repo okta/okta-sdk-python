@@ -1,6 +1,6 @@
 # SecurityEventTokenRequestJwtHeader
 
-JSON Web Token header for a Security Event Token
+JSON web token header for a security event token
 
 ## Properties
 

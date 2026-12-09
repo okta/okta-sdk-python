@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -38,14 +37,14 @@ from okta.models.profile_mapping_property_push_status import (
 
 class ProfileMappingProperty(BaseModel):
     """
-    A target property, in string form, that maps to a valid [JSON Schema Draft](
-    https://tools.ietf.org/html/draft-zyp-json-schema-04) document.
+    A target property, in string form, that maps to a valid [JSON Schema
+    Draft](https://tools.ietf.org/html/draft-zyp-json-schema-04) document.
     """  # noqa: E501
 
     expression: Optional[StrictStr] = Field(
         default=None,
         description="Combination or single source properties that are mapped to the target property. See [Okta Expression "
-        "Language](https://developer.okta.com/docs/reference/okta-expression-language/).",
+                    "Language](https://developer.okta.com/docs/reference/okta-expression-language/).",
     )
     push_status: Optional[ProfileMappingPropertyPushStatus] = Field(
         default=None, alias="pushStatus"

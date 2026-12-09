@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -36,9 +35,9 @@ from okta.models.policy_network_connection import PolicyNetworkConnection
 
 class PolicyNetworkCondition(BaseModel):
     """
-    Specifies a network selection mode and a set of network zones to be included or excluded. If the connection parameter's
-    data type is `ZONE`, one of the `include` or `exclude` arrays is required. Specific zone IDs to include or exclude are
-    enumerated in the respective arrays.
+    Specifies a network selection mode. When `connection` is `ANYWHERE`, the rule applies regardless of network, and the
+    `include` and `exclude` arrays aren't required. When `connection` is `ZONE`, use the `include` or `exclude` array to
+    enumerate the specific zone IDs that the rule matches. At least one of the two arrays is required in that case.
     """  # noqa: E501
 
     connection: Optional[PolicyNetworkConnection] = None

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,7 +33,7 @@ from typing_extensions import Self
 
 class SecurityEventTokenJwtHeader(BaseModel):
     """
-    JSON Web Token header for a Security Event Token sent by the SSF Transmitter
+    JSON web token header for a security event token sent by the SSF transmitter
     """  # noqa: E501
 
     alg: StrictStr = Field(description="Algorithm used to sign or encrypt the JWT")

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -37,56 +36,24 @@ class OAuth2ClientJsonWebKeyECRequest(BaseModel):
     An EC signing key
     """  # noqa: E501
 
-    kty: Optional[StrictStr] = Field(
-        default=None,
-        description="Cryptographic algorithm family for the certificate's key pair",
-    )
-    x: StrictStr = Field(
-        description="The public x coordinate for the elliptic curve point"
-    )
-    y: StrictStr = Field(
-        description="The public y coordinate for the elliptic curve point"
-    )
-    crv: StrictStr = Field(description="The cryptographic curve used with the key")
     kid: Optional[StrictStr] = Field(
         default=None,
-        description="Unique identifier of the JSON Web Key in the OAuth 2.0 client's JWKS",
+        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
     )
     status: Optional[StrictStr] = Field(
         default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
     )
-    alg: Optional[StrictStr] = Field(
-        default=None, description="Algorithm used in the key"
+    kty: Optional[StrictStr] = Field(
+        default=None,
+        description="Cryptographic algorithm family for the certificate's key pair",
     )
-    use: Optional[StrictStr] = Field(
-        default=None, description="Acceptable use of the JSON Web Key"
+    x: Optional[StrictStr] = Field(
+        default=None, description="The public x coordinate for the elliptic curve point"
     )
-    discriminator: Optional[Any] = None
-    __properties: ClassVar[List[str]] = [
-        "kid",
-        "status",
-        "kty",
-        "alg",
-        "use",
-        "discriminator",
-    ]
-
-    @field_validator("kty")
-    def kty_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["EC"]):
-            raise ValueError("must be one of enum values ('EC')")
-        return value
-
-    @field_validator("crv")
-    def crv_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(["P-256", "P-384", "P-521"]):
-            raise ValueError("must be one of enum values ('P-256', 'P-384', 'P-521')")
-        return value
+    y: Optional[StrictStr] = Field(
+        default=None, description="The public y coordinate for the elliptic curve point"
+    )
+    __properties: ClassVar[List[str]] = ["kid", "status", "kty", "x", "y"]
 
     @field_validator("status")
     def status_validate_enum(cls, value):
@@ -98,14 +65,14 @@ class OAuth2ClientJsonWebKeyECRequest(BaseModel):
             raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
         return value
 
-    @field_validator("use")
-    def use_validate_enum(cls, value):
+    @field_validator("kty")
+    def kty_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
 
-        if value not in set(["sig"]):
-            raise ValueError("must be one of enum values ('sig')")
+        if value not in set(["EC"]):
+            raise ValueError("must be one of enum values ('EC')")
         return value
 
     model_config = ConfigDict(
@@ -150,11 +117,6 @@ class OAuth2ClientJsonWebKeyECRequest(BaseModel):
         if self.kid is None and "kid" in self.model_fields_set:
             _dict["kid"] = None
 
-        # set to None if discriminator (nullable) is None
-        # and model_fields_set contains the field
-        if self.discriminator is None and "discriminator" in self.model_fields_set:
-            _dict["discriminator"] = None
-
         return _dict
 
     @classmethod
@@ -173,9 +135,8 @@ class OAuth2ClientJsonWebKeyECRequest(BaseModel):
                     obj.get("status") if obj.get("status") is not None else "ACTIVE"
                 ),
                 "kty": obj.get("kty"),
-                "alg": obj.get("alg"),
-                "use": obj.get("use"),
-                "discriminator": obj.get("discriminator"),
+                "x": obj.get("x"),
+                "y": obj.get("y"),
             }
         )
         return _obj

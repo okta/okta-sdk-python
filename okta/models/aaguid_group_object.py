@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
 
 
@@ -39,15 +38,32 @@ class AAGUIDGroupObject(BaseModel):
 
     aaguids: Optional[List[StrictStr]] = Field(
         default=None,
-        description="A list of YubiKey hardware FIDO2 AAGUIDs. The available [AAGUIDs]("
-        "https://support.yubico.com/hc/en-us/articles/360016648959-YubiKey-Hardware-FIDO2-AAGUIDs) are provided "
-        "by the FIDO Alliance Metadata Service.",
+        description="A list of YubiKey hardware FIDO2 AAGUIDs. The available "
+                    "[AAGUIDs](https://support.yubico.com/hc/en-us/articles/360016648959-YubiKey-Hardware-FIDO2-AAGUIDs) are "
+                    "provided by the FIDO Alliance Metadata Service.",
+    )
+    match_on_aaguid_alone: Optional[StrictBool] = Field(
+        default=False,
+        description="<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Indicates whether "
+                    "authenticators in the group can be enrolled based on their AAGUID alone, without a trusted attestation "
+                    "certificate. When you set it as `true`, users can enroll an authenticator from the group in either of "
+                    "these cases:  * The authenticator is an internal platform authenticator that doesn't provide an "
+                    "attestation certificate. An internal platform authenticator is built into the device, such as Windows "
+                    "Hello or Touch ID. * The authenticator provides a self-signed attestation, and its FIDO Metadata Service "
+                    "(MDS) entry defines it as the `basic_surrogate` attestation type.  You can't set "
+                    "`certBasedAttestationValidation` to `true` while any group has `matchOnAaguidAlone` set to `true`.  > "
+                    "**Note:** This property is part of the **Match AAGUID groups on AAGUID alone for FIDO2 (WebAuthn) "
+                    "Authenticators** feature, a [self-service Early Access "
+                    "(EA)](https://developer.okta.com/docs/concepts/feature-lifecycle-management/#self-service-features) "
+                    "feature. See [Manage Early Access and Beta "
+                    "features](https://help.okta.com/okta_help.htm?id=ext_secur_manage_ea_bata) to enable the feature.",
+        alias="matchOnAaguidAlone",
     )
     name: Optional[StrictStr] = Field(
         default=None,
         description="A name to identify the group of YubiKey hardware FIDO2 AAGUIDs",
     )
-    __properties: ClassVar[List[str]] = ["aaguids", "name"]
+    __properties: ClassVar[List[str]] = ["aaguids", "matchOnAaguidAlone", "name"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,6 +114,14 @@ class AAGUIDGroupObject(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate(
-            {"aaguids": obj.get("aaguids"), "name": obj.get("name")}
+            {
+                "aaguids": obj.get("aaguids"),
+                "matchOnAaguidAlone": (
+                    obj.get("matchOnAaguidAlone")
+                    if obj.get("matchOnAaguidAlone") is not None
+                    else False
+                ),
+                "name": obj.get("name"),
+            }
         )
         return _obj

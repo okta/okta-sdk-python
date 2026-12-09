@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.mtls_trust_credentials_revocation import MtlsTrustCredentialsRevocation
 
@@ -57,12 +55,12 @@ class MtlsTrustCredentials(BaseModel):
     ] = Field(
         default=None,
         description="Time in minutes to cache the certificate revocation information  > **Note:** This property isn't "
-        "supported. Okta now handles CRL caching automatically. As of October 8, 2025, in Preview orgs, "
-        "and October 13, 2025, in Production orgs, this property is ignored if it's specified in any API "
-        "requests. Specifying this property in your API requests doesn't cause errors since the property has no "
-        "effect. > > See [Deprecation Notice - Smart Card IdP Legacy CRL Cache Setting]("
-        "https://support.okta.com/help/s/article/deprecation-notice-smart-card-idp-legacy-crl-cache-setting"
-        "?language=en_US).",
+                    "supported. Okta now handles CRL caching automatically. As of October 8, 2025, in Preview orgs, and "
+                    "October 13, 2025, in Production orgs, this property is ignored if it's specified in any API requests. "
+                    "Specifying this property in your API requests doesn't cause errors since the property has no effect. > > "
+                    "See [Deprecation Notice - Smart Card IdP Legacy CRL Cache "
+                    "Setting](https://support.okta.com/help/s/article/deprecation-notice-smart-card-idp-legacy-crl-cache-"
+                    "setting?language=en_US).",
         alias="revocationCacheLifetime",
     )
     __properties: ClassVar[List[str]] = [

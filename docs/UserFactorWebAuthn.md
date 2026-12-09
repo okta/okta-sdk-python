@@ -5,7 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**factor_type** | **object** |  | [optional] 
 **profile** | [**UserFactorWebAuthnProfile**](UserFactorWebAuthnProfile.md) |  | [optional] 
+**provider** | **str** |  | [optional] 
 
 ## Example
 

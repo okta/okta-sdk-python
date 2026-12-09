@@ -7,13 +7,13 @@ Metadata about Okta as a transmitter and relevant information for configuration.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **authorization_schemes** | [**List[WellKnownSSFMetadataSpecUrn]**](WellKnownSSFMetadataSpecUrn.md) | An array of JSON objects that specify the authorization scheme properties supported by the transmitter | [optional] 
-**configuration_endpoint** | **str** | The URL of the SSF Stream configuration endpoint | [optional] 
+**configuration_endpoint** | **str** | The URL of the SSF stream configuration endpoint | [optional] 
 **default_subjects** | **str** | A string that indicates the default behavior of newly created streams | [optional] 
 **delivery_methods_supported** | **List[str]** | An array of supported SET delivery methods | [optional] 
-**issuer** | **str** | The issuer used in Security Event Tokens. This value is set as &#x60;iss&#x60; in the claim. | [optional] 
-**jwks_uri** | **str** | The URL of the JSON Web Key Set (JWKS) that contains the signing keys for validating the signatures of Security Event Tokens (SETs) | [optional] 
+**issuer** | **str** | The issuer used in security event tokens. This value is set as &#x60;iss&#x60; in the claim. | [optional] 
+**jwks_uri** | **str** | The URL of the JSON Web Key Set (JWKS) that contains the signing keys for validating the signatures of security event tokens (SETs) | [optional] 
 **spec_version** | **str** | The version identifying the implementer&#39;s draft or final specification implemented by the transmitter | [optional] 
-**verification_endpoint** | **str** | The URL of the SSF Stream verification endpoint | [optional] 
+**verification_endpoint** | **str** | The URL of the SSF stream verification endpoint | [optional] 
 
 ## Example
 

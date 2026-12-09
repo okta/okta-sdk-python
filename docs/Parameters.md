@@ -1,14 +1,14 @@
 # Parameters
 
-Attributes used for processing Active Directory group membership update
+Attributes used for processing Active Directory or LDAP group membership update
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**action** | **str** | The update action to take | [optional] 
-**attribute** | **str** | The attribute that tracks group memberships in Active Directory. For Active Directory, use &#x60;member&#x60;. | [optional] 
-**values** | **List[str]** | List of user IDs whose group memberships to update | [optional] 
+**action** | **str** | The update action to take | 
+**attribute** | **str** | The attribute that tracks group memberships in Active Directory or LDAP. For Active Directory, use &#x60;member&#x60;. For LDAP, use the appropriate attribute found in the LDAP server such as, but not limited to, &#x60;uniqueMember&#x60; or &#x60;member&#x60;. | 
+**values** | **List[str]** | List of user IDs whose group memberships to update | 
 
 ## Example
 

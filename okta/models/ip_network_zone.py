@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -43,23 +42,23 @@ class IPNetworkZone(NetworkZone):
 
     use_as_exempt_list: Optional[StrictBool] = Field(
         default=None,
-        description="You can **only** use this parameter when making a request to the Replace the network zone endpoint ("
-        "`/api/v1/zones/{zoneId}`). Set this parameter to `true` in your request when you update the "
-        "`DefaultExemptIpZone` to allow IPs through the blocklist.",
+        description="You can **only** use this parameter when making a request to the Replace the network zone endpoint "
+                    "(`/api/v1/zones/{zoneId}`). Set this parameter to `true` in your request when you update the "
+                    "`DefaultExemptIpZone` to allow IPs through the blocklist.",
         alias="useAsExemptList",
     )
     gateways: Optional[List[NetworkZoneAddress]] = Field(
         default=None,
         description="The IP addresses (range or CIDR form) for an IP Network Zone. The maximum array length is 150 entries "
-        "for admin-created IP zones, 1000 entries for IP blocklist zones, and 5000 entries for the default "
-        "system IP Zone.",
+                    "for admin-created IP zones, 1000 entries for IP blocklist zones, and 5000 entries for the default system "
+                    "IP Zone.",
     )
     proxies: Optional[List[NetworkZoneAddress]] = Field(
         default=None,
         description="The IP addresses (range or CIDR form) that are allowed to forward a request from gateway addresses for "
-        "an IP Network Zone. These proxies are automatically trusted by Threat Insights and used to identify the "
-        "client IP of a request. The maximum array length is 150 entries for admin-created zones and 5000 "
-        "entries for the default system IP Zone.",
+                    "an IP Network Zone. These proxies are automatically trusted by Threat Insights and used to identify the "
+                    "client IP of a request. The maximum array length is 150 entries for admin-created zones and 5000 entries "
+                    "for the default system IP Zone.",
     )
     __properties: ClassVar[List[str]] = [
         "created",

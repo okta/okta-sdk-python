@@ -1,12 +1,12 @@
 # SecurityEventsProviderRequestSettings
 
-Information about the Security Events Provider for signal ingestion
+Information about the security events provider for signal ingestion
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**well_known_url** | **str** | The published well-known URL of the Security Events Provider (the SSF transmitter) | 
+**well_known_url** | **str** | The published well-known URL of the security events provider (the SSF transmitter) | 
 **issuer** | **str** | Issuer URL | 
 **jwks_url** | **str** | The public URL where the JWKS public key is uploaded | 
 

@@ -6,7 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **factor_profile_id** | **str** | ID of an existing Custom TOTP factor profile. To create this, see [Custom TOTP factor](https://help.okta.com/okta_help.htm?id&#x3D;ext-mfa-totp). | [optional] 
+**factor_type** | **object** |  | [optional] 
 **profile** | [**UserFactorTokenHOTPProfile**](UserFactorTokenHOTPProfile.md) |  | [optional] 
+**provider** | **str** |  | [optional] 
 
 ## Example
 

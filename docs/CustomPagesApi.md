@@ -951,7 +951,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_sign_in_page**
-> PageRoot get_sign_in_page(brand_id, expand=expand)
+> SignInPageRoot get_sign_in_page(brand_id, expand=expand)
 
 Retrieve the sign-in page sub-resources
 
@@ -964,7 +964,7 @@ Retrieves the sign-in page sub-resources. The `expand` query parameter specifies
 
 ```python
 import okta
-from okta.models.page_root import PageRoot
+from okta.models.sign_in_page_root import SignInPageRoot
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -992,7 +992,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.CustomPagesApi(api_client)
     brand_id = 'brand_id_example' # str | The ID of the brand
-    expand = ['expand_example'] # List[str] | Specifies additional metadata to be included in the response (optional)
+    expand = ['expand_example'] # List[str] | Specifies additional metadata to be included in the response. `widgetConfigurationSchema` requires the SIW_CONFIG_JSON_CUSTOMIZATION feature. (optional)
 
     try:
         # Retrieve the sign-in page sub-resources
@@ -1011,11 +1011,11 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **brand_id** | **str**| The ID of the brand | 
- **expand** | [**List[str]**](str.md)| Specifies additional metadata to be included in the response | [optional] 
+ **expand** | [**List[str]**](str.md)| Specifies additional metadata to be included in the response. &#x60;widgetConfigurationSchema&#x60; requires the SIW_CONFIG_JSON_CUSTOMIZATION feature. | [optional] 
 
 ### Return type
 
-[**PageRoot**](PageRoot.md)
+[**SignInPageRoot**](SignInPageRoot.md)
 
 ### Authorization
 

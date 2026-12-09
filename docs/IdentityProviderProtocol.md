@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **settings** | [**OidcSettings**](OidcSettings.md) |  | [optional] 
 **type** | **str** | SAML 2.0 protocol | [optional] 
 **scopes** | **List[str]** | IdP-defined permission bundles to request delegated access from the user. &gt; **Note:** The [identity provider type](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/IdentityProvider/#tag/IdentityProvider/operation/createIdentityProvider!path&#x3D;type&amp;t&#x3D;request) table lists the scopes that are supported for each IdP. | [optional] 
+**issuer** | [**OidcIssuer**](OidcIssuer.md) |  | [optional] 
 **okta_idp_org_url** | **str** | URL of the IdP org | [optional] 
 
 ## Example

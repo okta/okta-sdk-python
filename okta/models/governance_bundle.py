@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -48,8 +47,9 @@ class GovernanceBundle(BaseModel):
     )
     orn: Optional[StrictStr] = Field(
         default=None,
-        description="The governance bundle resource, in [ORN format]("
-        "https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-orn)",
+        description="The governance bundle resource, in [ORN "
+                    "format](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#okta-resource-name-"
+                    "orn)",
     )
     status: Optional[StrictStr] = Field(
         default=None, description="Status of the governance bundle"

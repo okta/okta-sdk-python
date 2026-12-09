@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -40,14 +39,14 @@ class RealmProfile(BaseModel):
     domains: Optional[List[StrictStr]] = Field(
         default=None,
         description="Array of allowed domains. No user in this realm can be created or updated unless they have a username "
-        "and email from one of these domains.  The following characters aren't allowed in the domain name: "
-        "`!$%^&()=*+,:;<>'[]|/?\\`",
+                    "and email from one of these domains.  The following characters aren't allowed in the domain name: "
+                    "`!$%^&()=*+,:;<>'[]|/?\\`",
     )
     name: StrictStr = Field(description="Name of a realm")
     realm_type: Optional[StrictStr] = Field(
         default=None,
         description="Used to store partner users. This property must be set to `PARTNER` to access Okta's external partner "
-        "portal.",
+                    "portal.",
         alias="realmType",
     )
     __properties: ClassVar[List[str]] = ["domains", "name", "realmType"]

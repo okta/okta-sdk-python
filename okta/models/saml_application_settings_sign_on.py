@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -74,12 +73,12 @@ class SamlApplicationSettingsSignOn(BaseModel):
     )
     attribute_statements: Optional[List[SamlAttributeStatement]] = Field(
         default=None,
-        description="A list of custom attribute statements for the app's SAML assertion. See [SAML 2.0 Technical Overview]("
-        "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0-cd-02.html).  There are "
-        "two types of attribute statements: | Type | Description | | ---- | ----------- | | EXPRESSION | Generic "
-        "attribute statement that can be dynamic and supports [Okta Expression Language]("
-        "https://developer.okta.com/docs/reference/okta-expression-language/) | | GROUP | Group attribute "
-        "statement | ",
+        description="A list of custom attribute statements for the app's SAML assertion. See [SAML 2.0 Technical "
+                    "Overview](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0-cd-02.html).  "
+                    "There are two types of attribute statements: | Type | Description | | ---- | ----------- | | EXPRESSION "
+                    "| Generic attribute statement that can be dynamic and supports [Okta Expression "
+                    "Language](https://developer.okta.com/docs/reference/okta-expression-language/) | | GROUP | Group "
+                    "attribute statement | ",
         alias="attributeStatements",
     )
     audience: Optional[StrictStr] = Field(
@@ -88,8 +87,8 @@ class SamlApplicationSettingsSignOn(BaseModel):
     )
     audience_override: Optional[StrictStr] = Field(
         default=None,
-        description="Audience override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Audience override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="audienceOverride",
     )
     authn_context_class_ref: Optional[StrictStr] = Field(
@@ -100,7 +99,7 @@ class SamlApplicationSettingsSignOn(BaseModel):
     configured_attribute_statements: Optional[List[SamlAttributeStatement]] = Field(
         default=None,
         description="The list of dynamic attribute statements for the SAML assertion inherited from app metadata (apps from "
-        "the OIN) during app creation.  There are two types of attribute statements: `EXPRESSION` and `GROUP`. ",
+                    "the OIN) during app creation.  There are two types of attribute statements: `EXPRESSION` and `GROUP`. ",
         alias="configuredAttributeStatements",
     )
     default_relay_state: Optional[StrictStr] = Field(
@@ -114,8 +113,8 @@ class SamlApplicationSettingsSignOn(BaseModel):
     )
     destination_override: Optional[StrictStr] = Field(
         default=None,
-        description="Destination override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Destination override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="destinationOverride",
     )
     digest_algorithm: Optional[StrictStr] = Field(
@@ -126,7 +125,7 @@ class SamlApplicationSettingsSignOn(BaseModel):
     honor_force_authn: Optional[StrictBool] = Field(
         default=None,
         description="Set to `true` to prompt users for their credentials when a SAML request has the `ForceAuthn` attribute "
-        "set to `true`",
+                    "set to `true`",
         alias="honorForceAuthn",
     )
     idp_issuer: Optional[StrictStr] = Field(
@@ -134,8 +133,8 @@ class SamlApplicationSettingsSignOn(BaseModel):
     )
     inline_hooks: Optional[List[SignOnInlineHook]] = Field(
         default=None,
-        description="Associates the app with SAML inline hooks. See [the SAML assertion inline hook reference]("
-        "https://developer.okta.com/docs/reference/saml-hook/).",
+        description="Associates the app with SAML inline hooks. See [the SAML assertion inline hook "
+                    "reference](https://developer.okta.com/docs/reference/saml-hook/).",
         alias="inlineHooks",
     )
     participate_slo: Optional[SloParticipate] = Field(
@@ -147,8 +146,8 @@ class SamlApplicationSettingsSignOn(BaseModel):
     )
     recipient_override: Optional[StrictStr] = Field(
         default=None,
-        description="Recipient override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Recipient override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="recipientOverride",
     )
     request_compressed: Optional[StrictBool] = Field(
@@ -159,7 +158,7 @@ class SamlApplicationSettingsSignOn(BaseModel):
     response_signed: Optional[StrictBool] = Field(
         default=None,
         description="Determines whether the SAML authentication response message is digitally signed by the IdP > **Note:** "
-        "Either (or both) `responseSigned` or `assertionSigned` must be `TRUE`.",
+                    "Either (or both) `responseSigned` or `assertionSigned` must be `TRUE`.",
         alias="responseSigned",
     )
     saml_assertion_lifetime_seconds: Optional[StrictInt] = Field(
@@ -188,8 +187,8 @@ class SamlApplicationSettingsSignOn(BaseModel):
     )
     sso_acs_url_override: Optional[StrictStr] = Field(
         default=None,
-        description="Assertion Consumer Service (ACS) URL override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Assertion Consumer Service (ACS) URL override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="ssoAcsUrlOverride",
     )
     subject_name_id_format: Optional[StrictStr] = Field(
@@ -363,8 +362,8 @@ class SamlApplicationSettingsSignOn(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict["attributeStatements"] = _items
-        # override the default output from pydantic by calling `to_dict()` of each item in configured_attribute_statements (
-        # list)
+        # override the default output from pydantic by calling `to_dict()` of each item in configured_attribute_statements
+        # (list)
         _items = []
         if self.configured_attribute_statements:
             for _item in self.configured_attribute_statements:

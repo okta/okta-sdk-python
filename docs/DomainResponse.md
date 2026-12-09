@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **brand_id** | **str** | The ID number of the brand | [optional] 
 **certificate_source_type** | [**DomainCertificateSourceType**](DomainCertificateSourceType.md) |  | [optional] 
+**classic_brand_id** | **str** | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;The ID of the classic brand associated with this domain. Only present when the &#x60;OIE_CLASSIC_INTEROP&#x60; feature is enabled and the domain is paired with a classic brand. | [optional] 
 **dns_records** | [**List[DNSRecordDomains]**](DNSRecordDomains.md) |  | [optional] 
 **domain** | **str** | Custom domain name | [optional] 
 **id** | **str** | Unique ID of the domain | [optional] 

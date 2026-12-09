@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **providers** | [**List[IdpPolicyRuleActionProvider]**](IdpPolicyRuleActionProvider.md) | List of configured identity providers that a given rule can route to. Ability to define multiple providers is a part of the Identity Engine. This allows users to choose a provider when they sign in. Contact support for information on the Identity Engine. | [optional] 
 **idp_selection_type** | [**IdpSelectionType**](IdpSelectionType.md) |  | [optional] 
 **match_criteria** | [**List[IdpPolicyRuleActionMatchCriteria]**](IdpPolicyRuleActionMatchCriteria.md) | Required if &#x60;idpSelectionType&#x60; is set to &#x60;DYNAMIC&#x60; | [optional] 
+**should_fall_back_to_okta** | **bool** | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt; &lt;x-lifecycle class&#x3D;\&quot;oie\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;Specifies whether to fall back to &#x60;OKTA&#x60; if authentication with the configured identity provider fails | [optional] [default to False]
 
 ## Example
 

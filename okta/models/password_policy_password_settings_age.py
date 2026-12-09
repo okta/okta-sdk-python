@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing_extensions import Self
@@ -39,14 +38,14 @@ class PasswordPolicyPasswordSettingsAge(BaseModel):
 
     expire_warn_days: Optional[StrictInt] = Field(
         default=0,
-        description="Specifies the number of days prior to password expiration when a User is warned to reset their "
-        "password: `0` indicates no warning",
+        description="Specifies the number of days prior to password expiration when a User is warned to reset their password: "
+                    "`0` indicates no warning",
         alias="expireWarnDays",
     )
     history_count: Optional[StrictInt] = Field(
         default=0,
         description="Specifies the number of distinct passwords that a User must create before they can reuse a previous "
-        "password: `0` indicates none",
+                    "password: `0` indicates none",
         alias="historyCount",
     )
     max_age_days: Optional[StrictInt] = Field(

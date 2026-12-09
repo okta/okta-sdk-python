@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -37,8 +36,8 @@ from okta.models.dns_record_type_authenticators import DNSRecordTypeAuthenticato
 class DNSRecordAuthenticators(BaseModel):
     """
     DNS TXT record that must be registered for an RP ID domain that requires verification. This is used to verify the domain
-    ownership for the WebAuthn RP ID configuration. After the domain ownership is verified, the `DNSRecord` isn't returned
-    in the response.
+    ownership for the WebAuthn RP ID configuration. After the domain ownership is verified, the `DNSRecord` isn't returned in
+    the response.
     """  # noqa: E501
 
     fqdn: Optional[StrictStr] = Field(default=None, description="The DNS record name")

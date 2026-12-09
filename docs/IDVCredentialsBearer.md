@@ -1,6 +1,6 @@
 # IDVCredentialsBearer
 
-Client credential for `IDV_PERSONA` IdP type
+Client credential for the legacy `IDV_PERSONA` IdP type
 
 ## Properties
 

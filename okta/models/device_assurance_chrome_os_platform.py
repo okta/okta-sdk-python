@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field
 from typing_extensions import Self
@@ -35,7 +34,6 @@ from okta.models.device_assurance import DeviceAssurance
 from okta.models.device_assurance_chrome_os_platform_all_of_third_party_signal_providers import (
     DeviceAssuranceChromeOSPlatformAllOfThirdPartySignalProviders,
 )
-from okta.models.device_posture_checks import DevicePostureChecks
 from okta.models.grace_period import GracePeriod
 from okta.models.links_self import LinksSelf
 
@@ -51,7 +49,6 @@ class DeviceAssuranceChromeOSPlatform(DeviceAssurance):
     __properties: ClassVar[List[str]] = [
         "createdBy",
         "createdDate",
-        "devicePostureChecks",
         "displayRemediationMode",
         "gracePeriod",
         "id",
@@ -100,13 +97,6 @@ class DeviceAssuranceChromeOSPlatform(DeviceAssurance):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of device_posture_checks
-        if self.device_posture_checks:
-            if not isinstance(self.device_posture_checks, dict):
-                _dict["devicePostureChecks"] = self.device_posture_checks.to_dict()
-            else:
-                _dict["devicePostureChecks"] = self.device_posture_checks
-
         # override the default output from pydantic by calling `to_dict()` of grace_period
         if self.grace_period:
             if not isinstance(self.grace_period, dict):
@@ -145,11 +135,6 @@ class DeviceAssuranceChromeOSPlatform(DeviceAssurance):
             {
                 "createdBy": obj.get("createdBy"),
                 "createdDate": obj.get("createdDate"),
-                "devicePostureChecks": (
-                    DevicePostureChecks.from_dict(obj["devicePostureChecks"])
-                    if obj.get("devicePostureChecks") is not None
-                    else None
-                ),
                 "displayRemediationMode": obj.get("displayRemediationMode"),
                 "gracePeriod": (
                     GracePeriod.from_dict(obj["gracePeriod"])

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,16 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
-from pydantic import StrictStr
+from pydantic import BaseModel, ConfigDict, StrictStr, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.role_type import RoleType
@@ -92,13 +85,15 @@ class ListSubscriptionsRoleRoleRefParameter(BaseModel):
             # more than 1 match
             raise ValueError(
                 "Multiple matches found when setting `actual_instance` in ListSubscriptionsRoleRoleRefParameter with oneOf "
-                "schemas: RoleType, str. Details: " + ", ".join(error_messages)
+                "schemas: RoleType, str. Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
                 "No match found when setting `actual_instance` in ListSubscriptionsRoleRoleRefParameter with oneOf schemas: "
-                "RoleType, str. Details: " + ", ".join(error_messages)
+                "RoleType, str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -134,13 +129,15 @@ class ListSubscriptionsRoleRoleRefParameter(BaseModel):
             # more than 1 match
             raise ValueError(
                 "Multiple matches found when deserializing the JSON string into ListSubscriptionsRoleRoleRefParameter with "
-                "oneOf schemas: RoleType, str. Details: " + ", ".join(error_messages)
+                "oneOf schemas: RoleType, str. Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
                 "No match found when deserializing the JSON string into ListSubscriptionsRoleRoleRefParameter with oneOf "
-                "schemas: RoleType, str. Details: " + ", ".join(error_messages)
+                "schemas: RoleType, str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return instance

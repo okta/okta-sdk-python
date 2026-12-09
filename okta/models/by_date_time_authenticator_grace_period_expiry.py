@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -46,7 +45,7 @@ class ByDateTimeAuthenticatorGracePeriodExpiry(
     expiry: Optional[StrictStr] = Field(
         default=None,
         description="The expiry date for a `BY_DATE_TIME` grace period type. Valid format: `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`  "
-        "For example, `2025-01-01T18:30:45.000Z` ",
+                    "For example, `2025-01-01T18:30:45.000Z`",
     )
     __properties: ClassVar[List[str]] = ["type", "expiry"]
 

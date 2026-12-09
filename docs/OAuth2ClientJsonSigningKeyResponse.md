@@ -6,15 +6,19 @@ A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representa
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | The unique ID of the OAuth Client JSON Web Key | [readonly] 
+**kid** | **str** | Unique identifier of the JSON Web Key in the OAUth 2.0 client&#39;s JWKS | [optional] 
+**status** | **str** | Status of the OAuth 2.0 client JSON Web Key | [optional] [default to 'ACTIVE']
 **created** | **str** | Timestamp when the OAuth 2.0 client JSON Web Key was created | [optional] [readonly] 
+**id** | **str** | The unique ID of the OAuth client JSON Web Key | [optional] [readonly] 
 **last_updated** | **str** | Timestamp when the OAuth 2.0 client JSON Web Key was updated | [optional] [readonly] 
 **links** | [**OAuthClientSecretLinks**](OAuthClientSecretLinks.md) |  | [optional] 
-**kid** | **str** | Unique identifier of the JSON Web Key in the OAuth 2.0 client&#39;s JWKS | [optional] 
-**status** | **str** | Status of the OAuth 2.0 client JSON Web Key | [optional] 
-**kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | 
+**e** | **str** | RSA key value (exponent) for key binding | [optional] 
+**kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | [optional] 
+**n** | **str** | RSA key value (modulus) for key binding | [optional] 
 **alg** | **str** | Algorithm used in the key | [optional] 
 **use** | **str** | Acceptable use of the JSON Web Key | [optional] 
+**x** | **str** | The public x coordinate for the elliptic curve point | [optional] 
+**y** | **str** | The public y coordinate for the elliptic curve point | [optional] 
 
 ## Example
 

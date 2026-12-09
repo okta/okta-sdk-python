@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -45,13 +44,13 @@ class DeviceAccessPolicyRuleCondition(BaseModel):
     managed: Optional[StrictBool] = Field(
         default=None,
         description="Indicates if the device is managed. A device is considered managed if it's part of a device management "
-        "system.",
+                    "system.",
     )
     registered: Optional[StrictBool] = Field(
         default=None,
         description="Indicates if the device is registered. A device is registered if the User enrolls with Okta Verify "
-        "that's installed on the device. When the `managed` property is passed, you must also include the "
-        "`registered` property and set it to `true`. ",
+                    "that's installed on the device. When the `managed` property is passed, you must also include the "
+                    "`registered` property and set it to `true`. ",
     )
     __properties: ClassVar[List[str]] = ["assurance", "managed", "registered"]
 

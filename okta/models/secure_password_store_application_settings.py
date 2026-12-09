@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -52,6 +51,12 @@ class SecurePasswordStoreApplicationSettings(BaseModel):
     SecurePasswordStoreApplicationSettings
     """  # noqa: E501
 
+    account_reconciliation_enabled: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Indicates if '
+                    'account reconciliation is enabled for the app',
+        alias="accountReconciliationEnabled",
+    )
     em_opt_in_status: Optional[StrictStr] = Field(
         default=None,
         description="The entitlement management opt-in status for the app",
@@ -60,29 +65,37 @@ class SecurePasswordStoreApplicationSettings(BaseModel):
     identity_store_id: Optional[StrictStr] = Field(
         default=None,
         description="Identifies an additional identity store app, if your app supports it. The `identityStoreId` value must "
-        "be a valid identity store app ID. This identity store app must be created in the same org as your app.",
+                    "be a valid identity store app ID. This identity store app must be created in the same org as your app.",
         alias="identityStoreId",
     )
     implicit_assignment: Optional[StrictBool] = Field(
         default=None,
         description="Controls whether Okta automatically assigns users to the app based on the user's role or group "
-        "membership.",
+                    "membership.",
         alias="implicitAssignment",
+    )
+    import_unmanaged_accounts_enabled: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Indicates if the '
+                    'app imports deactivated and incomplete accounts.',
+        alias="importUnmanagedAccountsEnabled",
     )
     inline_hook_id: Optional[StrictStr] = Field(
         default=None,
         description="Identifier of an inline hook. Inline hooks are outbound calls from Okta to your own custom code, "
-        "triggered at specific points in Okta process flows. They allow you to integrate custom functionality "
-        "into those flows. See [Inline hooks](/openapi/okta-management/management/tag/InlineHook/).",
+                    "triggered at specific points in Okta process flows. They allow you to integrate custom functionality "
+                    "into those flows. See [Inline hooks](/openapi/okta-management/management/tags/inlinehook/).",
         alias="inlineHookId",
     )
     notes: Optional[ApplicationSettingsNotes] = None
     notifications: Optional[ApplicationSettingsNotifications] = None
     app: Optional[SecurePasswordStoreApplicationSettingsApplication] = None
     __properties: ClassVar[List[str]] = [
+        "accountReconciliationEnabled",
         "emOptInStatus",
         "identityStoreId",
         "implicitAssignment",
+        "importUnmanagedAccountsEnabled",
         "inlineHookId",
         "notes",
         "notifications",
@@ -131,10 +144,14 @@ class SecurePasswordStoreApplicationSettings(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set(
             [
+                "account_reconciliation_enabled",
                 "em_opt_in_status",
+                "import_unmanaged_accounts_enabled",
             ]
         )
 
@@ -177,9 +194,13 @@ class SecurePasswordStoreApplicationSettings(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "accountReconciliationEnabled": obj.get("accountReconciliationEnabled"),
                 "emOptInStatus": obj.get("emOptInStatus"),
                 "identityStoreId": obj.get("identityStoreId"),
                 "implicitAssignment": obj.get("implicitAssignment"),
+                "importUnmanagedAccountsEnabled": obj.get(
+                    "importUnmanagedAccountsEnabled"
+                ),
                 "inlineHookId": obj.get("inlineHookId"),
                 "notes": (
                     ApplicationSettingsNotes.from_dict(obj["notes"])

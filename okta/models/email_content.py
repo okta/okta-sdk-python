@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -38,22 +37,22 @@ class EmailContent(BaseModel):
     """  # noqa: E501
 
     body: StrictStr = Field(
-        description="The HTML body of the email. May contain [variable references]("
-        "https://velocity.apache.org/engine/1.7/user-guide.html#references).  <x-lifecycle "
-        'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A '
-        "`null` body is replaced with a default value from one of the following in priority order:  1. An "
-        "existing default email customization, if one exists 2. Okta-provided translated content for the "
-        "specified language, if one exists 3. Okta-provided translated content for the brand locale, "
-        "if it's set 4. Okta-provided content in English "
+        description='The HTML body of the email. May contain [variable '
+                    'references](https://velocity.apache.org/engine/1.7/user-guide.html#references).   <x-lifecycle '
+                    'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A `null` '
+                    'body is replaced with a default value from one of the following in priority order:  1. An existing '
+                    'default email customization, if one exists 2. Okta-provided translated content for the specified '
+                    'language, if one exists 3. Okta-provided translated content for the brand locale, if it\'s set  4. '
+                    'Okta-provided content in English '
     )
     subject: StrictStr = Field(
-        description="The email subject. May contain [variable references]("
-        "https://velocity.apache.org/engine/1.7/user-guide.html#references).  <x-lifecycle "
-        'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A '
-        "`null` subject is replaced with a default value from one of the following in priority order:  1. An "
-        "existing default email customization, if one exists 2. Okta-provided translated content for the "
-        "specified language, if one exists 3. Okta-provided translated content for the brand locale, "
-        "if it's set 4. Okta-provided content in English "
+        description='The email subject. May contain [variable '
+                    'references](https://velocity.apache.org/engine/1.7/user-guide.html#references).  <x-lifecycle '
+                    'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A `null` '
+                    'subject is replaced with a default value from one of the following in priority order:  1. An existing '
+                    'default email customization, if one exists 2. Okta-provided translated content for the specified '
+                    'language, if one exists 3. Okta-provided translated content for the brand locale, if it\'s set 4. '
+                    'Okta-provided content in English '
     )
     __properties: ClassVar[List[str]] = ["body", "subject"]
 

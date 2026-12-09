@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class UserFactorSecurityQuestionProfile(BaseModel):
@@ -85,9 +83,9 @@ class UserFactorSecurityQuestionProfile(BaseModel):
                 "must be one of enum values ('disliked_food', 'name_of_first_plush_toy', 'first_award', "
                 "'favorite_security_question', 'favorite_toy', 'first_computer_game', 'favorite_movie_quote', "
                 "'first_sports_team_mascot', 'first_music_purchase', 'favorite_art_piece', 'grandmother_favorite_desert', "
-                "'first_thing_cooked', 'childhood_dream_job', 'first_kiss_location', "
-                "'place_where_significant_other_was_met', 'favorite_vacation_location', 'new_years_two_thousand', "
-                "'favorite_speaker_actor', 'favorite_book_movie_character', 'favorite_sports_player')"
+                "'first_thing_cooked', 'childhood_dream_job', 'first_kiss_location', 'place_where_significant_other_was_met', "
+                "'favorite_vacation_location', 'new_years_two_thousand', 'favorite_speaker_actor', "
+                "'favorite_book_movie_character', 'favorite_sports_player')"
             )
         return value
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
 
+from okta.models.grace_period_required_soon import GracePeriodRequiredSoon
 from okta.models.post_auth_keep_me_signed_in_prompt import PostAuthKeepMeSignedInPrompt
 from okta.models.widget_generation import WidgetGeneration
 
@@ -143,6 +143,9 @@ class SignInPageAllOfWidgetCustomizations(BaseModel):
         description="The title of the footer link on the sign-in page. Only applicable for Classic Engine orgs.",
         alias="classicFooterHelpTitle",
     )
+    grace_period_required_soon: Optional[GracePeriodRequiredSoon] = Field(
+        default=None, alias="gracePeriodRequiredSoon"
+    )
     __properties: ClassVar[List[str]] = [
         "signInLabel",
         "usernameLabel",
@@ -167,6 +170,7 @@ class SignInPageAllOfWidgetCustomizations(BaseModel):
         "widgetGeneration",
         "postAuthKeepMeSignedInPrompt",
         "classicFooterHelpTitle",
+        "gracePeriodRequiredSoon",
     ]
 
     model_config = ConfigDict(
@@ -217,6 +221,15 @@ class SignInPageAllOfWidgetCustomizations(BaseModel):
                     self.post_auth_keep_me_signed_in_prompt
                 )
 
+        # override the default output from pydantic by calling `to_dict()` of grace_period_required_soon
+        if self.grace_period_required_soon:
+            if not isinstance(self.grace_period_required_soon, dict):
+                _dict["gracePeriodRequiredSoon"] = (
+                    self.grace_period_required_soon.to_dict()
+                )
+            else:
+                _dict["gracePeriodRequiredSoon"] = self.grace_period_required_soon
+
         return _dict
 
     @classmethod
@@ -265,6 +278,11 @@ class SignInPageAllOfWidgetCustomizations(BaseModel):
                     else None
                 ),
                 "classicFooterHelpTitle": obj.get("classicFooterHelpTitle"),
+                "gracePeriodRequiredSoon": (
+                    GracePeriodRequiredSoon.from_dict(obj["gracePeriodRequiredSoon"])
+                    if obj.get("gracePeriodRequiredSoon") is not None
+                    else None
+                ),
             }
         )
         return _obj

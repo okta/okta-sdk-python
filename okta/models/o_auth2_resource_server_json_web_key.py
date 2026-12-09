@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -67,7 +66,7 @@ class OAuth2ResourceServerJsonWebKey(BaseModel):
     status: Optional[StrictStr] = Field(
         default="ACTIVE",
         description="The status of the encryption key. You can use only an `ACTIVE` key to encrypt tokens issued by the "
-        "authorization server.",
+                    "authorization server.",
     )
     use: Optional[StrictStr] = Field(
         default=None, description="Acceptable use of the JSON Web Key"

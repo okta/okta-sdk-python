@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing_extensions import Self
@@ -40,9 +39,9 @@ class AutoUpdateSchedule(BaseModel):
 
     cron: Optional[StrictStr] = Field(
         default=None,
-        description="The schedule of the update in cron format. The cron settings are limited to only the day of the month "
-        "or the nth-day-of-the-week configurations. For example, `0 8 ? * 6#3` indicates every third Saturday at"
-        " 8:00 AM.",
+        description="The schedule of the update in cron format. The cron settings are limited to only the day of the month or "
+                    "the nth-day-of-the-week configurations. For example, `0 8 ? * 6#3` indicates every third Saturday at "
+                    "8:00 AM.",
     )
     delay: Optional[StrictInt] = Field(default=None, description="Delay in days")
     duration: Optional[StrictInt] = Field(
@@ -50,8 +49,8 @@ class AutoUpdateSchedule(BaseModel):
     )
     last_updated: Optional[datetime] = Field(
         default=None,
-        description="Timestamp when the update finished (only for a successful or failed update, not for a cancelled "
-        "update). Null is returned if the job hasn't finished once yet.",
+        description="Timestamp when the update finished (only for a successful or failed update, not for a cancelled update). "
+                    "Null is returned if the job hasn't finished once yet.",
         alias="lastUpdated",
     )
     timezone: Optional[StrictStr] = Field(

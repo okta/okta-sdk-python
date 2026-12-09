@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -63,9 +62,9 @@ class LogEvent(BaseModel):
     event_type: Optional[StrictStr] = Field(
         default=None,
         description="The published event type. Event instances are categorized by action in the event type attribute. This "
-        "attribute is key to navigating the System Log through expression filters. See [Event Types catalog]("
-        "https://developer.okta.com/docs/reference/api/event-types/#catalog) for a complete list of System Log "
-        "event types.",
+                    "attribute is key to navigating the System Log through expression filters. See [Event Types "
+                    "catalog](https://developer.okta.com/docs/reference/api/event-types/#catalog) for a complete list of "
+                    "System Log event types.",
         alias="eventType",
     )
     legacy_event_type: Optional[StrictStr] = Field(
@@ -84,10 +83,10 @@ class LogEvent(BaseModel):
     severity: Optional[LogSeverity] = None
     target: Optional[List[LogTarget]] = Field(
         default=None,
-        description="The entity that an actor performs an action on. Targets can be anything, such as an app user, "
-        "a sign-in token, or anything else.  > **Note:** When searching the target array, search for a given "
-        "`type` rather than the array location. Target types, such as `User` and `AppInstance`, for a given "
-        "`eventType` are not always in the same array location.",
+        description="The entity that an actor performs an action on. Targets can be anything, such as an app user, a sign-in "
+                    "token, or anything else.  > **Note:** When searching the target array, search for a given `type` rather "
+                    "than the array location. Target types, such as `User` and `AppInstance`, for a given `eventType` are not "
+                    "always in the same array location.",
     )
     transaction: Optional[LogTransaction] = None
     uuid: Optional[StrictStr] = Field(

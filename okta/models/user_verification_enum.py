@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,9 +30,9 @@ from typing_extensions import Self
 
 class UserVerificationEnum(str, Enum):
     """
-    User verification setting. Possible values `DISCOURAGED` (the authenticator isn't asked to perform user verification,
-    but may do so at its discretion), `PREFERRED` (the client uses an authenticator capable of user verification if
-    possible), or `REQUIRED`(the client uses only an authenticator capable of user verification)
+    User verification settings. Possible values `DISCOURAGED` (the authenticator isn't asked to perform user verification, but
+    may do so at its discretion), `PREFERRED` (the client uses an authenticator capable of user verification if possible), or
+    `REQUIRED` (the client uses only an authenticator capable of user verification)
     """
 
     """

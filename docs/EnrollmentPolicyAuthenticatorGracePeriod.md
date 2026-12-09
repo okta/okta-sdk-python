@@ -1,12 +1,12 @@
 # EnrollmentPolicyAuthenticatorGracePeriod
 
-<x-lifecycle-container><x-lifecycle class=\"oie\"></x-lifecycle></x-lifecycle-container>Specifies the time period required to complete an authenticator enrollment or setup
+Specifies the [grace period](https://developer.okta.com/docs/concepts/policies/#authenticator-enrollment-policies) configuration for completing an authenticator enrollment or setup
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Grace period type | [optional] 
+**type** | **str** | Grace period type  * &#x60;BY_DATE_TIME&#x60;: The grace period is defined by a specific date and time. * &#x60;BY_SKIP_COUNT&#x60;: The grace period is defined by the number of times the user can skip enrolling the corresponding authenticator. | [optional] 
 
 ## Example
 

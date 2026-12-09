@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -63,10 +62,10 @@ class DevicePostureCheck(BaseModel):
     id: Optional[StrictStr] = Field(
         default=None, description="The ID of the device posture check"
     )
-    last_update: Optional[StrictStr] = Field(
+    last_updated: Optional[StrictStr] = Field(
         default=None,
         description="Time the device posture check was updated",
-        alias="lastUpdate",
+        alias="lastUpdated",
     )
     last_updated_by: Optional[StrictStr] = Field(
         default=None,
@@ -98,7 +97,7 @@ class DevicePostureCheck(BaseModel):
         "createdDate",
         "description",
         "id",
-        "lastUpdate",
+        "lastUpdated",
         "lastUpdatedBy",
         "mappingType",
         "name",
@@ -150,7 +149,7 @@ class DevicePostureCheck(BaseModel):
                 "created_by",
                 "created_date",
                 "id",
-                "last_update",
+                "last_updated",
                 "last_updated_by",
             ]
         )
@@ -191,7 +190,7 @@ class DevicePostureCheck(BaseModel):
                 "createdDate": obj.get("createdDate"),
                 "description": obj.get("description"),
                 "id": obj.get("id"),
-                "lastUpdate": obj.get("lastUpdate"),
+                "lastUpdated": obj.get("lastUpdated"),
                 "lastUpdatedBy": obj.get("lastUpdatedBy"),
                 "mappingType": obj.get("mappingType"),
                 "name": obj.get("name"),

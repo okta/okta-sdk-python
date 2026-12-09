@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -45,15 +44,15 @@ class RegistrationResponse(BaseModel):
     commands: Optional[List[RegistrationResponseCommandsInner]] = Field(
         default=None,
         description="The `commands` object lets you invoke commands to modify or add values to the attributes in the Okta "
-        "user profile that are created for this user. The object also lets you control whether or not the "
-        "registration attempt is allowed to proceed.  This object is an array, allowing you to send multiple "
-        "commands in your response. Each array element requires a `type` property and a `value` property. The "
-        "`type` property is where you specify which of the supported commands you wish to execute, and `value` "
-        "is where you supply parameters for that command.  The registration inline hook supports these three "
-        "commands: * `com.okta.user.profile.update`: Change attribute values in the user's Okta user profile. "
-        "For SSR only. Invalid if used with a Progressive Profile response. * `com.okta.action.update`: Allow or "
-        "deny the user's registration. * `com.okta.user.progressive.profile.update`: Change attribute values in "
-        "the user's Okta Progressive Profile.",
+                    "user profile that are created for this user. The object also lets you control whether or not the "
+                    "registration attempt is allowed to proceed.  This object is an array, allowing you to send multiple "
+                    "commands in your response. Each array element requires a `type` property and a `value` property. The "
+                    "`type` property is where you specify which of the supported commands you wish to execute, and `value` is "
+                    "where you supply parameters for that command.  The registration inline hook supports these three "
+                    "commands: * `com.okta.user.profile.update`: Change attribute values in the user's Okta user profile. For "
+                    "SSR only. Invalid if used with a Progressive Profile response. * `com.okta.action.update`: Allow or deny "
+                    "the user's registration. * `com.okta.user.progressive.profile.update`: Change attribute values in the "
+                    "user's Okta Progressive Profile.",
     )
     error: Optional[RegistrationResponseError] = Field(default=None, alias="Error")
     __properties: ClassVar[List[str]] = ["commands", "Error"]

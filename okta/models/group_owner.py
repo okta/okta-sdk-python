@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -56,8 +55,8 @@ class GroupOwner(BaseModel):
     )
     origin_id: Optional[StrictStr] = Field(
         default=None,
-        description="The ID of the app instance if the `originType` is `APPLICATION`. This value is `NULL` if `originType` "
-        "is `OKTA_DIRECTORY`.",
+        description="The ID of the app instance if the `originType` is `APPLICATION`. This value is `NULL` if `originType` is "
+                    "`OKTA_DIRECTORY`.",
         alias="originId",
     )
     origin_type: Optional[GroupOwnerOriginType] = Field(
@@ -66,7 +65,7 @@ class GroupOwner(BaseModel):
     resolved: Optional[StrictBool] = Field(
         default=None,
         description="If `originType`is APPLICATION, this parameter is set to `FALSE` until the owner's `originId` is "
-        "reconciled with an associated Okta ID.",
+                    "reconciled with an associated Okta ID.",
     )
     type: Optional[GroupOwnerType] = None
     __properties: ClassVar[List[str]] = [

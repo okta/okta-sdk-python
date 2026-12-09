@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -44,21 +43,21 @@ class OAuth2ClientSecret(BaseModel):
     )
     created: Optional[StrictStr] = Field(
         default=None,
-        description="Timestamp when the OAuth Client 2.0 Secret was created",
+        description="Timestamp when the OAuth 2.0 client secret was created",
     )
     id: Optional[StrictStr] = Field(
-        default=None, description="The unique ID of the OAuth Client Secret"
+        default=None, description="The unique ID of the OAuth 2.0 client secret"
     )
     last_updated: Optional[StrictStr] = Field(
         default=None,
-        description="Timestamp when the OAuth Client 2.0 Secret was updated",
+        description="Timestamp when the OAuth 2.0 client secret was updated",
         alias="lastUpdated",
     )
     secret_hash: Optional[StrictStr] = Field(
         default=None, description="OAuth 2.0 client secret string hash"
     )
     status: Optional[StrictStr] = Field(
-        default="ACTIVE", description="Status of the OAuth 2.0 Client Secret"
+        default="ACTIVE", description="Status of the OAuth 2.0 client secret"
     )
     links: Optional[OAuthClientSecretLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -43,8 +42,8 @@ class APIServiceIntegrationInstanceSecret(BaseModel):
 
     client_secret: StrictStr = Field(
         description="The OAuth 2.0 client secret string. The client secret string is returned in the response of a Secret "
-        "creation request. In other responses (such as list, activate, or deactivate requests), the client "
-        "secret is returned as an undisclosed hashed value."
+                    "creation request. In other responses (such as list, activate, or deactivate requests), the client secret "
+                    "is returned as an undisclosed hashed value."
     )
     created: StrictStr = Field(
         description="Timestamp when the API Service Integration instance Secret was created"

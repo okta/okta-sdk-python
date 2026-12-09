@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,13 +27,12 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
 from okta.models.credential_sync_info import CredentialSyncInfo
+from okta.models.credential_verification_info import CredentialVerificationInfo
 from okta.models.privileged_resource_status import PrivilegedResourceStatus
 from okta.models.privileged_resource_type import PrivilegedResourceType
 
@@ -41,24 +40,26 @@ if TYPE_CHECKING:
     from okta.models.privileged_resource_account_app_request import (
         PrivilegedResourceAccountAppRequest,
     )
-    from okta.models.privileged_resource_account_okta import (
-        PrivilegedResourceAccountOkta,
-    )
     from okta.models.privileged_resource_account_app_response import (
         PrivilegedResourceAccountAppResponse,
     )
+    from okta.models.privileged_resource_account_okta import (
+        PrivilegedResourceAccountOkta,
+    )
 
 
-class PrivilegedResource(BaseModel):
+class PrivilegedResource(BaseModel):  # noqa: F811  # fmt: skip
     """
     Base class for PrivilegedResourceRequest and PrivilegedResourceResponse
     """  # noqa: E501
-
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the object was created"
     )
     credential_sync_info: Optional[CredentialSyncInfo] = Field(
         default=None, alias="credentialSyncInfo"
+    )
+    credential_verification_info: Optional[CredentialVerificationInfo] = Field(
+        default=None, alias="credentialVerificationInfo"
     )
     id: Optional[StrictStr] = Field(
         default=None, description="ID of the privileged resource"
@@ -73,6 +74,7 @@ class PrivilegedResource(BaseModel):
     __properties: ClassVar[List[str]] = [
         "created",
         "credentialSyncInfo",
+        "credentialVerificationInfo",
         "id",
         "lastUpdated",
         "resourceType",
@@ -156,6 +158,15 @@ class PrivilegedResource(BaseModel):
                 _dict["credentialSyncInfo"] = self.credential_sync_info.to_dict()
             else:
                 _dict["credentialSyncInfo"] = self.credential_sync_info
+
+        # override the default output from pydantic by calling `to_dict()` of credential_verification_info
+        if self.credential_verification_info:
+            if not isinstance(self.credential_verification_info, dict):
+                _dict["credentialVerificationInfo"] = (
+                    self.credential_verification_info.to_dict()
+                )
+            else:
+                _dict["credentialVerificationInfo"] = self.credential_verification_info
 
         return _dict
 

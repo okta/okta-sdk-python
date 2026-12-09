@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -41,7 +40,7 @@ class OAuth2ClientSecretRequestBody(BaseModel):
         default=None, description="The OAuth 2.0 client secret string"
     )
     status: Optional[StrictStr] = Field(
-        default=None, description="Status of the OAuth 2.0 Client Secret"
+        default=None, description="Status of the OAuth 2.0 client secret"
     )
     __properties: ClassVar[List[str]] = ["client_secret", "status"]
 

@@ -7,7 +7,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **network** | [**PolicyNetworkCondition**](PolicyNetworkCondition.md) |  | [optional] 
-**platform** | [**PlatformPolicyRuleCondition**](PlatformPolicyRuleCondition.md) |  | [optional] 
+**platform** | [**DeviceSignalCollectionPlatformPolicyRuleCondition**](DeviceSignalCollectionPlatformPolicyRuleCondition.md) |  | [optional] 
 
 ## Example
 

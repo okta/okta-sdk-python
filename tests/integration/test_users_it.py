@@ -445,8 +445,8 @@ class TestUsersResource:
                 await test_client.expire_password_with_temp_password(user.id)
             )
             assert err is None
-            assert isinstance(temporary_pw, models.User)
-            assert temporary_pw is not None
+            assert isinstance(temporary_pw, models.TempPassword)
+            assert temporary_pw.temp_password
 
         finally:
             errors = []
@@ -1674,7 +1674,8 @@ class TestUsersResource:
                     user.id)
             )
             assert err is None
-            assert isinstance(temp_password, models.User)
+            assert isinstance(temp_password, models.TempPassword)
+            assert temp_password.temp_password
 
             # F. Generate reset password token
             reset_token, _, err = await test_client.reset_password(

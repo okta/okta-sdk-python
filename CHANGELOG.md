@@ -1,5 +1,725 @@
 # Okta Python SDK Changelog
 
+# 4.0.0
+
+## OVERVIEW
+
+This major release regenerates the SDK from the latest Okta Management API specification (`okta-oas3` `494bc3d5`, published as spec version 5.1.0). It adds 15 new API classes and 386 new models, and removes or reshapes several APIs and models to match the published spec. Review **BREAKING CHANGES** and the [Upgrade Guide](UPGRADE_GUIDE.md#upgrading-from-3x-to-400) before upgrading.
+
+## BREAKING CHANGES
+
+### Removed APIs and methods
+* Removed `ApplicationCrossAppAccessConnectionsApi` (`get_all_cross_app_access_connections`, `create_cross_app_access_connection`, `get_cross_app_access_connection`, `update_cross_app_access_connection`, `delete_cross_app_access_connection`). The operations sit behind a feature flag and are no longer in the published spec. See `ApplicationXAAConfigurationApi` and `ApplicationInterclientTrustMappingsApi`.
+* Removed `OktaPersonalSettingsApi` (`replace_okta_personal_admin_settings`, `list_personal_apps_export_block_list`, `replace_blocked_email_domains`). The operations are feature-flagged and no longer published.
+* Removed the IdentitySource session methods: `create_identity_source_session`, `list_identity_source_sessions`, `get_identity_source_session`, `delete_identity_source_session` and `start_import_from_identity_source`.
+* Renamed `DirectoriesIntegrationApi.update_ad_group_membership()` to `update_group_membership()`. The arguments and the `Success` return value are unchanged.
+
+### Changed method signatures and return types
+* `UserApi.get_user()`: removed the `expand` parameter.
+* `UserCredApi.expire_password_with_temp_password()`: now returns `TempPassword` (`temp_password`) instead of `User`.
+* `DeviceApi.get_device()`: now returns `DeviceWithProviders` instead of `Device`. It has every `Device` field plus `providers`, but it is not a `Device` subclass.
+* `EmailServerApi`: `create_email_server(email_server_post)` now takes `base_email_server_create: BaseEmailServerCreate`, and `update_email_server(email_server_request)` now takes `base_email_server: BaseEmailServer`. `create_email_server`, `get_email_server` and `update_email_server` return `BaseEmailServer`, which dispatches on `authType` to `BASICSMTPAUTH`, `OAUTH2CLIENTCREDENTIALS` or `OAUTH2JWTBEARERGRANT`.
+* `AgentPoolsApi.update_agent_pools_update_settings()`: the body parameter is renamed from `agent_pool_update_setting` to `agent_pool_update_setting_request: AgentPoolUpdateSettingRequest`, which requires `agent_type`. `get_agent_pools_update_settings()` and `update_agent_pools_update_settings()` return `AgentPoolUpdateSettingResponse`.
+* `GroupOwnerApi.list_group_owners()`: the `search` parameter is replaced by `filter`, in the same position.
+* `PolicyApi.list_policies()`: `type` is now a `PolicyType` enum. Plain strings that match an enum value are still accepted.
+* `AttackProtectionApi.get_authenticator_settings()` and `get_user_lockout_settings()`: now return a single object instead of a list.
+* `CustomPagesApi.get_sign_in_page()`: now returns `SignInPageRoot` instead of `PageRoot`.
+* `RoleAssignmentClientApi.assign_role_to_client()` and `retrieve_client_role()`: now return `ListRolesForClient200ResponseInner` instead of `AssignRoleToClient200Response`.
+* `RoleBTarget*Api` target-listing methods (7): the maximum `limit` drops from 200 to 20.
+* `EventHookApi.list_event_hooks()`: new optional `status` and `category` parameters. Pass them by keyword.
+
+### Removed models
+* `AgentPoolUpdateSetting` → use `AgentPoolUpdateSettingRequest` / `AgentPoolUpdateSettingResponse`.
+* `EmailServerPost`, `EmailServerRequest`, `EmailServerResponse` → use `BaseEmailServerCreate` / `BaseEmailServer`.
+* `ByDateTimeExpiry`, `ByDurationExpiry` → `GracePeriodExpiry` now wraps a `datetime` or an ISO-8601 duration `str` directly.
+* `UserGetSingleton`, `UserGetSingletonAllOfEmbedded` → `get_user()` returns `User`.
+* `AssignRoleToClient200Response` → `ListRolesForClient200ResponseInner`.
+* `IdentityProviderPropertiesIdvMetadata` → `IdvMetadata`.
+* `SamlAcsInner` → `Saml.acs_urls`.
+* `DevicePostureChecks`, `CustomAuthorizationServer`, `ErrorDetails`, `SubmissionResponseConfigInner`, `SubmissionResponseGlobalTokenRevocation`, `ProtocolType`, `CapabilityType`, `ConnectionType`, `WorkflowsValidationErrorType`, `ScopeCondition`.
+* `DNSRecord`, `DNSRecordType`, which were left over from an earlier spec.
+* About 40 unused AI-agent and workload-connection models with no API operations: `AIAgent*`, `AgentJson*`, `AgentSecretLinks`, `ManagedConnection*`, `PotentialConnection*`, `STS*Connection*`, `IdentityAssertion*Connection*`, `AppInstanceAuthorizationServer`, `CustomAuthorizationServerLinks`.
+
+Importing a removed model (`from okta.models import X` or `okta.X`) now raises `ImportError` or `AttributeError`.
+
+### Changed models
+* `OAuth2ClientJsonSigningKeyRequest` and `OAuth2ClientJsonSigningKeyResponse` are now `oneOf` wrappers over the RSA and EC key models. Build an `OAuth2ClientJsonWebKeyRsaRequest` or `OAuth2ClientJsonWebKeyECRequest` and pass it as `actual_instance`. The JWK request models no longer have `alg`, `use` or `discriminator`, and the EC models no longer have `crv`.
+* `Saml`: `acs` is replaced by the required `acs_urls`, and `groups` items are now `SamlGroupsInner` objects.
+* Newly required fields: `AgentAction` (`id`, `parameters`), `AppConfig.type`, `AppServiceAccount.password`, `Parameters` (`action`, `attribute`, `values`), `SamlClaimsInner` (`name`, `values`), `UserRiskRequest.risk_level`, `DevicePostureChecksRemediationSettings` (`link`, `message`), `AvailableActionProvider.link` and `WorkflowsValidationDetailProvider` (`code`, `flow_name`, `link`, `message`).
+* Removed fields:
+  * `ActionProvider.url` and `AvailableActionProvider.url`
+  * `DeviceAssurance.device_posture_checks`
+  * `DevicePostureCheck.last_update`
+  * `EntitlementTypesInnerAttributes.multivalued`
+  * `OktaActiveDirectoryGroupProfile`: `group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid`, and extra (additional) properties
+  * `OktaUserGroupProfile`: `object_class` and extra properties
+  * `Scim.auth_mode`
+  * `SubmissionRequest` and `SubmissionResponse`: `actions`, `last_updated_by`
+  * `WorkflowsValidationDetailProvider.result`
+* Renamed or retyped field models:
+  * `AuthenticatorMethodWebAuthnAllOfSettings.user_verification` → `UserVerificationEnumEnrollment`
+  * `DeviceSignalCollectionPolicyRuleConditions.platform` → `DeviceSignalCollectionPlatformPolicyRuleCondition`
+  * `IdpDiscoveryPolicyRuleCondition.platform` → `IdpDiscoveryPlatformPolicyRuleCondition`
+  * `TokenProtocolRequest.grant_type` → `TokenInlineHookGrantType`
+  * `TelephonyRequestData.context` → `TelephonyRequestDataContext`
+  * `SubmissionRequest` and `SubmissionResponse`: `capabilities` → `List[SubmissionCapabilityEnhanced]`, `config` → `List[AppInstanceProperty]`, `global_token_revocation` → `GlobalTokenRevocation`
+  * `UserRequestSchema.profile` and `UsersUpdateRequestSchema.profile` → `IdentitySourceUserProfileForUpsertRequired`
+  * `PermissionConditions` `include`/`exclude` → `Dict[str, List[str]]`
+* Enum changes:
+  * `BehaviorRuleType.ANOMALOUS_ASN` is renamed to `NEW_ASN`.
+  * `PolicyPlatformOperatingSystemType.OSX` is removed.
+  * The malformed `PolicyType` member for `DEVICE_SIGNAL_COLLECTION` is replaced by a clean `PolicyType.DEVICE_SIGNAL_COLLECTION`.
+* Tighter validation:
+  * `UserProfile.login` has a maximum length of 100.
+  * `AuthorizationServer.audiences` has at most 100 items.
+  * `AppInstanceProperty.name` must be 1–1024 characters.
+  * `ServiceAccountDetailsOktaUserAccountSub.okta_user_id` must be exactly 20 characters.
+
+### Deprecations (removal in v5.0.0)
+* `OAuth.get_access_token()` now emits a `DeprecationWarning`. Use `get_oauth_token()`, which returns `(token, token_type, error)`.
+* `okta.api_response.OktaAPIResponse` now emits a `DeprecationWarning`. Use `okta.api_response.ApiResponse`.
+* Reading a legacy string-format OAuth token from the cache now emits a `DeprecationWarning`. Tokens are cached as `(token, token_type)` tuples, which the SDK has written since v3.4.0.
+
+### Platform
+* Python 3.10 is the minimum supported version, as `python_requires` already declared. The stale Python 3.9 classifier and README note are removed.
+
+## Added
+* 15 new API classes: `ApplicationInterclientTrustMappingsApi`, `ApplicationXAAConfigurationApi`, `AuthenticatorGroupApi`, `BotProtectionApi`, `BreachedCredentialProtectionApi`, `CertificateAuthorityApi`, `CertificateAuthorityToScopeMappingApi`, `CustomTelephonyProviderApi`, `DevicePreRegistrationApi`, `DeviceRegistrationSecretApi`, `DisasterRecoveryApi`, `OktaManagedUserAccountApi`, `PolicyBranchApi`, `ProximityProviderApi` and `SpiffeTrustDomainRegistrationApi`.
+* New methods on existing APIs:
+  * `ApplicationApi`: `get_applications_csv_export`, `list_app_type_usage`, `list_applications_by_search`
+  * `DeviceApi`: `get_device_capabilities`, `get_device_os_account`, `get_device_os_account_capabilities`, `list_device_enrollment_authenticators`, `list_device_os_accounts`, `list_device_sessions`
+  * `DirectoriesIntegrationApi`: `get_group_attribute_query_result`, `invoke_remote_script`, `submit_group_attribute_query`
+  * `GroupApi.list_group_rules_for_user_in_group`
+  * `IdentitySourceApi`: group, group-membership and device upsert/delete methods (9)
+  * `UserApi.clear_chrome_data`
+* New optional parameters:
+  * `GroupApi.list_group_users` (`expand`, `search`)
+  * `GroupApi.list_groups`, `DeviceApi.list_devices` and `RealmApi.list_realms` (`fields`)
+  * `UserResourcesApi.list_user_groups` (`after`, `limit`)
+  * `ApiServiceIntegrationsApi.list_api_service_integration_instances` (`limit`, `q`, `type`)
+* New polymorphic families: `BaseEmailServer` / `BaseEmailServerCreate` (`authType`), `OSAccount` (`platform`), `RegistrationGrantRequest` (`grantType`), `SubmissionCapabilityEnhanced` (`capability`), `AuthenticatorGroupCriteria` (`type`).
+* Six new policy and policy-rule types: `SESSION_VIOLATION_DETECTION`, `ATTACK_PROTECTION`, `CLIENT_UPDATE`, `IDENTITY_CLAIM_SOURCING`, `USER_IDENTIFICATION`, `SELF_SERVICE_REGISTRATION`.
+
+## Fixed
+* Kept these SDK fixes through regeneration, so they don't regress against the new spec:
+  * the `Success` return type on 15 lifecycle and role-target operations
+  * `ApplicationJsonConverter` handling of unknown or missing `signOnMode`, and `ActiveDirectoryApplication` (#511)
+  * the `UserTypeRef` model (#575)
+  * `DomainValidationStatus.FAILED_TO_VERIFY` (#512)
+  * nullable JWKS fields (#514)
+  * the `EmailDomain` fields
+  * `OtpTotpAlgorithm` `HMACSHA*` values
+* Fixed fields that were silently dropped during deserialization on 13 more schemas that declared `properties` beside `allOf`: `AppConfigActiveDirectory`, `AppConfigOffice365`, `BrandWithEmbedded`, `EntityRiskPolicy`, the `InlineHook*` HTTP and OAuth configs, `OAuth2ClientJsonEncryptionKey{Request,Response}` and `WorkflowsValidationDetailProvider`.
+* Fixed 21 properties (for example `Policy.status`, `PolicyRule.status`, `AuthenticatorBase.status` and `AppUser.created`) that the new spec would have generated as `Any`. They now keep their enum or `datetime` type.
+* Fixed regressions in the new upstream spec that broke deserialization of real API responses:
+  * `HttpMethod` keeps `PATCH`.
+  * `DevicePostureCheck.remediation_settings` stays optional.
+  * The `name` of `BookmarkApplication`, `BasicAuthApplication`, `OpenIdConnectApplication`, `SecurePasswordStoreApplication` and `WsFederationApplication` is a default, not a single-value enum, so `list_applications()` no longer fails on the Okta Admin Console app.
+  * `create_policy()` / `replace_policy()` keep accepting the polymorphic `Policy`.
+  * `UserDevice.device`, `GroupPushMapping.app_config`, `CreateGroupPushMappingRequest.status` and `ProfileMapping.properties` keep their model types.
+  * `AppServiceAccount.password` stays a `SecretStr`.
+  * `SamlSettings.name_format` and `CsvImportSettingsEntitlementColumn.value_delimiter` defaults now point at real enum members.
+* Fixed `Configuration.to_debug_report()` reporting `SDK Package Version: 1.0.0`. It now reports the real SDK version.
+* Fixed HTML-escaped apostrophes (`&#39;`) in `okta/error_messages.py`.
+* Fixed generator templates that had drifted from the hand-edited SDK: the DPoP helpers in `okta/utils.py`, the DPoP arguments of `Configuration`, and `client.py` imports. A regeneration no longer drops them.
+
+## Dependencies
+* `pyproject.toml` now declares `aiohttp` (>= 3.14.5) and the `^3.10` Python constraint, matching `setup.py` and `requirements.txt`.
+* `twine` 7.0.0 is pinned in `requirements.txt` to match its template.
+* Added the code-generation formatters to `test-requirements.txt`: `black` 26.12.0, `autoflake` 2.4.0 and `isort` 9.0.2.
+
+## Code generation
+* Regenerated from the new spec with OpenAPI Generator 7.7.0. After `openapi/generate.sh`, run `autoflake --remove-all-unused-imports` and `isort --profile black` on the generated non-`__init__` files, then `black` on all generated files, using the file list in `.openapi-generator/FILES`. Finally, run `openapi/scripts/wrap_long_lines.py` on the same generated files, which wraps lines over flake8's 127-column limit without changing the code.
+* Removed six unused lookup tables from `openapi/config.yaml`, and set `removeEnumValuePrefix: false` so that enum defaults reference existing members.
+* Added `tests/test_template_parity.py`, which fails if a generated module has code its template lacks.
+
+---
+
+## API AND SCHEMA CHANGES FROM VERSION 3.4.7 TO 4.0.0
+
+Generated from a diff of the v3.4.7 and v4.0.0 SDK sources (`okta/api/`, `okta/models/`). Changes that only affect descriptions are omitted.
+
+## SUMMARY
+
+* **New API Files**: 15
+* **Removed API Files**: 2
+* **Modified API Files**: 21
+* **Total New Methods in Existing APIs**: 24
+* **Total Removed Methods**: 14
+* **Total Methods with Signature or Return Type Changes**: 29
+* **Total Methods in New API Files**: 75
+* **New Models**: 386
+* **Removed Models**: 70
+* **Modified Models**: 152
+
+## NEW API FILES
+
+### APPLICATION_INTERCLIENT_TRUST_MAPPINGS_API
+**API Class**: `ApplicationInterclientTrustMappingsApi`
+**Total Methods**: 4
+
+**Methods**:
+* ✓ `create_interclient_trust_mapping` (NEW)
+* ✓ `delete_interclient_trust_mapping` (NEW)
+* ✓ `list_interclient_allowed_applications` (NEW)
+* ✓ `list_interclient_target_applications` (NEW)
+
+### APPLICATION_XAA_CONFIGURATION_API
+**API Class**: `ApplicationXAAConfigurationApi`
+**Total Methods**: 1
+
+**Methods**:
+* ✓ `get_xaa_resource_server` (NEW)
+
+### AUTHENTICATOR_GROUP_API
+**API Class**: `AuthenticatorGroupApi`
+**Total Methods**: 5
+
+**Methods**:
+* ✓ `create_authenticator_group` (NEW)
+* ✓ `delete_authenticator_group` (NEW)
+* ✓ `get_authenticator_group` (NEW)
+* ✓ `list_authenticator_groups` (NEW)
+* ✓ `replace_authenticator_group` (NEW)
+
+### BOT_PROTECTION_API
+**API Class**: `BotProtectionApi`
+**Total Methods**: 2
+
+**Methods**:
+* ✓ `get_bot_protection_configuration` (NEW)
+* ✓ `update_bot_protection_configuration` (NEW)
+
+### BREACHED_CREDENTIAL_PROTECTION_API
+**API Class**: `BreachedCredentialProtectionApi`
+**Total Methods**: 2
+
+**Methods**:
+* ✓ `get_breached_credential_protection_configuration` (NEW)
+* ✓ `replace_breached_credential_protection_configuration` (NEW)
+
+### CERTIFICATE_AUTHORITY_API
+**API Class**: `CertificateAuthorityApi`
+**Total Methods**: 8
+
+**Methods**:
+* ✓ `get_certificate_authority` (NEW)
+* ✓ `get_certificate_authority_certificate` (NEW)
+* ✓ `get_certificate_authority_certificate_file` (NEW)
+* ✓ `get_registration_authority` (NEW)
+* ✓ `list_certificate_authorities` (NEW)
+* ✓ `list_certificate_authority_certificates` (NEW)
+* ✓ `list_registration_authorities` (NEW)
+* ✓ `renew_certificate_authority` (NEW)
+
+### CERTIFICATE_AUTHORITY_TO_SCOPE_MAPPING_API
+**API Class**: `CertificateAuthorityToScopeMappingApi`
+**Total Methods**: 2
+
+**Methods**:
+* ✓ `list_certificate_authorities_for_scope` (NEW)
+* ✓ `replace_certificate_authority_mappings` (NEW)
+
+### CUSTOM_TELEPHONY_PROVIDER_API
+**API Class**: `CustomTelephonyProviderApi`
+**Total Methods**: 9
+
+**Methods**:
+* ✓ `activate_custom_telephony_credential` (NEW)
+* ✓ `create_custom_telephony_provider_credentials` (NEW)
+* ✓ `deactivate_custom_telephony_credential` (NEW)
+* ✓ `delete_custom_telephony_provider_credential` (NEW)
+* ✓ `get_custom_telephony_provider_credential` (NEW)
+* ✓ `list_all_custom_telephony_provider_credentials` (NEW)
+* ✓ `send_test_custom_telephony_provider_credential` (NEW)
+* ✓ `set_as_primary_custom_telephony_credential` (NEW)
+* ✓ `update_custom_telephony_provider_credential` (NEW)
+
+### DEVICE_PRE_REGISTRATION_API
+**API Class**: `DevicePreRegistrationApi`
+**Total Methods**: 2
+
+**Methods**:
+* ✓ `add_device_pre_registrations` (NEW)
+* ✓ `list_pre_registered_devices` (NEW)
+
+### DEVICE_REGISTRATION_SECRET_API
+**API Class**: `DeviceRegistrationSecretApi`
+**Total Methods**: 5
+
+**Methods**:
+* ✓ `create_device_registration_secret` (NEW)
+* ✓ `delete_device_registration_secret` (NEW)
+* ✓ `get_device_registration_secret` (NEW)
+* ✓ `list_device_registration_secrets` (NEW)
+* ✓ `replace_device_registration_secret` (NEW)
+
+### DISASTER_RECOVERY_API
+**API Class**: `DisasterRecoveryApi`
+**Total Methods**: 4
+
+**Methods**:
+* ✓ `get_dr_status` (NEW)
+* ✓ `get_dr_status_for_domain` (NEW)
+* ✓ `start_org_failback` (NEW)
+* ✓ `start_org_failover` (NEW)
+
+### OKTA_MANAGED_USER_ACCOUNT_API
+**API Class**: `OktaManagedUserAccountApi`
+**Total Methods**: 5
+
+**Methods**:
+* ✓ `create_okta_managed_user_account` (NEW)
+* ✓ `delete_okta_managed_user_account` (NEW)
+* ✓ `get_okta_managed_user_account` (NEW)
+* ✓ `list_okta_managed_user_accounts` (NEW)
+* ✓ `update_okta_managed_user_account` (NEW)
+
+### POLICY_BRANCH_API
+**API Class**: `PolicyBranchApi`
+**Total Methods**: 19
+
+**Methods**:
+* ✓ `activate_policy_branch_rule` (NEW)
+* ✓ `create_policy_branch` (NEW)
+* ✓ `create_policy_branch_rule` (NEW)
+* ✓ `deactivate_policy_branch_rule` (NEW)
+* ✓ `delete_policy_branch` (NEW)
+* ✓ `delete_policy_branch_rule` (NEW)
+* ✓ `get_policy_branch` (NEW)
+* ✓ `get_policy_branch_rule` (NEW)
+* ✓ `get_policy_history_entry` (NEW)
+* ✓ `list_policy_branch_rules` (NEW)
+* ✓ `list_policy_branches` (NEW)
+* ✓ `list_policy_history` (NEW)
+* ✓ `list_policy_history_branch_rules` (NEW)
+* ✓ `preview_policy_branch_promotion` (NEW)
+* ✓ `promote_policy_branch` (NEW)
+* ✓ `replace_policy_branch` (NEW)
+* ✓ `replace_policy_branch_rule` (NEW)
+* ✓ `restore_from_history` (NEW)
+* ✓ `stage_policy_branch` (NEW)
+
+### PROXIMITY_PROVIDER_API
+**API Class**: `ProximityProviderApi`
+**Total Methods**: 2
+
+**Methods**:
+* ✓ `get_by_proximity_provider_type` (NEW)
+* ✓ `list_proximity_provider_types` (NEW)
+
+### SPIFFE_TRUST_DOMAIN_REGISTRATION_API
+**API Class**: `SpiffeTrustDomainRegistrationApi`
+**Total Methods**: 5
+
+**Methods**:
+* ✓ `create_spiffe_trust_domain_registration` (NEW)
+* ✓ `delete_spiffe_trust_domain_registration` (NEW)
+* ✓ `get_spiffe_trust_domain_registration` (NEW)
+* ✓ `list_spiffe_trust_domain_registrations` (NEW)
+* ✓ `replace_spiffe_trust_domain_registration` (NEW)
+
+## REMOVED API FILES
+
+### APPLICATION_CROSS_APP_ACCESS_CONNECTIONS_API
+**API Class**: `ApplicationCrossAppAccessConnectionsApi`
+**Total Methods Removed**: 5
+
+**Methods**:
+* ✗ `create_cross_app_access_connection` (REMOVED)
+* ✗ `delete_cross_app_access_connection` (REMOVED)
+* ✗ `get_all_cross_app_access_connections` (REMOVED)
+* ✗ `get_cross_app_access_connection` (REMOVED)
+* ✗ `update_cross_app_access_connection` (REMOVED)
+
+### OKTA_PERSONAL_SETTINGS_API
+**API Class**: `OktaPersonalSettingsApi`
+**Total Methods Removed**: 3
+
+**Methods**:
+* ✗ `list_personal_apps_export_block_list` (REMOVED)
+* ✗ `replace_blocked_email_domains` (REMOVED)
+* ✗ `replace_okta_personal_admin_settings` (REMOVED)
+
+## MODIFIED API FILES
+
+### AGENT_POOLS_API
+**API Class**: `AgentPoolsApi`
+
+* ~ `get_agent_pools_update_settings` (MODIFIED): return type `AgentPoolUpdateSetting` → `AgentPoolUpdateSettingResponse`
+* ~ `update_agent_pools_update_settings` (MODIFIED): `agent_pool_update_setting` parameter removed; `agent_pool_update_setting_request` parameter added (required); return type `AgentPoolUpdateSetting` → `AgentPoolUpdateSettingResponse`
+
+### API_SERVICE_INTEGRATIONS_API
+**API Class**: `ApiServiceIntegrationsApi`
+
+* ~ `list_api_service_integration_instances` (MODIFIED): `limit` parameter added; `q` parameter added; `type` parameter added
+
+### APPLICATION_API
+**API Class**: `ApplicationApi`
+
+* ✓ `get_applications_csv_export` (NEW)
+* ✓ `list_app_type_usage` (NEW)
+* ✓ `list_applications_by_search` (NEW)
+
+### ATTACK_PROTECTION_API
+**API Class**: `AttackProtectionApi`
+
+* ~ `get_authenticator_settings` (MODIFIED): return type `List[AttackProtectionAuthenticatorSettings]` → `AttackProtectionAuthenticatorSettings`
+* ~ `get_user_lockout_settings` (MODIFIED): return type `List[UserLockoutSettings]` → `UserLockoutSettings`
+
+### CUSTOM_PAGES_API
+**API Class**: `CustomPagesApi`
+
+* ~ `get_sign_in_page` (MODIFIED): return type `PageRoot` → `SignInPageRoot`
+
+### DEVICE_API
+**API Class**: `DeviceApi`
+
+* ✓ `get_device_capabilities` (NEW)
+* ✓ `get_device_os_account` (NEW)
+* ✓ `get_device_os_account_capabilities` (NEW)
+* ✓ `list_device_enrollment_authenticators` (NEW)
+* ✓ `list_device_os_accounts` (NEW)
+* ✓ `list_device_sessions` (NEW)
+* ~ `get_device` (MODIFIED): return type `Device` → `DeviceWithProviders`
+* ~ `list_devices` (MODIFIED): `fields` parameter added
+
+### DIRECTORIES_INTEGRATION_API
+**API Class**: `DirectoriesIntegrationApi`
+
+* ✗ `update_ad_group_membership` (REMOVED)
+* ✓ `get_group_attribute_query_result` (NEW)
+* ✓ `invoke_remote_script` (NEW)
+* ✓ `submit_group_attribute_query` (NEW)
+* ✓ `update_group_membership` (NEW)
+
+### EMAIL_SERVER_API
+**API Class**: `EmailServerApi`
+
+* ~ `create_email_server` (MODIFIED): `email_server_post` parameter removed; `base_email_server_create` parameter added; return type `EmailServerResponse` → `BaseEmailServer`
+* ~ `get_email_server` (MODIFIED): return type `EmailServerListResponse` → `BaseEmailServer`
+* ~ `update_email_server` (MODIFIED): `email_server_request` parameter removed; `base_email_server` parameter added; return type `EmailServerResponse` → `BaseEmailServer`
+
+### EVENT_HOOK_API
+**API Class**: `EventHookApi`
+
+* ~ `list_event_hooks` (MODIFIED): `status` parameter added; `category` parameter added
+
+### GROUP_API
+**API Class**: `GroupApi`
+
+* ✓ `list_group_rules_for_user_in_group` (NEW)
+* ~ `list_group_users` (MODIFIED): `expand` parameter added; `search` parameter added
+* ~ `list_groups` (MODIFIED): `fields` parameter added
+
+### GROUP_OWNER_API
+**API Class**: `GroupOwnerApi`
+
+* ~ `list_group_owners` (MODIFIED): `search` parameter removed; `filter` parameter added
+
+### IDENTITY_SOURCE_API
+**API Class**: `IdentitySourceApi`
+
+* ✗ `create_identity_source_session` (REMOVED)
+* ✗ `delete_identity_source_session` (REMOVED)
+* ✗ `get_identity_source_session` (REMOVED)
+* ✗ `list_identity_source_sessions` (REMOVED)
+* ✗ `start_import_from_identity_source` (REMOVED)
+* ✓ `create_identity_source_groups` (NEW)
+* ✓ `create_identity_source_groups_memberships` (NEW)
+* ✓ `delete_identity_source_group` (NEW)
+* ✓ `delete_identity_source_group_memberships` (NEW)
+* ✓ `get_identity_source_group` (NEW)
+* ✓ `get_identity_source_group_memberships` (NEW)
+* ✓ `update_identity_source_groups` (NEW)
+* ✓ `upload_identity_source_devices_for_delete` (NEW)
+* ✓ `upload_identity_source_devices_for_upsert` (NEW)
+
+### POLICY_API
+**API Class**: `PolicyApi`
+
+* ~ `list_policies` (MODIFIED): `type`: `StrictStr` → `PolicyType`
+
+### REALM_API
+**API Class**: `RealmApi`
+
+* ~ `list_realms` (MODIFIED): `fields` parameter added
+
+### ROLE_ASSIGNMENT_CLIENT_API
+**API Class**: `RoleAssignmentClientApi`
+
+* ~ `assign_role_to_client` (MODIFIED): return type `AssignRoleToClient200Response` → `ListRolesForClient200ResponseInner`
+* ~ `retrieve_client_role` (MODIFIED): return type `AssignRoleToClient200Response` → `ListRolesForClient200ResponseInner`
+
+### ROLE_B_TARGET_ADMIN_API
+**API Class**: `RoleBTargetAdminApi`
+
+* ~ `get_role_targets_by_user_id_and_role_id` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+* ~ `list_application_targets_for_application_administrator_role_for_user` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+* ~ `list_group_targets_for_role` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+
+### ROLE_B_TARGET_B_GROUP_API
+**API Class**: `RoleBTargetBGroupApi`
+
+* ~ `list_application_targets_for_application_administrator_role_for_group` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+* ~ `list_group_targets_for_group_role` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+
+### ROLE_B_TARGET_CLIENT_API
+**API Class**: `RoleBTargetClientApi`
+
+* ~ `list_app_target_role_to_client` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+* ~ `list_group_target_role_for_client` (MODIFIED): `limit`: `Optional[Annotated[int, Field(le=200, strict=True, ge=1)]]` → `Optional[Annotated[int, Field(le=20, strict=True, ge=1)]]`
+
+### USER_API
+**API Class**: `UserApi`
+
+* ✓ `clear_chrome_data` (NEW)
+* ~ `get_user` (MODIFIED): `expand` parameter removed
+
+### USER_CRED_API
+**API Class**: `UserCredApi`
+
+* ~ `expire_password_with_temp_password` (MODIFIED): return type `User` → `TempPassword`
+
+### USER_RESOURCES_API
+**API Class**: `UserResourcesApi`
+
+* ~ `list_user_groups` (MODIFIED): `after` parameter added; `limit` parameter added
+
+## REMOVED MODELS
+
+* ✗ `AIAgent`
+* ✗ `AIAgentOperationListResponse`
+* ✗ `AIAgentOperationListResponseLinks`
+* ✗ `AIAgentOperationResponse`
+* ✗ `AIAgentProfile`
+* ✗ `AIAgentResource`
+* ✗ `AgentJsonSigningKeyCommon`
+* ✗ `AgentJsonSigningKeyRequest`
+* ✗ `AgentJsonSigningKeyResponse`
+* ✗ `AgentJsonWebKeyECRequest`
+* ✗ `AgentJsonWebKeyECResponse`
+* ✗ `AgentJsonWebKeyRequestBase`
+* ✗ `AgentJsonWebKeyResponseBase`
+* ✗ `AgentJsonWebKeyRsaRequest`
+* ✗ `AgentJsonWebKeyRsaResponse`
+* ✗ `AgentPoolUpdateSetting`
+* ✗ `AgentSecretLinks`
+* ✗ `AppInstanceAuthorizationServer`
+* ✗ `AssignRoleToClient200Response`
+* ✗ `ByDateTimeExpiry`
+* ✗ `ByDurationExpiry`
+* ✗ `CapabilityType`
+* ✗ `ConnectionType`
+* ✗ `CreateAIAgentRequest`
+* ✗ `CustomAuthorizationServer`
+* ✗ `CustomAuthorizationServerLinks`
+* ✗ `DNSRecord`
+* ✗ `DNSRecordType`
+* ✗ `DevicePostureChecks`
+* ✗ `EmailServerPost`
+* ✗ `EmailServerRequest`
+* ✗ `EmailServerResponse`
+* ✗ `ErrorDetails`
+* ✗ `IdentityAssertionAppInstanceConnection`
+* ✗ `IdentityAssertionAppInstanceConnectionCreatable`
+* ✗ `IdentityAssertionAppInstanceConnectionCreatableApp`
+* ✗ `IdentityAssertionCustomASConnection`
+* ✗ `IdentityAssertionCustomASConnectionCreatable`
+* ✗ `IdentityAssertionCustomASConnectionCreatableAuthorizationServer`
+* ✗ `IdentityProviderPropertiesIdvMetadata`
+* ✗ `ManagedConnection`
+* ✗ `ManagedConnectionAppInstance`
+* ✗ `ManagedConnectionCreatable`
+* ✗ `ManagedConnectionList`
+* ✗ `ManagedConnectionListLinks`
+* ✗ `ManagedConnectionPatchable`
+* ✗ `ManagedConnectionPatchableScopeCondition`
+* ✗ `ManagedConnectionServiceAccount`
+* ✗ `ManagedConnectionStatus`
+* ✗ `ManagedConnectionVaultedSecret`
+* ✗ `PatchAIAgentProfile`
+* ✗ `PatchAIAgentRequest`
+* ✗ `PotentialConnection`
+* ✗ `PotentialConnectionList`
+* ✗ `PotentialConnectionListLinks`
+* ✗ `ProtocolType`
+* ✗ `STSServiceAccountConnection`
+* ✗ `STSServiceAccountConnectionCreatable`
+* ✗ `STSServiceAccountConnectionCreatableServiceAccount`
+* ✗ `STSVaultSecretConnection`
+* ✗ `STSVaultSecretConnectionCreatable`
+* ✗ `STSVaultSecretConnectionCreatableSecret`
+* ✗ `SamlAcsInner`
+* ✗ `ScopeCondition`
+* ✗ `SubmissionResponseConfigInner`
+* ✗ `SubmissionResponseGlobalTokenRevocation`
+* ✗ `UpdateAIAgentRequest`
+* ✗ `UserGetSingleton`
+* ✗ `UserGetSingletonAllOfEmbedded`
+* ✗ `WorkflowsValidationErrorType`
+
+## MODIFIED MODELS
+
+Fields use Python (snake_case) names. **required** marks fields that are now mandatory, so payloads without them fail validation.
+
+* ~ `AAGUIDGroupObject`: field `match_on_aaguid_alone` added
+* ~ `AccessPolicy`: field `embedded` added
+* ~ `AccessPolicyRuleConditions`: field `office365_client` added
+* ~ `ActionProvider`: field `url` removed
+* ~ `ActiveDirectoryApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `AgentAction`: field `id`: `Optional[StrictStr]` → `StrictStr`; field `id` now **required**; field `parameters`: `Optional[Parameters]` → `Parameters`; field `parameters` now **required**
+* ~ `AgentType`: added members: `OPS`
+* ~ `AppAccountContainerDetails`: field `password_verification_supported` added
+* ~ `AppConfig`: field `type`: `Optional[StrictStr]` → `StrictStr`; field `type` now **required**
+* ~ `AppConfigType`: added members: `OFFICE365`
+* ~ `AppInstanceProperty`: field `name`: `StrictStr` → `Annotated[str, Field(min_length=1, strict=True, max_length=1024)]`
+* ~ `AppServiceAccount`: field `name`: `Annotated[str, Field(min_length=1, strict=True, max_length=50)]` → `Annotated[str, Field(min_length=1, strict=True, max_length=100)]`; field `password`: `Optional[SecretStr]` → `SecretStr`; field `password` now **required**
+* ~ `AppServiceAccountForUpdate`: field `name`: `Optional[Annotated[str, Field(min_length=1, strict=True, max_length=50)]]` → `Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]]`
+* ~ `Application`: field `authentication_pipeline` added
+* ~ `ApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `AuthenticatorBase`: field `description` added
+* ~ `AuthenticatorEnrollmentPolicyAuthenticatorSettings`: field `id` added
+* ~ `AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll`: field `auto_enroll` added; field `promotion` added
+* ~ `AuthenticatorEnrollmentPolicyAuthenticatorType`: added members: `OKTA_VERIFY_FASTPASS`, `OKTA_VERIFY_PUSH`, `OKTA_VERIFY_TOTP`
+* ~ `AuthenticatorEnrollmentPolicyRuleConditions`: field `app` added
+* ~ `AuthenticatorEnrollmentPolicySettings`: field `authenticator_groups` added
+* ~ `AuthenticatorEnrollmentPolicySettingsType`: added members: `AUTHENTICATOR_GROUPS`
+* ~ `AuthenticatorKeyEnum`: added members: `NFC_PIN`, `OKTA_VERIFY_FASTPASS`, `OKTA_VERIFY_PUSH`, `OKTA_VERIFY_TOTP`
+* ~ `AuthenticatorKeyOktaVerifyAllOfSettings`: field `enrollment_security_level` added; field `user_verification_methods` added
+* ~ `AuthenticatorMethodType`: added members: `NFC_PIN`
+* ~ `AuthenticatorMethodWebAuthnAllOfSettings`: field `allow_syncable_passkeys` added; field `cert_based_attestation_validation` added; field `fips_compliant` added; field `hardware_protected` added; field `resident_key_requirement` added; field `show_sign_in_with_a_passkey_button` added; field `user_verification_for_verify` added; field `user_verification`: `Optional[UserVerificationEnum]` → `Optional[UserVerificationEnumEnrollment]`
+* ~ `AuthenticatorType`: added members: `PROXIMITY`
+* ~ `AuthorizationServer`: field `default_audience` added; field `audiences`: `Optional[List[StrictStr]]` → `Optional[Annotated[List[StrictStr], Field(max_length=100)]]`
+* ~ `AuthorizationServerPolicyRuleConditions`: field `xaa_supported_identity_provider` added
+* ~ `AutoLoginApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `AvailableActionProvider`: field `url` removed; field `link` added (**required**)
+* ~ `BaseEmailServer`: field `auth_type` added (**required**); field `id` added
+* ~ `BasicApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `BehaviorRuleType`: removed members: `ANOMALOUS_ASN`; added members: `NEW_ASN`
+* ~ `BookmarkApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `Brand`: field `is_classic` added
+* ~ `BrandWithEmbedded`: field `is_classic` added; field `embedded`: `Optional[object]` → `Optional[BrandWithEmbeddedAllOfEmbedded]`; field `links`: `Optional[Any]` → `Optional[BrandWithEmbeddedAllOfLinks]`
+* ~ `Capability`: added members: `API_SERVICE`, `EXPRESS_CONFIGURE`, `IDV`, `XAA`
+* ~ `ChildOrg`: field `builder_type` added; field `department` added
+* ~ `ClientPolicyCondition`: field `cimd` added
+* ~ `CreateOrUpdatePolicy`: field `embedded`: `Optional[Dict[str, Dict[str, Any]]]` → `Optional[Dict[str, Any]]`
+* ~ `Device`: field `registration_grants` added
+* ~ `DeviceAssurance`: field `device_posture_checks` removed
+* ~ `DeviceAssuranceAndroidPlatform`: field `caller_context` added
+* ~ `DeviceIntegrations`: field `claim_lifetime` added; field `claim_lifetime_unit` added
+* ~ `DeviceList`: field `registration_grants` added
+* ~ `DevicePostureCheck`: field `last_update` removed; field `last_updated` added
+* ~ `DevicePostureChecksRemediationSettings`: field `link`: `Optional[DevicePostureChecksRemediationSettingsLink]` → `DevicePostureChecksRemediationSettingsLink`; field `link` now **required**; field `message`: `Optional[DevicePostureChecksRemediationSettingsMessage]` → `DevicePostureChecksRemediationSettingsMessage`; field `message` now **required**
+* ~ `DeviceSignalCollectionPolicy`: field `embedded` added
+* ~ `DeviceSignalCollectionPolicyRuleConditions`: field `platform`: `Optional[PlatformPolicyRuleCondition]` → `Optional[DeviceSignalCollectionPlatformPolicyRuleCondition]`
+* ~ `DeviceStatus`: added members: `CREATED`, `IMPORTED`, `PENDING_REGISTRATION`
+* ~ `DomainLinks`: field `classic_brand` added
+* ~ `DomainResponse`: field `classic_brand_id` added
+* ~ `EmailServerListResponse`: field `email_servers`: `Optional[List[EmailServerResponse]]` → `Optional[List[BaseEmailServer]]`
+* ~ `EntitlementTypesInner`: field `external_name` added
+* ~ `EntitlementTypesInnerAttributes`: field `multivalued` removed; field `multi_valued` added
+* ~ `GoogleApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `GrantType`: added members: `URN_COLON_OKTA_COLON_PARAMS_COLON_OAUTH_COLON_GRANT_MINUS_TYPE_COLON_IDENTITY_MINUS_ASSURANCE`
+* ~ `GroupEmbeddedApp`: field `account_reconciliation_enabled` added; field `em_opt_in_status` added; field `import_unmanaged_accounts_enabled` added
+* ~ `GroupRule`: field `embedded` added
+* ~ `IPServiceCategory`: added members: `ACTMOBILE_VPN`, `ADGUARD_VPN`, `AOX_VPN`, `AZIREVPN_VPN`, `BROWSEC_VPN`, `CATO_NETWORK_VPN`, `CHECKPOINT_VPN`, `CISCO_UMBRELLA_PROXY`, `CLASH_VPN`, `CLOUDCONNEXA_VPN`, `CLOUDFLARE_ONE_VPN`, `CMYNETWORK_PROXY`, `CYBEROAM_VPN`, `DUCKDUCKGO_VPN`, `ENCRYPT_SECURE_SERVERS_VPN`, `FASTESTVPN_VPN`, `FASTVPNSUPER_VPN`, `FENGNIAOVPN_VPN`, `FINE_PROXY`, `FINE_VPN`, `FIREFOX_BROWSER_VPN`, `FLOW_VPN`, `FORCEPOINT_GATEWAY_PROXY`, `FORTICLIENT_VPN`, `FREEDOME_VPN`, `FREEVPNAPP_VPN`, `GECKO_VPN`, `GEOEDGE_VPN`, `GIAMPING_VPN`, `GLADOS_VPN`, `GLOBAL_PROTECT_CLOUD_VPN`, `GM_VPN`, `GOGOJUMP_VPN`, `GOLOGIN_PROXY`, `GOODACCESS_VPN`, `GOOGLE_RENDER_PROXY`, `GREEN_VPN`, `GUARDIAN_VPN`, `HATUNNEL_PLUS_VPN`, `HEXTECH_PROXY`, `HIDEME_VPN`, `HIDE_MY_ASS_VPN`, `HIGH_RISK_PROXIES`, `HITUN_VPN`, `HOTSPOT_VPN`, `IBOSS_VPN`, `INNOVATIVE_CONNECTING_VPN`, `IPVANISH_VPN`, `IPWAY_PROXY`, `ITOP_VPN`, `IVPN_VPN`, `JAGOAN_VPN`, `JAMF_CONNECT_PROXY`, `JUST_MY_SOCKS_PROXY`, `JUST_VPN`, `KOBZ_VPN`, `LETSVPN_VPN`, `LUMOS_VPN`, `MALWARE_PROXIES`, `MCAFEE_WGCS_VPN`, `MEGA_VPN`, `MEIHUA_VPN`, `MENLO_SECURITY_VPN`, `MODMISSIONCRITICAL_PROXY`, `MYSTERIUM_VPN`, `NETSKOPE_PROXY`, `NORDLAYER_VPN`, `NSOF_NETWORK_PROXY`, `OPERA_VPN`, `ORNET_VPN`, `OSTRICH_VPN`, `OVPN_VPN`, `PANGU_VPN`, `PAWXY_VPN`, `PEPLINK_CLOUD_VPN`, `PERIMETER81_VPN`, `PLAINPROXIES_PROXY`, `PREMIUMIZE_VPN`, `PRIVADO_VPN`, `PRIVATEVPN_VPN`, `PRIVATEWIFI_VPN`, `PROTON_VPN`, `PROXYLINE_PROXY`, `PROXYSELLER_PROXY`, `PROXYSITE_VPN`, `PROXYWOW_PROXY`, `PSIPHON3_VPN`, `PURE_VPN`, `QUARK_VPN`, `QUICKQ_VPN`, `REMOTE_DESKTOP`, `RISEUP_VPN`, `RUS_VPN`, `SECURE_ANDROID_VPN`, `SEKAI_VPN`, `SENSOR_VPN`, `SETUP_VPN`, `SHADOW_TECH_VDI`, `SHELLFIRE_VPN`, `SONICWALL_VPN`, `SPEEDIFY_VPN`, `SSRONLINE_VPN`, `STAR_APP_VPN`, `STAR_VPN`, `STOLITOMSON_VPN`, `STRONG_HOLD_VPN`, `STRONG_VPN`, `SUPERUNLIMITED_VPN`, `SUREPATH_PROXY`, `SURF_EASY_VPN`, `SYMANTEC_WSS_VPN`, `TG_VPN`, `THEBESTAIRPORT_PROXY`, `THUNDER_VPN`, `TLS_VPN`, `TOR_GUARD_VPN`, `TOUCH_VPN`, `TRUST_ZONE_VPN`, `TUNNELBEAR_VPN`, `URBAN_VPN`, `V2_VPN_VPN`, `VEEE_PLUS_VPN`, `VEEPN_VPN`, `VIGOR_SSL_VPN`, `VILA_VPN`, `VIPRE_ENCRYPT_VPN`, `VPN07_VPN`, `VPNABLE_VPN`, `VPNCAT_VPN`, `VPNGATE_VPN`, `VPNIFY_VPN`, `VPNLAT_VPN`, `VPNLY_VPN`, `VPNPRONTO_VPN`, `VPNUNLIMITED_VPN`, `VYPR_VPN`, `WGETCLOUD_PROXY`, `WHITELABEL_VPN`, `WINDSCRIBE_VPN`, `WIREVPN_VPN`, `XVPN_VPN`, `YIY_PROXY`, `YUUTTO_ACCELERATOR_VPN`, `ZENMATE_VPN`, `ZOOG_VPN`, `ZSCALER_PROXY`
+* ~ `IdentityProvider`: field `capabilities` added
+* ~ `IdentityProviderPolicy`: field `trust_claims` added
+* ~ `IdentityProviderProperties`: field `allow_dynamic_user_matching` added; field `allow_user_updates` added; field `policy_bindings` added; field `idv_metadata`: `Optional[IdentityProviderPropertiesIdvMetadata]` → `Optional[IdvMetadata]`; field `inquiry_template_id`: `StrictStr` → `Optional[StrictStr]`; field `inquiry_template_id` now optional
+* ~ `IdentityProviderType`: added members: `IDV_INTEGRATOR_MINUS_7184229_PERSONAIDV_1`
+* ~ `IdpDiscoveryPolicyRuleCondition`: field `platform`: `Optional[PlatformPolicyRuleCondition]` → `Optional[IdpDiscoveryPlatformPolicyRuleCondition]`
+* ~ `IdpPolicyRuleActionIdp`: field `should_fall_back_to_okta` added
+* ~ `LogIpAddress`: field `ip_details` added
+* ~ `LogSecurityContext`: field `bot_protection` added; field `ip_details` added; field `risk` added; field `tls_fingerprint` added
+* ~ `OAuth2ClientJsonEncryptionKeyRequest`: field `alg` added
+* ~ `OAuth2ClientJsonSigningKeyRequest`: kind model → oneof; field `alg` removed; field `discriminator` removed; field `kid` removed; field `kty` removed; field `status` removed; field `use` removed
+* ~ `OAuth2ClientJsonSigningKeyResponse`: kind model → oneof; field `alg` removed; field `created` removed; field `id` removed; field `kid` removed; field `kty` removed; field `last_updated` removed; field `links` removed; field `status` removed; field `use` removed
+* ~ `OAuth2ClientJsonWebKeyECRequest`: field `alg` removed; field `crv` removed; field `discriminator` removed; field `use` removed; field `x`: `StrictStr` → `Optional[StrictStr]`; field `x` now optional; field `y`: `StrictStr` → `Optional[StrictStr]`; field `y` now optional
+* ~ `OAuth2ClientJsonWebKeyECResponse`: field `crv` removed; field `alg` added; field `created` added; field `id` added; field `kid` added; field `kty` added; field `last_updated` added; field `links` added; field `status` added; field `use` added; field `x`: `StrictStr` → `Optional[StrictStr]`; field `x` now optional; field `y`: `StrictStr` → `Optional[StrictStr]`; field `y` now optional
+* ~ `OAuth2ClientJsonWebKeyRsaRequest`: field `alg` removed; field `discriminator` removed; field `use` removed; field `e`: `StrictStr` → `Optional[StrictStr]`; field `e` now optional; field `n`: `StrictStr` → `Optional[StrictStr]`; field `n` now optional
+* ~ `OAuth2ClientJsonWebKeyRsaResponse`: field `alg` added; field `created` added; field `id` added; field `kid` added; field `kty` added; field `last_updated` added; field `links` added; field `status` added; field `use` added
+* ~ `OAuth2Settings`: field `grant_type` added; field `public_key` added; field `authorize_endpoint`: `StrictStr` → `Optional[StrictStr]`; field `authorize_endpoint` now optional; field `client_id`: `StrictStr` → `Optional[StrictStr]`; field `client_id` now optional; field `client_secret`: `StrictStr` → `Optional[StrictStr]`; field `client_secret` now optional
+* ~ `OAuthEndpointAuthenticationMethod`: added members: `SELF_SIGNED_TLS_CLIENT_AUTH`, `SPIFFE_JWT`
+* ~ `Office365ApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `Oidc`: field `doc`: `StrictStr` → `Optional[StrictStr]`; field `doc` now optional
+* ~ `OktaActiveDirectoryGroupProfile`: field `additional_properties` removed; field `group_scope` removed; field `group_type` removed; field `managed_by` removed; field `object_class` removed; field `object_sid` removed
+* ~ `OktaUserGroupProfile`: field `additional_properties` removed; field `object_class` removed
+* ~ `OpenIdConnectApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `OpenIdConnectApplicationSettingsClient`: field `cimd_client` added; field `cimd_url` added; field `spiffe_id` added
+* ~ `Org2OrgApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `Parameters`: field `action`: `Optional[StrictStr]` → `StrictStr`; field `action` now **required**; field `attribute`: `Optional[StrictStr]` → `StrictStr`; field `attribute` now **required**; field `values`: `Optional[List[StrictStr]]` → `List[StrictStr]`; field `values` now **required**
+* ~ `PasswordPolicyPasswordSettingsComplexity`: field `max_consecutive_repeating_characters` added
+* ~ `PermissionConditions`: field `exclude`: `Optional[Dict[str, Dict[str, Any]]]` → `Optional[Dict[str, List[StrictStr]]]`; field `include`: `Optional[Dict[str, Dict[str, Any]]]` → `Optional[Dict[str, List[StrictStr]]]`
+* ~ `Policy`: field `embedded`: `Optional[Dict[str, Dict[str, Any]]]` → `Optional[Dict[str, Any]]`
+* ~ `PolicyCommon`: field `embedded`: `Optional[Dict[str, Dict[str, Any]]]` → `Optional[Dict[str, Any]]`
+* ~ `PolicyContextRisk`: field `min_risk_level` added
+* ~ `PolicyMappingResourceType`: added members: `PROFILE_ENROLLMENT`
+* ~ `PolicyPlatformOperatingSystemType`: removed members: `OSX`; added members: `CHROMEOS`, `LINUX`, `MACOS`
+* ~ `PolicyRuleActionsEnrollSelf`: added members: `NEVER_INCLUDING_RECOVERY`
+* ~ `PolicyRuleConditions`: field `office365_client` added
+* ~ `PolicyRuleType`: added members: `ATTACK_PROTECTION`, `CLIENT_UPDATE`, `IDENTITY_CLAIM_SOURCING`, `SELF_SERVICE_REGISTRATION`, `SESSION_VIOLATION_DETECTION`, `USER_IDENTIFICATION`
+* ~ `PolicyType`: removed members: `LESS_THAN_X_MINUS_LIFECYCLE_CLASS_EQUAL_BACK_SLASH_DOUBLE_QUOTE_EA_BACK_SLASH_DOUBLE_QUOTE_GREATER_THAN_LESS_THAN_SLASH_X_MINUS_LIFECYCLE_GREATER_THAN__DEVICE_SIGNAL_COLLECTION`; added members: `ATTACK_PROTECTION`, `CLIENT_UPDATE`, `DEVICE_SIGNAL_COLLECTION`, `IDENTITY_CLAIM_SOURCING`, `SELF_SERVICE_REGISTRATION`, `SESSION_VIOLATION_DETECTION`, `USER_IDENTIFICATION`
+* ~ `PolicyTypeSimulation`: added members: `USER_IDENTIFICATION`
+* ~ `PreRegistrationInlineHook`: field `scopes` added
+* ~ `PrivilegedResource`: field `credential_verification_info` added
+* ~ `Protocol`: added members: `ID_JAG`, `ID_PROOFING`, `OAUTH2`
+* ~ `ProtocolOidc`: field `issuer` added
+* ~ `RiskDetectionTypesPolicyRuleCondition`: field `exclude`: `List[DetectedRiskEvents]` → `Optional[List[DetectedRiskEvents]]`; field `exclude` now optional; field `include`: `List[DetectedRiskEvents]` → `Optional[List[DetectedRiskEvents]]`; field `include` now optional
+* ~ `RoleGovernanceResources`: field `links`: `Optional[AIAgentOperationListResponseLinks]` → `Optional[RoleGovernanceResourcesLinks]`
+* ~ `SalesforceApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `Saml`: field `acs` removed; field `acs_urls` added (**required**); field `doc`: `StrictStr` → `Optional[StrictStr]`; field `doc` now optional; field `groups`: `Optional[List[StrictStr]]` → `Optional[List[SamlGroupsInner]]`
+* ~ `Saml11ApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `SamlApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `SamlClaimsInner`: field `name`: `Optional[StrictStr]` → `StrictStr`; field `name` now **required**; field `values`: `Optional[List[StrictStr]]` → `List[StrictStr]`; field `values` now **required**
+* ~ `SamlRequestAlgorithm`: field `digest` added
+* ~ `Scim`: field `auth_mode` removed; field `setup_instructions_uri`: `StrictStr` → `Optional[StrictStr]`; field `setup_instructions_uri` now optional
+* ~ `SecurePasswordStoreApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `SelfServicePasswordResetAction`: field `settings` added
+* ~ `ServiceAccount`: field `name`: `Annotated[str, Field(min_length=1, strict=True, max_length=50)]` → `Annotated[str, Field(min_length=1, strict=True, max_length=100)]`
+* ~ `ServiceAccountDetailsOktaUserAccountSub`: field `okta_user_id`: `StrictStr` → `Annotated[str, Field(min_length=20, strict=True, max_length=20)]`
+* ~ `ServiceAccountForUpdate`: field `name`: `Optional[Annotated[str, Field(min_length=1, strict=True, max_length=50)]]` → `Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]]`
+* ~ `SignInPage`: field `widget_configuration` added
+* ~ `SignInPageAllOfWidgetCustomizations`: field `grace_period_required_soon` added
+* ~ `SlackApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `SubmissionRequest`: field `actions` removed; field `last_updated_by` removed; field `api_service` added; field `case_last_updated` added; field `default_logo` added; field `idv` added; field `is_non_functional_only_submission` added; field `oin_features` added; field `updated_by` added; field `use_cases` added; field `xaa` added; field `capabilities`: `Optional[List[SubmissionCapability]]` → `Optional[List[SubmissionCapabilityEnhanced]]`; field `config`: `Optional[List[SubmissionResponseConfigInner]]` → `Optional[List[AppInstanceProperty]]`; field `global_token_revocation`: `Optional[SubmissionResponseGlobalTokenRevocation]` → `Optional[GlobalTokenRevocation]`; field `logo`: `StrictStr` → `Optional[StrictStr]`; field `logo` now optional
+* ~ `SubmissionResponse`: field `actions` removed; field `last_updated_by` removed; field `api_service` added; field `case_last_updated` added; field `default_logo` added; field `idv` added; field `is_non_functional_only_submission` added; field `oin_features` added; field `updated_by` added; field `use_cases` added; field `xaa` added; field `capabilities`: `Optional[List[SubmissionCapability]]` → `Optional[List[SubmissionCapabilityEnhanced]]`; field `config`: `Optional[List[SubmissionResponseConfigInner]]` → `Optional[List[AppInstanceProperty]]`; field `global_token_revocation`: `Optional[SubmissionResponseGlobalTokenRevocation]` → `Optional[GlobalTokenRevocation]`
+* ~ `SwaApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `TelephonyRequestData`: field `context`: `Optional[RegistrationInlineHookSSRDataAllOfDataContext]` → `Optional[TelephonyRequestDataContext]`
+* ~ `TelephonyRequestDataMessageProfile`: field `is_resend` added
+* ~ `TestInfo`: field `api_service_test_configuration` added; field `xaa_test_configuration` added; field `escalation_support_contact`: `Annotated[str, Field(strict=True, max_length=255)]` → `Optional[Annotated[str, Field(strict=True, max_length=255)]]`; field `escalation_support_contact` now optional
+* ~ `TokenProtocolRequest`: field `grant_type`: `Optional[GrantType]` → `Optional[TokenInlineHookGrantType]`
+* ~ `TrendMicroApexOneServiceApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `UpdateDomain`: field `classic_brand_id` added
+* ~ `UserFactorCall`: field `factor_type` added; field `provider` added
+* ~ `UserFactorEmail`: field `factor_type` added; field `provider` added
+* ~ `UserFactorPush`: field `provider` added
+* ~ `UserFactorSMS`: field `factor_type` added; field `provider` added
+* ~ `UserFactorSecurityQuestion`: field `factor_type` added; field `provider` added
+* ~ `UserFactorStatus`: added members: `SUSPENDED`
+* ~ `UserFactorToken`: field `factor_type` added; field `provider` added
+* ~ `UserFactorTokenHOTP`: field `factor_type` added; field `provider` added
+* ~ `UserFactorTokenHardware`: field `factor_type` added; field `provider` added
+* ~ `UserFactorTokenSoftwareTOTP`: field `factor_type` added; field `provider` added
+* ~ `UserFactorU2F`: field `factor_type` added; field `provider` added
+* ~ `UserFactorWeb`: field `factor_type` added; field `provider` added
+* ~ `UserFactorWebAuthn`: field `factor_type` added; field `provider` added
+* ~ `UserIdentifierConditionEvaluatorPattern`: field `match_type`: `UserIdentifierMatchType` → `Optional[UserIdentifierMatchType]`; field `match_type` now optional; field `value`: `StrictStr` → `Optional[StrictStr]`; field `value` now optional
+* ~ `UserIdentifierPolicyRuleCondition`: field `patterns`: `List[UserIdentifierConditionEvaluatorPattern]` → `Optional[List[UserIdentifierConditionEvaluatorPattern]]`; field `patterns` now optional; field `type`: `UserIdentifierType` → `Optional[UserIdentifierType]`; field `type` now optional
+* ~ `UserProfile`: field `login`: `Optional[Annotated[str, Field(min_length=5, strict=True)]]` → `Optional[Annotated[str, Field(min_length=5, strict=True, max_length=100)]]`
+* ~ `UserRequestSchema`: field `profile`: `Optional[IdentitySourceUserProfileForUpsert]` → `Optional[IdentitySourceUserProfileForUpsertRequired]`
+* ~ `UserRiskLevelPut`: added members: `MEDIUM`
+* ~ `UserRiskRequest`: field `risk_reason` added; field `risk_level`: `Optional[StrictStr]` → `StrictStr`; field `risk_level` now **required**
+* ~ `UsersUpdateRequestSchema`: field `profile`: `Optional[IdentitySourceUserProfileForUpsert]` → `Optional[IdentitySourceUserProfileForUpsertRequired]`
+* ~ `WorkflowsValidationDetailProvider`: field `result` removed; field `code` added (**required**); field `flow_name` added (**required**); field `link` added (**required**); field `message` added (**required**)
+* ~ `WsFederationApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `ZoomUsApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+* ~ `ZscalerbyzApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
+
+## NEW MODELS
+
+`AccessPolicyAllOfEmbedded`, `AccessPolicyBranchRule`, `AccessPolicyBranchRuleBranchInformation`, `AccountLinkedEnrollment`, `AccountLinkedEnrollmentEmbedded`, `AccountLinkedEnrollmentProfile`, `AgentPoolUpdateSettingRequest`, `AgentPoolUpdateSettingResponse`, `ApiService`, `ApiServiceCapability`, `AppAssignmentTask`, `AppAssignmentTaskAction`, `AppAssignmentTaskActionRequest`, `AppConfigOffice365`, `AppInstanceSearchType`, `AppInstanceSearchTypes`, `AppInstanceStatus`, `AttackProtectionBotLikelinessLevel`, `AttackProtectionBotLikelinessPolicyRuleCondition`, `AttackProtectionFlowsPolicyRuleCondition`, `AttackProtectionPolicy`, `AttackProtectionPolicyRule`, `AttackProtectionPolicyRuleActions`, `AttackProtectionPolicyRuleActionsObject`, `AttackProtectionPolicyRuleAttackProtection`, `AttackProtectionPolicyRuleConditions`, `AttackProtectionRuleActionType`, `AttackProtectionSupportedFlow`, `AuthenticatorGroup`, `AuthenticatorGroupAuthenticatorCountCriteria`, `AuthenticatorGroupCriteria`, `AuthenticatorGroupCriteriaAuthenticatorCountSettings`, `AuthenticatorGroupLinks`, `AuthenticatorGroupMember`, `AuthenticatorGroupReference`, `AuthenticatorGroupRequest`, `AuthenticatorKeyCustomOtp`, `AuthenticatorKeyNfc`, `AuthenticatorKeyNfcAllOfProvider`, `AuthenticatorKeyNfcAllOfProviderConfiguration`, `AuthenticatorKeyNfcAllOfProviderConfigurationAuthenticatorGroups`, `AuthenticatorKeyNfcAllOfProviderConfigurationPinSettings`, `AuthenticatorKeyOktaVerifyFastpass`, `AuthenticatorKeyOktaVerifyFastpassAllOfSettings`, `AuthenticatorKeyOktaVerifyPush`, `AuthenticatorKeyOktaVerifyPushAllOfSettings`, `AuthenticatorKeyOktaVerifyTotp`, `AuthenticatorMethodNfc`, `AuthenticatorPromotionCooldown`, `AuthorizationServerPolicyRuleXaaIdpCondition`, `BASICSMTPAUTH`, `BASICSMTPAUTHCREATE`, `BackwardsCompatibilityRequired`, `BackwardsCompatibilityWindow`, `BaseEmailServerCreate`, `BotProtectionConfiguration`, `BotProtectionEnforcementType`, `BotProtectionLevel`, `BotProtectionMode`, `BotProtectionSupportedFlow`, `BrandWithEmbeddedAllOfEmbedded`, `BrandWithEmbeddedAllOfLinks`, `BreachedCredentialDetectionMethod`, `BreachedCredentialProtectionConfiguration`, `BreachedCredentialProtectionConfigurationRequest`, `BulkDeviceDeleteRequestBody`, `BulkDeviceUpsertRequestBody`, `BulkDeviceUpsertRequestBodyProfilesInner`, `BySkipCountAuthenticatorGracePeriod`, `CAScope`, `CAType`, `CallerContext`, `CertificateAuthority`, `CertificateAuthorityCaType`, `CertificateAuthorityCertificate`, `CertificateAuthorityCertificateFormat`, `CertificateAuthorityCertificateInclude`, `CertificateAuthorityCertificateList`, `CertificateAuthorityCertificateStatus`, `CertificateAuthorityEmbedded`, `CertificateAuthorityExpand`, `CertificateAuthorityJsonWebKey`, `CertificateAuthorityList`, `CertificateAuthorityRotationState`, `CertificateAuthorityToScopeMapping`, `CertificateAuthorityToScopeMappingRequest`, `CertificateAuthorityToScopeMappingResponse`, `CertificateAuthorityToScopeMappingResponseMapping`, `CertificateAuthorityType`, `CertificateStatus`, `CimdBoundEntityType`, `CimdClientCondition`, `CimdClientEntity`, `CimdClientEntityBinding`, `CimdClientEntityBindingLinks`, `CimdClientEntityBindingRequest`, `CimdClientEntityEmbedded`, `CimdClientEntityLinks`, `CimdClientEntityLinksMetadataRequirements`, `CimdClientEntityLinksSelf`, `CimdClientIdMatchStrategy`, `CimdDocumentRequirements`, `CimdMatchType`, `CimdRequirementEntry`, `CimdRequirementType`, `ClientUpdatePolicy`, `ClientUpdatePolicyRule`, `ClientUpdatePolicyRuleActionsObject`, `ClientUpdatePolicyRuleAllOfActions`, `ClientUpdatePolicyRuleAllOfActionsUpdateControls`, `CredentialVerificationErrorCode`, `CredentialVerificationInfo`, `CredentialVerificationState`, `CsvImportSettings`, `CsvImportSettingsDestructiveChangeDetail`, `CsvImportSettingsDestructiveChangeDiff`, `CsvImportSettingsDestructiveChangeError`, `CsvImportSettingsEntitlementColumn`, `CsvImportSettingsErrorCause`, `CsvImportSettingsHeaderColumn`, `CsvImportSettingsLinks`, `CsvImportSettingsRequest`, `CsvImportSettingsValidationError`, `CsvImportSettingsValueDelimiter`, `CustomTelephonyProviderCredentialCreateRequest`, `CustomTelephonyProviderCredentialResponse`, `CustomTelephonyProviderCredentialSendTestRequest`, `CustomTelephonyProviderCredentialUpdateRequest`, `CustomTelephonyProviderSettings`, `CustomTelephonyProviderSettingsCall`, `CustomTelephonyProviderSettingsSms`, `CustomTelephonyProviderSettingsTelesignServiceCall`, `CustomTelephonyProviderSettingsTelesignServiceSms`, `CustomTelephonyProviderSettingsTwilioCallerId`, `CustomTelephonyProviderSettingsTwilioMessagingService`, `CustomTelephonyProviderSettingsTwilioPhoneNumber`, `CustomTelephonyProviderSettingsTwilioVerify`, `DbscCredential`, `DbscRefreshResponse`, `DbscScope`, `DbscStartResponse`, `DeprovisionTask`, `DeprovisionTaskActionRequest`, `DeprovisionTaskPurpose`, `DeviceCapabilitiesResponse`, `DeviceCapability`, `DeviceEnrollmentAuthenticator`, `DeviceEnrollmentAuthenticatorLinks`, `DeviceEnrollmentAuthenticatorProfile`, `DeviceIntegrationsClaimLifetimeUnit`, `DevicePreRegistrationEntry`, `DeviceProvider`, `DeviceRegistrationGrantRequest`, `DeviceRegistrationSecretRequest`, `DeviceRegistrationSecretResponse`, `DeviceRegistrationSecretResponseWithSecret`, `DeviceRegistrationSecretStatus`, `DeviceRegistrationSecretUpdateRequest`, `DeviceSession`, `DeviceSessionFactor`, `DeviceSessionLinks`, `DeviceSignalCollectionPlatformConditionEvaluatorPlatform`, `DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem`, `DeviceSignalCollectionPlatformPolicyRuleCondition`, `DeviceSignalCollectionPolicyPlatformOperatingSystemType`, `DeviceSignalCollectionPolicyPlatformType`, `DeviceWithProviders`, `EnrollmentPolicyAuthenticatorPromotion`, `EnrollmentSecurityLevelEnum`, `EntitlementManagementStatusValidationReason`, `EntitlementManagementStatusValidationResponse`, `EntitlementManagementStatusValidationResponseOneOf`, `EntitlementManagementStatusValidationResponseOneOf1`, `EntitlementsCapability`, `EventHookCategory`, `EventHookStatus`, `Execution`, `ExecutionAcceptedResponse`, `ExecutionAcceptedResponseStatus`, `ExecutionStatus`, `ExpressConfiguration`, `ExpressConfigureCapabilityType`, `GetDRStatus200Response`, `GlobalTokenRevocation`, `GracePeriodRequiredSoon`, `GroupMembershipRule`, `GroupProfileResult`, `GroupQueryRequest`, `GroupQueryResponse`, `GroupRuleEmbedded`, `HrefObjectWebLink`, `IdentityClaimSourcingPolicy`, `IdentityClaimSourcingPolicyRule`, `IdentityClaimSourcingPolicyRuleAction`, `IdentityClaimSourcingPolicyRuleActionClaimSourcing`, `IdentityClaimSourcingPolicyRuleActionClaimSourcingRefresh`, `IdentityClaimSourcingPolicyRuleActionClaimSourcingRefreshFilter`, `IdentityClaimSourcingRefreshFallback`, `IdentityClaimSourcingRefreshFallbackRedirectType`, `IdentityClaimSourcingRefreshFilterIdp`, `IdentityProviderCapability`, `IdentityProviderPolicyBinding`, `IdentityProviderPolicyBindingAmr`, `IdentitySourceDeviceProfileForUpsert`, `IdentitySourceUserProfileForUpsertRequired`, `IdpDiscoveryPlatformConditionEvaluatorPlatform`, `IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem`, `IdpDiscoveryPlatformPolicyRuleCondition`, `IdpDiscoveryPolicyPlatformOperatingSystemType`, `Idv`, `IdvCapability`, `IdvMetadata`, `ImportRoadblock`, `ImportRoadblockAction`, `ImportRoadblockAffectedApp`, `ImportRoadblockEntitlementChanges`, `ImportRoadblockEntitlementSettings`, `ImportRoadblockEntitlementSettingsEntitlementRoadblock`, `ImportRoadblockEntitlementSettingsEntitlementSchemaLock`, `ImportRoadblockEntitlementThreshold`, `ImportRoadblocks`, `IntegrationCapability`, `ListDeviceOSAccounts200ResponseInner`, `LogBotProtection`, `LogIpDetails`, `LogIpServiceCategory`, `LogRisk`, `LogTlsFingerprint`, `MacOSAccountProfile`, `OAUTH2CLIENTCREDENTIALS`, `OAUTH2CLIENTCREDENTIALSCREATE`, `OAUTH2JWTBEARERGRANT`, `OAUTH2JWTBEARERGRANTCREATE`, `OAuth2GrantType`, `OAuth2SettingsPublicKey`, `OSAccount`, `OSAccountDisplayName`, `OSAccountEmbedded`, `OSAccountLinks`, `OSAccountMacOS`, `OSAccountManagementStatus`, `OSAccountPlatform`, `OSAccountScreenLockType`, `OSAccountWindows`, `Office365ClientCondition`, `Office365ClientType`, `OfflineFactor`, `OfflineFactorProfile`, `OfflineFactorType`, `OidcIssuer`, `OktaManagedUserAccountForUpdate`, `OktaManagedUserAccountRequest`, `OktaManagedUserAccountResponse`, `OktaVerifyPayload`, `ParallelScepChallengeType`, `ParallelScepConfig`, `PolicyBranch`, `PolicyBranchCommentsRequest`, `PolicyBranchInformation`, `PolicyBranchLinks`, `PolicyBranchMonitoringSettings`, `PolicyBranchPromotePreview`, `PolicyBranchReplaceRequest`, `PolicyBranchRequest`, `PolicyBranchRequestBranchInformation`, `PolicyBranchRuleLinks`, `PolicyBranchSettings`, `PolicyBranchStageRequest`, `PolicyBranchStageSettings`, `PolicyBranchStatus`, `PolicyHistoryEntry`, `PolicyHistoryEntryPolicy`, `PolicyHistoryLinks`, `PreRegisteredDeviceListResponse`, `PreRegisteredDeviceResponse`, `PreRegistrationAction`, `PreRegistrationError`, `PreRegistrationErrorCause`, `PreRegistrationPlatform`, `PrivilegedResourceFederationRevokeResponse`, `ProtectedResource`, `ProtectedResourceType`, `ProvisioningCapability`, `ProvisioningTaskAction`, `ProvisioningTaskAssignmentType`, `ProvisioningTaskOutcome`, `ProvisioningTaskReason`, `ProximityProvider`, `ProximityProviderAuthenticatorCharacteristics`, `ProximityProviderListInner`, `PublicAppInstance`, `RegistrationAuthority`, `RegistrationAuthorityChallengeType`, `RegistrationAuthorityConfigInfo`, `RegistrationAuthorityList`, `RegistrationAuthorityProtocol`, `RegistrationAuthorityStatus`, `RegistrationGrant`, `RegistrationGrantRequest`, `RegistrationGrantStatus`, `RegistrationGrantStatusFilter`, `RegistrationGrantType`, `RoleGovernanceResourcesLinks`, `SamlAcsUrlsInner`, `SamlGroupsInner`, `SamlRequestDigestAlgorithm`, `ScriptInvokeRequest`, `ScriptInvokeResponse`, `SelectiveRenewalRequest`, `SelectiveRenewalResponse`, `SelfServiceRegistrationEmailDomainsCondition`, `SelfServiceRegistrationEmailDomainsValue`, `SelfServiceRegistrationPolicy`, `SelfServiceRegistrationPolicyRule`, `SelfServiceRegistrationPolicyRuleActions`, `SelfServiceRegistrationPolicyRuleConditions`, `SelfServiceRegistrationPolicyRuleRegistration`, `SessionViolationDetectionPolicy`, `SessionViolationDetectionPolicyEvaluation`, `SessionViolationDetectionPolicyRule`, `SessionViolationDetectionPolicyRuleAllOfActions`, `SessionViolationDetectionPolicyRuleAllOfActionsSessionViolationDetection`, `SessionViolationDetectionPolicyRuleAllOfConditions`, `SessionViolationDetectionRiskScoreCondition`, `SignInPageRoot`, `SignInPageRootAllOfEmbedded`, `SmtpAuthType`, `SpiffeTrustDomainRegistration`, `SsoCapability`, `SsprSettings`, `StartOrgFailback200Response`, `StartOrgFailback200ResponseResultsInner`, `StartOrgFailbackRequest`, `StartOrgFailover200Response`, `StartOrgFailover200ResponseResultsInner`, `StartOrgFailoverRequest`, `SubmissionCapabilityEnhanced`, `SubmissionPersona`, `SubmissionSupportCapabilityInfo`, `SubmissionSupportInfo`, `SubmissionSupportProtocolInfo`, `SubmissionSupportProtocolUnsupportedReason`, `SyncPasswordTask`, `SyncPasswordTaskAction`, `SyncPasswordTaskActionRequest`, `SyncPasswordTaskOutcome`, `TelephonyRequestDataContext`, `TelephonyRequestDataContextApp`, `TestInfoApiServiceTestConfiguration`, `TestInfoXaaTestConfiguration`, `TestInstance`, `TestInstanceLinks`, `TokenInlineHookGrantType`, `UnconfirmedUserResponseSchema`, `UnconfirmedUserResponseSchemaUsersInner`, `UniversalLogoutCapability`, `UserIdentificationFastpassSettings`, `UserIdentificationPasskeySettings`, `UserIdentificationPolicy`, `UserIdentificationPolicyRule`, `UserIdentificationPolicyRuleActions`, `UserIdentificationPolicyRuleConditions`, `UserIdentificationPolicyRuleIdentification`, `UserIdentificationSecurityMethods`, `UserIdentificationSettings`, `UserVerificationEnumEnrollment`, `UserVerificationEnumForVerify`, `UserVerificationMethodEnum`, `VerifyCredentialsRequest`, `WebAuthnSettingResidentKeyRequirement`, `WidgetConfiguration`, `WidgetConfigurationBrandColors`, `WidgetConfigurationFeatures`, `WidgetConfigurationHelpLinks`, `WidgetConfigurationHelpLinksFactorPage`, `WidgetConfigurationTheme`, `WidgetConfigurationThemeTokens`, `WindowsOSAccountProfile`, `XAAResourceServer`, `Xaa`, `XaaCapability`, `XaaConformanceLogSlot`, `XaaRequestingApp`, `XaaResourceApp`, `XaaResourceRegistration`, `XaaSupportedIdentityProviderType`
+
 # 3.4.7
 
 ## Fixed

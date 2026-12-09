@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing_extensions import Self
@@ -51,8 +50,8 @@ class CaepCredentialChangeEvent(BaseModel):
         description="The type of action done towards the credential"
     )
     credential_type: StrictStr = Field(
-        description="The credential type of the changed credential. It will one of the supported enum values or any other "
-        "credential type supported mutually by the Transmitter and the Receiver."
+        description="The credential type of the changed credential. It's one of the supported enum values or any other "
+                    "credential type supported mutually by the transmitter and the receiver."
     )
     event_timestamp: Optional[StrictInt] = Field(
         default=None, description="The time of the event (UNIX timestamp)"
@@ -127,8 +126,8 @@ class CaepCredentialChangeEvent(BaseModel):
                 "must be one of enum values ('password', 'pin', 'x509', 'fido2-platform', 'fido2-roaming', 'fido-u2f', "
                 "'verifiable-credential', 'phone-voice', 'phone-sms', 'app', 'SECURITY_QUESTION', 'SOFT_TOKEN', "
                 "'OKTA_SOFT_TOKEN', 'VIP_FACTOR', 'EMAIL_FACTOR', 'SECUREID_FACTOR', 'DUO_SECURITY', 'OKTA_VERIFY_PUSH', "
-                "'YUBIKEY_OTP_FACTOR', 'FIDO_WEBAUTHN', 'CUSTOM_APP_PUSH', 'CLAIMS_AS_FACTOR', 'HOTP_FACTOR', "
-                "'SIGNED_NONCE', 'ALL_FACTORS', 'TOTP')"
+                "'YUBIKEY_OTP_FACTOR', 'FIDO_WEBAUTHN', 'CUSTOM_APP_PUSH', 'CLAIMS_AS_FACTOR', 'HOTP_FACTOR', 'SIGNED_NONCE', "
+                "'ALL_FACTORS', 'TOTP')"
             )
         return value
 

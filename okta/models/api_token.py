@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,12 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.api_token_network import ApiTokenNetwork
 from okta.models.links_self import LinksSelf
@@ -39,8 +37,8 @@ from okta.models.links_self import LinksSelf
 
 class ApiToken(BaseModel):
     """
-    An API token for an Okta User. This token is NOT scoped any further and can be used for any API the user has permissions
-    to call.
+    An API token for an Okta User. This token is NOT scoped any further and can be used for any API the user has permissions to
+    call.
     """  # noqa: E501
 
     client_name: Optional[StrictStr] = Field(default=None, alias="clientName")
@@ -77,11 +75,10 @@ class ApiToken(BaseModel):
             return value
 
         if not re.match(
-            r"^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+S)?)?$",
-            value,
+            r"^P(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(\d+H)?(\d+M)?(\d+S)?)?$", value
         ):
             raise ValueError(
-                r"must validate the regular expression /^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+S)?)?$/"
+                r"must validate the regular expression /^P(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(\d+H)?(\d+M)?(\d+S)?)?$/"
             )
         return value
 

@@ -67,7 +67,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Activate a policy
@@ -83,7 +83,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -149,7 +149,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -166,7 +166,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -234,7 +234,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Clone an existing policy
@@ -252,7 +252,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -371,7 +371,7 @@ Name | Type | Description  | Notes
 
 Create a policy rule
 
-Creates a policy rule  > **Note:** You can't create additional rules for the `PROFILE_ENROLLMENT` or `POST_AUTH_SESSION` policies.
+Creates a policy rule  > **Note:** You can't create additional rules for the `PROFILE_ENROLLMENT`, `POST_AUTH_SESSION`, `CLIENT_UPDATE`, or <x-lifecycle class=\"ea\"></x-lifecycle> `IDENTITY_CLAIM_SOURCING` policies.
 
 ### Example
 
@@ -407,7 +407,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     policy_rule = okta.PolicyRule() # PolicyRule | 
     limit = 'limit_example' # str | Defines the number of policy rules returned. See [Pagination](https://developer.okta.com/docs/api/#pagination). (optional)
     activate = True # bool | Set this parameter to `false` to create an `INACTIVE` rule. (optional) (default to True)
@@ -428,7 +428,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **policy_rule** | [**PolicyRule**](PolicyRule.md)|  | 
  **limit** | **str**| Defines the number of policy rules returned. See [Pagination](https://developer.okta.com/docs/api/#pagination). | [optional] 
  **activate** | **bool**| Set this parameter to &#x60;false&#x60; to create an &#x60;INACTIVE&#x60; rule. | [optional] [default to True]
@@ -586,7 +586,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Deactivate a policy
@@ -602,7 +602,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -668,7 +668,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -685,7 +685,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -752,7 +752,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Delete a policy
@@ -768,7 +768,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -834,7 +834,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     mapping_id = 'maplr2rLjZ6NsGn1P0g3' # str | `id` of the policy resource Mapping
 
     try:
@@ -851,7 +851,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **mapping_id** | **str**| &#x60;id&#x60; of the policy resource Mapping | 
 
 ### Return type
@@ -918,7 +918,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -935,7 +935,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -1003,7 +1003,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     expand = '' # str |  (optional) (default to '')
 
     try:
@@ -1022,7 +1022,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **expand** | **str**|  | [optional] [default to &#39;&#39;]
 
 ### Return type
@@ -1090,7 +1090,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     mapping_id = 'maplr2rLjZ6NsGn1P0g3' # str | `id` of the policy resource Mapping
 
     try:
@@ -1109,7 +1109,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **mapping_id** | **str**| &#x60;id&#x60; of the policy resource Mapping | 
 
 ### Return type
@@ -1177,7 +1177,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -1196,7 +1196,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -1238,6 +1238,7 @@ Lists all policies with the specified type
 ```python
 import okta
 from okta.models.policy import Policy
+from okta.models.policy_type import PolicyType
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -1264,7 +1265,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    type = 'type_example' # str | Specifies the type of policy to return. The following policy types are available only with the Okta Identity Engine - `ACCESS_POLICY`, <x-lifecycle class=\"ea\"></x-lifecycle> `DEVICE_SIGNAL_COLLECTION`, `PROFILE_ENROLLMENT`, `POST_AUTH_SESSION` and `ENTITY_RISK`.
+    type = okta.PolicyType() # PolicyType | Specifies the type of policy to return
     status = 'status_example' # str | Refines the query by the `status` of the policy - `ACTIVE` or `INACTIVE` (optional)
     q = 'q_example' # str | Refines the query by policy name prefix (startWith method) passed in as `q=string` (optional)
     expand = '' # str |  (optional) (default to '')
@@ -1289,7 +1290,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **type** | **str**| Specifies the type of policy to return. The following policy types are available only with the Okta Identity Engine - &#x60;ACCESS_POLICY&#x60;, &lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt; &#x60;DEVICE_SIGNAL_COLLECTION&#x60;, &#x60;PROFILE_ENROLLMENT&#x60;, &#x60;POST_AUTH_SESSION&#x60; and &#x60;ENTITY_RISK&#x60;. | 
+ **type** | [**PolicyType**](.md)| Specifies the type of policy to return | 
  **status** | **str**| Refines the query by the &#x60;status&#x60; of the policy - &#x60;ACTIVE&#x60; or &#x60;INACTIVE&#x60; | [optional] 
  **q** | **str**| Refines the query by policy name prefix (startWith method) passed in as &#x60;q&#x3D;string&#x60; | [optional] 
  **expand** | **str**|  | [optional] [default to &#39;&#39;]
@@ -1326,7 +1327,7 @@ Name | Type | Description  | Notes
 
 List all apps mapped to a policy
 
-Lists all applications mapped to a policy identified by `policyId`  > **Note:** Use [List all resources mapped to a Policy](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/listPolicyMappings) to list all applications mapped to a policy.
+Lists all applications mapped to a policy identified by `policyId`  > **Note:** Use [List all resources mapped to a policy](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/policy/#tag/Policy/operation/listPolicyMappings) to list all applications mapped to a policy.
 
 ### Example
 
@@ -1362,7 +1363,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # List all apps mapped to a policy
@@ -1380,7 +1381,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -1447,7 +1448,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # List all resources mapped to a policy
@@ -1465,7 +1466,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -1532,7 +1533,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     limit = 'limit_example' # str | Defines the number of policy rules returned. See [Pagination](https://developer.okta.com/docs/api/#pagination). (optional)
 
     try:
@@ -1551,7 +1552,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **limit** | **str**| Defines the number of policy rules returned. See [Pagination](https://developer.okta.com/docs/api/#pagination). | [optional] 
 
 ### Return type
@@ -1620,7 +1621,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     policy_mapping_request = okta.PolicyMappingRequest() # PolicyMappingRequest | 
 
     try:
@@ -1639,7 +1640,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **policy_mapping_request** | [**PolicyMappingRequest**](PolicyMappingRequest.md)|  | 
 
 ### Return type
@@ -1708,7 +1709,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     policy = okta.Policy() # Policy | 
 
     try:
@@ -1727,7 +1728,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **policy** | [**Policy**](Policy.md)|  | 
 
 ### Return type
@@ -1796,7 +1797,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.PolicyApi(api_client)
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
     policy_rule = okta.PolicyRule() # PolicyRule | 
 
@@ -1816,7 +1817,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
  **policy_rule** | [**PolicyRule**](PolicyRule.md)|  | 
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.security_events_provider_request_settings import (
     SecurityEventsProviderRequestSettings,
@@ -39,15 +37,15 @@ from okta.models.security_events_provider_request_settings import (
 
 class SecurityEventsProviderRequest(BaseModel):
     """
-    The request schema for creating or updating a Security Events Provider. The `settings` must match one of the schemas.
+    The request schema for creating or updating a security events provider. The `settings` must match one of the schemas.
     """  # noqa: E501
 
     name: Annotated[str, Field(strict=True, max_length=100)] = Field(
-        description="The name of the Security Events Provider instance"
+        description="The name of the security events provider instance"
     )
     settings: SecurityEventsProviderRequestSettings
     type: Annotated[str, Field(strict=True, max_length=255)] = Field(
-        description="The application type of the Security Events Provider"
+        description="The app type of the security events provider"
     )
     __properties: ClassVar[List[str]] = ["name", "settings", "type"]
 

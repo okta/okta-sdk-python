@@ -1,14 +1,14 @@
 # SecurityEventsProviderRequest
 
-The request schema for creating or updating a Security Events Provider. The `settings` must match one of the schemas.
+The request schema for creating or updating a security events provider. The `settings` must match one of the schemas.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** | The name of the Security Events Provider instance | 
+**name** | **str** | The name of the security events provider instance | 
 **settings** | [**SecurityEventsProviderRequestSettings**](SecurityEventsProviderRequestSettings.md) |  | 
-**type** | **str** | The application type of the Security Events Provider | 
+**type** | **str** | The app type of the security events provider | 
 
 ## Example
 

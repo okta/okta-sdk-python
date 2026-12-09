@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.application_type import ApplicationType
 from okta.models.endpoint_auth_method import EndpointAuthMethod
@@ -48,7 +46,7 @@ class Client(BaseModel):
     client_id: Optional[StrictStr] = Field(
         default=None,
         description="Unique key for the client application. The `client_id` is immutable. When you create a client "
-        "Application, you can't specify the `client_id` because Okta uses the application ID for the `client_id`.",
+                    "Application, you can't specify the `client_id` because Okta uses the application ID for the `client_id`.",
     )
     client_id_issued_at: Optional[StrictInt] = Field(
         default=None,
@@ -59,11 +57,11 @@ class Client(BaseModel):
     )
     client_secret: Optional[StrictStr] = Field(
         default=None,
-        description="OAuth 2.0 client secret string (used for confidential clients). The `client_secret` is shown only on "
-        "the response of the creation or update of a client Application (and only if the "
-        "`token_endpoint_auth_method` is one that requires a client secret). You can't specify the "
-        "`client_secret`. If the `token_endpoint_auth_method` requires one, Okta generates a random "
-        "`client_secret` for the client Application.",
+        description="OAuth 2.0 client secret string (used for confidential clients). The `client_secret` is shown only on the "
+                    "response of the creation or update of a client Application (and only if the `token_endpoint_auth_method` "
+                    "is one that requires a client secret). You can't specify the `client_secret`. If the "
+                    "`token_endpoint_auth_method` requires one, Okta generates a random `client_secret` for the client "
+                    "Application.",
     )
     client_secret_expires_at: Optional[Annotated[int, Field(strict=True, ge=0)]] = (
         Field(
@@ -88,7 +86,7 @@ class Client(BaseModel):
     jwks_uri: Optional[StrictStr] = Field(
         default=None,
         description="URL string that references a [JSON Web Key Set](https://tools.ietf.org/html/rfc7517#section-5) for "
-        "validating JWTs presented to Okta",
+                    "validating JWTs presented to Okta",
     )
     logo_uri: Optional[StrictStr] = Field(
         default=None,
@@ -105,16 +103,16 @@ class Client(BaseModel):
     redirect_uris: Optional[List[StrictStr]] = Field(
         default=None,
         description="Array of redirection URI strings for use in redirect-based flows. All redirect URIs must be absolute "
-        "URIs and must not include a fragment component. At least one redirect URI and response type is required "
-        "for all client types, with the following exceptions: If the client uses the Resource Owner Password "
-        "flow (if `grant_type` contains the value password) or the Client Credentials flow (if `grant_type` "
-        "contains the value `client_credentials`), then no redirect URI or response type is necessary. In these "
-        "cases, you can pass either null or an empty array for these attributes.",
+                    "URIs and must not include a fragment component. At least one redirect URI and response type is required "
+                    "for all client types, with the following exceptions: If the client uses the Resource Owner Password flow "
+                    "(if `grant_type` contains the value password) or the Client Credentials flow (if `grant_type` contains "
+                    "the value `client_credentials`), then no redirect URI or response type is necessary. In these cases, you "
+                    "can pass either null or an empty array for these attributes.",
     )
     request_object_signing_alg: Optional[List[SigningAlgorithm]] = Field(
         default=None,
         description="The type of [JSON Web Key Set](https://tools.ietf.org/html/rfc7517#section-5) algorithm that must be "
-        "used for signing request objects",
+                    "used for signing request objects",
     )
     response_types: Optional[List[ResponseType]] = Field(
         default=None,

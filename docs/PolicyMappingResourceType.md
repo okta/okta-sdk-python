@@ -1,6 +1,6 @@
 # PolicyMappingResourceType
 
-Specifies the type of resource to map. You can only map an app sign-in policy to a device signal collection policy (the `policyId` path parameter).
+Specifies the type of resource to map. Use `PROFILE_ENROLLMENT` to map a self-service registration policy to a profile enrollment policy.
 
 ## Properties
 

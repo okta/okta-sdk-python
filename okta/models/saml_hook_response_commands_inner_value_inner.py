@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,9 +43,9 @@ class SAMLHookResponseCommandsInnerValueInner(BaseModel):
     op: Optional[StrictStr] = Field(
         default=None,
         description="The name of one of the supported ops: `add`:  Add a new claim to the assertion `replace`: Modify any "
-        "element of the assertion  > **Note:** If a response to the SAML assertion inline hook request isn't "
-        "received from your external service within three seconds, a timeout occurs. In this scenario, "
-        "the Okta process flow continues with the original SAML assertion returned.",
+                    "element of the assertion  > **Note:** If a response to the SAML assertion inline hook request isn't "
+                    "received from your external service within three seconds, a timeout occurs. In this scenario, the Okta "
+                    "process flow continues with the original SAML assertion returned.",
     )
     path: Optional[StrictStr] = Field(
         default=None,

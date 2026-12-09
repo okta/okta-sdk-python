@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,13 +22,17 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
 from okta.api_response import ApiResponse
 from okta.models.agent_action import AgentAction
+from okta.models.group_profile_result import GroupProfileResult
+from okta.models.group_query_request import GroupQueryRequest
+from okta.models.group_query_response import GroupQueryResponse
+from okta.models.script_invoke_request import ScriptInvokeRequest
+from okta.models.script_invoke_response import ScriptInvokeResponse
 from okta.models.success import Success
 from okta.rest import RESTResponse
 
@@ -44,11 +48,562 @@ class DirectoriesIntegrationApi(ApiClient):
         super().__init__(configuration=configuration)
 
     @validate_call
-    async def update_ad_group_membership(
+    async def get_group_attribute_query_result(
+        self,
+        app_instance_id: Annotated[
+            StrictStr, Field(description="ID of the AD instance in Okta")
+        ],
+        group_id: Annotated[StrictStr, Field(description="ID of the Okta group")],
+        result_id: Annotated[
+            StrictStr,
+            Field(
+                description="The unique identifier returned by the initial POST request (`POST "
+                            "/api/v1/directories/{appInstanceId}/groups/{groupId}/query`)"
+            ),
+        ],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]
+            ],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GroupProfileResult:
+        """Retrieve the results of an AD group query
+
+        Retrieves the results of the requested Active Directory (AD) group attributes using the `resultId` returned from the
+        `POST /api/v1/directories/{appInstanceId}/groups/{groupId}/query` call. If the operation has expired or if the
+        `resultId` is invalid, returns a `404` status.
+
+        :param app_instance_id: ID of the AD instance in Okta (required)
+        :type app_instance_id: str
+        :param group_id: ID of the Okta group (required)
+        :type group_id: str
+        :param result_id: The unique identifier returned by the initial POST request (`POST
+        /api/v1/directories/{appInstanceId}/groups/{groupId}/query`) (required)
+        :type result_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "GroupProfileResult",
+            "202": None,
+            "404": "Error",
+        }
+
+        method, url, header_params, body, post_params = (
+            self._get_group_attribute_query_result_serialize(
+                app_instance_id=app_instance_id,
+                group_id=group_id,
+                result_id=result_id,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+        form = post_params if post_params else None
+        keep_empty_params = False
+
+        request, error = await self._request_executor.create_request(
+            method, url, body, header_params, form, keep_empty_params=keep_empty_params
+        )
+
+        if error:
+            if GroupProfileResult is Success:
+                return (None, error)
+            else:
+                return (None, None, error)
+
+        if GroupProfileResult is Success:
+            response, response_body, error = await self._request_executor.execute(
+                request
+            )
+        else:
+            response, response_body, error = await self._request_executor.execute(
+                request, GroupProfileResult
+            )
+
+        if response_body == "" or response.status == 204:
+            response_data = RESTResponse(response)
+            resp = ApiResponse(
+                status_code=response_data.status,
+                data=None,
+                headers=response_data.getheaders(),
+                raw_data=b"",
+            )
+            return (None, resp, None)
+        else:
+            response_body = response_body.encode("utf-8")
+
+            if error:
+                if GroupProfileResult is Success:
+                    return (response, error)
+                else:
+                    return (None, response, error)
+
+            response_data = RESTResponse(response)
+            response_data.read(response_body)
+            resp = self.response_deserialize(
+                response_data=response_data,
+                response_types_map=_response_types_map,
+            )
+            return (resp.data, resp, None)
+
+    def _get_group_attribute_query_result_serialize(
+        self,
+        app_instance_id,
+        group_id,
+        result_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if app_instance_id is not None:
+            _path_params["appInstanceId"] = app_instance_id
+        if group_id is not None:
+            _path_params["groupId"] = group_id
+        if result_id is not None:
+            _path_params["resultId"] = result_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+        # set the HTTP header `Accept`
+        _header_params["Accept"] = self.select_header_accept(["application/json"])
+
+        # authentication setting
+        _auth_settings: List[str] = ["oauth2"]
+
+        return self.param_serialize(
+            method="GET",
+            resource_path="/api/v1/directories/{appInstanceId}/groups/{groupId}/query/{resultId}",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
+    async def invoke_remote_script(
+        self,
+        app_instance_id: Annotated[
+            StrictStr, Field(description="ID of the AD instance in Okta")
+        ],
+        script_invoke_request: Optional[ScriptInvokeRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]
+            ],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ScriptInvokeResponse:
+        """Invoke a remote script on the AD agent
+
+        Invokes a pre-configured, cryptographically signed script on demand against an on-premises Active Directory environment
+        via the Okta AD agent.  The optional payload is forwarded to the script on the agent.
+
+        :param app_instance_id: ID of the AD instance in Okta (required)
+        :type app_instance_id: str
+        :param script_invoke_request:
+        :type script_invoke_request: ScriptInvokeRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "202": "ScriptInvokeResponse",
+            "400": "Error",
+            "403": "Error",
+            "429": "Error",
+            "503": "Error",
+            "504": "Error",
+        }
+
+        method, url, header_params, body, post_params = (
+            self._invoke_remote_script_serialize(
+                app_instance_id=app_instance_id,
+                script_invoke_request=script_invoke_request,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+        form = post_params if post_params else None
+        keep_empty_params = False
+
+        request, error = await self._request_executor.create_request(
+            method, url, body, header_params, form, keep_empty_params=keep_empty_params
+        )
+
+        if error:
+            if ScriptInvokeResponse is Success:
+                return (None, error)
+            else:
+                return (None, None, error)
+
+        if ScriptInvokeResponse is Success:
+            response, response_body, error = await self._request_executor.execute(
+                request
+            )
+        else:
+            response, response_body, error = await self._request_executor.execute(
+                request, ScriptInvokeResponse
+            )
+
+        if response_body == "" or response.status == 204:
+            response_data = RESTResponse(response)
+            resp = ApiResponse(
+                status_code=response_data.status,
+                data=None,
+                headers=response_data.getheaders(),
+                raw_data=b"",
+            )
+            return (None, resp, None)
+        else:
+            response_body = response_body.encode("utf-8")
+
+            if error:
+                if ScriptInvokeResponse is Success:
+                    return (response, error)
+                else:
+                    return (None, response, error)
+
+            response_data = RESTResponse(response)
+            response_data.read(response_body)
+            resp = self.response_deserialize(
+                response_data=response_data,
+                response_types_map=_response_types_map,
+            )
+            return (resp.data, resp, None)
+
+    def _invoke_remote_script_serialize(
+        self,
+        app_instance_id,
+        script_invoke_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if app_instance_id is not None:
+            _path_params["appInstanceId"] = app_instance_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if script_invoke_request is not None:
+            _body_params = script_invoke_request
+
+        # set the HTTP header `Accept`
+        _header_params["Accept"] = self.select_header_accept(["application/json"])
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params["Content-Type"] = _content_type
+        else:
+            _default_content_type = self.select_header_content_type(
+                ["application/json"]
+            )
+            if _default_content_type is not None:
+                _header_params["Content-Type"] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = ["oauth2"]
+
+        return self.param_serialize(
+            method="POST",
+            resource_path="/api/v1/directories/{appInstanceId}/invoke-remote-script",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
+    async def submit_group_attribute_query(
+        self,
+        app_instance_id: Annotated[
+            StrictStr, Field(description="ID of the AD instance in Okta")
+        ],
+        group_id: Annotated[StrictStr, Field(description="ID of the Okta group")],
+        group_query_request: GroupQueryRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]
+            ],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GroupQueryResponse:
+        """Submit a query for AD Group
+
+        Submits a query search on the on-premises agent to asynchronously fetch specific Active Directory (AD) attributes for a
+        group. Returns a `resultId` that is used to poll for the results.
+
+        :param app_instance_id: ID of the AD instance in Okta (required)
+        :type app_instance_id: str
+        :param group_id: ID of the Okta group (required)
+        :type group_id: str
+        :param group_query_request: (required)
+        :type group_query_request: GroupQueryRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "202": "GroupQueryResponse",
+            "400": "Error",
+            "403": "Error",
+            "404": "Error",
+            "502": "Error",
+            "504": "Error",
+        }
+
+        method, url, header_params, body, post_params = (
+            self._submit_group_attribute_query_serialize(
+                app_instance_id=app_instance_id,
+                group_id=group_id,
+                group_query_request=group_query_request,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+        form = post_params if post_params else None
+        keep_empty_params = False
+
+        request, error = await self._request_executor.create_request(
+            method, url, body, header_params, form, keep_empty_params=keep_empty_params
+        )
+
+        if error:
+            if GroupQueryResponse is Success:
+                return (None, error)
+            else:
+                return (None, None, error)
+
+        if GroupQueryResponse is Success:
+            response, response_body, error = await self._request_executor.execute(
+                request
+            )
+        else:
+            response, response_body, error = await self._request_executor.execute(
+                request, GroupQueryResponse
+            )
+
+        if response_body == "" or response.status == 204:
+            response_data = RESTResponse(response)
+            resp = ApiResponse(
+                status_code=response_data.status,
+                data=None,
+                headers=response_data.getheaders(),
+                raw_data=b"",
+            )
+            return (None, resp, None)
+        else:
+            response_body = response_body.encode("utf-8")
+
+            if error:
+                if GroupQueryResponse is Success:
+                    return (response, error)
+                else:
+                    return (None, response, error)
+
+            response_data = RESTResponse(response)
+            response_data.read(response_body)
+            resp = self.response_deserialize(
+                response_data=response_data,
+                response_types_map=_response_types_map,
+            )
+            return (resp.data, resp, None)
+
+    def _submit_group_attribute_query_serialize(
+        self,
+        app_instance_id,
+        group_id,
+        group_query_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if app_instance_id is not None:
+            _path_params["appInstanceId"] = app_instance_id
+        if group_id is not None:
+            _path_params["groupId"] = group_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if group_query_request is not None:
+            _body_params = group_query_request
+
+        # set the HTTP header `Accept`
+        _header_params["Accept"] = self.select_header_accept(["application/json"])
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params["Content-Type"] = _content_type
+        else:
+            _default_content_type = self.select_header_content_type(
+                ["application/json"]
+            )
+            if _default_content_type is not None:
+                _header_params["Content-Type"] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = ["oauth2"]
+
+        return self.param_serialize(
+            method="POST",
+            resource_path="/api/v1/directories/{appInstanceId}/groups/{groupId}/query",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
+    async def update_group_membership(
         self,
         app_instance_id: Annotated[
             StrictStr,
-            Field(description="ID of the Active Directory app instance in Okta"),
+            Field(
+                description="ID of the Active Directory or LDAP app instance in Okta"
+            ),
         ],
         agent_action: AgentAction,
         _request_timeout: Union[
@@ -63,14 +618,16 @@ class DirectoriesIntegrationApi(ApiClient):
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Success:
-        """Update an Active Directory group membership
+        """Update an external directory group membership
 
-        Updates an Active Directory group membership directly in Active Directory  > **Note:** See **Before you begin:
-        Active Directory integration with the following setup** in the [Use Okta Access Certifications to manage AD group
-        membership](https://help.okta.com/okta_help.htm?type=oie&id=ad-bidirectional-group-mgt-configure) product
-        documentation.
+        Updates an Active Directory or LDAP  group membership directly in the Active Directory or LDAP server.  You can add or
+        remove users from groups based on their identity and access requirements. This ensures that changes made to user access
+        in Okta are reflected in AD or LDAP. When you use Okta Access Certifications to revoke a user's membership to an AD or
+        LDAP group, the removal is reflected in AD or LDAP.  See [AD Bidirectional Group
+        Management](https://help.okta.com/okta_help.htm?type=oie&id=ad-bidirectional-group-mgmt) and [LDAP Bidirectional Group
+        Management](https://help.okta.com/okta_help.htm?type=oie&id=ldap-bidirectional-group-mgmt).
 
-        :param app_instance_id: ID of the Active Directory app instance in Okta (required)
+        :param app_instance_id: ID of the Active Directory or LDAP app instance in Okta (required)
         :type app_instance_id: str
         :param agent_action: (required)
         :type agent_action: AgentAction
@@ -106,7 +663,7 @@ class DirectoriesIntegrationApi(ApiClient):
         }
 
         method, url, header_params, body, post_params = (
-            self._update_ad_group_membership_serialize(
+            self._update_group_membership_serialize(
                 app_instance_id=app_instance_id,
                 agent_action=agent_action,
                 _request_auth=_request_auth,
@@ -164,7 +721,7 @@ class DirectoriesIntegrationApi(ApiClient):
             )
             return (resp.data, resp, None)
 
-    def _update_ad_group_membership_serialize(
+    def _update_group_membership_serialize(
         self,
         app_instance_id,
         agent_action,

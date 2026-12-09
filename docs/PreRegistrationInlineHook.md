@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **inline_hook_id** | **str** |  | [optional] 
+**scopes** | **List[str]** | Specifies the use cases when the configured pre-registration inline hook is invoked. This property is required when &#x60;preRegistrationInlineHooks&#x60; is set. Include both values to invoke the hook during self-service registration and progressive profiling. | [optional] 
 
 ## Example
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,10 +33,10 @@ from typing_extensions import Self
 
 class UserImportResponseError(BaseModel):
     """
-    An object to return an error. Returning an error causes Okta to record a failure event in the Okta System Log. The
-    string supplied in the `errorSummary` property is recorded in the System Log event.  >**Note:** If a response to an
-    import inline hook request is not received from your external service within three seconds, a timeout occurs. In this
-    scenario, the Okta import process continues and the user is created.
+    An object to return an error. Returning an error causes Okta to record a failure event in the Okta System Log.  The string
+    supplied in the `errorSummary` property is recorded in the System Log event.  >**Note:** If a response to an import inline
+    hook request is not received from your external service within three seconds, a timeout occurs. In this scenario, the Okta
+    import process continues and the user is created.
     """  # noqa: E501
 
     error_summary: Optional[StrictStr] = Field(

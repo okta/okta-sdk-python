@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -41,9 +40,9 @@ class PolicyMappingRequest(BaseModel):
 
     resource_id: Optional[StrictStr] = Field(
         default=None,
-        description="[Policy ID](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag"
-        "/Policy/operation/listPolicies!c=200&path=0/id&t=response) of the app sign-in policy that you want to "
-        "map",
+        description="[Policy ID](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/policy/#tag/"
+                    "Policy/operation/listPolicies!c=200&path=0/id&t=response) of the policy that you want to map. Use the "
+                    "self-service registration policy ID when mapping to a `PROFILE_ENROLLMENT` resource type.",
         alias="resourceId",
     )
     resource_type: Optional[PolicyMappingResourceType] = Field(

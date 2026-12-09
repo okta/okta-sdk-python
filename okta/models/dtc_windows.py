@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -47,8 +46,7 @@ class DTCWindows(BaseModel):
 
     antivirus_enabled: Optional[StrictBool] = Field(
         default=None,
-        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Indicates whether '
-        "antivirus software is enabled",
+        description="Indicates whether antivirus software is enabled",
         alias="antivirusEnabled",
     )
     browser_version: Optional[ChromeBrowserVersion] = Field(

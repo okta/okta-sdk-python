@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,16 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictStr,
+    field_validator,
+)
 from typing_extensions import Self
 
 
@@ -38,20 +44,57 @@ class GroupEmbeddedApp(BaseModel):
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(
-        default=None, description="The ID of the `AppInstance`"
+        default=None, description="The ID of the app instance"
     )
     name: Optional[StrictStr] = Field(
-        default=None, description="The name of the `AppInstance`"
+        default=None, description="The name of the app instance"
     )
     label: Optional[StrictStr] = Field(
-        default=None, description="The user-facing display name of the `AppInstance`"
+        default=None, description="The user-facing display name of the app instance"
     )
     sign_on_mode: Optional[StrictStr] = Field(
         default=None,
-        description="The configured sign-on mode for the `AppInstance`",
+        description="The configured sign-on mode for the app instance",
         alias="signOnMode",
     )
-    __properties: ClassVar[List[str]] = ["id", "name", "label", "signOnMode"]
+    account_reconciliation_enabled: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Indicates if '
+                    'account reconciliation is enabled for the app instance',
+        alias="accountReconciliationEnabled",
+    )
+    import_unmanaged_accounts_enabled: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Indicates if the '
+                    'app instance imports deactivated and incomplete accounts.',
+        alias="importUnmanagedAccountsEnabled",
+    )
+    em_opt_in_status: Optional[StrictStr] = Field(
+        default=None,
+        description="The entitlement management opt-in status for the app instance",
+        alias="emOptInStatus",
+    )
+    __properties: ClassVar[List[str]] = [
+        "id",
+        "name",
+        "label",
+        "signOnMode",
+        "accountReconciliationEnabled",
+        "importUnmanagedAccountsEnabled",
+        "emOptInStatus",
+    ]
+
+    @field_validator("em_opt_in_status")
+    def em_opt_in_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["DISABLED", "DISABLING", "ENABLED", "ENABLING", "NONE"]):
+            raise ValueError(
+                "must be one of enum values ('DISABLED', 'DISABLING', 'ENABLED', 'ENABLING', 'NONE')"
+            )
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,8 +125,17 @@ class GroupEmbeddedApp(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
-        excluded_fields: Set[str] = set([])
+        excluded_fields: Set[str] = set(
+            [
+                "account_reconciliation_enabled",
+                "import_unmanaged_accounts_enabled",
+                "em_opt_in_status",
+            ]
+        )
 
         _dict = self.model_dump(
             by_alias=True,
@@ -107,6 +159,11 @@ class GroupEmbeddedApp(BaseModel):
                 "name": obj.get("name"),
                 "label": obj.get("label"),
                 "signOnMode": obj.get("signOnMode"),
+                "accountReconciliationEnabled": obj.get("accountReconciliationEnabled"),
+                "importUnmanagedAccountsEnabled": obj.get(
+                    "importUnmanagedAccountsEnabled"
+                ),
+                "emOptInStatus": obj.get("emOptInStatus"),
             }
         )
         return _obj

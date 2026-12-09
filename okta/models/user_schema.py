@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -50,9 +49,9 @@ class UserSchema(BaseModel):
     definitions: Optional[UserSchemaDefinitions] = Field(
         default=None,
         description="User profile subschemas  The profile object for a user is defined by a composite schema of base and "
-        "custom properties using a JSON path to reference subschemas. The `#base` properties are defined and "
-        "versioned by Okta, while `#custom` properties are extensible. Custom property names for the profile "
-        "object must be unique and can't conflict with a property name defined in the `#base` subschema.",
+                    "custom properties using a JSON path to reference subschemas. The `#base` properties are defined and "
+                    "versioned by Okta, while `#custom` properties are extensible. Custom property names for the profile "
+                    "object must be unique and can't conflict with a property name defined in the `#base` subschema.",
     )
     id: Optional[StrictStr] = Field(default=None, description="URI of user schema")
     last_updated: Optional[StrictStr] = Field(

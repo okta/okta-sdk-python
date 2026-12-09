@@ -6,11 +6,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **client_secret** | **str** | The OAuth 2.0 client secret string | [optional] [readonly] 
-**created** | **str** | Timestamp when the OAuth Client 2.0 Secret was created | [optional] [readonly] 
-**id** | **str** | The unique ID of the OAuth Client Secret | [optional] [readonly] 
-**last_updated** | **str** | Timestamp when the OAuth Client 2.0 Secret was updated | [optional] [readonly] 
+**created** | **str** | Timestamp when the OAuth 2.0 client secret was created | [optional] [readonly] 
+**id** | **str** | The unique ID of the OAuth 2.0 client secret | [optional] [readonly] 
+**last_updated** | **str** | Timestamp when the OAuth 2.0 client secret was updated | [optional] [readonly] 
 **secret_hash** | **str** | OAuth 2.0 client secret string hash | [optional] [readonly] 
-**status** | **str** | Status of the OAuth 2.0 Client Secret | [optional] [default to 'ACTIVE']
+**status** | **str** | Status of the OAuth 2.0 client secret | [optional] [default to 'ACTIVE']
 **links** | [**OAuthClientSecretLinks**](OAuthClientSecretLinks.md) |  | [optional] 
 
 ## Example

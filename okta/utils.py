@@ -17,7 +17,7 @@ import hashlib
 from datetime import datetime as dt
 from enum import Enum
 from typing import Any
-from urllib.parse import urlsplit, urlunsplit, urlparse, urlunparse
+from urllib.parse import urlparse, urlsplit, urlunparse, urlunsplit
 
 from okta.constants import DATETIME_FORMAT, EPOCH_DAY, EPOCH_MONTH, EPOCH_YEAR
 
@@ -57,14 +57,16 @@ def normalize_dpop_url(url: str) -> str:
             "URL must include scheme (https) and netloc (domain)."
         )
 
-    return urlunparse((
-        parsed.scheme,   # scheme (http/https)
-        parsed.netloc,   # network location (host:port)
-        parsed.path,     # path
-        '',              # params (deprecated, kept for compatibility)
-        '',              # query (empty per RFC 9449)
-        ''               # fragment (empty per RFC 9449)
-    ))
+    return urlunparse(
+        (
+            parsed.scheme,  # scheme (http/https)
+            parsed.netloc,  # network location (host:port)
+            parsed.path,  # path
+            "",  # params (deprecated, kept for compatibility)
+            "",  # query (empty per RFC 9449)
+            "",  # fragment (empty per RFC 9449)
+        )
+    )
 
 
 def truncate_url(url: str, max_len: int = 50) -> str:
@@ -108,7 +110,7 @@ def compute_ath(access_token: str) -> str:
     """
     # SHA-256 hash of ASCII-encoded access token
     try:
-        hash_bytes = hashlib.sha256(access_token.encode('ascii')).digest()
+        hash_bytes = hashlib.sha256(access_token.encode("ascii")).digest()
     except UnicodeEncodeError:
         raise ValueError(
             "Access token contains non-ASCII characters. "
@@ -116,7 +118,7 @@ def compute_ath(access_token: str) -> str:
         )
 
     # Base64url encode (no padding per RFC 7515 Section 2)
-    ath = base64.urlsafe_b64encode(hash_bytes).rstrip(b'=').decode('ascii')
+    ath = base64.urlsafe_b64encode(hash_bytes).rstrip(b"=").decode("ascii")
 
     return ath
 
@@ -188,10 +190,10 @@ def convert_absolute_url_into_relative_url(absolute_url):
 
 def flatten_dict(
     d: dict[str, Any],
-    parent_key: str = '',
-    delimiter: str = '::',
+    parent_key: str = "",
+    delimiter: str = "::",
     _depth: int = 0,
-    max_depth: int = 100
+    max_depth: int = 100,
 ) -> dict[str, Any]:
     """
     Flatten a nested dictionary into a single-level dictionary.
@@ -233,13 +235,15 @@ def flatten_dict(
     for key, value in d.items():
         new_key = f"{parent_key}{delimiter}{key}" if parent_key else key
         if isinstance(value, dict):
-            result.update(flatten_dict(value, new_key, delimiter, _depth + 1, max_depth))
+            result.update(
+                flatten_dict(value, new_key, delimiter, _depth + 1, max_depth)
+            )
         else:
             result[new_key] = value
     return result
 
 
-def unflatten_dict(d: dict[str, Any], delimiter: str = '::') -> dict[str, Any]:
+def unflatten_dict(d: dict[str, Any], delimiter: str = "::") -> dict[str, Any]:
     """
     Unflatten a dictionary with delimited keys into a nested structure.
 
@@ -276,7 +280,7 @@ def unflatten_dict(d: dict[str, Any], delimiter: str = '::') -> dict[str, Any]:
                 current[part] = {}
             elif not isinstance(current[part], dict):
                 # Conflict: trying to traverse into a leaf value
-                conflicting_key = delimiter.join(parts[:i + 1])
+                conflicting_key = delimiter.join(parts[: i + 1])
                 raise ValueError(
                     f"Key conflict in unflatten_dict: '{conflicting_key}' is both "
                     f"a leaf value and a nested dictionary"
@@ -295,10 +299,7 @@ def unflatten_dict(d: dict[str, Any], delimiter: str = '::') -> dict[str, Any]:
 
 
 def deep_merge(
-    base: dict[str, Any],
-    updates: dict[str, Any],
-    _depth: int = 0,
-    max_depth: int = 100
+    base: dict[str, Any], updates: dict[str, Any], _depth: int = 0, max_depth: int = 100
 ) -> dict[str, Any]:
     """
     Deep merge two dictionaries, with updates overriding base values.
@@ -326,7 +327,9 @@ def deep_merge(
     if not isinstance(base, dict):
         raise TypeError(f"deep_merge base expects dict, got {type(base).__name__}")
     if not isinstance(updates, dict):
-        raise TypeError(f"deep_merge updates expects dict, got {type(updates).__name__}")
+        raise TypeError(
+            f"deep_merge updates expects dict, got {type(updates).__name__}"
+        )
 
     if _depth > max_depth:
         raise ValueError(
@@ -344,9 +347,7 @@ def deep_merge(
 
 
 def remove_empty_values(
-    d: dict[str, Any],
-    _depth: int = 0,
-    max_depth: int = 100
+    d: dict[str, Any], _depth: int = 0, max_depth: int = 100
 ) -> dict[str, Any]:
     """
     Recursively remove empty string values from a nested dictionary.

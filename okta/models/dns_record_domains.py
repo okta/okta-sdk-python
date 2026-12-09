@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -36,7 +35,7 @@ from okta.models.dns_record_type_domains import DNSRecordTypeDomains
 
 class DNSRecordDomains(BaseModel):
     """
-    DNS TXT and CNAME records to be registered for the Domain
+    DNS records to be registered for the domain
     """  # noqa: E501
 
     expiration: Optional[StrictStr] = Field(

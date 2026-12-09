@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class RateLimitWarningThresholdResponse(BaseModel):
@@ -40,7 +38,7 @@ class RateLimitWarningThresholdResponse(BaseModel):
         Field(
             default=None,
             description="The threshold value (percentage) of a rate limit that, when exceeded, triggers a warning "
-            "notification. By default, this value is 90 for Workforce orgs and 60 for CIAM orgs.",
+                        "notification. By default, this value is 90 for Workforce orgs and 60 for CIAM orgs.",
             alias="warningThreshold",
         )
     )

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -40,7 +40,7 @@ class BehaviorRuleType(str, Enum):
     ANOMALOUS_IP = "ANOMALOUS_IP"
     ANOMALOUS_LOCATION = "ANOMALOUS_LOCATION"
     VELOCITY = "VELOCITY"
-    ANOMALOUS_ASN = "ANOMALOUS_ASN"
+    NEW_ASN = "NEW_ASN"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

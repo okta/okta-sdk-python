@@ -20,6 +20,7 @@ import asyncio
 import json
 import logging
 import time
+import warnings
 from typing import Any, Dict, Optional, Tuple
 
 from okta.constants import LOGGER_NAME, MAX_DPOP_NONCE_RETRIES, MAX_DPOP_BACKOFF_DELAY
@@ -152,7 +153,17 @@ class OAuth:
 
         Returns:
             tuple: (access_token, error) - Legacy 2-tuple for backward compatibility
+
+        .. deprecated:: 4.0.0
+            Use :meth:`get_oauth_token` instead. ``get_access_token`` will be
+            removed in v5.0.0.
         """
+        warnings.warn(
+            "OAuth.get_access_token() is deprecated and will be removed in v5.0.0. "
+            "Use get_oauth_token(), which returns (token, token_type, error).",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         access_token, token_type, error = await self.get_oauth_token()
         if self._dpop_enabled and token_type == "DPoP":
             if not OAuth._access_token_dpop_warned:

@@ -6,15 +6,11 @@ An EC signing key
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | [optional] 
-**x** | **str** | The public x coordinate for the elliptic curve point | 
-**y** | **str** | The public y coordinate for the elliptic curve point | 
-**crv** | **str** | The cryptographic curve used with the key | 
-**kid** | **str** | Unique identifier of the JSON Web Key in the OAuth 2.0 client&#39;s JWKS | [optional] 
+**kid** | **str** | Unique identifier of the JSON Web Key in the OAUth 2.0 client&#39;s JWKS | [optional] 
 **status** | **str** | Status of the OAuth 2.0 client JSON Web Key | [optional] [default to 'ACTIVE']
-**alg** | **str** | Algorithm used in the key | [optional] 
-**use** | **str** | Acceptable use of the JSON Web Key | [optional] 
-**discriminator** | **object** |  | [optional] 
+**kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | [optional] 
+**x** | **str** | The public x coordinate for the elliptic curve point | [optional] 
+**y** | **str** | The public y coordinate for the elliptic curve point | [optional] 
 
 ## Example
 

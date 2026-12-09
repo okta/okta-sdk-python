@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **get_authenticator_settings**
-> List[AttackProtectionAuthenticatorSettings] get_authenticator_settings()
+> AttackProtectionAuthenticatorSettings get_authenticator_settings()
 
 Retrieve the authenticator settings
 
@@ -69,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**List[AttackProtectionAuthenticatorSettings]**](AttackProtectionAuthenticatorSettings.md)
+[**AttackProtectionAuthenticatorSettings**](AttackProtectionAuthenticatorSettings.md)
 
 ### Authorization
 
@@ -91,7 +91,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_user_lockout_settings**
-> List[UserLockoutSettings] get_user_lockout_settings()
+> UserLockoutSettings get_user_lockout_settings()
 
 Retrieve the user lockout settings
 
@@ -149,7 +149,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**List[UserLockoutSettings]**](UserLockoutSettings.md)
+[**UserLockoutSettings**](UserLockoutSettings.md)
 
 ### Authorization
 

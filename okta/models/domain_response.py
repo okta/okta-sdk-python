@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -49,6 +48,13 @@ class DomainResponse(BaseModel):
     certificate_source_type: Optional[DomainCertificateSourceType] = Field(
         default=None, alias="certificateSourceType"
     )
+    classic_brand_id: Optional[StrictStr] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>The ID of the '
+                    'classic brand associated with this domain. Only present when the `OIE_CLASSIC_INTEROP` feature is '
+                    'enabled and the domain is paired with a classic brand.',
+        alias="classicBrandId",
+    )
     dns_records: Optional[List[DNSRecordDomains]] = Field(
         default=None, alias="dnsRecords"
     )
@@ -64,6 +70,7 @@ class DomainResponse(BaseModel):
     __properties: ClassVar[List[str]] = [
         "brandId",
         "certificateSourceType",
+        "classicBrandId",
         "dnsRecords",
         "domain",
         "id",
@@ -145,6 +152,7 @@ class DomainResponse(BaseModel):
             {
                 "brandId": obj.get("brandId"),
                 "certificateSourceType": obj.get("certificateSourceType"),
+                "classicBrandId": obj.get("classicBrandId"),
                 "dnsRecords": (
                     [DNSRecordDomains.from_dict(_item) for _item in obj["dnsRecords"]]
                     if obj.get("dnsRecords") is not None

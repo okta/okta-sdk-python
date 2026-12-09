@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **access** | [**PolicyAccess**](PolicyAccess.md) |  | [optional] 
 **requirement** | [**SsprRequirement**](SsprRequirement.md) |  | [optional] 
+**settings** | [**SsprSettings**](SsprSettings.md) |  | [optional] 
 **type** | **str** | &lt;x-lifecycle class&#x3D;\&quot;oie\&quot;&gt;&lt;/x-lifecycle&gt; The type of rule action | [optional] 
 
 ## Example

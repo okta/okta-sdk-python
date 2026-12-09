@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,8 +30,8 @@ from typing_extensions import Self
 
 class OpenIdConnectApplicationIssuerMode(str, Enum):
     """
-    Indicates whether the Okta authorization server uses the original Okta org domain URL or a custom domain URL as the
-    issuer of the ID token for this client
+    Indicates whether the Okta authorization server uses the original Okta org domain URL or a custom domain URL as the issuer
+    of the ID token for this client
     """
 
     """

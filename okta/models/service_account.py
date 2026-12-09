@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Annotated
@@ -47,11 +45,10 @@ if TYPE_CHECKING:
     )
 
 
-class ServiceAccount(BaseModel):
+class ServiceAccount(BaseModel):  # noqa: F811  # fmt: skip
     """
     ServiceAccount
     """  # noqa: E501
-
     account_type: ServiceAccountType = Field(alias="accountType")
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the service account was created"
@@ -67,7 +64,7 @@ class ServiceAccount(BaseModel):
         description="Timestamp when the service account was last updated",
         alias="lastUpdated",
     )
-    name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(
         description="The user-defined name for the service account"
     )
     owner_group_ids: Optional[
@@ -112,8 +109,8 @@ class ServiceAccount(BaseModel):
             value,
         ):
             raise ValueError(
-                r"must validate the regular expression /(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-["
-                r"0-9a-f]{12}$/"
+                r"must validate the regular expression "
+                r"/(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/"
             )
         return value
 
