@@ -74,6 +74,10 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
   * `AuthorizationServer.audiences` has at most 100 items.
   * `AppInstanceProperty.name` must be 1–1024 characters.
   * `ServiceAccountDetailsOktaUserAccountSub.okta_user_id` must be exactly 20 characters.
+* Fields a model doesn't define are now kept and sent, instead of being silently dropped:
+  * Unknown keys in a dict request body, unknown keyword arguments to a model, and unknown keys in an API response are stored on the model and included in `to_dict()` and in request bodies.
+  * Assigning an attribute the model doesn't define (`profile.customAttr = "x"`) no longer raises. The value is stored and sent. Assigning a wrong type to a defined field still raises `ValidationError`.
+  * `additional_properties={...}` passed to a model that has no `additional_properties` field (for example `OktaUserGroupProfile`) is sent at the top level, as on models that define it. Before, it was dropped.
 
 ### Deprecations (removal in v5.0.0)
 * `OAuth.get_access_token()` now emits a `DeprecationWarning`. Use `get_oauth_token()`, which returns `(token, token_type, error)`.
@@ -101,6 +105,7 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 * Six new policy and policy-rule types: `SESSION_VIOLATION_DETECTION`, `ATTACK_PROTECTION`, `CLIENT_UPDATE`, `IDENTITY_CLAIM_SOURCING`, `USER_IDENTIFICATION`, `SELF_SERVICE_REGISTRATION`.
 
 ## Fixed
+* Fixed custom user profile attributes (and any other field the schema doesn't define) being silently dropped from requests. A dict body such as `create_user(body={"profile": {..., "customAttr": "x"}})`, a nested dict passed to a model constructor, or unknown keyword arguments all lost these fields; only `from_dict()` on a few models kept them. 3.x had the same problem.
 * Kept these SDK fixes through regeneration, so they don't regress against the new spec:
   * the `Success` return type on 15 lifecycle and role-target operations
   * `ApplicationJsonConverter` handling of unknown or missing `signOnMode`, and `ActiveDirectoryApplication` (#511)
@@ -132,6 +137,8 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 * Regenerated from the new spec with OpenAPI Generator 7.7.0. After `openapi/generate.sh`, run `autoflake --remove-all-unused-imports` and `isort --profile black` on the generated non-`__init__` files, then `black` on all generated files, using the file list in `.openapi-generator/FILES`. Finally, run `openapi/scripts/wrap_long_lines.py` on the same generated files, which wraps lines over flake8's 127-column limit without changing the code.
 * Removed six unused lookup tables from `openapi/config.yaml`, and set `removeEnumValuePrefix: false` so that enum defaults reference existing members.
 * Added `tests/test_template_parity.py`, which fails if a generated module has code its template lacks.
+* Added `openapi/scripts/patch_spec.py`, which re-applies every SDK hand patch to a freshly built upstream spec (`python -I openapi/scripts/patch_spec.py openapi/api.yaml openapi/api-latest.yaml`). It is idempotent and reproduces the current `openapi/api.yaml` from the upstream spec.
+* `model_generic.mustache` sets `extra="allow"` on generated models, and `from_dict()` passes keys the schema doesn't define through to the model.
 
 ---
 
