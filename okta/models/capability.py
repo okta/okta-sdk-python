@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,16 +30,20 @@ from typing_extensions import Self
 
 class Capability(str, Enum):
     """
-    Capability
+    Capabilities supported by the OIN
     """
 
     """
     allowed enum values
     """
+    API_SERVICE = "API_SERVICE"
     ENTITLEMENTS = "ENTITLEMENTS"
+    EXPRESS_CONFIGURE = "EXPRESS_CONFIGURE"
+    IDV = "IDV"
     PROVISIONING = "PROVISIONING"
     SSO = "SSO"
     UNIVERSAL_LOGOUT = "UNIVERSAL_LOGOUT"
+    XAA = "XAA"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

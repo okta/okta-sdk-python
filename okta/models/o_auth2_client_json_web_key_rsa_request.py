@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -37,44 +36,24 @@ class OAuth2ClientJsonWebKeyRsaRequest(BaseModel):
     An RSA signing key
     """  # noqa: E501
 
-    e: StrictStr = Field(description="RSA key value (exponent) for key binding")
-    kty: Optional[StrictStr] = Field(
-        default=None,
-        description="Cryptographic algorithm family for the certificate's key pair",
-    )
-    n: StrictStr = Field(description="RSA key value (modulus) for key binding")
     kid: Optional[StrictStr] = Field(
         default=None,
-        description="Unique identifier of the JSON Web Key in the OAuth 2.0 client's JWKS",
+        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
     )
     status: Optional[StrictStr] = Field(
         default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
     )
-    alg: Optional[StrictStr] = Field(
-        default=None, description="Algorithm used in the key"
+    e: Optional[StrictStr] = Field(
+        default=None, description="RSA key value (exponent) for key binding"
     )
-    use: Optional[StrictStr] = Field(
-        default=None, description="Acceptable use of the JSON Web Key"
+    kty: Optional[StrictStr] = Field(
+        default=None,
+        description="Cryptographic algorithm family for the certificate's key pair",
     )
-    discriminator: Optional[Any] = None
-    __properties: ClassVar[List[str]] = [
-        "kid",
-        "status",
-        "kty",
-        "alg",
-        "use",
-        "discriminator",
-    ]
-
-    @field_validator("kty")
-    def kty_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["RSA"]):
-            raise ValueError("must be one of enum values ('RSA')")
-        return value
+    n: Optional[StrictStr] = Field(
+        default=None, description="RSA key value (modulus) for key binding"
+    )
+    __properties: ClassVar[List[str]] = ["kid", "status", "e", "kty", "n"]
 
     @field_validator("status")
     def status_validate_enum(cls, value):
@@ -86,14 +65,14 @@ class OAuth2ClientJsonWebKeyRsaRequest(BaseModel):
             raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
         return value
 
-    @field_validator("use")
-    def use_validate_enum(cls, value):
+    @field_validator("kty")
+    def kty_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
 
-        if value not in set(["sig"]):
-            raise ValueError("must be one of enum values ('sig')")
+        if value not in set(["RSA"]):
+            raise ValueError("must be one of enum values ('RSA')")
         return value
 
     model_config = ConfigDict(
@@ -138,11 +117,6 @@ class OAuth2ClientJsonWebKeyRsaRequest(BaseModel):
         if self.kid is None and "kid" in self.model_fields_set:
             _dict["kid"] = None
 
-        # set to None if discriminator (nullable) is None
-        # and model_fields_set contains the field
-        if self.discriminator is None and "discriminator" in self.model_fields_set:
-            _dict["discriminator"] = None
-
         return _dict
 
     @classmethod
@@ -160,10 +134,9 @@ class OAuth2ClientJsonWebKeyRsaRequest(BaseModel):
                 "status": (
                     obj.get("status") if obj.get("status") is not None else "ACTIVE"
                 ),
+                "e": obj.get("e"),
                 "kty": obj.get("kty"),
-                "alg": obj.get("alg"),
-                "use": obj.get("use"),
-                "discriminator": obj.get("discriminator"),
+                "n": obj.get("n"),
             }
         )
         return _obj

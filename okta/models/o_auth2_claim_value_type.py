@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,8 +30,8 @@ from typing_extensions import Self
 
 class OAuth2ClaimValueType(str, Enum):
     """
-    Specifies whether the Claim is an Okta Expression Language (EL) expression (`EXPRESSION`), a set of groups (`GROUPS`),
-    or a system claim (`SYSTEM`)
+    Specifies whether the Claim is an Okta Expression Language (EL) expression (`EXPRESSION`), a set of groups (`GROUPS`), or a
+    system claim (`SYSTEM`)
     """
 
     """

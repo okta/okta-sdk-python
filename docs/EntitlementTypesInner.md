@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | The entitlement type name | 
 **description** | **str** | Description of the entitlement type | [optional] 
+**external_name** | **str** | The name of the entitlement type in the external app, if different from &#x60;name&#x60; | [optional] 
 **endpoint** | **str** | URL of the entitlement type endpoint | 
 **attributes** | [**EntitlementTypesInnerAttributes**](EntitlementTypesInnerAttributes.md) |  | 
 **mappings** | [**EntitlementTypesInnerMappings**](EntitlementTypesInnerMappings.md) |  | 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing_extensions import Self
@@ -46,10 +45,10 @@ class LogAuthenticationContext(BaseModel):
     Authentication (IWA), looks like the following: ``` {     \"authenticationProvider\": \"ACTIVE_DIRECTORY\",
     \"authenticationStep\": 0,     \"credentialProvider\": null,     \"credentialType\": \"IWA\",     \"externalSessionId\":
     \"102N1EKyPFERROGvK9wizMAPQ\",     \"interface\": null,     \"issuer\": null } ``` In this case, the user enters an IWA
-    credential to authenticate against an Active Directory instance. All of the user's future-generated events in this
-    sign-in session are going to share the same `externalSessionId`.  Among other operations, this response object can be
-    used to scan for suspicious sign-in activity or perform analytics on user authentication habits (for example,
-    how often authentication scheme X is used versus authentication scheme Y).
+    credential to authenticate against an Active Directory instance. All of the user's future-generated events in this sign-in
+    session are going to share the same `externalSessionId`.  Among other operations, this response object can be used to scan
+    for suspicious sign-in activity or perform analytics on user authentication habits (for example, how often authentication
+    scheme X is used versus authentication scheme Y).
     """  # noqa: E501
 
     authentication_provider: Optional[LogAuthenticationProvider] = Field(
@@ -68,8 +67,8 @@ class LogAuthenticationContext(BaseModel):
     )
     external_session_id: Optional[StrictStr] = Field(
         default=None,
-        description="A proxy for the actor's [session ID]("
-        "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)",
+        description="A proxy for the actor's [session "
+                    "ID](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)",
         alias="externalSessionId",
     )
     interface: Optional[StrictStr] = Field(

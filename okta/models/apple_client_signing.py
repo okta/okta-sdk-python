@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,19 +25,17 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class AppleClientSigning(BaseModel):
     """
     Information used to generate the secret JSON Web Token for the token requests to Apple IdP > **Note:** The `privateKey`
-    property is required for a CREATE request. For an UPDATE request, it can be null and keeps the existing value if it's
-    null. The `privateKey` property isn't returned for LIST and GET requests or UPDATE requests if it's null.
+    property is required for a CREATE request. For an UPDATE request, it can be null and keeps the existing value if it's null.
+    The `privateKey` property isn't returned for LIST and GET requests or UPDATE requests if it's null.
     """  # noqa: E501
 
     kid: Optional[Annotated[str, Field(strict=True, max_length=1024)]] = Field(

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -45,11 +44,11 @@ class ApplicationAccessibility(BaseModel):
     login_redirect_url: Optional[StrictStr] = Field(
         default=None,
         description="Custom login page URL for the app > **Note:** The `loginRedirectUrl` property is deprecated in Identity "
-        "Engine. This property is used with the custom app login feature. Orgs that actively use this feature "
-        "can continue to do so. See [Okta-hosted sign-in (redirect authentication)]("
-        "https://developer.okta.com/docs/guides/redirect-authentication/) or [configure IdP routing rules]("
-        "https://help.okta.com/okta_help.htm?type=oie&id=ext-cfg-routing-rules) to redirect users to the "
-        "appropriate sign-in app for orgs that don't use the custom app login feature.",
+                    "Engine. This property is used with the custom app login feature. Orgs that actively use this feature can "
+                    "continue to do so. See [Okta-hosted sign-in (redirect "
+                    "authentication)](https://developer.okta.com/docs/guides/redirect-authentication/) or [configure IdP "
+                    "routing rules](https://help.okta.com/okta_help.htm?type=oie&id=ext-cfg-routing-rules) to redirect users "
+                    "to the appropriate sign-in app for orgs that don't use the custom app login feature.",
         alias="loginRedirectUrl",
     )
     self_service: Optional[StrictBool] = Field(

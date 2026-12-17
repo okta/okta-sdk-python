@@ -1,11 +1,15 @@
 # WorkflowsValidationDetailProvider
 
+Workflows-specific validation details for action flows
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**result** | [**WorkflowsValidationErrorType**](WorkflowsValidationErrorType.md) |  | 
+**code** | **str** | Error code identifying the validation issue | 
+**flow_name** | **str** | The name of the action flow | 
+**link** | **str** | The URL to the action flow interface in Workflows platform | 
+**message** | **str** | Validation error message | 
 
 ## Example
 

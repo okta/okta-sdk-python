@@ -11,10 +11,11 @@
 from __future__ import annotations
 
 import json
-from typing import Optional, Generic, Mapping, TypeVar
+import warnings
+from typing import Generic, Mapping, Optional, TypeVar
 
 import xmltodict
-from pydantic import Field, StrictInt, StrictBytes, BaseModel
+from pydantic import BaseModel, Field, StrictBytes, StrictInt
 
 from okta.models import Group, GroupSchema, User, UserSchema
 from okta.utils import convert_absolute_url_into_relative_url
@@ -24,11 +25,22 @@ class OktaAPIResponse:
     """
     Class for defining the wrapper of an Okta API response.
     Allows for paginated results to be retrieved easily.
+
+    .. deprecated:: 4.0.0
+        ``OktaAPIResponse`` is not used by the generated API methods and will be
+        removed in v5.0.0. Use :class:`ApiResponse` instead.
     """
 
     def __init__(
         self, request_executor, req, res_details, response_body="", data_type=None
     ):
+        warnings.warn(
+            "OktaAPIResponse is deprecated and will be removed in v5.0.0. "
+            "Generated API methods return (data, ApiResponse, error); use "
+            "okta.api_response.ApiResponse instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         self._url = res_details.url
         self._headers = req["headers"]
         self._resp_headers = res_details.headers

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
+from okta.models.access_policy_all_of_embedded import AccessPolicyAllOfEmbedded
 from okta.models.policy import Policy
 from okta.models.policy_links import PolicyLinks
 
@@ -43,6 +43,9 @@ class AccessPolicy(Policy):
     conditions: Optional[StrictStr] = Field(
         default=None,
         description="Policy conditions aren't supported. Conditions are applied at the rule level for this policy type.",
+    )
+    embedded: Optional[AccessPolicyAllOfEmbedded] = Field(
+        default=None, alias="_embedded"
     )
     __properties: ClassVar[List[str]] = [
         "created",
@@ -96,6 +99,13 @@ class AccessPolicy(Policy):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of embedded
+        if self.embedded:
+            if not isinstance(self.embedded, dict):
+                _dict["_embedded"] = self.embedded.to_dict()
+            else:
+                _dict["_embedded"] = self.embedded
+
         # override the default output from pydantic by calling `to_dict()` of links
         if self.links:
             if not isinstance(self.links, dict):
@@ -130,7 +140,11 @@ class AccessPolicy(Policy):
                 "status": obj.get("status"),
                 "system": obj.get("system") if obj.get("system") is not None else False,
                 "type": obj.get("type"),
-                "_embedded": obj.get("_embedded"),
+                "_embedded": (
+                    AccessPolicyAllOfEmbedded.from_dict(obj["_embedded"])
+                    if obj.get("_embedded") is not None
+                    else None
+                ),
                 "_links": (
                     PolicyLinks.from_dict(obj["_links"])
                     if obj.get("_links") is not None

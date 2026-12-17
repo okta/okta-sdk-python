@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,16 +33,16 @@ from typing_extensions import Self
 
 class StreamStatus(BaseModel):
     """
-    Status corresponding to the `stream_id` of the SSF Stream
+    Status corresponding to the `stream_id` of the SSF stream
     """  # noqa: E501
 
     status: Optional[StrictStr] = Field(
-        default=None, description="The status of the SSF Stream configuration"
+        default=None, description="The status of the SSF stream configuration"
     )
     stream_id: Optional[StrictStr] = Field(
         default=None,
-        description="The ID of the SSF Stream configuration. This corresponds to the value in the query parameter of the "
-        "request.",
+        description="The ID of the SSF stream configuration. This corresponds to the value in the query parameter of the "
+                    "request.",
     )
     __properties: ClassVar[List[str]] = ["status", "stream_id"]
 

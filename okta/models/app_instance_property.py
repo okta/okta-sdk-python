@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,11 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing_extensions import Self
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing_extensions import Annotated, Self
 
 
 class AppInstanceProperty(BaseModel):
@@ -37,8 +36,12 @@ class AppInstanceProperty(BaseModel):
     AppInstanceProperty
     """  # noqa: E501
 
-    label: StrictStr
-    name: StrictStr
+    label: StrictStr = Field(
+        description="Display name of the variable in the Admin Console"
+    )
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=1024)] = Field(
+        description="Name of the variable"
+    )
     __properties: ClassVar[List[str]] = ["label", "name"]
 
     model_config = ConfigDict(

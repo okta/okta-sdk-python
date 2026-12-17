@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -41,22 +40,22 @@ class EmailCustomization(BaseModel):
     """  # noqa: E501
 
     body: StrictStr = Field(
-        description="The HTML body of the email. May contain [variable references]("
-        "https://velocity.apache.org/engine/1.7/user-guide.html#references).  <x-lifecycle "
-        'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A '
-        "`null` body is replaced with a default value from one of the following in priority order:  1. An "
-        "existing default email customization, if one exists 2. Okta-provided translated content for the "
-        "specified language, if one exists 3. Okta-provided translated content for the brand locale, "
-        "if it's set 4. Okta-provided content in English "
+        description='The HTML body of the email. May contain [variable '
+                    'references](https://velocity.apache.org/engine/1.7/user-guide.html#references).   <x-lifecycle '
+                    'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A `null` '
+                    'body is replaced with a default value from one of the following in priority order:  1. An existing '
+                    'default email customization, if one exists 2. Okta-provided translated content for the specified '
+                    'language, if one exists 3. Okta-provided translated content for the brand locale, if it\'s set  4. '
+                    'Okta-provided content in English '
     )
     subject: StrictStr = Field(
-        description="The email subject. May contain [variable references]("
-        "https://velocity.apache.org/engine/1.7/user-guide.html#references).  <x-lifecycle "
-        'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A '
-        "`null` subject is replaced with a default value from one of the following in priority order:  1. An "
-        "existing default email customization, if one exists 2. Okta-provided translated content for the "
-        "specified language, if one exists 3. Okta-provided translated content for the brand locale, "
-        "if it's set 4. Okta-provided content in English "
+        description='The email subject. May contain [variable '
+                    'references](https://velocity.apache.org/engine/1.7/user-guide.html#references).  <x-lifecycle '
+                    'class="ea"></x-lifecycle> Not required if Custom languages for Okta Email Templates is enabled. A `null` '
+                    'subject is replaced with a default value from one of the following in priority order:  1. An existing '
+                    'default email customization, if one exists 2. Okta-provided translated content for the specified '
+                    'language, if one exists 3. Okta-provided translated content for the brand locale, if it\'s set 4. '
+                    'Okta-provided content in English '
     )
     created: Optional[datetime] = Field(
         default=None,
@@ -68,8 +67,8 @@ class EmailCustomization(BaseModel):
     is_default: Optional[StrictBool] = Field(
         default=None,
         description="Whether this is the default customization for the email template. Each customized email template must "
-        "have exactly one default customization. Defaults to `true` for the first customization and `false` "
-        "thereafter.",
+                    "have exactly one default customization. Defaults to `true` for the first customization and `false` "
+                    "thereafter.",
         alias="isDefault",
     )
     language: StrictStr = Field(

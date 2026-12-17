@@ -6,11 +6,13 @@ Integration Testing Information
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**escalation_support_contact** | **str** | An email for Okta to contact your company about your integration. This email isn&#39;t shared with customers. | 
+**api_service_test_configuration** | [**TestInfoApiServiceTestConfiguration**](TestInfoApiServiceTestConfiguration.md) |  | [optional] 
+**escalation_support_contact** | **str** | An email for Okta to contact your company about your integration. This email isn&#39;t shared with customers. | [optional] 
 **oidc_test_configuration** | [**TestInfoOidcTestConfiguration**](TestInfoOidcTestConfiguration.md) |  | [optional] 
 **saml_test_configuration** | [**TestInfoSamlTestConfiguration**](TestInfoSamlTestConfiguration.md) |  | [optional] 
 **scim_test_configuration** | [**TestInfoScimTestConfiguration**](TestInfoScimTestConfiguration.md) |  | [optional] 
 **test_account** | [**TestInfoTestAccount**](TestInfoTestAccount.md) |  | [optional] 
+**xaa_test_configuration** | [**TestInfoXaaTestConfiguration**](TestInfoXaaTestConfiguration.md) |  | [optional] 
 
 ## Example
 

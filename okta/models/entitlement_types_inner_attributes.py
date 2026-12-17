@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -41,11 +40,12 @@ class EntitlementTypesInnerAttributes(BaseModel):
         default=False,
         description="A boolean value to indicate if this entitlement type is required for the user",
     )
-    multivalued: Optional[StrictBool] = Field(
+    multi_valued: Optional[StrictBool] = Field(
         default=False,
         description="A boolean value to indicate if a user can have multiple entitlements of this type",
+        alias="multiValued",
     )
-    __properties: ClassVar[List[str]] = ["required", "multivalued"]
+    __properties: ClassVar[List[str]] = ["required", "multiValued"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,9 +100,9 @@ class EntitlementTypesInnerAttributes(BaseModel):
                 "required": (
                     obj.get("required") if obj.get("required") is not None else False
                 ),
-                "multivalued": (
-                    obj.get("multivalued")
-                    if obj.get("multivalued") is not None
+                "multiValued": (
+                    obj.get("multiValued")
+                    if obj.get("multiValued") is not None
                     else False
                 ),
             }

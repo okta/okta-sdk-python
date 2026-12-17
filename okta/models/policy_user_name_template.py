@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,22 +25,20 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class PolicyUserNameTemplate(BaseModel):
     """
-    [Okta Expression Language (EL) expression](https://developer.okta.com/docs/reference/okta-expression-language/) to
-    generate or transform a unique username for the IdP user. * IdP user profile attributes can be referenced with the
-    `idpuser` prefix such as `idpuser.subjectNameId`. * You must define an IdP user profile attribute before it can be
-    referenced in an Okta EL expression. To define an IdP user attribute policy, you may need to create a new IdP instance
-    without a base profile property. Then edit the IdP user profile to update the IdP instance with an expression that
-    references the IdP user profile attribute that you just created.
+    [Okta Expression Language (EL) expression](https://developer.okta.com/docs/reference/okta-expression-language/) to generate
+    or transform a unique username for the IdP user. * IdP user profile attributes can be referenced with the `idpuser` prefix
+    such as `idpuser.subjectNameId`. * You must define an IdP user profile attribute before it can be referenced in an Okta EL
+    expression. To define an IdP user attribute policy, you may need to create a new IdP instance without a base profile
+    property. Then edit the IdP user profile to update the IdP instance with an expression that references the IdP user profile
+    attribute that you just created.
     """  # noqa: E501
 
     template: Optional[

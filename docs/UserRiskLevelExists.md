@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**reason** | **str** | Describes the risk level for the user | [optional] 
+**reason** | **str** | The reason for the user&#39;s current risk level. Defaults to &#x60;override.by.admin&#x60; when set by an admin without a custom reason. | [optional] 
 
 ## Example
 

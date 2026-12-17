@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,15 +25,16 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 from okta.models.channel_binding import ChannelBinding
 from okta.models.compliance import Compliance
+from okta.models.enrollment_security_level_enum import EnrollmentSecurityLevelEnum
 from okta.models.user_verification_enum import UserVerificationEnum
+from okta.models.user_verification_method_enum import UserVerificationMethodEnum
 
 
 class AuthenticatorKeyOktaVerifyAllOfSettings(BaseModel):
@@ -48,6 +49,12 @@ class AuthenticatorKeyOktaVerifyAllOfSettings(BaseModel):
     user_verification: Optional[UserVerificationEnum] = Field(
         default=None, alias="userVerification"
     )
+    enrollment_security_level: Optional[EnrollmentSecurityLevelEnum] = Field(
+        default=None, alias="enrollmentSecurityLevel"
+    )
+    user_verification_methods: Optional[List[UserVerificationMethodEnum]] = Field(
+        default=None, alias="userVerificationMethods"
+    )
     app_instance_id: Optional[StrictStr] = Field(
         default=None, description="The application instance ID", alias="appInstanceId"
     )
@@ -55,6 +62,8 @@ class AuthenticatorKeyOktaVerifyAllOfSettings(BaseModel):
         "channelBinding",
         "compliance",
         "userVerification",
+        "enrollmentSecurityLevel",
+        "userVerificationMethods",
         "appInstanceId",
     ]
 
@@ -133,6 +142,8 @@ class AuthenticatorKeyOktaVerifyAllOfSettings(BaseModel):
                     else None
                 ),
                 "userVerification": obj.get("userVerification"),
+                "enrollmentSecurityLevel": obj.get("enrollmentSecurityLevel"),
+                "userVerificationMethods": obj.get("userVerificationMethods"),
                 "appInstanceId": obj.get("appInstanceId"),
             }
         )

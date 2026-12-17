@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,27 +33,29 @@ from typing_extensions import Self
 from okta.models.o_auth_credentials import OAuthCredentials
 from okta.models.o_auth_endpoints import OAuthEndpoints
 from okta.models.oidc_algorithms import OidcAlgorithms
+from okta.models.oidc_issuer import OidcIssuer
 from okta.models.oidc_settings import OidcSettings
 
 
 class ProtocolOidc(BaseModel):
     """
-    Protocol settings for authentication using the [OpenID Connect Protocol](
-    http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
+    Protocol settings for authentication using the [OpenID Connect
+    Protocol](http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
     """  # noqa: E501
 
     algorithms: Optional[OidcAlgorithms] = None
     credentials: Optional[OAuthCredentials] = None
     endpoints: Optional[OAuthEndpoints] = None
+    issuer: Optional[OidcIssuer] = None
     okta_idp_org_url: Optional[StrictStr] = Field(
         default=None, description="URL of the IdP org", alias="oktaIdpOrgUrl"
     )
     scopes: Optional[List[StrictStr]] = Field(
         default=None,
         description="OpenID Connect and IdP-defined permission bundles to request delegated access from the user > **Note:** "
-        "The [IdP type](https://developer.okta.com/docs/api/openapi/okta-management/management/tag"
-        "/IdentityProvider/#tag/IdentityProvider/operation/createIdentityProvider!path=type&t=request) table "
-        "lists the scopes that are supported for each IdP.",
+                    "The [IdP type](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/"
+                    "IdentityProvider/#tag/IdentityProvider/operation/createIdentityProvider!path=type&t=request) table lists "
+                    "the scopes that are supported for each IdP.",
     )
     settings: Optional[OidcSettings] = None
     type: Optional[StrictStr] = Field(
@@ -64,6 +65,7 @@ class ProtocolOidc(BaseModel):
         "algorithms",
         "credentials",
         "endpoints",
+        "issuer",
         "oktaIdpOrgUrl",
         "scopes",
         "settings",
@@ -138,6 +140,13 @@ class ProtocolOidc(BaseModel):
             else:
                 _dict["endpoints"] = self.endpoints
 
+        # override the default output from pydantic by calling `to_dict()` of issuer
+        if self.issuer:
+            if not isinstance(self.issuer, dict):
+                _dict["issuer"] = self.issuer.to_dict()
+            else:
+                _dict["issuer"] = self.issuer
+
         # override the default output from pydantic by calling `to_dict()` of settings
         if self.settings:
             if not isinstance(self.settings, dict):
@@ -171,6 +180,11 @@ class ProtocolOidc(BaseModel):
                 "endpoints": (
                     OAuthEndpoints.from_dict(obj["endpoints"])
                     if obj.get("endpoints") is not None
+                    else None
+                ),
+                "issuer": (
+                    OidcIssuer.from_dict(obj["issuer"])
+                    if obj.get("issuer") is not None
                     else None
                 ),
                 "oktaIdpOrgUrl": obj.get("oktaIdpOrgUrl"),

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **device** | [**DeviceAccessPolicyRuleCondition**](DeviceAccessPolicyRuleCondition.md) |  | [optional] 
 **el_condition** | [**AccessPolicyRuleCustomCondition**](AccessPolicyRuleCustomCondition.md) |  | [optional] 
 **network** | [**PolicyNetworkCondition**](PolicyNetworkCondition.md) |  | [optional] 
+**office365_client** | [**Office365ClientCondition**](Office365ClientCondition.md) |  | [optional] 
 **people** | [**PolicyPeopleCondition**](PolicyPeopleCondition.md) |  | [optional] 
 **platform** | [**PlatformPolicyRuleCondition**](PlatformPolicyRuleCondition.md) |  | [optional] 
 **risk_score** | [**RiskScorePolicyRuleCondition**](RiskScorePolicyRuleCondition.md) |  | [optional] 

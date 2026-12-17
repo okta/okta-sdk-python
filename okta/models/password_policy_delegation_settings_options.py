@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -40,7 +39,7 @@ class PasswordPolicyDelegationSettingsOptions(BaseModel):
     skip_unlock: Optional[StrictBool] = Field(
         default=False,
         description="Indicates if, when performing an unlock operation on an Active Directory sourced User who is locked out "
-        "of Okta, the system should also attempt to unlock the User's Windows account",
+                    "of Okta, the system should also attempt to unlock the User's Windows account",
         alias="skipUnlock",
     )
     __properties: ClassVar[List[str]] = ["skipUnlock"]

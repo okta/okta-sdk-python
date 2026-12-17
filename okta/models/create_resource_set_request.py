@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -41,8 +40,8 @@ class CreateResourceSetRequest(BaseModel):
     label: StrictStr = Field(description="Unique name for the resource set")
     resources: List[StrictStr] = Field(
         description="The endpoint (URL) that references all resource objects included in the resource set. Resources are "
-        "identified by either an Okta Resource Name (ORN) or by a REST URL format. See [Okta Resource Name]("
-        "/openapi/okta-management/guides/roles/#okta-resource-name-orn)."
+                    "identified by either an Okta Resource Name (ORN) or by a REST URL format. See [Okta Resource "
+                    "Name](/openapi/okta-management/guides/roles/#okta-resource-name-orn)."
     )
     __properties: ClassVar[List[str]] = ["description", "label", "resources"]
 

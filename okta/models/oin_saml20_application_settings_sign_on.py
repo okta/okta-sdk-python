@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing_extensions import Self
@@ -36,24 +35,24 @@ from okta.models.saml_attribute_statement import SamlAttributeStatement
 
 class OINSaml20ApplicationSettingsSignOn(BaseModel):
     """
-    Contains SAML 2.0 sign-on mode attributes. > **Note:** Set `destinationOverride` to configure any other SAML 2.0
-    attributes in this section.
+    Contains SAML 2.0 sign-on mode attributes. > **Note:** Set `destinationOverride` to configure any other SAML 2.0 attributes
+    in this section.
     """  # noqa: E501
 
     attribute_statements: Optional[List[SamlAttributeStatement]] = Field(
         default=None,
-        description="A list of custom attribute statements for the app's SAML assertion. See [SAML 2.0 Technical Overview]("
-        "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0-cd-02.html).  There are "
-        "two types of attribute statements: | Type | Description | | ---- | ----------- | | EXPRESSION | Generic "
-        "attribute statement that can be dynamic and supports [Okta Expression Language]("
-        "https://developer.okta.com/docs/reference/okta-expression-language/) | | GROUP | Group attribute "
-        "statement | ",
+        description="A list of custom attribute statements for the app's SAML assertion. See [SAML 2.0 Technical "
+                    "Overview](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0-cd-02.html).  "
+                    "There are two types of attribute statements: | Type | Description | | ---- | ----------- | | EXPRESSION "
+                    "| Generic attribute statement that can be dynamic and supports [Okta Expression "
+                    "Language](https://developer.okta.com/docs/reference/okta-expression-language/) | | GROUP | Group "
+                    "attribute statement | ",
         alias="attributeStatements",
     )
     audience_override: Optional[StrictStr] = Field(
         default=None,
-        description="Audience override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Audience override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="audienceOverride",
     )
     default_relay_state: Optional[StrictStr] = Field(
@@ -63,14 +62,14 @@ class OINSaml20ApplicationSettingsSignOn(BaseModel):
     )
     destination_override: Optional[StrictStr] = Field(
         default=None,
-        description="Destination override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Destination override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="destinationOverride",
     )
     recipient_override: Optional[StrictStr] = Field(
         default=None,
-        description="Recipient override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Recipient override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="recipientOverride",
     )
     saml_assertion_lifetime_seconds: Optional[StrictInt] = Field(
@@ -80,8 +79,8 @@ class OINSaml20ApplicationSettingsSignOn(BaseModel):
     )
     sso_acs_url_override: Optional[StrictStr] = Field(
         default=None,
-        description="Assertion Consumer Service (ACS) URL override for CASB configuration. See [CASB config guide]("
-        "https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
+        description="Assertion Consumer Service (ACS) URL override for CASB configuration. See [CASB config "
+                    "guide](https://help.okta.com/en-us/Content/Topics/Apps/CASB-config-guide.htm).",
         alias="ssoAcsUrlOverride",
     )
     __properties: ClassVar[List[str]] = [

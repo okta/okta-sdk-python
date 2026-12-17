@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** | The attribute name | [optional] 
-**values** | **List[str]** | The Okta values inserted in the attribute statement | [optional] 
+**name** | **str** | The attribute name | 
+**values** | **List[str]** | The Okta values inserted in the attribute statement | 
 
 ## Example
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -76,7 +75,7 @@ class JsonWebKey(BaseModel):
     x5t_s256: Optional[StrictStr] = Field(
         default=None,
         description="X.509 certificate SHA-256 thumbprint, which is the base64url-encoded SHA-256 thumbprint (digest) of the "
-        "DER encoding of an X.509 certificate",
+                    "DER encoding of an X.509 certificate",
         alias="x5t#S256",
     )
     __properties: ClassVar[List[str]] = [

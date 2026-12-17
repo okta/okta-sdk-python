@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -40,8 +39,8 @@ class UserImportRequestDataAction(BaseModel):
     result: Optional[StrictStr] = Field(
         default=None,
         description="The current default action that results when Okta imports a user. The two possible values are "
-        "`CREATE_USER` and `LINK_USER`. You can change the action that is taken by means of the commands object "
-        "you return.",
+                    "`CREATE_USER` and `LINK_USER`. You  can change the action that is taken by means of the commands object "
+                    "you return.",
     )
     __properties: ClassVar[List[str]] = ["result"]
 

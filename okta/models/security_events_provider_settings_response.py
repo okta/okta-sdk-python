@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,17 +25,15 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class SecurityEventsProviderSettingsResponse(BaseModel):
     """
-    Security Events Provider settings
+    Security events provider settings
     """  # noqa: E501
 
     issuer: Optional[Annotated[str, Field(strict=True, max_length=700)]] = Field(
@@ -47,7 +45,7 @@ class SecurityEventsProviderSettingsResponse(BaseModel):
     well_known_url: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = (
         Field(
             default=None,
-            description="The well-known URL of the Security Events Provider (the SSF transmitter)",
+            description="The well-known URL of the security events provider (the SSF transmitter)",
         )
     )
     __properties: ClassVar[List[str]] = ["issuer", "jwks_url", "well_known_url"]

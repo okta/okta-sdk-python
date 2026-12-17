@@ -6,6 +6,7 @@ Algorithm settings used to secure an `<AuthnRequest>` message
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**digest** | [**SamlRequestDigestAlgorithm**](SamlRequestDigestAlgorithm.md) |  | [optional] 
 **signature** | [**SamlRequestSignatureAlgorithm**](SamlRequestSignatureAlgorithm.md) |  | [optional] 
 
 ## Example

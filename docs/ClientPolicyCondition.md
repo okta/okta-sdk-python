@@ -1,12 +1,13 @@
 # ClientPolicyCondition
 
-Specifies which clients are included in the Policy
+Specifies which clients are included in the policy
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**include** | **List[str]** | Which clients are included in the Policy | [optional] 
+**cimd** | [**List[CimdClientCondition]**](CimdClientCondition.md) | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;oie\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;The CIMD-registered apps or AI agents to include in the policy, identified by type and ID | [optional] 
+**include** | **List[str]** | Which clients are included in the policy | [optional] 
 
 ## Example
 

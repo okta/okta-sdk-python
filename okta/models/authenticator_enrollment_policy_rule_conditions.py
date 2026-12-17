@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,14 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
 
+from okta.models.app_and_instance_policy_rule_condition import (
+    AppAndInstancePolicyRuleCondition,
+)
 from okta.models.authenticator_enrollment_policy_rule_conditions_people import (
     AuthenticatorEnrollmentPolicyRuleConditionsPeople,
 )
@@ -39,13 +41,14 @@ from okta.models.policy_network_condition import PolicyNetworkCondition
 
 class AuthenticatorEnrollmentPolicyRuleConditions(BaseModel):
     """
-    Specifies conditions that must be met during policy evaluation to apply the rule. All policy conditions and conditions
-    for at least one rule must be met to apply the settings specified in the policy and the associated rule.
+    Specifies conditions that must be met during policy evaluation to apply the rule. All policy conditions and conditions for
+    at least one rule must be met to apply the settings specified in the policy and the associated rule.
     """  # noqa: E501
 
+    app: Optional[AppAndInstancePolicyRuleCondition] = None
     network: Optional[PolicyNetworkCondition] = None
     people: Optional[AuthenticatorEnrollmentPolicyRuleConditionsPeople] = None
-    __properties: ClassVar[List[str]] = ["network", "people"]
+    __properties: ClassVar[List[str]] = ["app", "network", "people"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +87,13 @@ class AuthenticatorEnrollmentPolicyRuleConditions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of app
+        if self.app:
+            if not isinstance(self.app, dict):
+                _dict["app"] = self.app.to_dict()
+            else:
+                _dict["app"] = self.app
+
         # override the default output from pydantic by calling `to_dict()` of network
         if self.network:
             if not isinstance(self.network, dict):
@@ -111,6 +121,11 @@ class AuthenticatorEnrollmentPolicyRuleConditions(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "app": (
+                    AppAndInstancePolicyRuleCondition.from_dict(obj["app"])
+                    if obj.get("app") is not None
+                    else None
+                ),
                 "network": (
                     PolicyNetworkCondition.from_dict(obj["network"])
                     if obj.get("network") is not None

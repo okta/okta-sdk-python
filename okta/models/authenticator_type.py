@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -44,6 +44,7 @@ class AuthenticatorType(str, Enum):
     SECURITY_KEY = "security_key"
     SECURITY_QUESTION = "security_question"
     TAC = "tac"
+    PROXIMITY = "proximity"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

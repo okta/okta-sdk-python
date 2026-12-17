@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class Oidc(BaseModel):
@@ -38,11 +36,12 @@ class Oidc(BaseModel):
     OIDC configuration details
     """  # noqa: E501
 
-    doc: StrictStr = Field(
-        description="The URL to your customer-facing instructions for configuring your OIDC integration. See [Customer "
-        "configuration document guidelines]("
-        "https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-document"
-        "-guidelines)."
+    doc: Optional[StrictStr] = Field(
+        default=None,
+        description="The URL to your customer-facing instructions for configuring your OIDC integration. Required for ISV "
+                    "submissions. See [Customer configuration document "
+                    "guidelines](https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-"
+                    "document-guidelines).",
     )
     initiate_login_uri: Optional[StrictStr] = Field(
         default=None,
@@ -51,8 +50,8 @@ class Oidc(BaseModel):
     )
     post_logout_uris: Optional[List[StrictStr]] = Field(
         default=None,
-        description="The sign-out redirect URIs for your app. You can send a request to `/v1/logout` to sign the user out "
-        "and redirect them to one of these URIs.",
+        description="The sign-out redirect URIs for your app. You can send a request to `/v1/logout` to sign the user out and "
+                    "redirect them to one of these URIs.",
         alias="postLogoutUris",
     )
     redirect_uris: Annotated[List[StrictStr], Field(min_length=1)] = Field(

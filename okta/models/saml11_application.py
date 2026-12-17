@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -53,11 +52,12 @@ class Saml11Application(Application):
     credentials: Optional[ApplicationCredentials] = None
     name: StrictStr = Field(
         description="The key name for the SAML 1.1 app definition. You can't create a custom SAML 1.1 app integration "
-        "instance. Only existing OIN SAML 1.1 app integrations are supported."
+                    "instance. Only existing OIN SAML 1.1 app integrations are supported."
     )
     settings: Optional[Saml11ApplicationSettings] = None
     __properties: ClassVar[List[str]] = [
         "accessibility",
+        "authenticationPipeline",
         "created",
         "expressConfiguration",
         "features",
@@ -195,6 +195,11 @@ class Saml11Application(Application):
                     ApplicationAccessibility.from_dict(obj["accessibility"])
                     if obj.get("accessibility") is not None
                     else None
+                ),
+                "authenticationPipeline": (
+                    obj.get("authenticationPipeline")
+                    if obj.get("authenticationPipeline") is not None
+                    else "ORG_DEFAULT"
                 ),
                 "created": obj.get("created"),
                 "expressConfiguration": (

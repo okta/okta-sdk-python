@@ -1,5 +1,6 @@
 # SubmissionCapability
 
+Simple capability structure for capabilities endpoints (PUT/GET /capabilities)
 
 ## Properties
 

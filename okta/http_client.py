@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -135,20 +135,36 @@ class HTTPClient:
                         filename = ""
                         if isinstance(request["form"]["file"], str):
                             filename = request["form"]["file"].split("/")[-1]
-                        mimetype = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+                        mimetype = (
+                            mimetypes.guess_type(filename)[0]
+                            or "application/octet-stream"
+                        )
                         data = aiohttp.FormData()
                         file_handle = open(request["form"]["file"], "rb")
-                        data.add_field("file", file_handle, filename=filename, content_type=mimetype)
+                        data.add_field(
+                            "file",
+                            file_handle,
+                            filename=filename,
+                            content_type=mimetype,
+                        )
                         params["data"] = data
                         # Remove Content-Type header - aiohttp.FormData will set it with boundary
                         params["headers"] = _remove_content_type_header(request_headers)
                     else:
                         # Regular form data (e.g., OAuth client_assertion)
                         # For url-encoded forms, let aiohttp handle encoding
-                        ct = next((v for k, v in request_headers.items()
-                                   if k.lower() == "content-type"), None)
+                        ct = next(
+                            (
+                                v
+                                for k, v in request_headers.items()
+                                if k.lower() == "content-type"
+                            ),
+                            None,
+                        )
                         if ct == "application/x-www-form-urlencoded":
-                            params["headers"] = _remove_content_type_header(request_headers)
+                            params["headers"] = _remove_content_type_header(
+                                request_headers
+                            )
                         params["data"] = request["form"]
             json_data = request.get("json")
             # Only include json param when present; empty value causes issues

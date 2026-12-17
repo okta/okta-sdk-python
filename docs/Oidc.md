@@ -6,7 +6,7 @@ OIDC configuration details
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**doc** | **str** | The URL to your customer-facing instructions for configuring your OIDC integration. See [Customer configuration document guidelines](https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-document-guidelines). | 
+**doc** | **str** | The URL to your customer-facing instructions for configuring your OIDC integration. Required for ISV submissions. See [Customer configuration document guidelines](https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-document-guidelines). | [optional] 
 **initiate_login_uri** | **str** | The URL to redirect users when they click on your app from their Okta End-User Dashboard | [optional] 
 **post_logout_uris** | **List[str]** | The sign-out redirect URIs for your app. You can send a request to &#x60;/v1/logout&#x60; to sign the user out and redirect them to one of these URIs. | [optional] 
 **redirect_uris** | **List[str]** | List of sign-in redirect URIs | 

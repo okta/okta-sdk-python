@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **name** | **str** | Name of the group rule | [optional] 
 **status** | [**GroupRuleStatus**](GroupRuleStatus.md) |  | [optional] 
 **type** | **str** | Type to indicate a group rule operation. Only &#x60;group_rule&#x60; is allowed. | [optional] 
+**embedded** | [**GroupRuleEmbedded**](GroupRuleEmbedded.md) |  | [optional] 
 
 ## Example
 

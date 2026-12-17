@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **conditions** | **str** | Policy conditions aren&#39;t supported. Conditions are applied at the rule level for this policy type. | [optional] 
+**embedded** | [**AccessPolicyAllOfEmbedded**](AccessPolicyAllOfEmbedded.md) |  | [optional] 
 
 ## Example
 

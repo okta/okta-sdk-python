@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -36,13 +35,13 @@ from okta.models.parameters import Parameters
 
 class AgentAction(BaseModel):
     """
-    Details about the Active Directory group membership update
+    Details about the Active Directory or LDAP group membership update
     """  # noqa: E501
 
-    id: Optional[StrictStr] = Field(
-        default=None, description="ID of the Active Directory group to update"
+    id: StrictStr = Field(
+        description="ID of the Active Directory or LDAP group to update"
     )
-    parameters: Optional[Parameters] = None
+    parameters: Parameters
     __properties: ClassVar[List[str]] = ["id", "parameters"]
 
     model_config = ConfigDict(

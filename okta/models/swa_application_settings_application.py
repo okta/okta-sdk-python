@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,25 +38,25 @@ class SwaApplicationSettingsApplication(BaseModel):
 
     button_field: StrictStr = Field(
         description="CSS selector for the **Sign-In** button in the sign-in form (for SWA apps with the `template_swa` app "
-        "name definition)",
+                    "name definition)",
         alias="buttonField",
     )
     button_selector: Optional[StrictStr] = Field(
         default=None,
         description="CSS selector for the **Sign-In**  button in the sign-in form (for three-field SWA apps with the "
-        "`template_swa3field` app name definition)",
+                    "`template_swa3field` app name definition)",
         alias="buttonSelector",
     )
     extra_field_selector: Optional[StrictStr] = Field(
         default=None,
         description="Enter the CSS selector for the extra field (for three-field SWA apps with the `template_swa3field` app "
-        "name definition).",
+                    "name definition).",
         alias="extraFieldSelector",
     )
     extra_field_value: Optional[StrictStr] = Field(
         default=None,
         description="Enter the value for the extra field in the form (for three-field SWA apps with the `template_swa3field` "
-        "app name definition).",
+                    "app name definition).",
         alias="extraFieldValue",
     )
     login_url_regex: Optional[StrictStr] = Field(
@@ -67,19 +66,19 @@ class SwaApplicationSettingsApplication(BaseModel):
     )
     password_field: StrictStr = Field(
         description="CSS selector for the **Password** field in the sign-in form (for SWA apps with the `template_swa` app "
-        "name definition)",
+                    "name definition)",
         alias="passwordField",
     )
     password_selector: Optional[StrictStr] = Field(
         default=None,
         description="CSS selector for the **Password** field in the sign-in form (for three-field SWA apps with the "
-        "`template_swa3field` app name definition)",
+                    "`template_swa3field` app name definition)",
         alias="passwordSelector",
     )
     target_url: Optional[StrictStr] = Field(
         default=None,
         description="The URL of the sign-in page for this app (for three-field SWA apps with the `template_swa3field` app "
-        "name definition)",
+                    "name definition)",
         alias="targetURL",
     )
     url: StrictStr = Field(
@@ -87,13 +86,13 @@ class SwaApplicationSettingsApplication(BaseModel):
     )
     username_field: StrictStr = Field(
         description="CSS selector for the **Username** field in the sign-in form (for SWA apps with the `template_swa` app "
-        "name definition)",
+                    "name definition)",
         alias="usernameField",
     )
     user_name_selector: Optional[StrictStr] = Field(
         default=None,
         description="CSS selector for the **Username** field in the sign-in form (for three-field SWA apps with the "
-        "`template_swa3field` app name definition)",
+                    "`template_swa3field` app name definition)",
         alias="userNameSelector",
     )
     __properties: ClassVar[List[str]] = [

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -31,8 +31,8 @@ from typing_extensions import Self
 class AppUserSyncState(str, Enum):
     """
     The synchronization state for the application user. The application user's `syncState` depends on whether the
-    `PROFILE_MASTERING` feature is enabled for the app.  > **Note:** User provisioning currently must be configured through
-    the Admin Console.
+    `PROFILE_MASTERING` feature is enabled for the app.  > **Note:** User provisioning currently must be configured through the
+    Admin Console.
     """
 
     """

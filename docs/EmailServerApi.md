@@ -13,11 +13,11 @@ Method | HTTP request | Description
 
 
 # **create_email_server**
-> EmailServerResponse create_email_server(email_server_post=email_server_post)
+> BaseEmailServer create_email_server(base_email_server_create=base_email_server_create)
 
 Create a custom SMTP server
 
-Creates a custom email SMTP server configuration for your org
+Creates a custom email SMTP server configuration for your org.  For more information about configuring the OAuth 2.0 authentication methods, see [Custom email providers with OAuth 2.0](https://developer.okta.com/docs/guides/custom-smtp/main/).
 
 ### Example
 
@@ -26,8 +26,8 @@ Creates a custom email SMTP server configuration for your org
 
 ```python
 import okta
-from okta.models.email_server_post import EmailServerPost
-from okta.models.email_server_response import EmailServerResponse
+from okta.models.base_email_server import BaseEmailServer
+from okta.models.base_email_server_create import BaseEmailServerCreate
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -54,11 +54,11 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.EmailServerApi(api_client)
-    email_server_post = okta.EmailServerPost() # EmailServerPost |  (optional)
+    base_email_server_create = okta.BaseEmailServerCreate() # BaseEmailServerCreate |  (optional)
 
     try:
         # Create a custom SMTP server
-        api_response = api_instance.create_email_server(email_server_post=email_server_post)
+        api_response = api_instance.create_email_server(base_email_server_create=base_email_server_create)
         print("The response of EmailServerApi->create_email_server:\n")
         pprint(api_response)
     except Exception as e:
@@ -72,11 +72,11 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **email_server_post** | [**EmailServerPost**](EmailServerPost.md)|  | [optional] 
+ **base_email_server_create** | [**BaseEmailServerCreate**](BaseEmailServerCreate.md)|  | [optional] 
 
 ### Return type
 
-[**EmailServerResponse**](EmailServerResponse.md)
+[**BaseEmailServer**](BaseEmailServer.md)
 
 ### Authorization
 
@@ -181,7 +181,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_email_server**
-> EmailServerListResponse get_email_server(email_server_id)
+> BaseEmailServer get_email_server(email_server_id)
 
 Retrieve an SMTP server configuration
 
@@ -194,7 +194,7 @@ Retrieves the specified custom SMTP server configuration
 
 ```python
 import okta
-from okta.models.email_server_list_response import EmailServerListResponse
+from okta.models.base_email_server import BaseEmailServer
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -243,7 +243,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**EmailServerListResponse**](EmailServerListResponse.md)
+[**BaseEmailServer**](BaseEmailServer.md)
 
 ### Authorization
 
@@ -350,7 +350,7 @@ This endpoint does not need any parameter.
 
 Test an SMTP server configuration
 
-Tests the specified custom SMTP Server configuration
+Tests the specified custom SMTP server configuration
 
 ### Example
 
@@ -432,11 +432,11 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_email_server**
-> EmailServerResponse update_email_server(email_server_id, email_server_request=email_server_request)
+> BaseEmailServer update_email_server(email_server_id, base_email_server=base_email_server)
 
 Update an SMTP server configuration
 
-Updates the specified custom SMTP server configuration
+Updates the specified custom SMTP server configuration  > **Note:** When you update an SMTP server configuration that uses OAuth 2.0 authentication, the [`authType`](#components/schemas/BaseEmailServer/properties/authType) property is required in the request body.
 
 ### Example
 
@@ -445,8 +445,7 @@ Updates the specified custom SMTP server configuration
 
 ```python
 import okta
-from okta.models.email_server_request import EmailServerRequest
-from okta.models.email_server_response import EmailServerResponse
+from okta.models.base_email_server import BaseEmailServer
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -474,11 +473,11 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.EmailServerApi(api_client)
     email_server_id = 'email_server_id_example' # str | 
-    email_server_request = okta.EmailServerRequest() # EmailServerRequest |  (optional)
+    base_email_server = okta.BaseEmailServer() # BaseEmailServer |  (optional)
 
     try:
         # Update an SMTP server configuration
-        api_response = api_instance.update_email_server(email_server_id, email_server_request=email_server_request)
+        api_response = api_instance.update_email_server(email_server_id, base_email_server=base_email_server)
         print("The response of EmailServerApi->update_email_server:\n")
         pprint(api_response)
     except Exception as e:
@@ -493,11 +492,11 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **email_server_id** | **str**|  | 
- **email_server_request** | [**EmailServerRequest**](EmailServerRequest.md)|  | [optional] 
+ **base_email_server** | [**BaseEmailServer**](BaseEmailServer.md)|  | [optional] 
 
 ### Return type
 
-[**EmailServerResponse**](EmailServerResponse.md)
+[**BaseEmailServer**](BaseEmailServer.md)
 
 ### Authorization
 

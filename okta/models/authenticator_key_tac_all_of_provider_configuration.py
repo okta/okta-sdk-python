@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.authenticator_key_tac_all_of_provider_configuration_complexity import (
     AuthenticatorKeyTacAllOfProviderConfigurationComplexity,
@@ -46,8 +44,8 @@ class AuthenticatorKeyTacAllOfProviderConfiguration(BaseModel):
         Annotated[float, Field(le=14400, strict=True, ge=10)],
         Annotated[int, Field(le=14400, strict=True, ge=10)],
     ] = Field(
-        description="Minimum time-to-live (TTL) of the TAC in minutes. The `minTtl` indicates the minimum amount of time "
-        "that a TAC is valid. The `minTtl` must be less than the `maxTtl`.",
+        description="Minimum time-to-live (TTL) of the TAC in minutes. The `minTtl` indicates the minimum amount of time that "
+                    "a TAC is valid. The `minTtl` must be less than the `maxTtl`.",
         alias="minTtl",
     )
     max_ttl: Union[
@@ -55,7 +53,7 @@ class AuthenticatorKeyTacAllOfProviderConfiguration(BaseModel):
         Annotated[int, Field(le=14400, strict=True, ge=10)],
     ] = Field(
         description="Maximum TTL of the TAC in minutes. The `maxTtl` indicates the maximum amount of time that a TAC is "
-        "valid. The `maxTtl` must be greater than the `minTtl`.",
+                    "valid. The `maxTtl` must be greater than the `minTtl`.",
         alias="maxTtl",
     )
     default_ttl: Union[
@@ -63,8 +61,8 @@ class AuthenticatorKeyTacAllOfProviderConfiguration(BaseModel):
         Annotated[int, Field(le=14400, strict=True, ge=10)],
     ] = Field(
         description="The default TTL in minutes when you create a TAC. The `defaultTtl` indicates the actual amount of time "
-        "that a TAC is valid before it expires. The `defaultTtl` must be greater than the `minTtl` and less than "
-        "the `maxTtl`.",
+                    "that a TAC is valid before it expires. The `defaultTtl` must be greater than the `minTtl` and less than "
+                    "the `maxTtl`.",
         alias="defaultTtl",
     )
     length: Union[
@@ -72,13 +70,13 @@ class AuthenticatorKeyTacAllOfProviderConfiguration(BaseModel):
         Annotated[int, Field(le=64, strict=True, ge=8)],
     ] = Field(
         description="Defines the number of characters in a TAC. For example, a `length` of `16` means that the TAC is 16 "
-        "characters."
+                    "characters."
     )
     complexity: AuthenticatorKeyTacAllOfProviderConfigurationComplexity
     multi_use_allowed: Optional[StrictBool] = Field(
         default=None,
-        description="Indicates whether a TAC can be used multiple times. If set to `true`, the TAC can be used multiple "
-        "times until it expires.",
+        description="Indicates whether a TAC can be used multiple times. If set to `true`, the TAC can be used multiple times "
+                    "until it expires.",
         alias="multiUseAllowed",
     )
     __properties: ClassVar[List[str]] = [

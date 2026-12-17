@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -48,7 +47,7 @@ class ProfileEnrollmentPolicyRuleAction(BaseModel):
     access: Optional[StrictStr] = Field(
         default=None,
         description="Indicates if the user profile is granted access  > **Note:** You can't set the `access` property to "
-        "`DENY` after you create the policy",
+                    "`DENY` after you create the policy",
     )
     activation_requirements: Optional[
         ProfileEnrollmentPolicyRuleActivationRequirement
@@ -56,34 +55,35 @@ class ProfileEnrollmentPolicyRuleAction(BaseModel):
     allowed_identifiers: Optional[List[StrictStr]] = Field(
         default=None,
         description="A list of attributes to identify an end user. Can be used across Okta sign-in, unlock, and recovery "
-        "flows.",
+                    "flows.",
         alias="allowedIdentifiers",
     )
     enroll_authenticator_types: Optional[List[StrictStr]] = Field(
         default=None,
         description="Additional authenticator fields that can be used on the first page of user registration. Valid values "
-        "only includes `'password'`.",
+                    "only includes `'password'`.",
         alias="enrollAuthenticatorTypes",
     )
     pre_registration_inline_hooks: Optional[List[PreRegistrationInlineHook]] = Field(
         default=None,
-        description="(Optional) The `id` of at most one registration inline hook",
+        description="The `id` of at most one pre-registration inline hook to invoke during registration. When you set it, "
+                    "`scopes` is required to specify which registration flows trigger the hook.",
         alias="preRegistrationInlineHooks",
     )
     profile_attributes: Optional[List[ProfileEnrollmentPolicyRuleProfileAttribute]] = (
         Field(
             default=None,
             description="A list of attributes to prompt the user for during registration or progressive profiling. Where "
-            "defined on the user schema, these attributes are persisted in the user profile. You can also add "
-            "non-schema attributes, which aren't persisted to the user's profile, but are included in requests "
-            "to the registration inline hook. A maximum of 10 profile properties is supported.",
+                        "defined on the user schema, these attributes are persisted in the user profile. You can also add "
+                        "non-schema attributes, which aren't persisted to the user's profile, but are included in requests to "
+                        "the registration inline hook. A maximum of 10 profile properties is supported.",
             alias="profileAttributes",
         )
     )
     progressive_profiling_action: Optional[StrictStr] = Field(
         default=None,
         description="Progressive profile enrollment helps evaluate the user profile policy at every user login. Users can be "
-        "prompted to provide input for newly required attributes.",
+                    "prompted to provide input for newly required attributes.",
         alias="progressiveProfilingAction",
     )
     target_group_ids: Optional[List[StrictStr]] = Field(

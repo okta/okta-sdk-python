@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -59,7 +58,7 @@ class LogDevice(BaseModel):
     registered: Optional[StrictBool] = Field(
         default=None,
         description="Indicates if the device is registered with an Okta org and is bound to an Okta Verify instance on the "
-        "device",
+                    "device",
     )
     screen_lock_type: Optional[LogScreenLockType] = None
     secure_hardware_present: Optional[StrictBool] = Field(

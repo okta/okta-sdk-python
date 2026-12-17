@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -57,7 +56,7 @@ class AuthorizationServerCredentialsSigningConfig(BaseModel):
     next_rotation: Optional[datetime] = Field(
         default=None,
         description="The timestamp when the authorization server changes the Key for signing tokens. This is only returned "
-        "when `rotationMode` is set to `AUTO`.",
+                    "when `rotationMode` is set to `AUTO`.",
         alias="nextRotation",
     )
     rotation_mode: Optional[AuthorizationServerCredentialsRotationMode] = Field(

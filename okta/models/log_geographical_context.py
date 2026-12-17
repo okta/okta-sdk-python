@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -36,23 +35,23 @@ from okta.models.log_geolocation import LogGeolocation
 
 class LogGeographicalContext(BaseModel):
     """
-    Geographical context describes a set of geographic coordinates. In addition to containing latitude and longitude data,
-    the `GeographicalContext` object also contains address data of postal code-level granularity. Within the `Client`
-    object, the geographical context refers to the physical location of the client when it sends the request that triggers
-    this event. All `Transaction` events with `type` equal to `WEB` have a geographical context set. `Transaction` events
-    with `type` equal to `JOB` don't have a geographical context set. The geographical context data can be missing if the
-    geographical data for a request can't be resolved.
+    Geographical context describes a set of geographic coordinates. In addition to containing latitude and longitude data, the
+    `GeographicalContext` object also contains address data of postal code-level granularity. Within the `Client` object, the
+    geographical context refers to the physical location of the client when it sends the request that triggers this event. All
+    `Transaction` events with `type` equal to `WEB` have a geographical context set. `Transaction` events with `type` equal to
+    `JOB` don't have a geographical context set. The geographical context data can be missing if the geographical data for a
+    request can't be resolved.
     """  # noqa: E501
 
     city: Optional[StrictStr] = Field(
         default=None,
-        description="The city that encompasses the area that contains the geolocation coordinates, if available (for "
-        "example, Seattle, San Francisco)",
+        description="The city that encompasses the area that contains the geolocation coordinates, if available (for example, "
+                    "Seattle, San Francisco)",
     )
     country: Optional[StrictStr] = Field(
         default=None,
         description="Full name of the country that encompasses the area that contains the geolocation coordinates (for "
-        "example, France, Uganda)",
+                    "example, France, Uganda)",
     )
     geolocation: Optional[LogGeolocation] = None
     postal_code: Optional[StrictStr] = Field(
@@ -63,7 +62,7 @@ class LogGeographicalContext(BaseModel):
     state: Optional[StrictStr] = Field(
         default=None,
         description="Full name of the state or province that encompasses the area that contains the geolocation coordinates "
-        "(for example, Montana, Ontario)",
+                    "(for example, Montana, Ontario)",
     )
     __properties: ClassVar[List[str]] = [
         "city",

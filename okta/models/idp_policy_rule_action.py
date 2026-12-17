@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -36,8 +35,8 @@ from okta.models.idp_policy_rule_action_idp import IdpPolicyRuleActionIdp
 
 class IdpPolicyRuleAction(BaseModel):
     """
-    Specifies where to route users when they are attempting to sign in to your org, if the rule conditions are satisfied.
-    You can add up to 10 providers to a single `idp` policy action.
+    Specifies where to route users when they are attempting to sign in to your org, if the rule conditions are satisfied. You
+    can add up to 10 providers to a single `idp` policy action.
     """  # noqa: E501
 
     idp: Optional[IdpPolicyRuleActionIdp] = None

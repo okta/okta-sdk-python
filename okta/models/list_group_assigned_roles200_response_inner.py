@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.custom_role import CustomRole
@@ -101,7 +95,8 @@ class ListGroupAssignedRoles200ResponseInner(BaseModel):
             # no match
             raise ValueError(
                 "No match found when setting `actual_instance` in ListGroupAssignedRoles200ResponseInner with oneOf schemas: "
-                "CustomRole, StandardRole. Details: " + ", ".join(error_messages)
+                "CustomRole, StandardRole. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v

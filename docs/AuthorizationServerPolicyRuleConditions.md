@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **grant_types** | [**GrantTypePolicyRuleCondition**](GrantTypePolicyRuleCondition.md) |  | [optional] 
 **people** | [**AuthorizationServerPolicyPeopleCondition**](AuthorizationServerPolicyPeopleCondition.md) |  | [optional] 
 **scopes** | [**OAuth2ScopesMediationPolicyRuleCondition**](OAuth2ScopesMediationPolicyRuleCondition.md) |  | [optional] 
+**xaa_supported_identity_provider** | [**AuthorizationServerPolicyRuleXaaIdpCondition**](AuthorizationServerPolicyRuleXaaIdpCondition.md) |  | [optional] 
 
 ## Example
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing_extensions import Self
@@ -44,15 +43,15 @@ class PasswordPolicyPasswordSettingsBreachedProtection(BaseModel):
     )
     expire_after_days: Optional[StrictInt] = Field(
         default=None,
-        description="Specifies the number of days after a breached password is found during a sign-in attempt that the "
-        "user's password should expire. Valid values: 0 through 10. If set to 0, it happens immediately.",
+        description="Specifies the number of days after a breached password is found during a sign-in attempt that the user's "
+                    "password should expire. Valid values: 0 through 10. If set to 0, it happens immediately.",
         alias="expireAfterDays",
     )
     logout_enabled: Optional[StrictBool] = Field(
         default=False,
-        description="(Optional, default is false) If true, you must also specify a value for `expireAfterDays`. When "
-        "enabled, the user's session(s) are terminated immediately the first time the user's credentials are "
-        "detected as part of a breach.",
+        description="(Optional, default is false) If true, you must also specify a value for `expireAfterDays`. When enabled, "
+                    "the user's session(s) are terminated immediately the first time the user's credentials are detected as "
+                    "part of a breach.",
         alias="logoutEnabled",
     )
     __properties: ClassVar[List[str]] = [

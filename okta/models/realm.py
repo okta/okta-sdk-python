@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -48,8 +47,8 @@ class Realm(BaseModel):
     is_default: Optional[StrictBool] = Field(
         default=None,
         description="Indicates the default realm. Existing users will start out in the default realm and can be moved to "
-        "other realms individually or through realm assignments. See [Realms Assignments API]("
-        "/openapi/okta-management/management/tag/RealmAssignment/).",
+                    "other realms individually or through realm assignments. See [Realms Assignments "
+                    "API](/openapi/okta-management/management/tags/realmassignment/).",
         alias="isDefault",
     )
     last_updated: Optional[datetime] = Field(

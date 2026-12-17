@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amr** | [**List[SessionAuthenticationMethod]**](SessionAuthenticationMethod.md) | Authentication method reference | [optional] [readonly] 
 **created_at** | **datetime** |  | [optional] [readonly] 
-**expires_at** | **datetime** | A timestamp when the Session expires | [optional] [readonly] 
-**id** | **str** | A unique key for the Session | [optional] [readonly] 
+**expires_at** | **datetime** | A timestamp when the session expires | [optional] [readonly] 
+**id** | **str** | A unique key for the session | [optional] [readonly] 
 **idp** | [**SessionIdentityProvider**](SessionIdentityProvider.md) |  | [optional] 
 **last_factor_verification** | **datetime** | A timestamp when the user last performed multifactor authentication | [optional] [readonly] 
 **last_password_verification** | **datetime** | A timestamp when the user last performed the primary or step-up authentication with a password | [optional] [readonly] 

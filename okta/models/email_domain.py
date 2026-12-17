@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,7 +43,7 @@ class EmailDomain(BaseModel):
     validation_subdomain: Optional[StrictStr] = Field(
         default="mail",
         description="Subdomain for the email sender's custom mail domain. Specify your subdomain when you configure a custom "
-        "mail domain.",
+                    "mail domain.",
         alias="validationSubdomain",
     )
     __properties: ClassVar[List[str]] = [

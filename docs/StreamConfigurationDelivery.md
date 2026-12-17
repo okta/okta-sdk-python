@@ -6,7 +6,7 @@ Contains information about the intended SET delivery method by the receiver
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**authorization_header** | **str** | The HTTP Authorization header that is included for each HTTP POST request | [optional] 
+**authorization_header** | **str** | The HTTP authorization header that&#39;s included for each HTTP POST request | [optional] 
 **endpoint_url** | **str** | The target endpoint URL where the transmitter delivers the SET using HTTP POST requests | 
 **method** | **str** | The delivery method that the transmitter uses for delivering a SET | 
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -49,14 +48,14 @@ class CreateGroupPushMappingRequest(BaseModel):
     target_group_id: Optional[StrictStr] = Field(
         default=None,
         description="The ID of the existing target group for the group push mapping. This is used to link to an existing "
-        "group. Required if `targetGroupName` is not provided.",
+                    "group. Required if `targetGroupName` is not provided.",
         alias="targetGroupId",
     )
     target_group_name: Optional[StrictStr] = Field(
         default=None,
         description="The name of the target group for the group push mapping. This is used when creating a new downstream "
-        "group. If the group already exists, it links to the existing group. Required if `targetGroupId` is not "
-        "provided.",
+                    "group. If the group already exists, it links to the existing group. Required if `targetGroupId` is not "
+                    "provided.",
         alias="targetGroupName",
     )
     __properties: ClassVar[List[str]] = [

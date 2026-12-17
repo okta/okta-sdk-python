@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,17 +24,16 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
 from pydantic import (
     BaseModel,
     ConfigDict,
     StrictInt,
+    StrictStr,
     ValidationError,
     field_validator,
 )
-from pydantic import StrictStr
 from typing_extensions import Self
 
 SAMLHOOKRESPONSECOMMANDSINNERVALUEINNERVALUE_ONE_OF_SCHEMAS = ["int", "object", "str"]
@@ -42,13 +41,13 @@ SAMLHOOKRESPONSECOMMANDSINNERVALUEINNERVALUE_ONE_OF_SCHEMAS = ["int", "object", 
 
 class SAMLHookResponseCommandsInnerValueInnerValue(BaseModel):
     """
-    The value of the claim that you add or replace, and can also include other attributes. If adding to a claim,
-    add another `value` attribute residing within an array called `attributeValues`.  See the following examples:  ####
-    Simple value (integer or string)  `\"value\": 300` or `\"value\": \"replacementString\"`  #### Attribute value (object)
-    ` \"value\": {     \"authContextClassRef\": \"replacementValue\"   }`  #### AttributeValues array value (object)  `
-    \"value\": {     \"attributes\": {       \"NameFormat\": \"urn:oasis:names:tc:SAML:2.0:attrname-format:basic\"     },
-     \"attributeValues\": [       {\"attributes\": {         \"xsi:type\": \"xs:string\"       },       \"value\": \"4321\"}
-           ]     }`
+    The value of the claim that you add or replace, and can also include other attributes. If adding to a claim, add another
+    `value` attribute residing within an array called `attributeValues`.  See the following examples:  #### Simple value
+    (integer or string)  `\"value\": 300` or `\"value\": \"replacementString\"`  #### Attribute value (object)  ` \"value\": {
+    \"authContextClassRef\": \"replacementValue\"   }`  #### AttributeValues array value (object)  ` \"value\": {
+    \"attributes\": {       \"NameFormat\": \"urn:oasis:names:tc:SAML:2.0:attrname-format:basic\"     },
+    \"attributeValues\": [       {\"attributes\": {         \"xsi:type\": \"xs:string\"       },       \"value\": \"4321\"}
+    ]     }`
     """
 
     # data type: str
@@ -108,13 +107,15 @@ class SAMLHookResponseCommandsInnerValueInnerValue(BaseModel):
             # more than 1 match
             raise ValueError(
                 "Multiple matches found when setting `actual_instance` in SAMLHookResponseCommandsInnerValueInnerValue with "
-                "oneOf schemas: int, object, str. Details: " + ", ".join(error_messages)
+                "oneOf schemas: int, object, str. Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
                 "No match found when setting `actual_instance` in SAMLHookResponseCommandsInnerValueInnerValue with oneOf "
-                "schemas: int, object, str. Details: " + ", ".join(error_messages)
+                "schemas: int, object, str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -169,7 +170,8 @@ class SAMLHookResponseCommandsInnerValueInnerValue(BaseModel):
             # no match
             raise ValueError(
                 "No match found when deserializing the JSON string into SAMLHookResponseCommandsInnerValueInnerValue with "
-                "oneOf schemas: int, object, str. Details: " + ", ".join(error_messages)
+                "oneOf schemas: int, object, str. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return instance

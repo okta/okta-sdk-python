@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,7 +30,7 @@ from typing_extensions import Self
 
 class TokenType(str, Enum):
     """
-    The type of token for token exchange. `urn:okta:params:oauth:token-type:interclient_token` is EA.
+    The type of token for token exchange
     """
 
     """

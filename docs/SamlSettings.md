@@ -7,7 +7,7 @@ Advanced settings for the SAML 2.0 protocol
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **honor_persistent_name_id** | **bool** | Determines if the IdP should persist account linking when the incoming assertion NameID format is &#x60;urn:oasis:names:tc:SAML:2.0:nameid-format:persistent&#x60; | [optional] [default to True]
-**name_format** | [**SamlNameIdFormat**](SamlNameIdFormat.md) |  | [optional] [default to SamlNameIdFormat.ENUM_1_DOT_1_COLON_NAMEID_MINUS_FORMAT_COLON_UNSPECIFIED]
+**name_format** | [**SamlNameIdFormat**](SamlNameIdFormat.md) |  | [optional] [default to SamlNameIdFormat.URN_COLON_OASIS_COLON_NAMES_COLON_TC_COLON_SAML_COLON_1_DOT_1_COLON_NAMEID_MINUS_FORMAT_COLON_UNSPECIFIED]
 **participate_slo** | **bool** | Set to &#x60;true&#x60; to have Okta send a logout request to the upstream IdP when a user signs out of Okta or a downstream app. | [optional] 
 **send_application_context** | **bool** | Determines if the IdP should send the application context as &#x60;&lt;OktaAppInstanceId&gt;&#x60; and &#x60;&lt;OktaAppName&gt;&#x60; in the &#x60;&lt;saml2p:Extensions&gt;&#x60; element of the &#x60;&lt;AuthnRequest&gt;&#x60; message | [optional] [default to False]
 

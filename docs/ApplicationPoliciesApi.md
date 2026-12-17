@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 Assign an app sign-in policy
 
-Assigns an app to an [app sign-in policy](/openapi/okta-management/management/tag/Policy/), identified by `policyId`. If the app was previously assigned to another policy, this operation replaces that assignment with the updated policy identified by `policyId`.  > **Note:** When you [merge duplicate app sign-in policies](https://help.okta.com/okta_help.htm?type=oie&id=ext-merge-auth-policies), the policy and mapping CRUD operations may be unavailable during the consolidation. When the consolidation is complete, you receive an email with merged results.
+Assigns an app to an [app sign-in policy](/openapi/okta-management/management/tags/policy/), identified by `policyId`. If the app was previously assigned to another policy, this operation replaces that assignment with the updated policy identified by `policyId`.  > **Note:** When you [merge duplicate app sign-in policies](https://help.okta.com/okta_help.htm?type=oie&id=ext-merge-auth-policies), the policy and mapping CRUD operations may be unavailable during the consolidation. When the consolidation is complete, you receive an email with merged results.
 
 ### Example
 
@@ -48,7 +48,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationPoliciesApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # Assign an app sign-in policy
@@ -65,7 +65,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 

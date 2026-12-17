@@ -1,6 +1,6 @@
 # PolicyPeopleCondition
 
-Identifies users and groups that are used together
+Specifies the users and groups that are included or excluded by the policy rule
 
 ## Properties
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing_extensions import Self
@@ -40,13 +39,13 @@ class PasswordPolicyPasswordSettingsLockout(BaseModel):
     auto_unlock_minutes: Optional[StrictInt] = Field(
         default=0,
         description="Specifies the time interval (in minutes) a locked account remains locked before it is automatically "
-        "unlocked: `0` indicates no limit",
+                    "unlocked: `0` indicates no limit",
         alias="autoUnlockMinutes",
     )
     max_attempts: Optional[StrictInt] = Field(
         default=10,
         description="Specifies the number of times Users can attempt to sign in to their accounts with an invalid password "
-        "before their accounts are locked: `0` indicates no limit",
+                    "before their accounts are locked: `0` indicates no limit",
         alias="maxAttempts",
     )
     show_lockout_failures: Optional[StrictBool] = Field(
@@ -56,8 +55,8 @@ class PasswordPolicyPasswordSettingsLockout(BaseModel):
     )
     user_lockout_notification_channels: Optional[List[StrictStr]] = Field(
         default=None,
-        description="How the user is notified when their account becomes locked. The only acceptable values are `[]` and `["
-        "'EMAIL']`.",
+        description="How the user is notified when their account becomes locked. The only acceptable values are `[]` and "
+                    "`['EMAIL']`.",
         alias="userLockoutNotificationChannels",
     )
     __properties: ClassVar[List[str]] = [

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -37,8 +36,9 @@ from okta.models.href_object_self_link import HrefObjectSelfLink
 
 class GroupLinks(BaseModel):
     """
-    [Discoverable resources](/openapi/okta-management/management/tag/Group/#tag/Group/operation/listGroups!c=200&path=_links
-    &t=response) related to the group
+    [Discoverable
+    resources](/openapi/okta-management/management/tags/group/other/listgroups#group/listgroups/t=response&c=200&path=_links/source)
+    related to the group
     """  # noqa: E501
 
     var_self: Optional[HrefObjectSelfLink] = Field(default=None, alias="self")

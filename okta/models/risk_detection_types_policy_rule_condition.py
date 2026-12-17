@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -36,15 +35,17 @@ from okta.models.detected_risk_events import DetectedRiskEvents
 
 class RiskDetectionTypesPolicyRuleCondition(BaseModel):
     """
-    <x-lifecycle class=\"oie\"></x-lifecycle> An object that references detected risk events. This object can have an
-    `include` parameter or an `exclude` parameter, but not both.
+    <x-lifecycle class=\"oie\"></x-lifecycle> An object that references detected risk events. This object can have an `include`
+    parameter or an `exclude` parameter, but not both.
     """  # noqa: E501
 
-    exclude: List[DetectedRiskEvents] = Field(
-        description="An array of detected risk events to exclude in the entity policy rule"
+    exclude: Optional[List[DetectedRiskEvents]] = Field(
+        default=None,
+        description="An array of detected risk events to exclude in the entity policy rule",
     )
-    include: List[DetectedRiskEvents] = Field(
-        description="An array of detected risk events to include in the entity policy rule"
+    include: Optional[List[DetectedRiskEvents]] = Field(
+        default=None,
+        description="An array of detected risk events to include in the entity policy rule",
     )
     __properties: ClassVar[List[str]] = ["exclude", "include"]
 

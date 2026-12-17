@@ -1,6 +1,6 @@
 # SecurityEventsProviderSettingsNonSSFCompliant
 
-Security Events Provider with issuer and JWKS settings for signal ingestion
+Security events provider with issuer and JWKS settings for signal ingestion
 
 ## Properties
 

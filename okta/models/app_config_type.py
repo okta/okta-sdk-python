@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -37,6 +37,7 @@ class AppConfigType(str, Enum):
     allowed enum values
     """
     ACTIVE_DIRECTORY = "ACTIVE_DIRECTORY"
+    OFFICE365 = "OFFICE365"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -33,12 +33,12 @@ from okta.api.api_service_integrations_api import ApiServiceIntegrationsApi
 from okta.api.api_token_api import ApiTokenApi
 from okta.api.application_api import ApplicationApi
 from okta.api.application_connections_api import ApplicationConnectionsApi
-from okta.api.application_cross_app_access_connections_api import (
-    ApplicationCrossAppAccessConnectionsApi,
-)
 from okta.api.application_features_api import ApplicationFeaturesApi
 from okta.api.application_grants_api import ApplicationGrantsApi
 from okta.api.application_groups_api import ApplicationGroupsApi
+from okta.api.application_interclient_trust_mappings_api import (
+    ApplicationInterclientTrustMappingsApi,
+)
 from okta.api.application_logos_api import ApplicationLogosApi
 from okta.api.application_policies_api import ApplicationPoliciesApi
 from okta.api.application_sso_api import ApplicationSSOApi
@@ -49,11 +49,13 @@ from okta.api.application_sso_federated_claims_api import (
 from okta.api.application_sso_public_keys_api import ApplicationSSOPublicKeysApi
 from okta.api.application_tokens_api import ApplicationTokensApi
 from okta.api.application_users_api import ApplicationUsersApi
+from okta.api.application_xaa_configuration_api import ApplicationXAAConfigurationApi
 from okta.api.associated_domain_customizations_api import (
     AssociatedDomainCustomizationsApi,
 )
 from okta.api.attack_protection_api import AttackProtectionApi
 from okta.api.authenticator_api import AuthenticatorApi
+from okta.api.authenticator_group_api import AuthenticatorGroupApi
 from okta.api.authorization_server_api import AuthorizationServerApi
 from okta.api.authorization_server_assoc_api import AuthorizationServerAssocApi
 from okta.api.authorization_server_claims_api import AuthorizationServerClaimsApi
@@ -63,16 +65,26 @@ from okta.api.authorization_server_policies_api import AuthorizationServerPolici
 from okta.api.authorization_server_rules_api import AuthorizationServerRulesApi
 from okta.api.authorization_server_scopes_api import AuthorizationServerScopesApi
 from okta.api.behavior_api import BehaviorApi
+from okta.api.bot_protection_api import BotProtectionApi
 from okta.api.brands_api import BrandsApi
+from okta.api.breached_credential_protection_api import BreachedCredentialProtectionApi
 from okta.api.captcha_api import CAPTCHAApi
+from okta.api.certificate_authority_api import CertificateAuthorityApi
+from okta.api.certificate_authority_to_scope_mapping_api import (
+    CertificateAuthorityToScopeMappingApi,
+)
 from okta.api.custom_domain_api import CustomDomainApi
 from okta.api.custom_pages_api import CustomPagesApi
+from okta.api.custom_telephony_provider_api import CustomTelephonyProviderApi
 from okta.api.custom_templates_api import CustomTemplatesApi
 from okta.api.device_api import DeviceApi
 from okta.api.device_assurance_api import DeviceAssuranceApi
 from okta.api.device_integrations_api import DeviceIntegrationsApi
 from okta.api.device_posture_check_api import DevicePostureCheckApi
+from okta.api.device_pre_registration_api import DevicePreRegistrationApi
+from okta.api.device_registration_secret_api import DeviceRegistrationSecretApi
 from okta.api.directories_integration_api import DirectoriesIntegrationApi
+from okta.api.disaster_recovery_api import DisasterRecoveryApi
 from okta.api.email_customization_api import EmailCustomizationApi
 from okta.api.email_domain_api import EmailDomainApi
 from okta.api.email_server_api import EmailServerApi
@@ -97,7 +109,7 @@ from okta.api.o_auth2_resource_server_credentials_keys_api import (
     OAuth2ResourceServerCredentialsKeysApi,
 )
 from okta.api.okta_application_settings_api import OktaApplicationSettingsApi
-from okta.api.okta_personal_settings_api import OktaPersonalSettingsApi
+from okta.api.okta_managed_user_account_api import OktaManagedUserAccountApi
 from okta.api.org_creator_api import OrgCreatorApi
 from okta.api.org_setting_admin_api import OrgSettingAdminApi
 from okta.api.org_setting_communication_api import OrgSettingCommunicationApi
@@ -107,8 +119,10 @@ from okta.api.org_setting_general_api import OrgSettingGeneralApi
 from okta.api.org_setting_metadata_api import OrgSettingMetadataApi
 from okta.api.org_setting_support_api import OrgSettingSupportApi
 from okta.api.policy_api import PolicyApi
+from okta.api.policy_branch_api import PolicyBranchApi
 from okta.api.principal_rate_limit_api import PrincipalRateLimitApi
 from okta.api.profile_mapping_api import ProfileMappingApi
+from okta.api.proximity_provider_api import ProximityProviderApi
 from okta.api.push_provider_api import PushProviderApi
 from okta.api.rate_limit_settings_api import RateLimitSettingsApi
 from okta.api.realm_api import RealmApi
@@ -130,6 +144,9 @@ from okta.api.role_e_custom_permission_api import RoleECustomPermissionApi
 from okta.api.schema_api import SchemaApi
 from okta.api.service_account_api import ServiceAccountApi
 from okta.api.session_api import SessionApi
+from okta.api.spiffe_trust_domain_registration_api import (
+    SpiffeTrustDomainRegistrationApi,
+)
 from okta.api.ssf_receiver_api import SSFReceiverApi
 from okta.api.ssf_security_event_token_api import SSFSecurityEventTokenApi
 from okta.api.ssf_transmitter_api import SSFTransmitterApi
@@ -168,10 +185,10 @@ class Client(
     ApiTokenApi,
     ApplicationApi,
     ApplicationConnectionsApi,
-    ApplicationCrossAppAccessConnectionsApi,
     ApplicationFeaturesApi,
     ApplicationGrantsApi,
     ApplicationGroupsApi,
+    ApplicationInterclientTrustMappingsApi,
     ApplicationLogosApi,
     ApplicationPoliciesApi,
     ApplicationSSOApi,
@@ -180,9 +197,11 @@ class Client(
     ApplicationSSOPublicKeysApi,
     ApplicationTokensApi,
     ApplicationUsersApi,
+    ApplicationXAAConfigurationApi,
     AssociatedDomainCustomizationsApi,
     AttackProtectionApi,
     AuthenticatorApi,
+    AuthenticatorGroupApi,
     AuthorizationServerApi,
     AuthorizationServerAssocApi,
     AuthorizationServerClaimsApi,
@@ -192,16 +211,24 @@ class Client(
     AuthorizationServerRulesApi,
     AuthorizationServerScopesApi,
     BehaviorApi,
+    BotProtectionApi,
     BrandsApi,
+    BreachedCredentialProtectionApi,
     CAPTCHAApi,
+    CertificateAuthorityApi,
+    CertificateAuthorityToScopeMappingApi,
     CustomDomainApi,
     CustomPagesApi,
+    CustomTelephonyProviderApi,
     CustomTemplatesApi,
     DeviceApi,
     DeviceAssuranceApi,
     DeviceIntegrationsApi,
     DevicePostureCheckApi,
+    DevicePreRegistrationApi,
+    DeviceRegistrationSecretApi,
     DirectoriesIntegrationApi,
+    DisasterRecoveryApi,
     EmailCustomizationApi,
     EmailDomainApi,
     EmailServerApi,
@@ -224,7 +251,7 @@ class Client(
     NetworkZoneApi,
     OAuth2ResourceServerCredentialsKeysApi,
     OktaApplicationSettingsApi,
-    OktaPersonalSettingsApi,
+    OktaManagedUserAccountApi,
     OrgCreatorApi,
     OrgSettingAdminApi,
     OrgSettingCommunicationApi,
@@ -234,8 +261,10 @@ class Client(
     OrgSettingMetadataApi,
     OrgSettingSupportApi,
     PolicyApi,
+    PolicyBranchApi,
     PrincipalRateLimitApi,
     ProfileMappingApi,
+    ProximityProviderApi,
     PushProviderApi,
     RateLimitSettingsApi,
     RealmApi,
@@ -258,6 +287,7 @@ class Client(
     SchemaApi,
     ServiceAccountApi,
     SessionApi,
+    SpiffeTrustDomainRegistrationApi,
     SubscriptionApi,
     SystemLogApi,
     TemplateApi,

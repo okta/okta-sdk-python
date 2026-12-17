@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -41,7 +40,11 @@ class AuthenticationMethodObject(BaseModel):
         default=None,
         description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>Authenticator ID',
     )
-    key: StrictStr = Field(description="A label that identifies the authenticator")
+    key: StrictStr = Field(
+        description='A label that identifies the authenticator.   > <x-lifecycle class="ea"></x-lifecycle> **Note:** When the '
+                    'Flexible Okta Verify authenticator configuration feature is enabled, `okta_verify` is no longer '
+                    'accepted. Use `okta_verify_totp`, `okta_verify_push`, or `okta_verify_fastpass` instead.'
+    )
     method: Optional[StrictStr] = Field(
         default=None, description="Specifies the method used for the authenticator"
     )

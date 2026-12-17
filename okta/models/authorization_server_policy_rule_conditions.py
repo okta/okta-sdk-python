@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,14 +25,16 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
 
 from okta.models.authorization_server_policy_people_condition import (
     AuthorizationServerPolicyPeopleCondition,
+)
+from okta.models.authorization_server_policy_rule_xaa_idp_condition import (
+    AuthorizationServerPolicyRuleXaaIdpCondition,
 )
 from okta.models.grant_type_policy_rule_condition import GrantTypePolicyRuleCondition
 from okta.models.o_auth2_scopes_mediation_policy_rule_condition import (
@@ -50,7 +52,15 @@ class AuthorizationServerPolicyRuleConditions(BaseModel):
     )
     people: Optional[AuthorizationServerPolicyPeopleCondition] = None
     scopes: Optional[OAuth2ScopesMediationPolicyRuleCondition] = None
-    __properties: ClassVar[List[str]] = ["grantTypes", "people", "scopes"]
+    xaa_supported_identity_provider: Optional[
+        AuthorizationServerPolicyRuleXaaIdpCondition
+    ] = Field(default=None, alias="xaaSupportedIdentityProvider")
+    __properties: ClassVar[List[str]] = [
+        "grantTypes",
+        "people",
+        "scopes",
+        "xaaSupportedIdentityProvider",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -110,6 +120,17 @@ class AuthorizationServerPolicyRuleConditions(BaseModel):
             else:
                 _dict["scopes"] = self.scopes
 
+        # override the default output from pydantic by calling `to_dict()` of xaa_supported_identity_provider
+        if self.xaa_supported_identity_provider:
+            if not isinstance(self.xaa_supported_identity_provider, dict):
+                _dict["xaaSupportedIdentityProvider"] = (
+                    self.xaa_supported_identity_provider.to_dict()
+                )
+            else:
+                _dict["xaaSupportedIdentityProvider"] = (
+                    self.xaa_supported_identity_provider
+                )
+
         return _dict
 
     @classmethod
@@ -136,6 +157,13 @@ class AuthorizationServerPolicyRuleConditions(BaseModel):
                 "scopes": (
                     OAuth2ScopesMediationPolicyRuleCondition.from_dict(obj["scopes"])
                     if obj.get("scopes") is not None
+                    else None
+                ),
+                "xaaSupportedIdentityProvider": (
+                    AuthorizationServerPolicyRuleXaaIdpCondition.from_dict(
+                        obj["xaaSupportedIdentityProvider"]
+                    )
+                    if obj.get("xaaSupportedIdentityProvider") is not None
                     else None
                 ),
             }

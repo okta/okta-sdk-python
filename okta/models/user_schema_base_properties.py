@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -50,8 +49,8 @@ class UserSchemaBaseProperties(BaseModel):
     )
     country_code: Optional[UserSchemaAttribute] = Field(
         default=None,
-        description="Country name component of the user's address (`country`.) This property uses [ISO 3166-1 alpha 2 "
-        '"short" code format](https://tools.ietf.org/html/draft-ietf-scim-core-schema-22#ref-ISO3166).',
+        description='Country name component of the user\'s address (`country`.) This property uses [ISO 3166-1 alpha 2 '
+                    '"short" code format](https://tools.ietf.org/html/draft-ietf-scim-core-schema-22#ref-ISO3166).',
         alias="countryCode",
     )
     department: Optional[UserSchemaAttribute] = Field(
@@ -67,8 +66,8 @@ class UserSchemaBaseProperties(BaseModel):
     )
     email: Optional[UserSchemaAttribute] = Field(
         default=None,
-        description="Primary email address of the user. This property is formatted according to [RFC 5322 Section 3.2.3]("
-        "https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
+        description="Primary email address of the user. This property is formatted according to [RFC 5322 Section "
+                    "3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
     )
     employee_number: Optional[UserSchemaAttribute] = Field(
         default=None,
@@ -97,28 +96,28 @@ class UserSchemaBaseProperties(BaseModel):
     )
     locale: Optional[UserSchemaAttribute] = Field(
         default=None,
-        description="User's default location for purposes of localizing items such as currency, date time format, "
-        "numerical representations, and so on.  A locale value is a concatenation of the ISO 639-1 two-letter "
-        "language code, an underscore, and the ISO 3166-1 two-letter country code. For example: `en_US` "
-        "specifies the language English and country US. This value is `en_US` by default.",
+        description="User's default location for purposes of localizing items such as currency, date time format, numerical "
+                    "representations, and so on.  A locale value is a concatenation of the ISO 639-1 two-letter language "
+                    "code, an underscore, and the ISO 3166-1 two-letter country code. For example: `en_US` specifies the "
+                    "language English and country US. This value is `en_US` by default.",
     )
     login: Optional[UserSchemaAttribute] = Field(
         default=None,
-        description="Unique identifier for the user (`userName`)  The login property is validated according to its pattern "
-        "attribute, which is a string. By default, the attribute is null. When the attribute is null, "
-        "the username is required to be formatted as an email address as defined by [RFC 6531 Section 3.3]("
-        "http://tools.ietf.org/html/rfc6531#section-3.3). The pattern can be set through the API to one of the "
-        'following forms. (The Admin Console provides access to the same forms.)   * A login pattern of `".+"` '
-        "indicates that there is no restriction on usernames. Any non-empty, unique value is permitted, "
-        "and the minimum length of five isn't enforced. In this case, usernames don't need to include the `@` "
-        "character. If a name does include `@`, the portion ahead of the `@` can be used for logging in, "
-        'provided it identifies a unique user within the org.   * A login pattern of the form `"[...]+"` '
-        "indicates that usernames must only contain characters from the set given between the brackets. The "
-        "enclosing brackets and final `+` are required for this form. Character ranges can be indicated using "
-        "hyphens. To include the hyphen itself in the allowed set, the hyphen must appear first. Any characters "
-        "in the set except the hyphen, a-z, A-Z, and 0-9 must be preceded by a backslash (`\\`). For example, "
-        '`"[a-z13579\\.]+"` would restrict usernames to lowercase letters, odd digits, and periods, '
-        'while `"[-a-zA-Z0-9]+"` would allow basic alphanumeric characters and hyphens.',
+        description='Unique identifier for the user (`userName`)  The login property is validated according to its pattern '
+                    'attribute, which is a string. By default, the attribute is null. When the attribute is null, the '
+                    'username is required to be formatted as an email address as defined by [RFC 6531 Section '
+                    '3.3](http://tools.ietf.org/html/rfc6531#section-3.3). The pattern can be set through the API to one of '
+                    'the following forms. (The Admin Console provides access to the same forms.)   * A login pattern of '
+                    '`".+"` indicates that there is no restriction on usernames. Any non-empty, unique value is permitted, '
+                    'and the minimum length of five isn\'t enforced. In this case, usernames don\'t need to include the `@` '
+                    'character. If a name does include `@`, the portion ahead of the `@` can be used for logging in, provided '
+                    'it identifies a unique user within the org.   * A login pattern of the form `"[...]+"` indicates that '
+                    'usernames must only contain characters from the set given between the brackets. The enclosing brackets '
+                    'and final `+` are required for this form. Character ranges can be indicated using hyphens. To include '
+                    'the hyphen itself in the allowed set, the hyphen must appear first. Any characters in the set except the '
+                    'hyphen, a-z, A-Z, and 0-9 must be preceded by a backslash (`\\`). For example, `"[a-z13579\\.]+"` would '
+                    'restrict usernames to lowercase letters, odd digits, and periods, while `"[-a-zA-Z0-9]+"` would allow '
+                    'basic alphanumeric characters and hyphens.',
     )
     manager: Optional[UserSchemaAttribute] = Field(
         default=None, description="The `displayName` of the user's manager"
@@ -148,7 +147,7 @@ class UserSchemaBaseProperties(BaseModel):
     preferred_language: Optional[UserSchemaAttribute] = Field(
         default=None,
         description="User's preferred written or spoken languages. This property is formatted according to [RFC 7231 Section "
-        "5.3.5](https://tools.ietf.org/html/rfc7231#section-5.3.5).",
+                    "5.3.5](https://tools.ietf.org/html/rfc7231#section-5.3.5).",
         alias="preferredLanguage",
     )
     primary_phone: Optional[UserSchemaAttribute] = Field(
@@ -159,14 +158,14 @@ class UserSchemaBaseProperties(BaseModel):
     profile_url: Optional[UserSchemaAttribute] = Field(
         default=None,
         description="URL of the user's online profile (for example, a web page.) This property is formatted according to the "
-        "[Relative Uniform Resource Locators specification]("
-        "https://tools.ietf.org/html/draft-ietf-scim-core-schema-22#ref-ISO3166).",
+                    "[Relative Uniform Resource Locators "
+                    "specification](https://tools.ietf.org/html/draft-ietf-scim-core-schema-22#ref-ISO3166).",
         alias="profileUrl",
     )
     second_email: Optional[UserSchemaAttribute] = Field(
         default=None,
         description="Secondary email address of the user typically used for account recovery. This property is formatted "
-        "according to [RFC 5322 Section 3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
+                    "according to [RFC 5322 Section 3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
         alias="secondEmail",
     )
     state: Optional[UserSchemaAttribute] = Field(
@@ -180,8 +179,8 @@ class UserSchemaBaseProperties(BaseModel):
     )
     timezone: Optional[UserSchemaAttribute] = Field(
         default=None,
-        description="User's time zone. This property is formatted according to the [IANA Time Zone database format]("
-        "https://tools.ietf.org/html/rfc6557).",
+        description="User's time zone. This property is formatted according to the [IANA Time Zone database "
+                    "format](https://tools.ietf.org/html/rfc6557).",
     )
     title: Optional[UserSchemaAttribute] = Field(
         default=None, description='User\'s title, such as "Vice President"'
@@ -189,8 +188,8 @@ class UserSchemaBaseProperties(BaseModel):
     user_type: Optional[UserSchemaAttribute] = Field(
         default=None,
         description='Used to describe the organization to the user relationship such as "Employee" or "Contractor".  '
-        "**Note:** The `userType` field is an arbitrary string value and isn't related to the newer [User "
-        "Types](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserType/) feature.",
+                    '**Note:** The `userType` field is an arbitrary string value and isn\'t related to the newer [User '
+                    'Types](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserType/) feature.',
         alias="userType",
     )
     zip_code: Optional[UserSchemaAttribute] = Field(

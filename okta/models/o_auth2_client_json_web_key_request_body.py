@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -45,7 +44,7 @@ class OAuth2ClientJsonWebKeyRequestBody(BaseModel):
     )
     kid: Optional[StrictStr] = Field(
         default=None,
-        description="Unique identifier of the JSON Web Key in the OAUth 2.0 Client's JWKS",
+        description="Unique identifier of the JSON Web Key in the OAuth 2.0 client's JWKS",
     )
     kty: Optional[StrictStr] = Field(
         default=None,
@@ -55,7 +54,7 @@ class OAuth2ClientJsonWebKeyRequestBody(BaseModel):
         default=None, description="RSA key value (modulus) for key binding"
     )
     status: Optional[StrictStr] = Field(
-        default=None, description="Status of the OAuth 2.0 Client JSON Web Key"
+        default=None, description="Status of the OAuth 2.0 client JSON Web Key"
     )
     use: Optional[StrictStr] = Field(
         default=None, description="Acceptable use of the JSON Web Key"

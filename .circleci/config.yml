@@ -83,7 +83,7 @@ jobs:
               --repository $CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME \
               --commit $CIRCLE_SHA1 \
               --build-env "circleci" \
-              --suppress_output
+              --suppress-output
 
 workflows:
   "Circle CI Tests":

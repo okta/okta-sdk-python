@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -46,10 +45,10 @@ class OAuth2Claim(BaseModel):
 
     always_include_in_token: Optional[StrictBool] = Field(
         default=None,
-        description="Specifies whether to include Claims in the token. The value is always `TRUE` for access token Claims. "
-        "If the value is set to `FALSE` for an ID token claim, the Claim isn't included in the ID token when the "
-        "token is requested with the access token or with the `authorization_code`. The client instead uses the "
-        "access token to get Claims from the `/userinfo` endpoint.",
+        description="Specifies whether to include Claims in the token. The value is always `TRUE` for access token Claims. If "
+                    "the value is set to `FALSE` for an ID token claim, the Claim isn't included in the ID token when the "
+                    "token is requested with the access token or with the `authorization_code`. The client instead uses the "
+                    "access token to get Claims from the `/userinfo` endpoint.",
         alias="alwaysIncludeInToken",
     )
     claim_type: Optional[OAuth2ClaimType] = Field(default=None, alias="claimType")
@@ -63,9 +62,9 @@ class OAuth2Claim(BaseModel):
     )
     value: Optional[StrictStr] = Field(
         default=None,
-        description="Specifies the value of the Claim. This value must be a string literal if `valueType` is `GROUPS`, "
-        "and the string literal is matched with the selected `group_filter_type`. The value must be an Okta EL "
-        "expression if `valueType` is `EXPRESSION`.",
+        description="Specifies the value of the Claim. This value must be a string literal if `valueType` is `GROUPS`, and "
+                    "the string literal is matched with the selected `group_filter_type`. The value must be an Okta EL "
+                    "expression if `valueType` is `EXPRESSION`.",
     )
     value_type: Optional[OAuth2ClaimValueType] = Field(default=None, alias="valueType")
     links: Optional[LinksSelf] = Field(default=None, alias="_links")

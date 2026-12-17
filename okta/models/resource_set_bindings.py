@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -43,7 +42,7 @@ class ResourceSetBindings(BaseModel):
     roles: Optional[List[ResourceSetBindingRole]] = Field(
         default=None,
         description="Roles associated with the resource set binding. If there are more than 100 bindings for the specified "
-        "resource set, then the `_links.next` resource is returned with the next list of bindings.",
+                    "resource set, then the `_links.next` resource is returned with the next list of bindings.",
     )
     links: Optional[ResourceSetBindingsLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = ["roles", "_links"]

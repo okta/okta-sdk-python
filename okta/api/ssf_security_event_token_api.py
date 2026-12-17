@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,8 +22,7 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -47,13 +46,10 @@ class SSFSecurityEventTokenApi(ApiClient):
         security_event_token: Annotated[
             StrictStr,
             Field(
-                description="The request body is a signed [SET](https://datatracker.ietf.org/doc/html/rfc8417), "
-                            "which is a type "
-                            "of JSON Web Token (JWT).  For SET JWT header and body descriptions, see [SET JWT header]("
-                            "/openapi/okta-management/management/tag/SSFSecurityEventToken/#tag/SSFSecurityEventToken/schema"
-                            "/SecurityEventTokenRequestJwtHeader) and [SET JWT body payload]("
-                            "/openapi/okta-management/management/tag/SSFSecurityEventToken/#tag/SSFSecurityEventToken/schema"
-                            "/SecurityEventTokenRequestJwtBody). "
+                description="The request body is a signed [SET](https://datatracker.ietf.org/doc/html/rfc8417), which is a "
+                            "type of JSON Web Token (JWT).  For SET JWT header and body descriptions, see [SET JWT "
+                            "header](/openapi/okta-management/management/tags/ssfsecurityeventtoken) and [SET JWT body "
+                            "payload](/openapi/okta-management/management/tags/ssfsecurityeventtoken). "
             ),
         ],
         _request_timeout: Union[
@@ -70,15 +66,13 @@ class SSFSecurityEventTokenApi(ApiClient):
     ) -> None:
         """Publish a security event token
 
-        Publishes a Security Event Token (SET) sent by a Security Events Provider. After the token is verified, Okta ingests
+        Publishes a security event token (SET) sent by a security events provider. After the token is verified, Okta ingests
         the event and performs any appropriate action.
 
-        :param security_event_token: The request body is a signed [SET](https://datatracker.ietf.org/doc/html/rfc8417),
-        which is a type of JSON Web Token (JWT).  For SET JWT header and body descriptions, see [SET JWT header](
-        /openapi/okta-management/management/tag/SSFSecurityEventToken/#tag/SSFSecurityEventToken/schema
-        /SecurityEventTokenRequestJwtHeader) and [SET JWT body payload](
-        /openapi/okta-management/management/tag/SSFSecurityEventToken/#tag/SSFSecurityEventToken/schema
-        /SecurityEventTokenRequestJwtBody).  (required)
+        :param security_event_token: The request body is a signed [SET](https://datatracker.ietf.org/doc/html/rfc8417), which
+        is a type of JSON Web Token (JWT).  For SET JWT header and body descriptions, see [SET JWT
+        header](/openapi/okta-management/management/tags/ssfsecurityeventtoken) and [SET JWT body
+        payload](/openapi/okta-management/management/tags/ssfsecurityeventtoken).  (required)
         :type security_event_token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

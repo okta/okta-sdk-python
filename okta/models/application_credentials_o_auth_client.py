@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.o_auth_endpoint_authentication_method import (
     OAuthEndpointAuthenticationMethod,
@@ -50,25 +48,25 @@ class ApplicationCredentialsOAuthClient(BaseModel):
     ] = Field(
         default=None,
         description="Unique identifier for the OAuth 2.0 client app  > **Notes:** > * If you don't specify the `client_id`, "
-        "this immutable property is populated with the [Application instance ID]("
-        "/openapi/okta-management/management/tag/Application/#tag/Application/operation/getApplication!c=200"
-        "&path=4/id&t=response). > * The `client_id` must consist of alphanumeric characters or the following "
-        "special characters: `$-_.+!*'(),`. > * You can't use the reserved word `ALL_CLIENTS`.",
+                    "this immutable property is populated with the [Application instance "
+                    "ID](/openapi/okta-management/management/tags/application/other/replaceapplication#application/"
+                    "replaceapplication/t=response&c=200&path=&d=0/id). > * The `client_id` must consist of alphanumeric "
+                    "characters or the following special characters: `$-_.+!*'(),`. > * You can't use the reserved word "
+                    "`ALL_CLIENTS`.",
     )
     client_secret: Optional[
         Annotated[str, Field(min_length=14, strict=True, max_length=100)]
     ] = Field(
         default=None,
         description="OAuth 2.0 client secret string (used for confidential clients)  > **Notes:** If a `client_secret` isn't "
-        "provided on creation, and the `token_endpoint_auth_method` requires one, Okta generates a random "
-        "`client_secret` for the client app. > The `client_secret` is only shown when an OAuth 2.0 client app is "
-        "created or updated (and only if the `token_endpoint_auth_method` requires a client secret).",
+                    "provided on creation, and the `token_endpoint_auth_method` requires one, Okta generates a random "
+                    "`client_secret` for the client app. > The `client_secret` is only shown when an OAuth 2.0 client app is "
+                    "created or updated (and only if the `token_endpoint_auth_method` requires a client secret).",
     )
     pkce_required: Optional[StrictBool] = Field(
         default=True,
-        description="Requires Proof Key for Code Exchange (PKCE) for additional verification. If "
-        "`token_endpoint_auth_method` is `none`, then `pkce_required` must be `true`. The default is `true` for "
-        "browser and native app types.",
+        description="Requires Proof Key for Code Exchange (PKCE) for additional verification. If `token_endpoint_auth_method` "
+                    "is `none`, then `pkce_required` must be `true`. The default is `true` for browser and native app types.",
     )
     token_endpoint_auth_method: Optional[OAuthEndpointAuthenticationMethod] = (
         OAuthEndpointAuthenticationMethod.CLIENT_SECRET_BASIC

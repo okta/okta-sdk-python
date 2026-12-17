@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -38,6 +38,7 @@ class UserRiskLevelPut(str, Enum):
     """
     HIGH = "HIGH"
     LOW = "LOW"
+    MEDIUM = "MEDIUM"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

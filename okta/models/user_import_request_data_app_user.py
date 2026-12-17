@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -40,9 +39,9 @@ class UserImportRequestDataAppUser(BaseModel):
     profile: Optional[Dict[str, StrictStr]] = Field(
         default=None,
         description="Provides the name-value pairs of the attributes contained in the app user profile of the user who is "
-        "being imported. You can change the values of attributes in the user's app profile by means of the "
-        "`commands` object you return. If you change attributes in the app profile, they then flow through to "
-        "the Okta user profile, based on matching and mapping rules.",
+                    "being imported. You can change  the values of attributes in the user's app profile by means of the "
+                    "`commands` object you return. If you change attributes in the app  profile, they then flow through to "
+                    "the Okta user profile, based on matching and mapping rules.",
     )
     __properties: ClassVar[List[str]] = ["profile"]
 

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -62,13 +61,13 @@ class OAuthMetadata(BaseModel):
     ] = Field(
         default=None,
         description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>A list of signing '
-        "algorithms that this authorization server supports for signed requests.",
+                    'algorithms that this authorization server supports for signed requests.',
     )
     backchannel_token_delivery_modes_supported: Optional[List[TokenDeliveryMode]] = (
         Field(
             default=None,
             description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>The delivery '
-            "modes that this authorization server supports for Client-Initiated Backchannel Authentication.",
+                        'modes that this authorization server supports for Client-Initiated Backchannel Authentication.',
         )
     )
     claims_supported: Optional[List[StrictStr]] = Field(
@@ -83,7 +82,7 @@ class OAuthMetadata(BaseModel):
     dpop_signing_alg_values_supported: Optional[List[StrictStr]] = Field(
         default=None,
         description="A list of signing algorithms supported by this authorization server for Demonstrating "
-        "Proof-of-Possession (DPoP) JWTs.",
+                    "Proof-of-Possession (DPoP) JWTs.",
     )
     end_session_endpoint: Optional[StrictStr] = Field(
         default=None, description="URL of the authorization server's logout endpoint."
@@ -105,7 +104,7 @@ class OAuthMetadata(BaseModel):
     issuer: Optional[StrictStr] = Field(
         default=None,
         description="The authorization server's issuer identifier. In the context of this document, this is your "
-        "authorization server's base URL. This becomes the `iss` claim in an access token.",
+                    "authorization server's base URL. This becomes the `iss` claim in an access token.",
     )
     jwks_uri: Optional[StrictStr] = Field(
         default=None,
@@ -133,7 +132,7 @@ class OAuthMetadata(BaseModel):
     response_types_supported: Optional[List[ResponseTypesSupported]] = Field(
         default=None,
         description="A list of the `response_type` values that this authorization server supports. Can be a combination of "
-        "`code`, `token`, and `id_token`.",
+                    "`code`, `token`, and `id_token`.",
     )
     revocation_endpoint: Optional[StrictStr] = Field(
         default=None,
@@ -152,9 +151,9 @@ class OAuthMetadata(BaseModel):
     subject_types_supported: Optional[List[SubjectType]] = Field(
         default=None,
         description="A list of the Subject Identifier types that this authorization server supports. Valid types include "
-        "`pairwise` and `public`, but only `public` is currently supported. See the [Subject Identifier Types]("
-        "https://openid.net/specs/openid-connect-core-1_0.html#SubjectIDTypes) section in the OpenID Connect "
-        "specification.",
+                    "`pairwise` and `public`, but only `public` is currently supported. See the [Subject Identifier "
+                    "Types](https://openid.net/specs/openid-connect-core-1_0.html#SubjectIDTypes) section in the OpenID "
+                    "Connect specification.",
     )
     token_endpoint: Optional[StrictStr] = Field(
         default=None, description="URL of the authorization server's token endpoint."

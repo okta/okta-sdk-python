@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -36,9 +36,9 @@ class DNSRecordTypeDomains(str, Enum):
     """
     allowed enum values
     """
+    CAA = "CAA"
     CNAME = "CNAME"
     TXT = "TXT"
-    CAA = "CAA"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

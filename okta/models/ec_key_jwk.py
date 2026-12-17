@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,8 +33,8 @@ from typing_extensions import Self
 
 class ECKeyJWK(BaseModel):
     """
-    Elliptic curve key in JSON Web Key (JWK) format. It's used during enrollment to encrypt fulfillment requests to Yubico,
-    or during activation to verify Yubico's JWS (JSON Web Signature) objects in fulfillment responses. The currently agreed
+    Elliptic curve key in JSON Web Key (JWK) format. It's used during enrollment to encrypt fulfillment requests to Yubico, or
+    during activation to verify Yubico's JWS (JSON Web Signature) objects in fulfillment responses. The currently agreed
     protocol uses P-384.
     """  # noqa: E501
 
@@ -44,8 +43,8 @@ class ECKeyJWK(BaseModel):
     kty: StrictStr = Field(description="The type of public key")
     use: StrictStr = Field(
         description="The intended use for the key. This value is either `enc` (encryption) during enrollment, when Okta uses "
-        "the ECKeyJWK to encrypt requests to Yubico. Or it's `sig` (signature) during activation, when Okta uses "
-        "the ECKeyJWK to verify the responses from Yubico."
+                    "the ECKeyJWK to encrypt requests to Yubico. Or it's `sig` (signature) during activation, when Okta uses "
+                    "the ECKeyJWK to verify the responses from Yubico."
     )
     x: StrictStr = Field(
         description="The public x coordinate for the elliptic curve point"

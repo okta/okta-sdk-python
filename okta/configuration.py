@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -70,6 +70,12 @@ class Configuration:
           values before.
         :param ssl_ca_cert: str - the path to a file of concatenated CA certificates
           in PEM format.
+        :param authorization_mode: Authorization scheme prefix for the access token
+          (e.g. "Bearer " or "DPoP ").
+        :param dpop_enabled: Enable DPoP (Demonstrating Proof-of-Possession) per RFC 9449.
+        :param dpop_private_key: Private key used for DPoP proof generation.
+        :param dpop_key_rotation_interval: DPoP key rotation interval in seconds
+          (default: 86400 = 24 hours).
 
         warning::
             **Thread Safety**: Configuration objects should be treated as immutable
@@ -454,7 +460,7 @@ class Configuration:
             "OS: {env}\n"
             "Python Version: {pyversion}\n"
             "Version of the API: 5.1.0\n"
-            "SDK Package Version: 1.0.0".format(env=sys.platform, pyversion=sys.version)
+            "SDK Package Version: 4.0.0".format(env=sys.platform, pyversion=sys.version)
         )
 
     def get_host_settings(self):
@@ -468,9 +474,8 @@ class Configuration:
                 "description": "No description provided",
                 "variables": {
                     "yourOktaDomain": {
-                        "description": "The domain of your organization. This can be a provided subdomain of an official "
-                        "okta domain (okta.com, oktapreview.com, etc) or one of your configured custom "
-                        "domains.",
+                        "description": "The domain of your organization. This can be a provided subdomain of an official okta "
+                                       "domain (okta.com, oktapreview.com, etc) or one of your configured custom domains.",
                         "default_value": "subdomain.okta.com",
                     }
                 },

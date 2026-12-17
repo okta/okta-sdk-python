@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**context** | [**RegistrationInlineHookSSRDataAllOfDataContext**](RegistrationInlineHookSSRDataAllOfDataContext.md) |  | [optional] 
+**context** | [**TelephonyRequestDataContext**](TelephonyRequestDataContext.md) |  | [optional] 
 **message_profile** | [**TelephonyRequestDataMessageProfile**](TelephonyRequestDataMessageProfile.md) |  | [optional] 
 **user_profile** | [**TelephonyRequestDataUserProfile**](TelephonyRequestDataUserProfile.md) |  | [optional] 
 

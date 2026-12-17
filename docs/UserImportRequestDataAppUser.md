@@ -6,7 +6,7 @@ The app user profile being imported
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**profile** | **Dict[str, str]** | Provides the name-value pairs of the attributes contained in the app user profile of the user who is being imported. You can change the values of attributes in the user&#39;s app profile by means of the &#x60;commands&#x60; object you return. If you change attributes in the app profile, they then flow through to the Okta user profile, based on matching and mapping rules. | [optional] 
+**profile** | **Dict[str, str]** | Provides the name-value pairs of the attributes contained in the app user profile of the user who is being imported. You can change  the values of attributes in the user&#39;s app profile by means of the &#x60;commands&#x60; object you return. If you change attributes in the app  profile, they then flow through to the Okta user profile, based on matching and mapping rules. | [optional] 
 
 ## Example
 

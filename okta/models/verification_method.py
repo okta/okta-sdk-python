@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict
 
@@ -44,11 +42,10 @@ if TYPE_CHECKING:
     from okta.models.id_proofing_method import IdProofingMethod
 
 
-class VerificationMethod(BaseModel):
+class VerificationMethod(BaseModel):  # noqa: F811  # fmt: skip
     """
     The method used to verify a user
     """  # noqa: E501
-
     type: Optional[PolicyRuleVerificationMethodType] = None
     __properties: ClassVar[List[str]] = ["type"]
 

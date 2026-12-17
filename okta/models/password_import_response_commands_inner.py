@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -44,7 +43,7 @@ class PasswordImportResponseCommandsInner(BaseModel):
     type: Optional[Any] = Field(
         default=None,
         description="The location where you specify the command. For the password import inline hook, there's only one "
-        "command, `com.okta.action.update`.",
+                    "command, `com.okta.action.update`.",
     )
     value: Optional[PasswordImportResponseCommandsInnerValue] = None
     __properties: ClassVar[List[str]] = ["type", "value"]

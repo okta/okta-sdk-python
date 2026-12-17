@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -38,11 +37,11 @@ from okta.models.user_factor_signed_nonce_profile import UserFactorSignedNoncePr
 
 class UserFactorSignedNonce(UserFactor):
     """
-    `signed_nonce` is the factor type for [Okta FastPass](
-    https://help.okta.com/oie/en-us/content/topics/identity-engine/devices/fp/fp-main.htm). You can't use the Factors API to
-    enroll or activate Okta FastPass (`signed_nonce`) for a user. Use the [Okta Verify](
-    https://help.okta.com/en-us/content/topics/mobile/okta-verify-overview.htm) authenticator enrollment flow instead.  You
-    can use the Factors API to list and delete `signed_nonce` factors.
+    `signed_nonce` is the factor type for [Okta
+    FastPass](https://help.okta.com/oie/en-us/content/topics/identity-engine/devices/fp/fp-main.htm). You can't use the Factors
+    API to enroll or activate Okta FastPass (`signed_nonce`) for a user. Use the [Okta
+    Verify](https://help.okta.com/en-us/content/topics/mobile/okta-verify-overview.htm) authenticator enrollment flow instead.
+    You can use the Factors API to list and delete `signed_nonce` factors.
     """  # noqa: E501
 
     factor_type: Optional[Any] = Field(default=None, alias="factorType")

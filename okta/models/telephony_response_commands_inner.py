@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,12 +43,12 @@ class TelephonyResponseCommandsInner(BaseModel):
     type: Optional[StrictStr] = Field(
         default=None,
         description="The location where you specify the command. For the telephony inline hook, there's only one command, "
-        "`com.okta.telephony.action`.",
+                    "`com.okta.telephony.action`.",
     )
     value: Optional[List[TelephonyResponseCommandsInnerValueInner]] = Field(
         default=None,
         description="The status of the telephony operation along with optional additional information about the provider, "
-        "transaction ID and any other transaction metadata.",
+                    "transaction ID and any other transaction metadata.",
     )
     __properties: ClassVar[List[str]] = ["type", "value"]
 

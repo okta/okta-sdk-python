@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import time
+import warnings
 from http import HTTPStatus
 from typing import Any, Dict
 
@@ -146,6 +147,8 @@ class RequestExecutor:
             url (str): URL to send request to
             body (dict, optional): Request body. Defaults to None.
             headers (dict, optional): Request headers. Defaults to None.
+            form (dict, optional): Form data. Defaults to None.
+            headers (dict, optional): Request headers. Defaults to None.
             form (dict or list, optional): Form data. Dict for url-encoded forms,
                 list of tuples for multipart file uploads. Defaults to None.
             oauth: Should use oauth? Defaults to False.
@@ -183,6 +186,14 @@ class RequestExecutor:
                     access_token, token_type = cached_value
                 else:
                     # Legacy format: just the token string
+                    # Deprecated in v4.0.0; support will be removed in v5.0.0.
+                    warnings.warn(
+                        "A legacy string-format OAuth token was found in the cache. "
+                        "Support for this format is deprecated and will be removed in "
+                        "v5.0.0; cache entries must be (token, token_type) tuples.",
+                        DeprecationWarning,
+                        stacklevel=2,
+                    )
                     # If DPoP is enabled, we cannot safely assume this is a Bearer token
                     # Invalidate cache and fetch fresh token to avoid auth failures
                     if self._oauth.is_dpop_enabled():
@@ -232,12 +243,18 @@ class RequestExecutor:
                     )
 
                     # Add DPoP header and user agent extension
-                    headers.update({
-                        "DPoP": dpop_proof,
-                        "x-okta-user-agent-extended": DPOP_USER_AGENT_EXTENSION
-                    })
+                    headers.update(
+                        {
+                            "DPoP": dpop_proof,
+                            "x-okta-user-agent-extended": DPOP_USER_AGENT_EXTENSION,
+                        }
+                    )
 
-                    logger.debug("Added DPoP proof to %s request to %s", method, truncate_url(url))
+                    logger.debug(
+                        "Added DPoP proof to %s request to %s",
+                        method,
+                        truncate_url(url),
+                    )
 
         # Add content type header if request body exists
         if body:
@@ -362,7 +379,7 @@ class RequestExecutor:
             and res_details.status in (400, 401)
         ):
             # Note: aiohttp.ClientResponse.headers is CIMultiDictProxy (case-insensitive per RFC 9110)
-            dpop_nonce = headers.get('dpop-nonce')
+            dpop_nonce = headers.get("dpop-nonce")
 
             if dpop_nonce:
                 logger.debug(
@@ -377,15 +394,20 @@ class RequestExecutor:
                 # Check if this is a use_dpop_nonce error — if so, retry the request
                 should_retry = False
                 try:
-                    body = json.loads(resp_body) if isinstance(resp_body, str) else resp_body
-                    error_code = body.get('error', '') if isinstance(body, dict) else ''
+                    body = (
+                        json.loads(resp_body)
+                        if isinstance(resp_body, str)
+                        else resp_body
+                    )
+                    error_code = body.get("error", "") if isinstance(body, dict) else ""
                     if error_code:
                         if is_dpop_error(error_code):
                             logger.error(
                                 "DPoP Error (%s): %s",
-                                error_code, get_dpop_error_message(error_code),
+                                error_code,
+                                get_dpop_error_message(error_code),
                             )
-                        if error_code == 'use_dpop_nonce' and dpop_generator:
+                        if error_code == "use_dpop_nonce" and dpop_generator:
                             should_retry = True
                 except (json.JSONDecodeError, ValueError):
                     pass  # Response body is not valid JSON — skip error check
@@ -402,11 +424,13 @@ class RequestExecutor:
                             http_method=request["method"],
                             http_url=request["url"],
                             access_token=access_token,
-                            nonce=dpop_nonce
+                            nonce=dpop_nonce,
                         )
                         request["headers"]["DPoP"] = dpop_proof
                         # Retry the request (count as 1 attempt to prevent infinite loops)
-                        return await self.fire_request_helper(request, attempts + 1, request_start_time)
+                        return await self.fire_request_helper(
+                            request, attempts + 1, request_start_time
+                        )
 
         if attempts < max_retries and self.is_retryable_status(res_details.status):
             date_time = headers.get("Date", "")
@@ -463,7 +487,8 @@ class RequestExecutor:
                 # backoff
                 backoff_seconds = self.calculate_backoff(retry_limit_reset, date_time)
                 logger.info(
-                    "Hit rate limit. Retry request in %s seconds.", backoff_seconds,
+                    "Hit rate limit. Retry request in %s seconds.",
+                    backoff_seconds,
                 )
                 logger.debug("Value of retry_limit_reset: %s", retry_limit_reset)
                 logger.debug("Value of date_time: %s", date_time)
@@ -471,8 +496,12 @@ class RequestExecutor:
                 if (
                     current_req_start_time + backoff_seconds
                 ) - request_start_time > req_timeout and req_timeout > 0:
-                    return (None, res_details, resp_body,
-                            Exception("Request Timeout exceeded."))
+                    return (
+                        None,
+                        res_details,
+                        resp_body,
+                        Exception("Request Timeout exceeded."),
+                    )
 
             # Setup retry request
             attempts += 1

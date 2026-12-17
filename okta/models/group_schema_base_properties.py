@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -36,8 +35,8 @@ from okta.models.group_schema_attribute import GroupSchemaAttribute
 
 class GroupSchemaBaseProperties(BaseModel):
     """
-    All Okta-defined profile properties are defined in a profile subschema with the resolution scope `#base`. These
-    properties can't be removed or edited, regardless of any attempt to do so.
+    All Okta-defined profile properties are defined in a profile subschema with the resolution scope `#base`. These properties
+    can't be removed or edited, regardless of any attempt to do so.
     """  # noqa: E501
 
     description: Optional[GroupSchemaAttribute] = Field(

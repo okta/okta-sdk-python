@@ -54,7 +54,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -72,7 +72,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -142,7 +142,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     policy_rule = okta.AuthorizationServerPolicyRuleRequest() # AuthorizationServerPolicyRuleRequest | 
 
     try:
@@ -162,7 +162,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **policy_rule** | [**AuthorizationServerPolicyRuleRequest**](AuthorizationServerPolicyRuleRequest.md)|  | 
 
 ### Return type
@@ -231,7 +231,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -249,7 +249,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -317,7 +317,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -335,7 +335,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -404,7 +404,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
 
     try:
@@ -424,7 +424,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
 
 ### Return type
@@ -493,7 +493,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
 
     try:
         # List all policy rules
@@ -512,7 +512,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
 
 ### Return type
 
@@ -581,7 +581,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AuthorizationServerRulesApi(api_client)
     auth_server_id = 'GeGRTEr7f3yu2n7grw22' # str | `id` of the Authorization Server
-    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the Policy
+    policy_id = '00plrilJ7jZ66Gn0X0g3' # str | `id` of the policy
     rule_id = 'ruld3hJ7jZh4fn0st0g3' # str | `id` of the policy rule
     policy_rule = okta.AuthorizationServerPolicyRuleRequest() # AuthorizationServerPolicyRuleRequest | 
 
@@ -602,7 +602,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **auth_server_id** | **str**| &#x60;id&#x60; of the Authorization Server | 
- **policy_id** | **str**| &#x60;id&#x60; of the Policy | 
+ **policy_id** | **str**| &#x60;id&#x60; of the policy | 
  **rule_id** | **str**| &#x60;id&#x60; of the policy rule | 
  **policy_rule** | [**AuthorizationServerPolicyRuleRequest**](AuthorizationServerPolicyRuleRequest.md)|  | 
 

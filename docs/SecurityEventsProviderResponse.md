@@ -1,16 +1,16 @@
 # SecurityEventsProviderResponse
 
-The Security Events Provider response
+The security events provider response
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The unique identifier of this instance | [optional] [readonly] 
-**name** | **str** | The name of the Security Events Provider instance | [optional] 
+**name** | **str** | The name of the security events provider instance | [optional] 
 **settings** | [**SecurityEventsProviderSettingsResponse**](SecurityEventsProviderSettingsResponse.md) |  | [optional] 
-**status** | **str** | Indicates whether the Security Events Provider is active or not | [optional] [readonly] 
-**type** | **str** | The application type of the Security Events Provider | [optional] 
+**status** | **str** | Indicates whether the security events provider is active or not | [optional] [readonly] 
+**type** | **str** | The app type of the security events provider | [optional] 
 **links** | [**LinksSelfAndLifecycle**](LinksSelfAndLifecycle.md) |  | [optional] 
 
 ## Example

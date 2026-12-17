@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -37,10 +36,10 @@ from okta.models.feature_stage_value import FeatureStageValue
 
 class FeatureStage(BaseModel):
     """
-    Current release cycle stage of a feature  If a feature's stage value is `EA`, the state is `null` and not returned. If
-    the value is `BETA`, the state is `OPEN` or `CLOSED` depending on whether the `BETA` feature is manageable.  > **Note:**
-    If a feature's stage is `OPEN BETA`, you can update it only in Preview cells. If a feature's stage is `CLOSED BETA`,
-    you can disable it only in Preview cells.
+    Current release cycle stage of a feature  If a feature's stage value is `EA`, the state is `null` and not returned. If the
+    value is `BETA`, the state is `OPEN` or `CLOSED` depending on whether the `BETA` feature is manageable.  > **Note:** If a
+    feature's stage is `OPEN BETA`, you can update it only in Preview cells. If a feature's stage is `CLOSED BETA`, you can
+    disable it only in Preview cells.
     """  # noqa: E501
 
     state: Optional[FeatureStageState] = None

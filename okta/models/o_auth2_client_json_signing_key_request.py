@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,146 +24,212 @@ from __future__ import annotations
 
 import json
 import pprint
-import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
+
+from okta.models.o_auth2_client_json_web_key_ec_request import (
+    OAuth2ClientJsonWebKeyECRequest,
+)
+from okta.models.o_auth2_client_json_web_key_rsa_request import (
+    OAuth2ClientJsonWebKeyRsaRequest,
+)
+
+OAUTH2CLIENTJSONSIGNINGKEYREQUEST_ONE_OF_SCHEMAS = [
+    "OAuth2ClientJsonWebKeyECRequest",
+    "OAuth2ClientJsonWebKeyRsaRequest",
+]
 
 
 class OAuth2ClientJsonSigningKeyRequest(BaseModel):
     """
     A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses
-    signing keys to verify the signature of a JWT when provided for the `private_key_jwt` client authentication method or
-    for a signed authorize request object. Okta supports both RSA and Elliptic Curve (EC) keys for signing tokens.
-    """  # noqa: E501
+    signing keys to verify the signature of a JWT when provided for the `private_key_jwt` client authentication method or for a
+    signed authorize request object. Okta supports both RSA and Elliptic Curve (EC) keys for signing tokens.
+    """
 
-    kid: Optional[StrictStr] = Field(
-        default=None,
-        description="Unique identifier of the JSON Web Key in the OAuth 2.0 client's JWKS",
-    )
-    status: Optional[StrictStr] = Field(
-        default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
-    )
-    kty: Optional[StrictStr] = Field(
-        default=None,
-        description="Cryptographic algorithm family for the certificate's key pair",
-    )
-    alg: Optional[StrictStr] = Field(
-        default=None, description="Algorithm used in the key"
-    )
-    use: Optional[StrictStr] = Field(
-        default=None, description="Acceptable use of the JSON Web Key"
-    )
-    discriminator: Optional[Any] = None
-    __properties: ClassVar[List[str]] = [
-        "kid",
-        "status",
-        "kty",
-        "alg",
-        "use",
-        "discriminator",
-    ]
-
-    @field_validator("status")
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["ACTIVE", "INACTIVE"]):
-            raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
-        return value
-
-    @field_validator("kty")
-    def kty_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["RSA", "EC"]):
-            raise ValueError("must be one of enum values ('RSA', 'EC')")
-        return value
-
-    @field_validator("use")
-    def use_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["sig"]):
-            raise ValueError("must be one of enum values ('sig')")
-        return value
+    # data type: OAuth2ClientJsonWebKeyRsaRequest
+    oneof_schema_1_validator: Optional[OAuth2ClientJsonWebKeyRsaRequest] = None
+    # data type: OAuth2ClientJsonWebKeyECRequest
+    oneof_schema_2_validator: Optional[OAuth2ClientJsonWebKeyECRequest] = None
+    actual_instance: Optional[
+        Union[OAuth2ClientJsonWebKeyECRequest, OAuth2ClientJsonWebKeyRsaRequest]
+    ] = None
+    one_of_schemas: Set[str] = {
+        "OAuth2ClientJsonWebKeyECRequest",
+        "OAuth2ClientJsonWebKeyRsaRequest",
+    }
 
     model_config = ConfigDict(
-        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
 
-    def to_str(self) -> str:
-        """Returns the string representation of the model using alias"""
-        return pprint.pformat(self.model_dump(by_alias=True))
+    discriminator_value_class_map: Dict[str, str] = {}
+
+    def __init__(self, *args, **kwargs) -> None:
+        if args:
+            if len(args) > 1:
+                raise ValueError(
+                    "If a position argument is used, only 1 is allowed to set `actual_instance`"
+                )
+            if kwargs:
+                raise ValueError(
+                    "If a position argument is used, keyword arguments cannot be used."
+                )
+            super().__init__(actual_instance=args[0])
+        else:
+            super().__init__(**kwargs)
+
+    @field_validator("actual_instance")
+    def actual_instance_must_validate_oneof(cls, v):
+        error_messages = []
+        match = 0
+        # validate data type: OAuth2ClientJsonWebKeyRsaRequest
+        if not isinstance(v, OAuth2ClientJsonWebKeyRsaRequest):
+            error_messages.append(
+                f"Error! Input type `{type(v)}` is not `OAuth2ClientJsonWebKeyRsaRequest`"
+            )
+        else:
+            match += 1
+        # validate data type: OAuth2ClientJsonWebKeyECRequest
+        if not isinstance(v, OAuth2ClientJsonWebKeyECRequest):
+            error_messages.append(
+                f"Error! Input type `{type(v)}` is not `OAuth2ClientJsonWebKeyECRequest`"
+            )
+        else:
+            match += 1
+        if match > 1:
+            # more than 1 match
+            raise ValueError(
+                "Multiple matches found when setting `actual_instance` in OAuth2ClientJsonSigningKeyRequest with oneOf "
+                "schemas: OAuth2ClientJsonWebKeyECRequest, OAuth2ClientJsonWebKeyRsaRequest. Details: "
+                + ", ".join(error_messages)
+            )
+        elif match == 0:
+            # no match
+            raise ValueError(
+                "No match found when setting `actual_instance` in OAuth2ClientJsonSigningKeyRequest with oneOf schemas: "
+                "OAuth2ClientJsonWebKeyECRequest, OAuth2ClientJsonWebKeyRsaRequest. Details: "
+                + ", ".join(error_messages)
+            )
+        else:
+            return v
+
+    @classmethod
+    def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        return cls.from_json(json.dumps(obj))
+
+    @classmethod
+    def from_json(cls, json_str: str) -> Self:
+        """Returns the object represented by the json string"""
+        instance = cls.model_construct()
+        error_messages = []
+        match = 0
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("kty")
+        if not _data_type:
+            raise ValueError(
+                "Failed to lookup data type from the field `kty` in the input."
+            )
+
+        # check if data type is `OAuth2ClientJsonWebKeyECRequest`
+        if _data_type == "EC":
+            instance.actual_instance = OAuth2ClientJsonWebKeyECRequest.from_json(
+                json_str
+            )
+            return instance
+
+        # check if data type is `OAuth2ClientJsonWebKeyRsaRequest`
+        if _data_type == "RSA":
+            instance.actual_instance = OAuth2ClientJsonWebKeyRsaRequest.from_json(
+                json_str
+            )
+            return instance
+
+        # check if data type is `OAuth2ClientJsonWebKeyECRequest`
+        if _data_type == "OAuth2ClientJsonWebKeyECRequest":
+            instance.actual_instance = OAuth2ClientJsonWebKeyECRequest.from_json(
+                json_str
+            )
+            return instance
+
+        # check if data type is `OAuth2ClientJsonWebKeyRsaRequest`
+        if _data_type == "OAuth2ClientJsonWebKeyRsaRequest":
+            instance.actual_instance = OAuth2ClientJsonWebKeyRsaRequest.from_json(
+                json_str
+            )
+            return instance
+
+        # deserialize data into OAuth2ClientJsonWebKeyRsaRequest
+        try:
+            instance.actual_instance = OAuth2ClientJsonWebKeyRsaRequest.from_json(
+                json_str
+            )
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into OAuth2ClientJsonWebKeyECRequest
+        try:
+            instance.actual_instance = OAuth2ClientJsonWebKeyECRequest.from_json(
+                json_str
+            )
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+
+        if match > 1:
+            # more than 1 match
+            raise ValueError(
+                "Multiple matches found when deserializing the JSON string into OAuth2ClientJsonSigningKeyRequest with oneOf "
+                "schemas: OAuth2ClientJsonWebKeyECRequest, OAuth2ClientJsonWebKeyRsaRequest. Details: "
+                + ", ".join(error_messages)
+            )
+        elif match == 0:
+            # no match
+            raise ValueError(
+                "No match found when deserializing the JSON string into OAuth2ClientJsonSigningKeyRequest with oneOf schemas: "
+                "OAuth2ClientJsonWebKeyECRequest, OAuth2ClientJsonWebKeyRsaRequest. Details: "
+                + ", ".join(error_messages)
+            )
+        else:
+            return instance
 
     def to_json(self) -> str:
-        """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        """Returns the JSON representation of the actual instance"""
+        if self.actual_instance is None:
+            return "null"
 
-    @classmethod
-    def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of OAuth2ClientJsonSigningKeyRequest from a JSON string"""
-        return cls.from_dict(json.loads(json_str))
+        if hasattr(self.actual_instance, "to_json") and callable(
+            self.actual_instance.to_json
+        ):
+            return self.actual_instance.to_json()
+        else:
+            return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Dict[str, Any]:
-        """Return the dictionary representation of the model using alias.
-
-        This has the following differences from calling pydantic's
-        `self.model_dump(by_alias=True)`:
-
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        """
-        excluded_fields: Set[str] = set([])
-
-        _dict = self.model_dump(
-            by_alias=True,
-            exclude=excluded_fields,
-            exclude_none=True,
-        )
-        # set to None if kid (nullable) is None
-        # and model_fields_set contains the field
-        if self.kid is None and "kid" in self.model_fields_set:
-            _dict["kid"] = None
-
-        # set to None if discriminator (nullable) is None
-        # and model_fields_set contains the field
-        if self.discriminator is None and "discriminator" in self.model_fields_set:
-            _dict["discriminator"] = None
-
-        return _dict
-
-    @classmethod
-    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of OAuth2ClientJsonSigningKeyRequest from a dict"""
-        if obj is None:
+    def to_dict(
+        self,
+    ) -> Optional[
+        Union[
+            Dict[str, Any],
+            OAuth2ClientJsonWebKeyECRequest,
+            OAuth2ClientJsonWebKeyRsaRequest,
+        ]
+    ]:
+        """Returns the dict representation of the actual instance"""
+        if self.actual_instance is None:
             return None
 
-        if not isinstance(obj, dict):
-            return cls.model_validate(obj)
+        if hasattr(self.actual_instance, "to_dict") and callable(
+            self.actual_instance.to_dict
+        ):
+            return self.actual_instance.to_dict()
+        else:
+            # primitive type
+            return self.actual_instance
 
-        _obj = cls.model_validate(
-            {
-                "kid": obj.get("kid"),
-                "status": (
-                    obj.get("status") if obj.get("status") is not None else "ACTIVE"
-                ),
-                "kty": obj.get("kty"),
-                "alg": obj.get("alg"),
-                "use": obj.get("use"),
-                "discriminator": obj.get("discriminator"),
-            }
-        )
-        return _obj
+    def to_str(self) -> str:
+        """Returns the string representation of the actual instance"""
+        return pprint.pformat(self.model_dump())

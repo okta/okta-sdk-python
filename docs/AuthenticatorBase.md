@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created** | **datetime** | Timestamp when the authenticator was created | [optional] [readonly] 
+**description** | **str** | The description of the authenticator. This setting is only available for the &#x60;webauthn&#x60; authenticator type (Passkeys). | [optional] 
 **id** | **str** | A unique identifier for the authenticator | [optional] [readonly] 
 **key** | [**AuthenticatorKeyEnum**](AuthenticatorKeyEnum.md) |  | [optional] 
 **last_updated** | **datetime** | Timestamp when the authenticator was last modified | [optional] [readonly] 

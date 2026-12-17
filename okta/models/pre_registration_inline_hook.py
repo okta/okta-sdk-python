@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
 
@@ -38,7 +37,26 @@ class PreRegistrationInlineHook(BaseModel):
     """  # noqa: E501
 
     inline_hook_id: Optional[StrictStr] = Field(default=None, alias="inlineHookId")
-    __properties: ClassVar[List[str]] = ["inlineHookId"]
+    scopes: Optional[List[StrictStr]] = Field(
+        default=None,
+        description="Specifies the use cases when the configured pre-registration inline hook is invoked. This property is "
+                    "required when `preRegistrationInlineHooks` is set. Include both values to invoke the hook during "
+                    "self-service registration and progressive profiling.",
+    )
+    __properties: ClassVar[List[str]] = ["inlineHookId", "scopes"]
+
+    @field_validator("scopes")
+    def scopes_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(["SELF_SERVICE_REGISTRATION", "PROGRESSIVE_PROFILING"]):
+                raise ValueError(
+                    "each list item must be one of ('SELF_SERVICE_REGISTRATION', 'PROGRESSIVE_PROFILING')"
+                )
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,5 +106,7 @@ class PreRegistrationInlineHook(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"inlineHookId": obj.get("inlineHookId")})
+        _obj = cls.model_validate(
+            {"inlineHookId": obj.get("inlineHookId"), "scopes": obj.get("scopes")}
+        )
         return _obj

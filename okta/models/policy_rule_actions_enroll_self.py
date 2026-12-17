@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -39,6 +39,7 @@ class PolicyRuleActionsEnrollSelf(str, Enum):
     CHALLENGE = "CHALLENGE"
     LOGIN = "LOGIN"
     NEVER = "NEVER"
+    NEVER_INCLUDING_RECOVERY = "NEVER_INCLUDING_RECOVERY"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

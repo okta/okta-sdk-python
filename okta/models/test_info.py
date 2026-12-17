@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,17 +25,19 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
+from okta.models.test_info_api_service_test_configuration import (
+    TestInfoApiServiceTestConfiguration,
+)
 from okta.models.test_info_oidc_test_configuration import TestInfoOidcTestConfiguration
 from okta.models.test_info_saml_test_configuration import TestInfoSamlTestConfiguration
 from okta.models.test_info_scim_test_configuration import TestInfoScimTestConfiguration
 from okta.models.test_info_test_account import TestInfoTestAccount
+from okta.models.test_info_xaa_test_configuration import TestInfoXaaTestConfiguration
 
 
 class TestInfo(BaseModel):
@@ -43,12 +45,16 @@ class TestInfo(BaseModel):
     Integration Testing Information
     """  # noqa: E501
 
-    escalation_support_contact: Annotated[str, Field(strict=True, max_length=255)] = (
-        Field(
-            description="An email for Okta to contact your company about your integration. This email isn't shared with "
-            "customers.",
-            alias="escalationSupportContact",
-        )
+    api_service_test_configuration: Optional[TestInfoApiServiceTestConfiguration] = (
+        Field(default=None, alias="apiServiceTestConfiguration")
+    )
+    escalation_support_contact: Optional[
+        Annotated[str, Field(strict=True, max_length=255)]
+    ] = Field(
+        default=None,
+        description="An email for Okta to contact your company about your integration. This email isn't shared with "
+                    "customers.",
+        alias="escalationSupportContact",
     )
     oidc_test_configuration: Optional[TestInfoOidcTestConfiguration] = Field(
         default=None, alias="oidcTestConfiguration"
@@ -62,12 +68,17 @@ class TestInfo(BaseModel):
     test_account: Optional[TestInfoTestAccount] = Field(
         default=None, alias="testAccount"
     )
+    xaa_test_configuration: Optional[TestInfoXaaTestConfiguration] = Field(
+        default=None, alias="xaaTestConfiguration"
+    )
     __properties: ClassVar[List[str]] = [
+        "apiServiceTestConfiguration",
         "escalationSupportContact",
         "oidcTestConfiguration",
         "samlTestConfiguration",
         "scimTestConfiguration",
         "testAccount",
+        "xaaTestConfiguration",
     ]
 
     model_config = ConfigDict(
@@ -107,6 +118,17 @@ class TestInfo(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of api_service_test_configuration
+        if self.api_service_test_configuration:
+            if not isinstance(self.api_service_test_configuration, dict):
+                _dict["apiServiceTestConfiguration"] = (
+                    self.api_service_test_configuration.to_dict()
+                )
+            else:
+                _dict["apiServiceTestConfiguration"] = (
+                    self.api_service_test_configuration
+                )
+
         # override the default output from pydantic by calling `to_dict()` of oidc_test_configuration
         if self.oidc_test_configuration:
             if not isinstance(self.oidc_test_configuration, dict):
@@ -135,6 +157,13 @@ class TestInfo(BaseModel):
             else:
                 _dict["testAccount"] = self.test_account
 
+        # override the default output from pydantic by calling `to_dict()` of xaa_test_configuration
+        if self.xaa_test_configuration:
+            if not isinstance(self.xaa_test_configuration, dict):
+                _dict["xaaTestConfiguration"] = self.xaa_test_configuration.to_dict()
+            else:
+                _dict["xaaTestConfiguration"] = self.xaa_test_configuration
+
         return _dict
 
     @classmethod
@@ -148,6 +177,13 @@ class TestInfo(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "apiServiceTestConfiguration": (
+                    TestInfoApiServiceTestConfiguration.from_dict(
+                        obj["apiServiceTestConfiguration"]
+                    )
+                    if obj.get("apiServiceTestConfiguration") is not None
+                    else None
+                ),
                 "escalationSupportContact": obj.get("escalationSupportContact"),
                 "oidcTestConfiguration": (
                     TestInfoOidcTestConfiguration.from_dict(
@@ -173,6 +209,11 @@ class TestInfo(BaseModel):
                 "testAccount": (
                     TestInfoTestAccount.from_dict(obj["testAccount"])
                     if obj.get("testAccount") is not None
+                    else None
+                ),
+                "xaaTestConfiguration": (
+                    TestInfoXaaTestConfiguration.from_dict(obj["xaaTestConfiguration"])
+                    if obj.get("xaaTestConfiguration") is not None
                     else None
                 ),
             }

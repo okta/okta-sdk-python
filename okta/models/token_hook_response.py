@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -39,18 +38,18 @@ from okta.models.token_hook_response_error import TokenHookResponseError
 
 class TokenHookResponse(BaseModel):
     """
-    For the token inline hook, the `commands` and `error` objects that you can return in the JSON payload of your response
-    are defined in the following sections. > **Note:** The size of your response payload must be less than 256 KB.
+    For the token inline hook, the `commands` and `error` objects that you can return in the JSON payload of your response are
+    defined in the following sections. > **Note:** The size of your response payload must be less than 256 KB.
     """  # noqa: E501
 
     commands: Optional[List[TokenHookResponseCommandsInner]] = Field(
         default=None,
         description="You can use the `commands` object to provide commands to Okta. It's where you can tell Okta to add more "
-        "claims to the token. The `commands` object is an array, allowing you to send multiple commands. In each "
-        "array element, there needs to be a `type` property and `value` property. The `type` property is where "
-        "you specify which of the supported commands you want to execute, and `value` is where you supply an "
-        "operand for that command. In the case of the token hook type, the `value` property is itself a nested "
-        "object in which you specify a particular operation, a path to act on, and a value.",
+                    "claims to the token. The `commands` object is an array, allowing you to send multiple commands. In each "
+                    "array element, there needs to be a `type` property and `value` property. The `type` property is where "
+                    "you specify which of the supported commands you want to execute, and `value` is where you supply an "
+                    "operand for that command. In the case of the token hook type, the `value` property is itself a nested "
+                    "object in which you specify a particular operation, a path to act on, and a value.",
     )
     error: Optional[TokenHookResponseError] = None
     __properties: ClassVar[List[str]] = ["commands", "error"]

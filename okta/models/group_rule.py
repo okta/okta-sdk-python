@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,15 +26,14 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.group_rule_action import GroupRuleAction
 from okta.models.group_rule_conditions import GroupRuleConditions
+from okta.models.group_rule_embedded import GroupRuleEmbedded
 from okta.models.group_rule_status import GroupRuleStatus
 
 
@@ -62,6 +61,7 @@ class GroupRule(BaseModel):
         default=None,
         description="Type to indicate a group rule operation. Only `group_rule` is allowed.",
     )
+    embedded: Optional[GroupRuleEmbedded] = Field(default=None, alias="_embedded")
     __properties: ClassVar[List[str]] = [
         "actions",
         "conditions",
@@ -71,6 +71,7 @@ class GroupRule(BaseModel):
         "name",
         "status",
         "type",
+        "_embedded",
     ]
 
     model_config = ConfigDict(
@@ -133,6 +134,13 @@ class GroupRule(BaseModel):
             else:
                 _dict["conditions"] = self.conditions
 
+        # override the default output from pydantic by calling `to_dict()` of embedded
+        if self.embedded:
+            if not isinstance(self.embedded, dict):
+                _dict["_embedded"] = self.embedded.to_dict()
+            else:
+                _dict["_embedded"] = self.embedded
+
         return _dict
 
     @classmethod
@@ -162,6 +170,11 @@ class GroupRule(BaseModel):
                 "name": obj.get("name"),
                 "status": obj.get("status"),
                 "type": obj.get("type"),
+                "_embedded": (
+                    GroupRuleEmbedded.from_dict(obj["_embedded"])
+                    if obj.get("_embedded") is not None
+                    else None
+                ),
             }
         )
         return _obj

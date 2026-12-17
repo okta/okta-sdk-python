@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,11 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class UserRiskRequest(BaseModel):
@@ -37,21 +36,34 @@ class UserRiskRequest(BaseModel):
     UserRiskRequest
     """  # noqa: E501
 
-    risk_level: Optional[StrictStr] = Field(
-        default=None,
-        description="The risk level associated with the user",
-        alias="riskLevel",
+    risk_level: StrictStr = Field(
+        description="The risk level associated with the user", alias="riskLevel"
     )
-    __properties: ClassVar[List[str]] = ["riskLevel"]
+    risk_reason: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(
+        default=None,
+        description="The reason for the risk change. If not provided, the reason defaults to `override.by.admin`. Only "
+                    "alphanumeric characters, spaces, hyphens, commas, and periods are allowed.",
+        alias="riskReason",
+    )
+    __properties: ClassVar[List[str]] = ["riskLevel", "riskReason"]
 
     @field_validator("risk_level")
     def risk_level_validate_enum(cls, value):
         """Validates the enum"""
+        if value not in set(["HIGH", "MEDIUM", "LOW"]):
+            raise ValueError("must be one of enum values ('HIGH', 'MEDIUM', 'LOW')")
+        return value
+
+    @field_validator("risk_reason")
+    def risk_reason_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
         if value is None:
             return value
 
-        if value not in set(["HIGH", "LOW"]):
-            raise ValueError("must be one of enum values ('HIGH', 'LOW')")
+        if not re.match(r"^[a-zA-Z0-9\s\-,.]*$", value):
+            raise ValueError(
+                r"must validate the regular expression /^[a-zA-Z0-9\s\-,.]*$/"
+            )
         return value
 
     model_config = ConfigDict(
@@ -102,5 +114,7 @@ class UserRiskRequest(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"riskLevel": obj.get("riskLevel")})
+        _obj = cls.model_validate(
+            {"riskLevel": obj.get("riskLevel"), "riskReason": obj.get("riskReason")}
+        )
         return _obj

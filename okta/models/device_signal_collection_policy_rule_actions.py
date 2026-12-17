@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -38,8 +37,8 @@ from okta.models.device_signal_collection_policy_rule_device_signal_collection i
 
 class DeviceSignalCollectionPolicyRuleActions(BaseModel):
     """
-    <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Specifies actions to be taken,
-    or operations that may be allowed, if the rule conditions are satisfied
+    <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Specifies actions to be taken, or
+    operations that may be allowed, if the rule conditions are satisfied
     """  # noqa: E501
 
     device_signal_collection: Optional[

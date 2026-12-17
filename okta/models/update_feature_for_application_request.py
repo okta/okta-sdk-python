@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.capabilities_inbound_provisioning_object import (
@@ -146,8 +140,8 @@ class UpdateFeatureForApplicationRequest(BaseModel):
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when deserializing the JSON string into UpdateFeatureForApplicationRequest with "
-                "oneOf schemas: CapabilitiesInboundProvisioningObject, CapabilitiesObject. Details: "
+                "Multiple matches found when deserializing the JSON string into UpdateFeatureForApplicationRequest with oneOf "
+                "schemas: CapabilitiesInboundProvisioningObject, CapabilitiesObject. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:

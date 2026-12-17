@@ -1,6 +1,6 @@
 # CustomAuthSettings
 
-Set of AIPs used for authType `CUSTOM`
+Integration variables (or tenant settings) used for the `CUSTOM` `authType`.
 
 ## Properties
 

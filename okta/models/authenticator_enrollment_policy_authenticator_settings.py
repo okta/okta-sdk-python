@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
 
 from okta.models.authenticator_enrollment_policy_authenticator_settings_constraints import (
@@ -51,8 +50,13 @@ class AuthenticatorEnrollmentPolicyAuthenticatorSettings(BaseModel):
         AuthenticatorEnrollmentPolicyAuthenticatorSettingsConstraints
     ] = None
     enroll: Optional[AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        description="The authenticator ID for `custom_app`, `custom_otp` or `external_idp`. Use this property to select a "
+                    "specific `custom_app`, `custom_otp` or `external_idp` authenticator.",
+    )
     key: Optional[AuthenticatorEnrollmentPolicyAuthenticatorType] = None
-    __properties: ClassVar[List[str]] = ["constraints", "enroll", "key"]
+    __properties: ClassVar[List[str]] = ["constraints", "enroll", "id", "key"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -137,6 +141,7 @@ class AuthenticatorEnrollmentPolicyAuthenticatorSettings(BaseModel):
                     if obj.get("enroll") is not None
                     else None
                 ),
+                "id": obj.get("id"),
                 "key": obj.get("key"),
             }
         )

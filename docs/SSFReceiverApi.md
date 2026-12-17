@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Activate a security events provider
 
-Activates a Security Events Provider instance by setting its status to `ACTIVE`. This operation resumes the flow of events from the Security Events Provider to Okta.
+Activates a security events provider instance by setting its status to `ACTIVE`. This operation resumes the flow of events from the security events provider to Okta.
 
 ### Example
 
@@ -54,7 +54,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFReceiverApi(api_client)
-    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the Security Events Provider instance
+    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the security events provider instance
 
     try:
         # Activate a security events provider
@@ -72,7 +72,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **security_event_provider_id** | **str**| &#x60;id&#x60; of the Security Events Provider instance | 
+ **security_event_provider_id** | **str**| &#x60;id&#x60; of the security events provider instance | 
 
 ### Return type
 
@@ -104,7 +104,7 @@ Name | Type | Description  | Notes
 
 Create a security events provider
 
-Creates a Security Events Provider instance
+Creates a security events provider instance
 
 ### Example
 
@@ -191,7 +191,7 @@ Name | Type | Description  | Notes
 
 Deactivate a security events provider
 
-Deactivates a Security Events Provider instance by setting its status to `INACTIVE`. This operation stops the flow of events from the Security Events Provider to Okta.
+Deactivates a security events provider instance by setting its status to `INACTIVE`. This operation stops the flow of events from the security events provider to Okta.
 
 ### Example
 
@@ -227,7 +227,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFReceiverApi(api_client)
-    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the Security Events Provider instance
+    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the security events provider instance
 
     try:
         # Deactivate a security events provider
@@ -245,7 +245,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **security_event_provider_id** | **str**| &#x60;id&#x60; of the Security Events Provider instance | 
+ **security_event_provider_id** | **str**| &#x60;id&#x60; of the security events provider instance | 
 
 ### Return type
 
@@ -277,7 +277,7 @@ Name | Type | Description  | Notes
 
 Delete a security events provider
 
-Deletes a Security Events Provider instance specified by `id`
+Deletes a security events provider instance specified by `id`
 
 ### Example
 
@@ -312,7 +312,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFReceiverApi(api_client)
-    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the Security Events Provider instance
+    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the security events provider instance
 
     try:
         # Delete a security events provider
@@ -328,7 +328,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **security_event_provider_id** | **str**| &#x60;id&#x60; of the Security Events Provider instance | 
+ **security_event_provider_id** | **str**| &#x60;id&#x60; of the security events provider instance | 
 
 ### Return type
 
@@ -360,7 +360,7 @@ void (empty response body)
 
 Retrieve the security events provider
 
-Retrieves the Security Events Provider instance specified by `id`
+Retrieves the security events provider instance specified by `id`
 
 ### Example
 
@@ -396,7 +396,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFReceiverApi(api_client)
-    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the Security Events Provider instance
+    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the security events provider instance
 
     try:
         # Retrieve the security events provider
@@ -414,7 +414,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **security_event_provider_id** | **str**| &#x60;id&#x60; of the Security Events Provider instance | 
+ **security_event_provider_id** | **str**| &#x60;id&#x60; of the security events provider instance | 
 
 ### Return type
 
@@ -446,7 +446,7 @@ Name | Type | Description  | Notes
 
 List all security events providers
 
-Lists all Security Events Provider instances
+Lists all security events provider instances
 
 ### Example
 
@@ -527,7 +527,7 @@ This endpoint does not need any parameter.
 
 Replace a security events provider
 
-Replaces a Security Events Provider instance specified by `id`
+Replaces a security events provider instance specified by `id`
 
 ### Example
 
@@ -564,7 +564,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SSFReceiverApi(api_client)
-    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the Security Events Provider instance
+    security_event_provider_id = 'sse1qg25RpusjUP6m0g5' # str | `id` of the security events provider instance
     instance = okta.SecurityEventsProviderRequest() # SecurityEventsProviderRequest | 
 
     try:
@@ -583,7 +583,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **security_event_provider_id** | **str**| &#x60;id&#x60; of the Security Events Provider instance | 
+ **security_event_provider_id** | **str**| &#x60;id&#x60; of the security events provider instance | 
  **instance** | [**SecurityEventsProviderRequest**](SecurityEventsProviderRequest.md)|  | 
 
 ### Return type

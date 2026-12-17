@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,12 +33,21 @@ from typing_extensions import Self
 
 class OAuth2ClientJsonEncryptionKeyRequest(BaseModel):
     """
-    <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>A [JSON Web Key (JWK)](
-    https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses an encryption key to
-    encrypt an ID token JWT minted by the org authorization server or custom authorization server. Okta supports only RSA
-    keys for encrypting tokens.
+    A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses an
+    encryption key to encrypt an ID token JWT minted by the org authorization server or custom authorization server. Okta
+    supports only RSA keys for encrypting tokens.
     """  # noqa: E501
 
+    kid: Optional[StrictStr] = Field(
+        default=None,
+        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
+    )
+    status: Optional[StrictStr] = Field(
+        default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
+    )
+    alg: Optional[StrictStr] = Field(
+        default=None, description="Algorithm used in the key"
+    )
     e: Optional[StrictStr] = Field(
         default=None, description="RSA key value (exponent) for key binding"
     )
@@ -53,14 +61,17 @@ class OAuth2ClientJsonEncryptionKeyRequest(BaseModel):
     use: Optional[StrictStr] = Field(
         default=None, description="Acceptable use of the JSON Web Key"
     )
-    kid: Optional[StrictStr] = Field(
-        default=None,
-        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
-    )
-    status: Optional[StrictStr] = Field(
-        default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
-    )
-    __properties: ClassVar[List[str]] = ["kid", "status"]
+    __properties: ClassVar[List[str]] = ["kid", "status", "alg", "e", "kty", "n", "use"]
+
+    @field_validator("status")
+    def status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["ACTIVE", "INACTIVE"]):
+            raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
+        return value
 
     @field_validator("kty")
     def kty_validate_enum(cls, value):
@@ -80,16 +91,6 @@ class OAuth2ClientJsonEncryptionKeyRequest(BaseModel):
 
         if value not in set(["enc"]):
             raise ValueError("must be one of enum values ('enc')")
-        return value
-
-    @field_validator("status")
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["ACTIVE", "INACTIVE"]):
-            raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
         return value
 
     model_config = ConfigDict(
@@ -151,6 +152,11 @@ class OAuth2ClientJsonEncryptionKeyRequest(BaseModel):
                 "status": (
                     obj.get("status") if obj.get("status") is not None else "ACTIVE"
                 ),
+                "alg": obj.get("alg"),
+                "e": obj.get("e"),
+                "kty": obj.get("kty"),
+                "n": obj.get("n"),
+                "use": obj.get("use"),
             }
         )
         return _obj

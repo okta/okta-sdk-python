@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict
 from typing_extensions import Self
@@ -39,7 +38,7 @@ class WorkflowActionProvider(ActionProvider):
     WorkflowActionProvider
     """  # noqa: E501
 
-    __properties: ClassVar[List[str]] = ["externalId", "type", "url"]
+    __properties: ClassVar[List[str]] = ["externalId", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,10 +89,6 @@ class WorkflowActionProvider(ActionProvider):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate(
-            {
-                "externalId": obj.get("externalId"),
-                "type": obj.get("type"),
-                "url": obj.get("url"),
-            }
+            {"externalId": obj.get("externalId"), "type": obj.get("type")}
         )
         return _obj

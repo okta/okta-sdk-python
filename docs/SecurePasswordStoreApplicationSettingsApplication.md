@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **optional_field3** | **str** | Name of the optional parameter in the sign-in form | [optional] 
 **optional_field3_value** | **str** | Name of the optional value in the sign-in form | [optional] 
 **password_field** | **str** | CSS selector for the **Password** field in the sign-in form | 
-**url** | **str** | The URL of the sign-in page for this app | 
+**url** | **str** | The URL of the sign-in page for this app &gt; **Note:** Only users with the super admin role can modify this URL after it has been initially set. | 
 **username_field** | **str** | CSS selector for the **Username** field in the sign-in form | 
 
 ## Example

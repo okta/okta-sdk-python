@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -52,6 +52,10 @@ class AuthenticatorKeyEnum(str, Enum):
     WEBAUTHN = "webauthn"
     YUBIKEY_TOKEN = "yubikey_token"
     TAC = "tac"
+    NFC_PIN = "nfc_pin"
+    OKTA_VERIFY_TOTP = "okta_verify_totp"
+    OKTA_VERIFY_PUSH = "okta_verify_push"
+    OKTA_VERIFY_FASTPASS = "okta_verify_fastpass"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

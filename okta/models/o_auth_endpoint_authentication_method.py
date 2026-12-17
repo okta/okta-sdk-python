@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -41,6 +41,8 @@ class OAuthEndpointAuthenticationMethod(str, Enum):
     CLIENT_SECRET_POST = "client_secret_post"
     NONE = "none"
     PRIVATE_KEY_JWT = "private_key_jwt"
+    SELF_SIGNED_TLS_CLIENT_AUTH = "self_signed_tls_client_auth"
+    SPIFFE_JWT = "spiffe_jwt"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

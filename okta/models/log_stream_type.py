@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,10 +30,10 @@ from typing_extensions import Self
 
 class LogStreamType(str, Enum):
     """
-    Specifies the streaming provider used  Supported providers:   * `aws_eventbridge` ([AWS EventBridge](
-    https://aws.amazon.com/eventbridge))   * `splunk_cloud_logstreaming` ([Splunk Cloud](
-    https://www.splunk.com/en_us/software/splunk-cloud-platform.html))  Select the provider type to see provider-specific
-    configurations in the `settings` property:
+    Specifies the streaming provider used  Supported providers:   * `aws_eventbridge` ([AWS
+    EventBridge](https://aws.amazon.com/eventbridge))   * `splunk_cloud_logstreaming` ([Splunk
+    Cloud](https://www.splunk.com/en_us/software/splunk-cloud-platform.html))  Select the provider type to see
+    provider-specific configurations in the `settings` property:
     """
 
     """

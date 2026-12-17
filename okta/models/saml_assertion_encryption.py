@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -61,7 +60,7 @@ class SamlAssertionEncryption(BaseModel):
     x5c: Optional[List[StrictStr]] = Field(
         default=None,
         description="A list that contains exactly one x509 encoded certificate which Okta uses to encrypt the SAML assertion "
-        "with",
+                    "with",
     )
     __properties: ClassVar[List[str]] = [
         "enabled",
@@ -76,9 +75,9 @@ class SamlAssertionEncryption(BaseModel):
         if value is None:
             return value
 
-        if value not in set(["AES128_CBC", "AES256_CBC", "AES256_CBC", "AES256_GCM"]):
+        if value not in set(["AES128_CBC", "AES256_CBC", "AES256_GCM"]):
             raise ValueError(
-                "must be one of enum values ('AES128_CBC', 'AES256_CBC', 'AES256_CBC', 'AES256_GCM')"
+                "must be one of enum values ('AES128_CBC', 'AES256_CBC', 'AES256_GCM')"
             )
         return value
 

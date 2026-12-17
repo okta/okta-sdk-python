@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,41 +25,75 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from importlib import import_module
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing_extensions import Self
+
+from okta.models.smtp_auth_type import SmtpAuthType
+
+if TYPE_CHECKING:
+    from okta.models.basic_smtp_auth import BASICSMTPAUTH
+    from okta.models.oauth2_client_credentials import OAUTH2CLIENTCREDENTIALS
+    from okta.models.oauth2_jwt_bearer_grant import OAUTH2JWTBEARERGRANT
 
 
-class BaseEmailServer(BaseModel):
+class BaseEmailServer(BaseModel):  # noqa: F811  # fmt: skip
     """
     BaseEmailServer
     """  # noqa: E501
-
     alias: Optional[StrictStr] = Field(
         default=None, description="Human-readable name for your SMTP server"
     )
+    auth_type: SmtpAuthType = Field(alias="authType")
     enabled: Optional[StrictBool] = Field(
         default=None,
-        description="If `true`, routes all email traffic through your SMTP server",
+        description="If `true`, all email traffic is routed through your SMTP server",
     )
     host: Optional[StrictStr] = Field(
         default=None, description="Hostname or IP address of your SMTP server"
     )
+    id: Optional[StrictStr] = Field(default=None, description="ID of your SMTP server")
     port: Optional[StrictInt] = Field(
         default=None, description="Port number of your SMTP server"
     )
     username: Optional[StrictStr] = Field(
-        default=None, description="Username used to access your SMTP server"
+        default=None, description="Username that's used to access your SMTP server"
     )
-    __properties: ClassVar[List[str]] = ["alias", "enabled", "host", "port", "username"]
+    __properties: ClassVar[List[str]] = [
+        "alias",
+        "authType",
+        "enabled",
+        "host",
+        "id",
+        "port",
+        "username",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
+
+    # JSON field name that stores the object type
+    __discriminator_property_name: ClassVar[str] = "authType"
+
+    # discriminator mappings
+    __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+        "BASIC_SMTP_AUTH": "BASICSMTPAUTH",
+        "OAUTH2_CLIENT_CREDENTIALS": "OAUTH2CLIENTCREDENTIALS",
+        "OAUTH2_JWT_BEARER_GRANT": "OAUTH2JWTBEARERGRANT",
+    }
+
+    @classmethod
+    def get_discriminator_value(cls, obj: Dict[str, Any]) -> Optional[str]:
+        """Returns the discriminator value (object type) of the data"""
+        discriminator_value = obj.get(cls.__discriminator_property_name)
+        if discriminator_value:
+            return cls.__discriminator_value_class_map.get(discriminator_value)
+        else:
+            return None
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -71,7 +105,9 @@ class BaseEmailServer(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> Optional[Self]:
+    def from_json(
+        cls, json_str: str
+    ) -> Optional[Union[BASICSMTPAUTH, OAUTH2CLIENTCREDENTIALS, OAUTH2JWTBEARERGRANT]]:
         """Create an instance of BaseEmailServer from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
@@ -84,8 +120,13 @@ class BaseEmailServer(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
-        excluded_fields: Set[str] = set([])
+        excluded_fields: Set[str] = set(
+            [
+                "id",
+            ]
+        )
 
         _dict = self.model_dump(
             by_alias=True,
@@ -95,21 +136,35 @@ class BaseEmailServer(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
+    def from_dict(
+        cls, obj: Dict[str, Any]
+    ) -> Optional[Union[BASICSMTPAUTH, OAUTH2CLIENTCREDENTIALS, OAUTH2JWTBEARERGRANT]]:
         """Create an instance of BaseEmailServer from a dict"""
-        if obj is None:
-            return None
+        # look up the object type based on discriminator mapping
+        object_type = cls.get_discriminator_value(obj)
+        # Import from okta.models to ensure class identity consistency with lazy imports
+        models = import_module("okta.models")
+        if object_type == "BASICSMTPAUTH":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.BASICSMTPAUTH.from_dict(obj)
+        if object_type == "OAUTH2CLIENTCREDENTIALS":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.OAUTH2CLIENTCREDENTIALS.from_dict(obj)
+        if object_type == "OAUTH2JWTBEARERGRANT":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.OAUTH2JWTBEARERGRANT.from_dict(obj)
 
-        if not isinstance(obj, dict):
-            return cls.model_validate(obj)
-
-        _obj = cls.model_validate(
-            {
-                "alias": obj.get("alias"),
-                "enabled": obj.get("enabled"),
-                "host": obj.get("host"),
-                "port": obj.get("port"),
-                "username": obj.get("username"),
-            }
+        raise ValueError(
+            "BaseEmailServer failed to lookup discriminator value from "
+            + json.dumps(obj)
+            + ". Discriminator property name: "
+            + cls.__discriminator_property_name
+            + ", mapping: "
+            + json.dumps(cls.__discriminator_value_class_map)
         )
-        return _obj

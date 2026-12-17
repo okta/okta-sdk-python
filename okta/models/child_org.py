@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,12 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.org_creation_admin import OrgCreationAdmin
 
@@ -42,8 +40,25 @@ class ChildOrg(BaseModel):
     """  # noqa: E501
 
     admin: OrgCreationAdmin
+    builder_type: Optional[StrictStr] = Field(
+        default=None,
+        description="The type of builder that the org is created for. Supported values: `Existing Customers`, `Independent "
+                    "Software Vendors`, `Solution Builders`, or `Other Developers`. Values are matched exactly, and a value "
+                    "that isn't one of the listed options returns a `400 Bad Request` response. > **Internal use:** This "
+                    "property is for internal use only and not available to customers. It's only captured during Integrator "
+                    "Free Tier org creation and is ignored otherwise.",
+        alias="builderType",
+    )
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the org was created"
+    )
+    department: Optional[StrictStr] = Field(
+        default=None,
+        description="The department of the user who creates the org. Supported values: `Engineering`, `Product`, `Developer "
+                    "Relations`, `Sales`, `Marketing`, `Security`, `IT`, `Operations`, `Legal`, or `Others`. Values are "
+                    "matched exactly, and a value that isn't one of the listed options returns a `400 Bad Request` response. "
+                    "> **Internal use:** This property is for internal use only and not available to customers. It's only "
+                    "captured during Integrator Free Tier org creation and is ignored otherwise.",
     )
     edition: StrictStr = Field(
         description="Edition for the org. `SKU` is the only supported value."
@@ -56,7 +71,7 @@ class ChildOrg(BaseModel):
     )
     name: Annotated[str, Field(strict=True)] = Field(
         description="Unique name of the org. This name appears in the HTML `<title>` tag of the new org sign-in page. Only "
-        "less than 4-width UTF-8 encoded characters are allowed."
+                    "less than 4-width UTF-8 encoded characters are allowed."
     )
     settings: Optional[Dict[str, Any]] = Field(
         default=None, description="Settings associated with the created org"
@@ -71,15 +86,15 @@ class ChildOrg(BaseModel):
     token: Optional[StrictStr] = Field(
         default=None,
         description="API token associated with the child org super admin account. Use this API token to provision resources "
-        "(such as policies, apps, and groups) on the newly created child org. This token is revoked if the super "
-        "admin account is deactivated. > **Note:** If this API token expires, sign in to the Admin Console as "
-        "the super admin user and create a new API token. See [Create an API token]("
-        "https://developer.okta.com/docs/guides/create-an-api-token/).",
+                    "(such as policies, apps, and groups) on the newly created child org. This token is revoked if the super "
+                    "admin account is deactivated. > **Note:** If this API token expires, sign in to the Admin Console as the "
+                    "super admin user and create a new API token. See [Create an API "
+                    "token](https://developer.okta.com/docs/guides/create-an-api-token/).",
     )
     token_type: Optional[StrictStr] = Field(
         default=None,
-        description="Type of returned `token`. See [Okta API tokens]("
-        "https://developer.okta.com/docs/guides/create-an-api-token/main/#okta-api-tokens).",
+        description="Type of returned `token`. See [Okta API "
+                    "tokens](https://developer.okta.com/docs/guides/create-an-api-token/main/#okta-api-tokens).",
         alias="tokenType",
     )
     website: Optional[StrictStr] = Field(
@@ -87,14 +102,16 @@ class ChildOrg(BaseModel):
     )
     links: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="Specifies available link relations (see [Web Linking](https://www.rfc-editor.org/rfc/rfc8288)) using "
-        "the [JSON Hypertext Application Language]("
-        "https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification",
+        description="Specifies available link relations (see [Web Linking](https://www.rfc-editor.org/rfc/rfc8288)) using the "
+                    "[JSON Hypertext Application Language](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) "
+                    "specification",
         alias="_links",
     )
     __properties: ClassVar[List[str]] = [
         "admin",
+        "builderType",
         "created",
+        "department",
         "edition",
         "id",
         "lastUpdated",
@@ -216,7 +233,9 @@ class ChildOrg(BaseModel):
                     if obj.get("admin") is not None
                     else None
                 ),
+                "builderType": obj.get("builderType"),
                 "created": obj.get("created"),
+                "department": obj.get("department"),
                 "edition": obj.get("edition"),
                 "id": obj.get("id"),
                 "lastUpdated": obj.get("lastUpdated"),

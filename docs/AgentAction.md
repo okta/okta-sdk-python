@@ -1,13 +1,13 @@
 # AgentAction
 
-Details about the Active Directory group membership update
+Details about the Active Directory or LDAP group membership update
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | ID of the Active Directory group to update | [optional] 
-**parameters** | [**Parameters**](Parameters.md) |  | [optional] 
+**id** | **str** | ID of the Active Directory or LDAP group to update | 
+**parameters** | [**Parameters**](Parameters.md) |  | 
 
 ## Example
 

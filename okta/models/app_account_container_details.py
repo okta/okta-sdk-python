@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -49,16 +48,21 @@ class AppAccountContainerDetails(BaseModel):
     )
     display_name: Optional[StrictStr] = Field(
         default=None,
-        description="Human-readable name of the container that owns the privileged resource",
+        description="Name of the container that owns the privileged resource",
         alias="displayName",
     )
     global_app_id: Optional[StrictStr] = Field(
-        default=None, description="The application global ID", alias="globalAppId"
+        default=None, description="Global ID of the application", alias="globalAppId"
     )
     password_push_supported: Optional[StrictBool] = Field(
         default=None,
         description="Indicates if the application supports password push",
         alias="passwordPushSupported",
+    )
+    password_verification_supported: Optional[StrictBool] = Field(
+        default=None,
+        description="Indicates if the application supports credential verification",
+        alias="passwordVerificationSupported",
     )
     provisioning_enabled: Optional[StrictBool] = Field(
         default=None,
@@ -73,6 +77,7 @@ class AppAccountContainerDetails(BaseModel):
         "displayName",
         "globalAppId",
         "passwordPushSupported",
+        "passwordVerificationSupported",
         "provisioningEnabled",
         "status",
         "_links",
@@ -112,6 +117,7 @@ class AppAccountContainerDetails(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set(
             [
@@ -119,6 +125,7 @@ class AppAccountContainerDetails(BaseModel):
                 "display_name",
                 "global_app_id",
                 "password_push_supported",
+                "password_verification_supported",
                 "provisioning_enabled",
             ]
         )
@@ -153,6 +160,9 @@ class AppAccountContainerDetails(BaseModel):
                 "displayName": obj.get("displayName"),
                 "globalAppId": obj.get("globalAppId"),
                 "passwordPushSupported": obj.get("passwordPushSupported"),
+                "passwordVerificationSupported": obj.get(
+                    "passwordVerificationSupported"
+                ),
                 "provisioningEnabled": obj.get("provisioningEnabled"),
                 "status": obj.get("status"),
                 "_links": (

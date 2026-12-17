@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,8 +22,7 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -45,7 +44,7 @@ class ApplicationPoliciesApi(ApiClient):
     async def assign_application_policy(
         self,
         app_id: Annotated[StrictStr, Field(description="Application ID")],
-        policy_id: Annotated[StrictStr, Field(description="`id` of the Policy")],
+        policy_id: Annotated[StrictStr, Field(description="`id` of the policy")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -60,15 +59,16 @@ class ApplicationPoliciesApi(ApiClient):
     ) -> None:
         """Assign an app sign-in policy
 
-        Assigns an app to an [app sign-in policy](/openapi/okta-management/management/tag/Policy/), identified by
-        `policyId`. If the app was previously assigned to another policy, this operation replaces that assignment with the
-        updated policy identified by `policyId`.  > **Note:** When you [merge duplicate app sign-in policies](
-        https://help.okta.com/okta_help.htm?type=oie&id=ext-merge-auth-policies), the policy and mapping CRUD operations may
-        be unavailable during the consolidation. When the consolidation is complete, you receive an email with merged results.
+        Assigns an app to an [app sign-in policy](/openapi/okta-management/management/tags/policy/), identified by `policyId`.
+        If the app was previously assigned to another policy, this operation replaces that assignment with the updated policy
+        identified by `policyId`.  > **Note:** When you [merge duplicate app sign-in
+        policies](https://help.okta.com/okta_help.htm?type=oie&id=ext-merge-auth-policies), the policy and mapping CRUD
+        operations may be unavailable during the consolidation. When the consolidation is complete, you receive an email with
+        merged results.
 
         :param app_id: Application ID (required)
         :type app_id: str
-        :param policy_id: `id` of the Policy (required)
+        :param policy_id: `id` of the policy (required)
         :type policy_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

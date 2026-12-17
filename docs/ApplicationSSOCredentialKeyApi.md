@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 Clone a key credential
 
-Clones an X.509 certificate for an Application Key Credential from a source app to a target app.  For step-by-step instructions to clone a credential, see [Share application key credentials for IdPs across apps](https://developer.okta.com/docs/guides/sharing-cert/main/). > **Note:** Sharing certificates isn't a recommended security practice.
+Clones an X.509 certificate for an application key credential from a source app to a target app.  For step-by-step instructions to clone a credential, see [Share application key credentials for IdPs across apps](https://developer.okta.com/docs/guides/sharing-cert/main/). > **Note:** Sharing certificates isn't a recommended security practice.
 
 ### Example
 
@@ -58,7 +58,7 @@ with okta.ApiClient(configuration) as api_client:
     api_instance = okta.ApplicationSSOCredentialKeyApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
     key_id = 'sjP9eiETijYz110VkhHN' # str | ID of the Key Credential for the application
-    target_aid = '0ouuytCAJSSDELFTUIDS' # str | Unique key of the target Application
+    target_aid = '0ouuytCAJSSDELFTUIDS' # str | Unique key of the target app
 
     try:
         # Clone a key credential
@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
  **key_id** | **str**| ID of the Key Credential for the application | 
- **target_aid** | **str**| Unique key of the target Application | 
+ **target_aid** | **str**| Unique key of the target app | 
 
 ### Return type
 
@@ -110,7 +110,7 @@ Name | Type | Description  | Notes
 
 Generate a key credential
 
-Generates a new X.509 certificate for an app key credential > **Note:** To update an Application with the newly generated key credential, use the [Replace an Application](/openapi/okta-management/management/tag/Application/#tag/Application/operation/replaceApplication) request with the new [credentials.signing.kid](/openapi/okta-management/management/tag/Application/#tag/Application/operation/replaceApplication!path=4/credentials/signing/kid&t=request) value in the request body. You can provide just the [Signing Credential object](/openapi/okta-management/management/tag/Application/#tag/Application/operation/replaceApplication!path=4/credentials/signing&t=request) instead of the entire [Application Credential object](/openapi/okta-management/management/tag/Application/#tag/Application/operation/replaceApplication!path=4/credentials&t=request).
+Generates a new X.509 certificate for an app key credential > **Note:** To update an app with the newly generated key credential, use the [Replace an Application](/openapi/okta-management/management/tags/application/other/replaceapplication) request with the new [credentials.signing.kid](/openapi/okta-management/management/tags/application/other/replaceapplication#application/replaceapplication/t=request&path=&d=0/credentials/signing/kid) value in the request body. You can provide just the [signing credential object](/openapi/okta-management/management/tags/application/other/replaceapplication#application/replaceapplication/t=request&path=&d=0/credentials/signing) instead of the entire [application credential object](/openapi/okta-management/management/tags/application/other/replaceapplication#application/replaceapplication/t=response&c=200&path=&d=0/credentials).
 
 ### Example
 
@@ -147,7 +147,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOCredentialKeyApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    validity_years = 5 # int | Expiry years of the Application Key Credential
+    validity_years = 5 # int | Expiry years of the application key credential
 
     try:
         # Generate a key credential
@@ -166,7 +166,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **validity_years** | **int**| Expiry years of the Application Key Credential | 
+ **validity_years** | **int**| Expiry years of the application key credential | 
 
 ### Return type
 
@@ -198,7 +198,7 @@ Name | Type | Description  | Notes
 
 Generate a certificate signing request
 
-Generates a new key pair and returns the Certificate Signing Request(CSR) for it. The information in a CSR is used by the Certificate Authority (CA) to verify and create your certificate. It also contains the public key that is included in your certificate.  Returns CSR in `pkcs#10` format if the `Accept` media type is `application/pkcs10` or a CSR object if the `Accept` media type is `application/json`. > **Note:** The key pair isn't listed in the Key Credentials for the app until it's published.
+Generates a new key pair and returns the certificate signing request (CSR) for it. The information in a CSR is used by the Certificate Authority (CA) to verify and create your certificate. It also contains the public key that's included in your certificate.  Returns CSR in `pkcs#10` format if the `Accept` media type is `application/pkcs10` or a CSR object if the `Accept` media type is `application/json`. > **Note:** The key pair isn't listed in the key credentials for the app until it's published.
 
 ### Example
 
@@ -286,7 +286,7 @@ Name | Type | Description  | Notes
 
 Retrieve a key credential
 
-Retrieves a specific Application Key Credential by `kid`
+Retrieves a specific application key credential by `kid`
 
 ### Example
 
@@ -373,7 +373,7 @@ Name | Type | Description  | Notes
 
 Retrieve a certificate signing request
 
-Retrieves a Certificate Signing Request (CSR) for the app by `csrId`.  Returns a Base64-encoded CSR in DER format if the `Accept` media type is `application/pkcs10` or a CSR object if the `Accept` media type is `application/json`.
+Retrieves a certificate signing request (CSR) for the app by `csrId`.  Returns a Base64-encoded CSR in DER format if the `Accept` media type is `application/pkcs10` or a CSR object if the `Accept` media type is `application/json`.
 
 ### Example
 
@@ -545,7 +545,7 @@ Name | Type | Description  | Notes
 
 List all certificate signing requests
 
-Lists all Certificate Signing Requests for an application
+Lists all certificate signing requests for an app
 
 ### Example
 
@@ -630,7 +630,7 @@ Name | Type | Description  | Notes
 
 Publish a certificate signing request
 
-Publishes a Certificate Signing Request (CSR) for the app with a signed X.509 certificate and adds it into the Application Key Credentials. > **Note:** Publishing a certificate completes the lifecycle of the CSR and it's no longer accessible.
+Publishes a certificate signing request (CSR) for the app with a signed X.509 certificate and adds it into the application key credentials. > **Note:** Publishing a certificate completes the lifecycle of the CSR and it's no longer accessible.
 
 ### Example
 
@@ -720,7 +720,7 @@ Name | Type | Description  | Notes
 
 Revoke a certificate signing request
 
-Revokes a Certificate Signing Request and deletes the key pair from the app
+Revokes a certificate signing request and deletes the key pair from the app
 
 ### Example
 

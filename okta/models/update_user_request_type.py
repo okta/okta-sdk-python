@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,11 +33,11 @@ from typing_extensions import Self
 
 class UpdateUserRequestType(BaseModel):
     """
-    The ID of the user type. Add this value if you want to create a user with a non-default [User Type](
-    https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserType/). The user type determines which [
-    schema](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/) applies to that user. After
-    a user has been created, the user can only be assigned a different user type by an admin through a full replacement (
-    `PUT`) operation.
+    The ID of the user type. Add this value if you want to create a user with a non-default [User
+    Type](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UserType/). The user type determines which
+    [schema](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/) applies to that user. After a
+    user has been created, the user can only be assigned a different user type by an admin through a full replacement (`PUT`)
+    operation.
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(default=None, description="The ID of the user type")

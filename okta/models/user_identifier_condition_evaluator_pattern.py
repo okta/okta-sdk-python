@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,9 +38,11 @@ class UserIdentifierConditionEvaluatorPattern(BaseModel):
     Specifies the details of the patterns to match against
     """  # noqa: E501
 
-    match_type: UserIdentifierMatchType = Field(alias="matchType")
-    value: StrictStr = Field(
-        description="The regular expression or simple match string"
+    match_type: Optional[UserIdentifierMatchType] = Field(
+        default=None, alias="matchType"
+    )
+    value: Optional[StrictStr] = Field(
+        default=None, description="The regular expression or simple match string"
     )
     __properties: ClassVar[List[str]] = ["matchType", "value"]
 

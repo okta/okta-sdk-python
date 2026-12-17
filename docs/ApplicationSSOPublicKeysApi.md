@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 Activate an OAuth 2.0 client JSON Web Key
 
-Activates an OAuth 2.0 Client JSON Web Key by `keyId` > **Note:** You can have only one active encryption key at any given time for app. When you activate an inactive key, the current active key is automatically deactivated.
+Activates an OAuth 2.0 client JSON Web Key by `keyId` > **Note:** You can have only one active encryption key at any given time for an app. When you activate an inactive key, the current active key is automatically deactivated.
 
 ### Example
 
@@ -60,7 +60,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client JSON Web Key
+    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client JSON Web Key
 
     try:
         # Activate an OAuth 2.0 client JSON Web Key
@@ -79,7 +79,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client JSON Web Key | 
+ **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client JSON Web Key | 
 
 ### Return type
 
@@ -111,7 +111,7 @@ Name | Type | Description  | Notes
 
 Activate an OAuth 2.0 client secret
 
-Activates an OAuth 2.0 Client Secret by `secretId`
+Activates an OAuth 2.0 client secret by `secretId`
 
 ### Example
 
@@ -148,7 +148,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client Secret
+    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client secret
 
     try:
         # Activate an OAuth 2.0 client secret
@@ -167,7 +167,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client Secret | 
+ **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client secret | 
 
 ### Return type
 
@@ -199,7 +199,7 @@ Name | Type | Description  | Notes
 
 Add a JSON Web Key
 
-Adds a new JSON Web Key to the client`s JSON Web Keys. > **Note:** This API doesn't allow you to add a key if the existing key doesn't have a `kid`. This is also consistent with how the [Dynamic Client Registration](/openapi/okta-oauth/oauth/tag/Client/) or [Applications](/openapi/okta-management/management/tag/Application/) APIs behave, as they don't allow the creation of multiple keys without `kids`. Use the [Replace an Application](/openapi/okta-management/management/tag/Application/#tag/Application/operation/replaceApplication) or the [Replace a Client Application](/openapi/okta-oauth/oauth/tag/Client/#tag/Client/operation/replaceClient) operation to update the JWKS or [Delete an OAuth 2.0 Client JSON Web Key](/openapi/okta-management/management/tag/ApplicationSSOPublicKeys/#tag/ApplicationSSOPublicKeys/operation/deletejwk) and re-add the key with a `kid`.
+Adds a new JSON Web Key to the client`s JSON Web Keys. > **Note:** This API doesn't allow you to add a key if the existing key doesn't have a `kid`. This is also consistent with how the [Dynamic Client Registration](/openapi/okta-oauth/oauth/client) or [Applications](/openapi/okta-management/management/tags/application) APIs behave, as they don't allow the creation of multiple keys without `kids`. Use the [Replace an Application](/openapi/okta-management/management/tags/application/other/replaceapplication) or the [Replace a Client Application](/openapi/okta-oauth/oauth/client/replaceclient) operation to update the JWKS or [Delete an OAuth 2.0 Client JSON Web Key](/openapi/okta-management/management/tags/applicationssopublickeys/other/deletejwk) and re-add the key with a `kid`.
 
 ### Example
 
@@ -288,7 +288,7 @@ Name | Type | Description  | Notes
 
 Create an OAuth 2.0 client secret
 
-Creates an OAuth 2.0 Client Secret object with a new active client secret. You can create up to two Secret objects. An error is returned if you attempt to create more than two Secret objects. > **Note:** This API lets you bring your own secret. If [token_endpoint_auth_method](/openapi/okta-management/management/tag/Application/#tag/Application/operation/createApplication!path=4/credentials/oauthClient/token_endpoint_auth_method&t=request) of the app is `client_secret_jwt`, then the minimum length of `client_secret` is 32 characters. If no secret is specified in the request, Okta adds a new system-generated secret.
+Creates an OAuth 2.0 client secret object with a new active client secret. You can create up to two secret objects. An error is returned if you attempt to create more than two secret objects. > **Note:** This API lets you bring your own secret. If [token_endpoint_auth_method](/openapi/okta-oauth/oauth/client/createclient#client/createclient/t=request&path=token_endpoint_auth_method) of the app is `client_secret_jwt`, then the minimum length of `client_secret` is 32 characters. If no secret is specified in the request, Okta adds a new system-generated secret.
 
 ### Example
 
@@ -377,7 +377,7 @@ Name | Type | Description  | Notes
 
 Deactivate an OAuth 2.0 client JSON Web Key
 
-Deactivates an OAuth 2.0 Client JSON Web Key by `keyId`. > **Note:** You can only deactivate signing keys. Deactivating the active encryption key isn't allowed if the client has ID token encryption enabled. You can activate another encryption key, which makes the current key inactive.
+Deactivates an OAuth 2.0 client JSON Web Key by `keyId` > **Note:** You can only deactivate signing keys. Deactivating the active encryption key isn't allowed if the client has ID token encryption enabled. You can activate another encryption key, which makes the current key inactive.
 
 ### Example
 
@@ -414,7 +414,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client JSON Web Key
+    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client JSON Web Key
 
     try:
         # Deactivate an OAuth 2.0 client JSON Web Key
@@ -433,7 +433,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client JSON Web Key | 
+ **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client JSON Web Key | 
 
 ### Return type
 
@@ -466,7 +466,7 @@ Name | Type | Description  | Notes
 
 Deactivate an OAuth 2.0 client secret
 
-Deactivates an OAuth 2.0 Client Secret by `secretId`. You can't deactivate a secret if it's the only secret of the client.
+Deactivates an OAuth 2.0 client secret by `secretId`. You can't deactivate a secret if it's the only secret of the client.
 
 ### Example
 
@@ -503,7 +503,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client Secret
+    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client secret
 
     try:
         # Deactivate an OAuth 2.0 client secret
@@ -522,7 +522,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client Secret | 
+ **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client secret | 
 
 ### Return type
 
@@ -555,7 +555,7 @@ Name | Type | Description  | Notes
 
 Delete an OAuth 2.0 client secret
 
-Deletes an OAuth 2.0 Client Secret by `secretId`. You can only delete an inactive Secret.
+Deletes an OAuth 2.0 client secret by `secretId`. You can only delete an inactive secret.
 
 ### Example
 
@@ -591,7 +591,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client Secret
+    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client secret
 
     try:
         # Delete an OAuth 2.0 client secret
@@ -608,7 +608,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client Secret | 
+ **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client secret | 
 
 ### Return type
 
@@ -677,7 +677,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client JSON Web Key
+    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client JSON Web Key
 
     try:
         # Delete an OAuth 2.0 client JSON Web Key
@@ -694,7 +694,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client JSON Web Key | 
+ **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client JSON Web Key | 
 
 ### Return type
 
@@ -727,7 +727,7 @@ void (empty response body)
 
 Retrieve an OAuth 2.0 client JSON Web Key
 
-Retrieves an OAuth 2.0 Client JSON Web Key by `keyId`.
+Retrieves an OAuth 2.0 client JSON Web Key by `keyId`
 
 ### Example
 
@@ -764,7 +764,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client JSON Web Key
+    key_id = 'pks2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client JSON Web Key
 
     try:
         # Retrieve an OAuth 2.0 client JSON Web Key
@@ -783,7 +783,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client JSON Web Key | 
+ **key_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client JSON Web Key | 
 
 ### Return type
 
@@ -815,7 +815,7 @@ Name | Type | Description  | Notes
 
 Retrieve an OAuth 2.0 client secret
 
-Retrieves an OAuth 2.0 Client Secret by `secretId`
+Retrieves an OAuth 2.0 client secrets by `secretId`
 
 ### Example
 
@@ -851,7 +851,7 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApplicationSSOPublicKeysApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
-    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 Client Secret
+    secret_id = 'ocs2f4zrZbs8nUa7p0g4' # str | Unique `id` of the OAuth 2.0 client secret
 
     try:
         # Retrieve an OAuth 2.0 client secret
@@ -870,7 +870,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
- **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 Client Secret | 
+ **secret_id** | **str**| Unique &#x60;id&#x60; of the OAuth 2.0 client secret | 
 
 ### Return type
 

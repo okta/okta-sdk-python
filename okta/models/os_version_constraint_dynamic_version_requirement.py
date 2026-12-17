@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -36,29 +35,28 @@ from pydantic import (
     StrictStr,
     field_validator,
 )
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class OSVersionConstraintDynamicVersionRequirement(BaseModel):
     """
-    Contains the necessary properties for a dynamic Windows version requirement
+    Contains the necessary properties for a dynamic OS version requirement
     """  # noqa: E501
 
     type: Optional[StrictStr] = Field(
         default=None,
-        description="Indicates the type of the dynamic Windows version requirement",
+        description="Indicates the type of the dynamic OS version requirement",
     )
     distance_from_latest_major: Optional[
         Annotated[int, Field(le=1, strict=True, ge=0)]
     ] = Field(
         default=None,
-        description="Indicates the distance from the latest Windows major version",
+        description="Indicates the distance from the latest major version",
         alias="distanceFromLatestMajor",
     )
     latest_security_patch: Optional[StrictBool] = Field(
         default=None,
-        description="Indicates whether the policy requires Windows devices to be on the latest security patch",
+        description="Indicates whether the device needs to be on the latest security patch",
         alias="latestSecurityPatch",
     )
     __properties: ClassVar[List[str]] = [

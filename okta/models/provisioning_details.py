@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.scim import Scim
 
@@ -56,6 +54,7 @@ class ProvisioningDetails(BaseModel):
                     "READ_USER",
                     "UPDATE_USER",
                     "DEACTIVATE_USER",
+                    "IMPORT_USER_SCHEMA",
                     "CREATE_GROUP",
                     "READ_GROUP",
                     "UPDATE_GROUP",
@@ -64,7 +63,7 @@ class ProvisioningDetails(BaseModel):
             ):
                 raise ValueError(
                     "each list item must be one of ('CREATE_USER', 'READ_USER', 'UPDATE_USER', 'DEACTIVATE_USER', "
-                    "'CREATE_GROUP', 'READ_GROUP', 'UPDATE_GROUP', 'DEACTIVATE_GROUP')"
+                    "'IMPORT_USER_SCHEMA', 'CREATE_GROUP', 'READ_GROUP', 'UPDATE_GROUP', 'DEACTIVATE_GROUP')"
                 )
         return value
 

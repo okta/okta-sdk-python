@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -36,8 +35,8 @@ from okta.models.authenticator_identity import AuthenticatorIdentity
 
 class AuthenticatorMethodConstraint(BaseModel):
     """
-    Limits the authenticators that can be used for a given method. Currently, only the `otp` method supports constraints,
-    and Google authenticator (key : 'google_otp') is the only allowed authenticator.
+    Limits the authenticators that can be used for a given method. Currently, only the `otp` method supports constraints, and
+    Google authenticator (key : 'google_otp') is the only allowed authenticator.
     """  # noqa: E501
 
     allowed_authenticators: Optional[List[AuthenticatorIdentity]] = Field(

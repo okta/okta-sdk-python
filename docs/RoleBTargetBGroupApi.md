@@ -464,7 +464,7 @@ Name | Type | Description  | Notes
 
 Unassign a group role app instance target
 
-Unassigns an app instance target from an `APP_ADMIN` role assignment to a group  > **Note:** You can't remove the last app instance target from a role assignment. > If you need a role assignment that applies to all apps, delete the `APP_ADMIN` role assignment with the target and create another one. See [Unassign a group role](/openapi/okta-management/management/tag/RoleAssignmentBGroup/#tag/RoleAssignmentBGroup/operation/unassignRoleFromGroup).
+Unassigns an app instance target from an `APP_ADMIN` role assignment to a group  > **Note:** You can't remove the last app instance target from a role assignment. > If you need a role assignment that applies to all apps, delete the `APP_ADMIN` role assignment with the target and create another one. See [Unassign a group role](/openapi/okta-management/management/tags/roleassignmentbgroup/other/unassignrolefromgroup).
 
 ### Example
 
@@ -552,7 +552,7 @@ void (empty response body)
 
 Unassign a group role app target
 
-Unassigns an OIN app target from an `APP_ADMIN` role assignment to a group  > **Note:** You can't remove the last app target from a role assignment. > If you need a role assignment that applies to all apps, delete the `APP_ADMIN` role assignment with the target and create another one. See [Unassign a group role](/openapi/okta-management/management/tag/RoleAssignmentBGroup/#tag/RoleAssignmentBGroup/operation/unassignRoleFromGroup). 
+Unassigns an OIN app target from an `APP_ADMIN` role assignment to a group  > **Note:** You can't remove the last app target from a role assignment. > If you need a role assignment that applies to all apps, delete the `APP_ADMIN` role assignment with the target and create another one. See [Unassign a group role](/openapi/okta-management/management/tags/roleassignmentbgroup/other/unassignrolefromgroup). 
 
 ### Example
 

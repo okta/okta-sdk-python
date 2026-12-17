@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -49,8 +48,8 @@ class SsprStepUpRequirement(BaseModel):
     methods: Optional[List[StrictStr]] = Field(
         default=None,
         description="Authenticator methods required for secondary authentication step of password recovery. Specify this "
-        "value only when `required` is true and `security_question` is permitted for the secondary "
-        "authentication.",
+                    "value only when `required` is true and `security_question` is permitted for the secondary "
+                    "authentication.",
     )
     required: Optional[StrictBool] = None
     __properties: ClassVar[List[str]] = ["methods", "required"]

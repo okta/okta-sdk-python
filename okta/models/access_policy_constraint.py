@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -44,21 +43,21 @@ from okta.models.authentication_method_object import AuthenticationMethodObject
 class AccessPolicyConstraint(BaseModel):
     """
     Consists of a `POSSESSION` constraint, a `KNOWLEDGE` constraint, or both. You can't configure an `INHERENCE` constraint,
-    but an inherence factor can satisfy the second part of a 2FA assurance if no other constraints are specified.
-    Constraints are logically evaluated such that only one `constraint` object needs to be satisfied, but within a
-    `constraint` object, each `constraint` property must be satisfied.
+    but an inherence factor can satisfy the second part of a 2FA assurance if no other constraints are specified. Constraints
+    are logically evaluated such that only one `constraint` object needs to be satisfied, but within a `constraint` object,
+    each `constraint` property must be satisfied.
     """  # noqa: E501
 
     authentication_methods: Optional[List[AuthenticationMethodObject]] = Field(
         default=None,
-        description="This property specifies the precise authenticator and method for authentication. <x-lifecycle "
-        'class="oie"></x-lifecycle>',
+        description='This property specifies the precise authenticator and method for authentication. <x-lifecycle '
+                    'class="oie"></x-lifecycle>',
         alias="authenticationMethods",
     )
     excluded_authentication_methods: Optional[List[AuthenticationMethodObject]] = Field(
         default=None,
-        description="This property specifies the precise authenticator and method to exclude from authentication. "
-        '<x-lifecycle class="oie"></x-lifecycle>',
+        description='This property specifies the precise authenticator and method to exclude from authentication. '
+                    '<x-lifecycle class="oie"></x-lifecycle>',
         alias="excludedAuthenticationMethods",
     )
     methods: Optional[List[StrictStr]] = Field(
@@ -67,16 +66,16 @@ class AccessPolicyConstraint(BaseModel):
     reauthenticate_in: Optional[StrictStr] = Field(
         default=None,
         description="The duration after which the user must re-authenticate regardless of user activity. This "
-        "re-authentication interval overrides the Verification Method object's `reauthenticateIn` interval. The "
-        "supported values use ISO 8601 period format for recurring time intervals (for example, `PT1H`).",
+                    "re-authentication interval overrides the Verification Method object's `reauthenticateIn` interval. The "
+                    "supported values use ISO 8601 period format for recurring time intervals (for example, `PT1H`).",
         alias="reauthenticateIn",
     )
     required: Optional[StrictBool] = Field(
         default=None,
-        description="This property indicates whether the knowledge or possession factor is required by the assurance. It's "
-        "optional in the request, but is always returned in the response. By default, this field is `true`. If "
-        "the knowledge or possession constraint has values for `excludedAuthenticationMethods` the `required` "
-        'value is false. <x-lifecycle class="oie"></x-lifecycle>',
+        description='This property indicates whether the knowledge or possession factor is required by the assurance. It\'s '
+                    'optional in the request, but is always returned in the response. By default, this field is `true`. If '
+                    'the knowledge or possession constraint has values for `excludedAuthenticationMethods` the `required` '
+                    'value is false. <x-lifecycle class="oie"></x-lifecycle>',
     )
     types: Optional[List[StrictStr]] = Field(
         default=None, description="The authenticator types that are permitted"
@@ -139,8 +138,8 @@ class AccessPolicyConstraint(BaseModel):
                 ]
             ):
                 raise ValueError(
-                    "each list item must be one of ('security_key', 'phone', 'email', 'password', 'security_question', "
-                    "'app', 'federated')"
+                    "each list item must be one of ('security_key', 'phone', 'email', 'password', 'security_question', 'app', "
+                    "'federated')"
                 )
         return value
 
@@ -188,8 +187,8 @@ class AccessPolicyConstraint(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict["authenticationMethods"] = _items
-        # override the default output from pydantic by calling `to_dict()` of each item in excluded_authentication_methods (
-        # list)
+        # override the default output from pydantic by calling `to_dict()` of each item in excluded_authentication_methods
+        # (list)
         _items = []
         if self.excluded_authentication_methods:
             for _item in self.excluded_authentication_methods:

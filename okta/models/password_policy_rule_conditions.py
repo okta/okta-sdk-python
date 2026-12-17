@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -37,8 +36,8 @@ from okta.models.policy_people_condition import PolicyPeopleCondition
 
 class PasswordPolicyRuleConditions(BaseModel):
     """
-    Specifies conditions that must be met during policy evaluation to apply the rule. All policy conditions and conditions
-    for at least one rule must be met to apply the settings specified in the policy and the associated rule.
+    Specifies conditions that must be met during policy evaluation to apply the rule. All policy conditions and conditions for
+    at least one rule must be met to apply the settings specified in the policy and the associated rule.
     """  # noqa: E501
 
     network: Optional[PolicyNetworkCondition] = None

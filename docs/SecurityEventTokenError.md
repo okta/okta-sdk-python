@@ -1,6 +1,6 @@
 # SecurityEventTokenError
 
-Error object thrown when parsing the Security Event Token
+Error object thrown when parsing the security event token
 
 ## Properties
 

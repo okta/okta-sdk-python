@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -40,16 +39,16 @@ class UserImportResponseCommandsInner(BaseModel):
     type: Optional[StrictStr] = Field(
         default=None,
         description="The command types supported for the import inline hook. When using the `com.okta.action.update` command "
-        "to specify that the user should be treated as a match, you need to also provide a "
-        "`com.okta.user.update` command that sets the ID of the Okta user.",
+                    "to specify that the user should be treated as a match, you need to also provide a `com.okta.user.update` "
+                    "command that sets the ID of the Okta user.",
     )
     value: Optional[Dict[str, StrictStr]] = Field(
         default=None,
         description="The `value` object is the parameter to pass to the command. In the case of the "
-        "`com.okta.appUser.profile.update` and `com.okta.user.profile.update` commands, the parameter should be "
-        "a list of one or more profile attributes and the values you wish to set them to. In the case of the "
-        "`com.okta.action.update` command, the parameter should be a `result` property set to either "
-        "`CREATE_USER` or `LINK_USER`.",
+                    "`com.okta.appUser.profile.update` and `com.okta.user.profile.update` commands,  the parameter should be "
+                    "a list of one or more profile attributes and the values you wish to set them to. In the case of the "
+                    "`com.okta.action.update` command, the parameter should be a `result` property set to either "
+                    "`CREATE_USER` or `LINK_USER`.",
     )
     __properties: ClassVar[List[str]] = ["type", "value"]
 

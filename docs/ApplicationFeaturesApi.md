@@ -102,7 +102,7 @@ Name | Type | Description  | Notes
 
 List all features
 
-Lists all features for an app > **Note:** This request returns an error if provisioning isn't enabled for the app. > To set up provisioning, see [Update the default provisioning connection](/openapi/okta-management/management/tag/ApplicationConnections/#tag/ApplicationConnections/operation/updateDefaultProvisioningConnectionForApplication). 
+Lists all features for an app > **Note:** This request returns an error if provisioning isn't enabled for the app. > To set up provisioning, see [Update the default provisioning connection](/openapi/okta-management/management/tags/applicationconnections/other/updatedefaultprovisioningconnectionforapplication). 
 
 ### Example
 

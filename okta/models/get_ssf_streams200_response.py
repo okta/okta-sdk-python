@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, List, Set, Optional, Dict
+from typing import Any, Dict, List, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.stream_configuration import StreamConfiguration
@@ -97,15 +91,15 @@ class GetSsfStreams200Response(BaseModel):
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when setting `actual_instance` in GetSsfStreams200Response with oneOf schemas: List["
-                "StreamConfiguration], StreamConfiguration. Details: "
+                "Multiple matches found when setting `actual_instance` in GetSsfStreams200Response with oneOf schemas: "
+                "List[StreamConfiguration], StreamConfiguration. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when setting `actual_instance` in GetSsfStreams200Response with oneOf schemas: List["
-                "StreamConfiguration], StreamConfiguration. Details: "
+                "No match found when setting `actual_instance` in GetSsfStreams200Response with oneOf schemas: "
+                "List[StreamConfiguration], StreamConfiguration. Details: "
                 + ", ".join(error_messages)
             )
         else:
@@ -148,8 +142,8 @@ class GetSsfStreams200Response(BaseModel):
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when deserializing the JSON string into GetSsfStreams200Response with oneOf schemas: List["
-                "StreamConfiguration], StreamConfiguration. Details: "
+                "No match found when deserializing the JSON string into GetSsfStreams200Response with oneOf schemas: "
+                "List[StreamConfiguration], StreamConfiguration. Details: "
                 + ", ".join(error_messages)
             )
         else:

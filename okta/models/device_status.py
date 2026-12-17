@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -37,9 +37,12 @@ class DeviceStatus(str, Enum):
     allowed enum values
     """
     ACTIVE = "ACTIVE"
+    CREATED = "CREATED"
     DEACTIVATED = "DEACTIVATED"
     SUSPENDED = "SUSPENDED"
     UNSUSPENDED = "UNSUSPENDED"
+    PENDING_REGISTRATION = "PENDING_REGISTRATION"
+    IMPORTED = "IMPORTED"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

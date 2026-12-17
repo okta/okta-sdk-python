@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictInt, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.authenticator_method_with_verifiable_properties import (
     AuthenticatorMethodWithVerifiableProperties,
@@ -50,10 +48,10 @@ class AuthenticatorMethodOtp(AuthenticatorMethodWithVerifiableProperties):
         Annotated[int, Field(le=10, strict=True, ge=0)]
     ] = Field(
         default=None,
-        description="The number of acceptable adjacent intervals, also known as the clock drift interval. This setting "
-        "allows you to build in tolerance for any time difference between the token and the server. For example, "
-        "with a `timeIntervalInSeconds` of 60 seconds and an `acceptableAdjacentIntervals` value of 5, "
-        "Okta accepts passcodes within 300 seconds (60 * 5) before or after the end user enters their code.",
+        description="The number of acceptable adjacent intervals, also known as the clock drift interval. This setting allows "
+                    "you to build in tolerance for any time difference between the token and the server. For example, with a "
+                    "`timeIntervalInSeconds` of 60 seconds and an `acceptableAdjacentIntervals` value of 5, Okta accepts "
+                    "passcodes within 300 seconds (60 * 5) before or after the end user enters their code.",
         alias="acceptableAdjacentIntervals",
     )
     algorithm: Optional[OtpTotpAlgorithm] = None

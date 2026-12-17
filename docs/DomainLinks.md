@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **var_self** | [**HrefObjectSelfLink**](HrefObjectSelfLink.md) |  | [optional] 
 **brand** | [**DomainLinksAllOfBrand**](DomainLinksAllOfBrand.md) |  | [optional] 
 **certificate** | [**DomainLinksAllOfCertificate**](DomainLinksAllOfCertificate.md) |  | [optional] 
+**classic_brand** | [**HrefObject**](HrefObject.md) |  | [optional] 
 **verify** | [**DomainLinksAllOfVerify**](DomainLinksAllOfVerify.md) |  | [optional] 
 
 ## Example

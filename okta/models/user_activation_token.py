@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -40,15 +39,19 @@ class UserActivationToken(BaseModel):
     activation_token: Optional[StrictStr] = Field(
         default=None,
         description="Token received as part of an activation user request. If a password was set before the user was "
-        "activated, then user must sign in with their password or the `activationToken` and not the activation "
-        "link. More information about using the `activationToken` to login can be found in the [Authentication "
-        "API](https://developer.okta.com/docs/reference/api/authn/#primary-authentication-with-activation-token).",
+                    "activated, then user must sign in with their password or the `activationToken` and not the activation "
+                    "link. More information about using the `activationToken` to login can be found in the [Authentication "
+                    "API](https://developer.okta.com/docs/reference/api/authn/#primary-authentication-with-activation-token).",
         alias="activationToken",
     )
     activation_url: Optional[StrictStr] = Field(
         default=None,
-        description="If `sendEmail` is `false`, returns an activation link for the user to set up their account. The "
-        "activation token can be used to create a custom activation link.",
+        description="If `sendEmail` is `false`, returns an activation link for the user to set up their account. You can use "
+                    "the activation token to create a custom activation link.  > **Note:** The `activationUrl` varies "
+                    "depending on if you are on a Classic or Identity Engine org. > - For Identity Engine orgs, the "
+                    "activation link is in this format: `https://{yourOktaDomain}/tokens/{activationToken}/verify` > - For "
+                    "Classic orgs, the activation link is in this format: "
+                    "`https://{yourOktaDomain}/welcome/{activationToken}`",
         alias="activationUrl",
     )
     __properties: ClassVar[List[str]] = ["activationToken", "activationUrl"]

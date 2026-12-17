@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,13 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
-from okta.models.grant_type import GrantType
+from okta.models.token_inline_hook_grant_type import TokenInlineHookGrantType
 
 
 class TokenProtocolRequest(BaseModel):
@@ -42,7 +41,7 @@ class TokenProtocolRequest(BaseModel):
     client_id: Optional[StrictStr] = Field(
         default=None, description="The ID of the client associated with the token"
     )
-    grant_type: Optional[GrantType] = None
+    grant_type: Optional[TokenInlineHookGrantType] = None
     redirect_uri: Optional[StrictStr] = Field(
         default=None,
         description="Specifies the callback location where the authorization was sent",

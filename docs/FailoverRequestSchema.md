@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**domains** | **List[str]** | List of Okta domains to failover | [optional] 
+**domains** | **List[str]** | The Okta domain to failover | [optional] 
 
 ## Example
 

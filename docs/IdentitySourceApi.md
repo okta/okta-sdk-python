@@ -4,30 +4,34 @@ All URIs are relative to *https://subdomain.okta.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_identity_source_session**](IdentitySourceApi.md#create_identity_source_session) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions | Create an identity source session
+[**create_identity_source_groups**](IdentitySourceApi.md#create_identity_source_groups) | **POST** /api/v1/identity-sources/{identitySourceId}/groups | Create an identity source group
+[**create_identity_source_groups_memberships**](IdentitySourceApi.md#create_identity_source_groups_memberships) | **POST** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership | Create the memberships for the given identity source group
 [**create_identity_source_user**](IdentitySourceApi.md#create_identity_source_user) | **POST** /api/v1/identity-sources/{identitySourceId}/users | Create an identity source user
-[**delete_identity_source_session**](IdentitySourceApi.md#delete_identity_source_session) | **DELETE** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId} | Delete an identity source session
+[**delete_identity_source_group**](IdentitySourceApi.md#delete_identity_source_group) | **DELETE** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId} | Delete an identity source group
+[**delete_identity_source_group_memberships**](IdentitySourceApi.md#delete_identity_source_group_memberships) | **DELETE** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership/{memberExternalId} | Delete the memberships for the specified identity source group
 [**delete_identity_source_user**](IdentitySourceApi.md#delete_identity_source_user) | **DELETE** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Delete an identity source user
-[**get_identity_source_session**](IdentitySourceApi.md#get_identity_source_session) | **GET** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId} | Retrieve an identity source session
+[**get_identity_source_group**](IdentitySourceApi.md#get_identity_source_group) | **GET** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId} | Retrieve an identity source group
+[**get_identity_source_group_memberships**](IdentitySourceApi.md#get_identity_source_group_memberships) | **GET** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership | Retrieve the memberships for the given identity source group
 [**get_identity_source_user**](IdentitySourceApi.md#get_identity_source_user) | **GET** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Retrieve an identity source user
-[**list_identity_source_sessions**](IdentitySourceApi.md#list_identity_source_sessions) | **GET** /api/v1/identity-sources/{identitySourceId}/sessions | List all identity source sessions
 [**replace_existing_identity_source_user**](IdentitySourceApi.md#replace_existing_identity_source_user) | **PUT** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Replace an existing identity source user
-[**start_import_from_identity_source**](IdentitySourceApi.md#start_import_from_identity_source) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/start-import | Start the import from the identity source
+[**update_identity_source_groups**](IdentitySourceApi.md#update_identity_source_groups) | **POST** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId} | Update an identity source group
 [**update_identity_source_users**](IdentitySourceApi.md#update_identity_source_users) | **PATCH** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Update an identity source user
 [**upload_identity_source_data_for_delete**](IdentitySourceApi.md#upload_identity_source_data_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-delete | Upload the data to be deleted in Okta
 [**upload_identity_source_data_for_upsert**](IdentitySourceApi.md#upload_identity_source_data_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-upsert | Upload the data to be upserted in Okta
+[**upload_identity_source_devices_for_delete**](IdentitySourceApi.md#upload_identity_source_devices_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-devices-delete | Upload the device external IDs to be deleted in Okta
+[**upload_identity_source_devices_for_upsert**](IdentitySourceApi.md#upload_identity_source_devices_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-devices-upsert | Upload the device profiles to be upserted in Okta
 [**upload_identity_source_group_memberships_for_delete**](IdentitySourceApi.md#upload_identity_source_group_memberships_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-group-memberships-delete | Upload the group memberships to be deleted in Okta
 [**upload_identity_source_group_memberships_for_upsert**](IdentitySourceApi.md#upload_identity_source_group_memberships_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-group-memberships-upsert | Upload the group memberships to be upserted in Okta
 [**upload_identity_source_groups_data_for_delete**](IdentitySourceApi.md#upload_identity_source_groups_data_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-groups-delete | Upload the group external IDs to be deleted in Okta
 [**upload_identity_source_groups_for_upsert**](IdentitySourceApi.md#upload_identity_source_groups_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-groups-upsert | Upload the group profiles without memberships to be upserted in Okta
 
 
-# **create_identity_source_session**
-> IdentitySourceSession create_identity_source_session(identity_source_id)
+# **create_identity_source_groups**
+> GroupsResponseSchema create_identity_source_groups(identity_source_id, groups_request_schema=groups_request_schema)
 
-Create an identity source session
+Create an identity source group
 
-Creates an identity source session for the given identity source instance
+Creates a group in an identity source for the given identity source instance
 
 ### Example
 
@@ -36,7 +40,8 @@ Creates an identity source session for the given identity source instance
 
 ```python
 import okta
-from okta.models.identity_source_session import IdentitySourceSession
+from okta.models.groups_request_schema import GroupsRequestSchema
+from okta.models.groups_response_schema import GroupsResponseSchema
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -64,14 +69,15 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.IdentitySourceApi(api_client)
     identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
+    groups_request_schema = okta.GroupsRequestSchema() # GroupsRequestSchema |  (optional)
 
     try:
-        # Create an identity source session
-        api_response = api_instance.create_identity_source_session(identity_source_id)
-        print("The response of IdentitySourceApi->create_identity_source_session:\n")
+        # Create an identity source group
+        api_response = api_instance.create_identity_source_groups(identity_source_id, groups_request_schema=groups_request_schema)
+        print("The response of IdentitySourceApi->create_identity_source_groups:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling IdentitySourceApi->create_identity_source_session: %s\n" % e)
+        print("Exception when calling IdentitySourceApi->create_identity_source_groups: %s\n" % e)
 ```
 
 
@@ -82,10 +88,11 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
+ **groups_request_schema** | [**GroupsRequestSchema**](GroupsRequestSchema.md)|  | [optional] 
 
 ### Return type
 
-[**IdentitySourceSession**](IdentitySourceSession.md)
+[**GroupsResponseSchema**](GroupsResponseSchema.md)
 
 ### Authorization
 
@@ -93,7 +100,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -101,6 +108,94 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Success |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_identity_source_groups_memberships**
+> create_identity_source_groups_memberships(identity_source_id, group_or_external_id, membership_request_schema=membership_request_schema)
+
+Create the memberships for the given identity source group
+
+Creates the group memberships for the given identity source group
+
+### Example
+
+* Api Key Authentication (apiToken):
+* OAuth Authentication (oauth2):
+
+```python
+import okta
+from okta.models.membership_request_schema import MembershipRequestSchema
+from okta.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://subdomain.okta.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = okta.Configuration(
+    host = "https://subdomain.okta.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiToken
+configuration.api_key['apiToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiToken'] = 'Bearer'
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with okta.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = okta.IdentitySourceApi(api_client)
+    identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
+    group_or_external_id = '00gsl4xM9ys8TdnbZ0g4 or GROUPEXT123456784C2IF' # str | The Okta group ID or external ID of the identity source group
+    membership_request_schema = okta.MembershipRequestSchema() # MembershipRequestSchema |  (optional)
+
+    try:
+        # Create the memberships for the given identity source group
+        api_instance.create_identity_source_groups_memberships(identity_source_id, group_or_external_id, membership_request_schema=membership_request_schema)
+    except Exception as e:
+        print("Exception when calling IdentitySourceApi->create_identity_source_groups_memberships: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
+ **group_or_external_id** | **str**| The Okta group ID or external ID of the identity source group | 
+ **membership_request_schema** | [**MembershipRequestSchema**](MembershipRequestSchema.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [oauth2](../README.md#oauth2)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | No Content |  -  |
+**400** | Bad Request |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **429** | Too Many Requests |  -  |
@@ -192,12 +287,12 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **delete_identity_source_session**
-> delete_identity_source_session(identity_source_id, session_id)
+# **delete_identity_source_group**
+> delete_identity_source_group(identity_source_id, group_or_external_id)
 
-Delete an identity source session
+Delete an identity source group
 
-Deletes an identity source session for a given identity source ID and session Id
+Deletes a group in an identity source for a given identity source ID and group ID
 
 ### Example
 
@@ -233,13 +328,13 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.IdentitySourceApi(api_client)
     identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
-    session_id = 'aps1qqonvr2SZv6o70h8' # str | The ID of the identity source session
+    group_or_external_id = '00gsl4xM9ys8TdnbZ0g4 or GROUPEXT123456784C2IF' # str | The Okta group ID or external ID of the identity source group
 
     try:
-        # Delete an identity source session
-        api_instance.delete_identity_source_session(identity_source_id, session_id)
+        # Delete an identity source group
+        api_instance.delete_identity_source_group(identity_source_id, group_or_external_id)
     except Exception as e:
-        print("Exception when calling IdentitySourceApi->delete_identity_source_session: %s\n" % e)
+        print("Exception when calling IdentitySourceApi->delete_identity_source_group: %s\n" % e)
 ```
 
 
@@ -250,7 +345,93 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
- **session_id** | **str**| The ID of the identity source session | 
+ **group_or_external_id** | **str**| The Okta group ID or external ID of the identity source group | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [oauth2](../README.md#oauth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | No Content |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_identity_source_group_memberships**
+> delete_identity_source_group_memberships(identity_source_id, group_or_external_id, member_external_id)
+
+Delete the memberships for the specified identity source group
+
+Deletes group memberships for the specified identity source group using member external IDs
+
+### Example
+
+* Api Key Authentication (apiToken):
+* OAuth Authentication (oauth2):
+
+```python
+import okta
+from okta.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://subdomain.okta.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = okta.Configuration(
+    host = "https://subdomain.okta.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiToken
+configuration.api_key['apiToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiToken'] = 'Bearer'
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with okta.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = okta.IdentitySourceApi(api_client)
+    identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
+    group_or_external_id = '00gsl4xM9ys8TdnbZ0g4 or GROUPEXT123456784C2IF' # str | The Okta group ID or external ID of the identity source group
+    member_external_id = 'USEREXT123456784C2IFA' # str | The external ID of the identity source user
+
+    try:
+        # Delete the memberships for the specified identity source group
+        api_instance.delete_identity_source_group_memberships(identity_source_id, group_or_external_id, member_external_id)
+    except Exception as e:
+        print("Exception when calling IdentitySourceApi->delete_identity_source_group_memberships: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
+ **group_or_external_id** | **str**| The Okta group ID or external ID of the identity source group | 
+ **member_external_id** | **str**| The external ID of the identity source user | 
 
 ### Return type
 
@@ -360,12 +541,12 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get_identity_source_session**
-> IdentitySourceSession get_identity_source_session(identity_source_id, session_id)
+# **get_identity_source_group**
+> GroupsResponseSchema get_identity_source_group(identity_source_id, group_or_external_id)
 
-Retrieve an identity source session
+Retrieve an identity source group
 
-Retrieves an identity source session for a given identity source ID and session ID
+Retrieves a group from an identity source for a given identity source ID and group ID or external ID
 
 ### Example
 
@@ -374,7 +555,7 @@ Retrieves an identity source session for a given identity source ID and session 
 
 ```python
 import okta
-from okta.models.identity_source_session import IdentitySourceSession
+from okta.models.groups_response_schema import GroupsResponseSchema
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -402,15 +583,15 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.IdentitySourceApi(api_client)
     identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
-    session_id = 'aps1qqonvr2SZv6o70h8' # str | The ID of the identity source session
+    group_or_external_id = '00gsl4xM9ys8TdnbZ0g4 or GROUPEXT123456784C2IF' # str | The Okta group ID or external ID of the identity source group
 
     try:
-        # Retrieve an identity source session
-        api_response = api_instance.get_identity_source_session(identity_source_id, session_id)
-        print("The response of IdentitySourceApi->get_identity_source_session:\n")
+        # Retrieve an identity source group
+        api_response = api_instance.get_identity_source_group(identity_source_id, group_or_external_id)
+        print("The response of IdentitySourceApi->get_identity_source_group:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling IdentitySourceApi->get_identity_source_session: %s\n" % e)
+        print("Exception when calling IdentitySourceApi->get_identity_source_group: %s\n" % e)
 ```
 
 
@@ -421,11 +602,102 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
- **session_id** | **str**| The ID of the identity source session | 
+ **group_or_external_id** | **str**| The Okta group ID or external ID of the identity source group | 
 
 ### Return type
 
-[**IdentitySourceSession**](IdentitySourceSession.md)
+[**GroupsResponseSchema**](GroupsResponseSchema.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [oauth2](../README.md#oauth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_identity_source_group_memberships**
+> GroupMembershipsResponseSchema get_identity_source_group_memberships(identity_source_id, group_or_external_id, after=after, limit=limit)
+
+Retrieve the memberships for the given identity source group
+
+Retrieves the group memberships for the given identity source group in the given identity source instance
+
+### Example
+
+* Api Key Authentication (apiToken):
+* OAuth Authentication (oauth2):
+
+```python
+import okta
+from okta.models.group_memberships_response_schema import GroupMembershipsResponseSchema
+from okta.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://subdomain.okta.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = okta.Configuration(
+    host = "https://subdomain.okta.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiToken
+configuration.api_key['apiToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiToken'] = 'Bearer'
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with okta.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = okta.IdentitySourceApi(api_client)
+    identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
+    group_or_external_id = '00gsl4xM9ys8TdnbZ0g4 or GROUPEXT123456784C2IF' # str | The Okta group ID or external ID of the identity source group
+    after = 'after_example' # str | The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the `Link` response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header). (optional)
+    limit = 56 # int | Specifies the number of group membership results in a page. Okta recommends using a specific value other than the default or maximum. If your request times out, retry your request with a smaller `limit` and [page the results](https://developer.okta.com/docs/api/#pagination). (optional)
+
+    try:
+        # Retrieve the memberships for the given identity source group
+        api_response = api_instance.get_identity_source_group_memberships(identity_source_id, group_or_external_id, after=after, limit=limit)
+        print("The response of IdentitySourceApi->get_identity_source_group_memberships:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IdentitySourceApi->get_identity_source_group_memberships: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
+ **group_or_external_id** | **str**| The Okta group ID or external ID of the identity source group | 
+ **after** | **str**| The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the &#x60;Link&#x60; response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header). | [optional] 
+ **limit** | **int**| Specifies the number of group membership results in a page. Okta recommends using a specific value other than the default or maximum. If your request times out, retry your request with a smaller &#x60;limit&#x60; and [page the results](https://developer.okta.com/docs/api/#pagination). | [optional] 
+
+### Return type
+
+[**GroupMembershipsResponseSchema**](GroupMembershipsResponseSchema.md)
 
 ### Authorization
 
@@ -513,91 +785,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**UserResponseSchema**](UserResponseSchema.md)
-
-### Authorization
-
-[apiToken](../README.md#apiToken), [oauth2](../README.md#oauth2)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Success |  -  |
-**403** | Forbidden |  -  |
-**404** | Not Found |  -  |
-**429** | Too Many Requests |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **list_identity_source_sessions**
-> List[IdentitySourceSession] list_identity_source_sessions(identity_source_id)
-
-List all identity source sessions
-
-Lists all identity source sessions for the given identity source instance
-
-### Example
-
-* Api Key Authentication (apiToken):
-* OAuth Authentication (oauth2):
-
-```python
-import okta
-from okta.models.identity_source_session import IdentitySourceSession
-from okta.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://subdomain.okta.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = okta.Configuration(
-    host = "https://subdomain.okta.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: apiToken
-configuration.api_key['apiToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['apiToken'] = 'Bearer'
-
-configuration.access_token = os.environ["ACCESS_TOKEN"]
-
-# Enter a context with an instance of the API client
-with okta.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = okta.IdentitySourceApi(api_client)
-    identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
-
-    try:
-        # List all identity source sessions
-        api_response = api_instance.list_identity_source_sessions(identity_source_id)
-        print("The response of IdentitySourceApi->list_identity_source_sessions:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IdentitySourceApi->list_identity_source_sessions: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
-
-### Return type
-
-[**List[IdentitySourceSession]**](IdentitySourceSession.md)
 
 ### Authorization
 
@@ -709,12 +896,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **start_import_from_identity_source**
-> IdentitySourceSession start_import_from_identity_source(identity_source_id, session_id)
+# **update_identity_source_groups**
+> GroupsResponseSchema update_identity_source_groups(identity_source_id, group_or_external_id, groups_request_schema=groups_request_schema)
 
-Start the import from the identity source
+Update an identity source group
 
-Starts the import from the identity source described by the uploaded bulk operations
+Updates a group to an identity source for the given identity source instance and group ID
 
 ### Example
 
@@ -723,7 +910,8 @@ Starts the import from the identity source described by the uploaded bulk operat
 
 ```python
 import okta
-from okta.models.identity_source_session import IdentitySourceSession
+from okta.models.groups_request_schema import GroupsRequestSchema
+from okta.models.groups_response_schema import GroupsResponseSchema
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -751,15 +939,16 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.IdentitySourceApi(api_client)
     identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
-    session_id = 'aps1qqonvr2SZv6o70h8' # str | The ID of the identity source session
+    group_or_external_id = '00gsl4xM9ys8TdnbZ0g4 or GROUPEXT123456784C2IF' # str | The Okta group ID or external ID of the identity source group
+    groups_request_schema = okta.GroupsRequestSchema() # GroupsRequestSchema |  (optional)
 
     try:
-        # Start the import from the identity source
-        api_response = api_instance.start_import_from_identity_source(identity_source_id, session_id)
-        print("The response of IdentitySourceApi->start_import_from_identity_source:\n")
+        # Update an identity source group
+        api_response = api_instance.update_identity_source_groups(identity_source_id, group_or_external_id, groups_request_schema=groups_request_schema)
+        print("The response of IdentitySourceApi->update_identity_source_groups:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling IdentitySourceApi->start_import_from_identity_source: %s\n" % e)
+        print("Exception when calling IdentitySourceApi->update_identity_source_groups: %s\n" % e)
 ```
 
 
@@ -770,11 +959,12 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
- **session_id** | **str**| The ID of the identity source session | 
+ **group_or_external_id** | **str**| The Okta group ID or external ID of the identity source group | 
+ **groups_request_schema** | [**GroupsRequestSchema**](GroupsRequestSchema.md)|  | [optional] 
 
 ### Return type
 
-[**IdentitySourceSession**](IdentitySourceSession.md)
+[**GroupsResponseSchema**](GroupsResponseSchema.md)
 
 ### Authorization
 
@@ -782,7 +972,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1036,6 +1226,182 @@ Name | Type | Description  | Notes
  **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
  **session_id** | **str**| The ID of the identity source session | 
  **bulk_upsert_request_body** | [**BulkUpsertRequestBody**](BulkUpsertRequestBody.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [oauth2](../README.md#oauth2)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**400** | Bad Request |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **upload_identity_source_devices_for_delete**
+> upload_identity_source_devices_for_delete(identity_source_id, session_id, bulk_device_delete_request_body=bulk_device_delete_request_body)
+
+Upload the device external IDs to be deleted in Okta
+
+Uploads external IDs of devices that need to be deleted in Okta from the identity source for the given session
+
+### Example
+
+* Api Key Authentication (apiToken):
+* OAuth Authentication (oauth2):
+
+```python
+import okta
+from okta.models.bulk_device_delete_request_body import BulkDeviceDeleteRequestBody
+from okta.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://subdomain.okta.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = okta.Configuration(
+    host = "https://subdomain.okta.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiToken
+configuration.api_key['apiToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiToken'] = 'Bearer'
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with okta.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = okta.IdentitySourceApi(api_client)
+    identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
+    session_id = 'aps1qqonvr2SZv6o70h8' # str | The ID of the identity source session
+    bulk_device_delete_request_body = okta.BulkDeviceDeleteRequestBody() # BulkDeviceDeleteRequestBody |  (optional)
+
+    try:
+        # Upload the device external IDs to be deleted in Okta
+        api_instance.upload_identity_source_devices_for_delete(identity_source_id, session_id, bulk_device_delete_request_body=bulk_device_delete_request_body)
+    except Exception as e:
+        print("Exception when calling IdentitySourceApi->upload_identity_source_devices_for_delete: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
+ **session_id** | **str**| The ID of the identity source session | 
+ **bulk_device_delete_request_body** | [**BulkDeviceDeleteRequestBody**](BulkDeviceDeleteRequestBody.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[apiToken](../README.md#apiToken), [oauth2](../README.md#oauth2)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**400** | Bad Request |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **upload_identity_source_devices_for_upsert**
+> upload_identity_source_devices_for_upsert(identity_source_id, session_id, bulk_device_upsert_request_body=bulk_device_upsert_request_body)
+
+Upload the device profiles to be upserted in Okta
+
+Uploads device profiles that need to be inserted or updated in Okta from the identity source for the given session
+
+### Example
+
+* Api Key Authentication (apiToken):
+* OAuth Authentication (oauth2):
+
+```python
+import okta
+from okta.models.bulk_device_upsert_request_body import BulkDeviceUpsertRequestBody
+from okta.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://subdomain.okta.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = okta.Configuration(
+    host = "https://subdomain.okta.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: apiToken
+configuration.api_key['apiToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['apiToken'] = 'Bearer'
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with okta.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = okta.IdentitySourceApi(api_client)
+    identity_source_id = '0oa3l6l6WK6h0R0QW0g4' # str | The ID of the identity source for which the session is created
+    session_id = 'aps1qqonvr2SZv6o70h8' # str | The ID of the identity source session
+    bulk_device_upsert_request_body = okta.BulkDeviceUpsertRequestBody() # BulkDeviceUpsertRequestBody |  (optional)
+
+    try:
+        # Upload the device profiles to be upserted in Okta
+        api_instance.upload_identity_source_devices_for_upsert(identity_source_id, session_id, bulk_device_upsert_request_body=bulk_device_upsert_request_body)
+    except Exception as e:
+        print("Exception when calling IdentitySourceApi->upload_identity_source_devices_for_upsert: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **identity_source_id** | **str**| The ID of the identity source for which the session is created | 
+ **session_id** | **str**| The ID of the identity source session | 
+ **bulk_device_upsert_request_body** | [**BulkDeviceUpsertRequestBody**](BulkDeviceUpsertRequestBody.md)|  | [optional] 
 
 ### Return type
 

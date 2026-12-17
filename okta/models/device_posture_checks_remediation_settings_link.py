@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -40,7 +39,7 @@ class DevicePostureChecksRemediationSettingsLink(BaseModel):
     default_url: Optional[StrictStr] = Field(
         default=None,
         description="Default URL for the link. This property is only relevant if type is set to `BUILTIN`. If type is set to "
-        "`CUSTOM`, this field is ignored.",
+                    "`CUSTOM`, this field is ignored.",
         alias="defaultUrl",
     )
     custom_url: Optional[StrictStr] = Field(
@@ -85,6 +84,16 @@ class DevicePostureChecksRemediationSettingsLink(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if default_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.default_url is None and "default_url" in self.model_fields_set:
+            _dict["defaultUrl"] = None
+
+        # set to None if custom_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.custom_url is None and "custom_url" in self.model_fields_set:
+            _dict["customUrl"] = None
+
         return _dict
 
     @classmethod

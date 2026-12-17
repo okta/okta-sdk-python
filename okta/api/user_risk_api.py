@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,8 +22,7 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -220,7 +219,8 @@ class UserRiskApi(ApiClient):
     ) -> UserRiskPutResponse:
         """Upsert the user's risk
 
-        Upserts (creates or updates) the user risk object for a user ID
+        Upserts (creates or updates) the user risk object for a user ID. You can optionally provide a `riskReason` to describe
+        why the risk level is being changed. If `riskReason` isn't provided, the reason defaults to `override.by.admin`.
 
         :param user_id: ID of an existing Okta user (required)
         :type user_id: str

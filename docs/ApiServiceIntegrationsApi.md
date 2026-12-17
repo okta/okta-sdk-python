@@ -705,7 +705,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_api_service_integration_instances**
-> List[APIServiceIntegrationInstance] list_api_service_integration_instances(after=after)
+> List[APIServiceIntegrationInstance] list_api_service_integration_instances(after=after, limit=limit, q=q, type=type)
 
 List all API service integration instances
 
@@ -746,10 +746,13 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.ApiServiceIntegrationsApi(api_client)
     after = 'after_example' # str | The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the `Link` response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header). (optional)
+    limit = 20 # int | A limit on the number of objects to return (optional) (default to 20)
+    q = 'My_app' # str | Searches for API service integration instances with `name` or `type` properties that start with the `q` value, using the `startsWith` operation (optional)
+    type = 'my_app_cie' # str | Filters API Service integration instances with the specified API service integration `type` (optional)
 
     try:
         # List all API service integration instances
-        api_response = api_instance.list_api_service_integration_instances(after=after)
+        api_response = api_instance.list_api_service_integration_instances(after=after, limit=limit, q=q, type=type)
         print("The response of ApiServiceIntegrationsApi->list_api_service_integration_instances:\n")
         pprint(api_response)
     except Exception as e:
@@ -764,6 +767,9 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **after** | **str**| The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the &#x60;Link&#x60; response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header). | [optional] 
+ **limit** | **int**| A limit on the number of objects to return | [optional] [default to 20]
+ **q** | **str**| Searches for API service integration instances with &#x60;name&#x60; or &#x60;type&#x60; properties that start with the &#x60;q&#x60; value, using the &#x60;startsWith&#x60; operation | [optional] 
+ **type** | **str**| Filters API Service integration instances with the specified API service integration &#x60;type&#x60; | [optional] 
 
 ### Return type
 

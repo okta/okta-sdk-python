@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictBool
 from typing_extensions import Self
 
+from okta.models.caller_context import CallerContext
 from okta.models.device_assurance import DeviceAssurance
 from okta.models.device_assurance_android_platform_all_of_disk_encryption_type import (
     DeviceAssuranceAndroidPlatformAllOfDiskEncryptionType,
@@ -41,7 +41,6 @@ from okta.models.device_assurance_android_platform_all_of_screen_lock_type impor
 from okta.models.device_assurance_android_platform_all_of_third_party_signal_providers import (
     DeviceAssuranceAndroidPlatformAllOfThirdPartySignalProviders,
 )
-from okta.models.device_posture_checks import DevicePostureChecks
 from okta.models.grace_period import GracePeriod
 from okta.models.links_self import LinksSelf
 from okta.models.os_version import OSVersion
@@ -52,6 +51,7 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
     DeviceAssuranceAndroidPlatform
     """  # noqa: E501
 
+    caller_context: Optional[CallerContext] = Field(default=None, alias="callerContext")
     disk_encryption_type: Optional[
         DeviceAssuranceAndroidPlatformAllOfDiskEncryptionType
     ] = Field(default=None, alias="diskEncryptionType")
@@ -69,7 +69,6 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
     __properties: ClassVar[List[str]] = [
         "createdBy",
         "createdDate",
-        "devicePostureChecks",
         "displayRemediationMode",
         "gracePeriod",
         "id",
@@ -78,6 +77,7 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
         "name",
         "platform",
         "_links",
+        "callerContext",
         "diskEncryptionType",
         "jailbreak",
         "osVersion",
@@ -123,13 +123,6 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of device_posture_checks
-        if self.device_posture_checks:
-            if not isinstance(self.device_posture_checks, dict):
-                _dict["devicePostureChecks"] = self.device_posture_checks.to_dict()
-            else:
-                _dict["devicePostureChecks"] = self.device_posture_checks
-
         # override the default output from pydantic by calling `to_dict()` of grace_period
         if self.grace_period:
             if not isinstance(self.grace_period, dict):
@@ -143,6 +136,13 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
                 _dict["_links"] = self.links.to_dict()
             else:
                 _dict["_links"] = self.links
+
+        # override the default output from pydantic by calling `to_dict()` of caller_context
+        if self.caller_context:
+            if not isinstance(self.caller_context, dict):
+                _dict["callerContext"] = self.caller_context.to_dict()
+            else:
+                _dict["callerContext"] = self.caller_context
 
         # override the default output from pydantic by calling `to_dict()` of disk_encryption_type
         if self.disk_encryption_type:
@@ -189,11 +189,6 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
             {
                 "createdBy": obj.get("createdBy"),
                 "createdDate": obj.get("createdDate"),
-                "devicePostureChecks": (
-                    DevicePostureChecks.from_dict(obj["devicePostureChecks"])
-                    if obj.get("devicePostureChecks") is not None
-                    else None
-                ),
                 "displayRemediationMode": obj.get("displayRemediationMode"),
                 "gracePeriod": (
                     GracePeriod.from_dict(obj["gracePeriod"])
@@ -208,6 +203,11 @@ class DeviceAssuranceAndroidPlatform(DeviceAssurance):
                 "_links": (
                     LinksSelf.from_dict(obj["_links"])
                     if obj.get("_links") is not None
+                    else None
+                ),
+                "callerContext": (
+                    CallerContext.from_dict(obj["callerContext"])
+                    if obj.get("callerContext") is not None
                     else None
                 ),
                 "diskEncryptionType": (

@@ -958,7 +958,8 @@ class TestOAuthDPoP(unittest.IsolatedAsyncioTestCase):
         config = self._build_config(dpop_enabled=False)
         oauth = OAuth(mock_re, config)
 
-        result = await oauth.get_access_token()
+        with self.assertWarns(DeprecationWarning):
+            result = await oauth.get_access_token()
         self.assertIsInstance(result, tuple)
         self.assertEqual(len(result), 2)
         self.assertEqual(result[0], "compat-tok")
@@ -983,7 +984,7 @@ class TestOAuthDPoP(unittest.IsolatedAsyncioTestCase):
         config = self._build_config(dpop_enabled=True)
         oauth = OAuth(mock_re, config)
 
-        with patch("okta.oauth.logger") as mock_logger:
+        with patch("okta.oauth.logger") as mock_logger, self.assertWarns(DeprecationWarning):
             token, err = await oauth.get_access_token()
         self.assertEqual(token, "dpop-tok")
         # Verify warning was logged about discarded token_type
@@ -1279,7 +1280,8 @@ class TestRequestExecutorDPoP(unittest.IsolatedAsyncioTestCase):
         mock_generator.get_nonce.return_value = None
         re._oauth.get_dpop_generator = MagicMock(return_value=mock_generator)
 
-        request, err = await re.create_request("GET", "/api/v1/users")
+        with self.assertWarns(DeprecationWarning):
+            request, err = await re.create_request("GET", "/api/v1/users")
         self.assertIsNone(err)
         # Should have fetched fresh token, not used legacy string
         self.assertEqual(request["headers"]["Authorization"], "DPoP fresh-dpop-tok")
@@ -1296,7 +1298,8 @@ class TestRequestExecutorDPoP(unittest.IsolatedAsyncioTestCase):
         re = RequestExecutor(config, cache)
         re._oauth.is_dpop_enabled = MagicMock(return_value=False)
 
-        request, err = await re.create_request("GET", "/api/v1/users")
+        with self.assertWarns(DeprecationWarning):
+            request, err = await re.create_request("GET", "/api/v1/users")
         self.assertIsNone(err)
         self.assertEqual(request["headers"]["Authorization"], "Bearer legacy-bearer-token")
 
@@ -1319,7 +1322,8 @@ class TestRequestExecutorDPoP(unittest.IsolatedAsyncioTestCase):
         mock_gen.get_nonce.return_value = None
         re._oauth.get_dpop_generator = MagicMock(return_value=mock_gen)
 
-        request, err = await re.create_request("GET", "/api/v1/users")
+        with self.assertWarns(DeprecationWarning):
+            request, err = await re.create_request("GET", "/api/v1/users")
         self.assertIsNone(err)
         # Old token must NOT be used
         self.assertNotIn("old-string-token", request["headers"]["Authorization"])

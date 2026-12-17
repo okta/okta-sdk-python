@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -44,8 +43,8 @@ class DeviceContextProvider(BaseModel):
     user_identification: Optional[StrictStr] = Field(
         default=None,
         description="Whether or not the device context provider is used to identify the user. `IGNORE` prevents the device "
-        "context provider from being used to authenticate the user. Identification of the device and device "
-        "context collection happens regardless of this setting.",
+                    "context provider from being used to authenticate the user. Identification of the device and device "
+                    "context collection happens regardless of this setting.",
         alias="userIdentification",
     )
     __properties: ClassVar[List[str]] = ["id", "key", "userIdentification"]

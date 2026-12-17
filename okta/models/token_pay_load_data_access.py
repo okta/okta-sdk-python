@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -42,14 +41,14 @@ class TokenPayLoadDataAccess(BaseModel):
     claims: Optional[Dict[str, Any]] = Field(
         default=None,
         description="Claims included in the token. Consists of name-value pairs for each included claim. For descriptions of "
-        "the claims that you can include, see the Okta [OpenID Connect and OAuth 2.0 API reference]("
-        "/openapi/okta-oauth/guides/overview/#claims).",
+                    "the claims that you can include, see the Okta [OpenID Connect and OAuth 2.0 API "
+                    "reference](/openapi/okta-oauth/guides/overview/#claims).",
     )
     token: Optional[BaseTokenToken] = None
     scopes: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="The scopes contained in the token. For descriptions of the scopes that you can include, see the Okta ["
-        "OpenID Connect and OAuth 2.0 API reference](/openapi/okta-oauth/guides/overview/#scopes).",
+        description="The scopes contained in the token. For descriptions of the scopes that you can include, see the Okta "
+                    "[OpenID Connect and OAuth 2.0 API reference](/openapi/okta-oauth/guides/overview/#scopes).",
     )
     __properties: ClassVar[List[str]] = ["claims", "token", "scopes"]
 

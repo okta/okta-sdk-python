@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **identity_provider** | [**IdentityProviderPolicyRuleCondition**](IdentityProviderPolicyRuleCondition.md) |  | [optional] 
 **mdm_enrollment** | [**MDMEnrollmentPolicyRuleCondition**](MDMEnrollmentPolicyRuleCondition.md) |  | [optional] 
 **network** | [**PolicyNetworkCondition**](PolicyNetworkCondition.md) |  | [optional] 
+**office365_client** | [**Office365ClientCondition**](Office365ClientCondition.md) |  | [optional] 
 **people** | [**PolicyPeopleCondition**](PolicyPeopleCondition.md) |  | [optional] 
 **platform** | [**PlatformPolicyRuleCondition**](PlatformPolicyRuleCondition.md) |  | [optional] 
 **risk** | [**RiskPolicyRuleCondition**](RiskPolicyRuleCondition.md) |  | [optional] 

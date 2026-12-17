@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **channel_binding** | [**ChannelBinding**](ChannelBinding.md) |  | [optional] 
 **compliance** | [**Compliance**](Compliance.md) |  | [optional] 
 **user_verification** | [**UserVerificationEnum**](UserVerificationEnum.md) |  | [optional] 
+**enrollment_security_level** | [**EnrollmentSecurityLevelEnum**](EnrollmentSecurityLevelEnum.md) |  | [optional] 
+**user_verification_methods** | [**List[UserVerificationMethodEnum]**](UserVerificationMethodEnum.md) |  | [optional] 
 **app_instance_id** | **str** | The application instance ID | [optional] 
 
 ## Example

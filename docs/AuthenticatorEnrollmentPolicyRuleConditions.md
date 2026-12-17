@@ -6,6 +6,7 @@ Specifies conditions that must be met during policy evaluation to apply the rule
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**app** | [**AppAndInstancePolicyRuleCondition**](AppAndInstancePolicyRuleCondition.md) |  | [optional] 
 **network** | [**PolicyNetworkCondition**](PolicyNetworkCondition.md) |  | [optional] 
 **people** | [**AuthenticatorEnrollmentPolicyRuleConditionsPeople**](AuthenticatorEnrollmentPolicyRuleConditionsPeople.md) |  | [optional] 
 

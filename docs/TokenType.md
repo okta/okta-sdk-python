@@ -1,6 +1,6 @@
 # TokenType
 
-The type of token for token exchange. `urn:okta:params:oauth:token-type:interclient_token` is EA.
+The type of token for token exchange
 
 ## Properties
 

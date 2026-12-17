@@ -1,12 +1,12 @@
 # ApplicationEmbedded
 
-Embedded resources related to the app using the [JSON Hypertext Application Language](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification. If the `expand=user/{userId}` query parameter is specified, then the assigned [Application User](/openapi/okta-management/management/tag/ApplicationUsers/) is embedded.
+Embedded resources related to the app using the [JSON Hypertext Application Language](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification. If the `expand=user/{userId}` query parameter is specified, then the assigned [Application User](/openapi/okta-management/management/tags/applicationusers) is embedded.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**user** | **Dict[str, object]** | The specified [Application User](/openapi/okta-management/management/tag/ApplicationUsers/) assigned to the app | [optional] 
+**user** | **Dict[str, object]** | The specified [Application User](/openapi/okta-management/management/tags/applicationusers) assigned to the app | [optional] 
 
 ## Example
 

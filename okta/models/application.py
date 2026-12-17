@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
@@ -45,6 +43,7 @@ from okta.models.application_universal_logout import ApplicationUniversalLogout
 from okta.models.application_visibility import ApplicationVisibility
 
 if TYPE_CHECKING:
+    from okta.models.active_directory_application import ActiveDirectoryApplication
     from okta.models.auto_login_application import AutoLoginApplication
     from okta.models.basic_auth_application import BasicAuthApplication
     from okta.models.bookmark_application import BookmarkApplication
@@ -56,15 +55,24 @@ if TYPE_CHECKING:
         SecurePasswordStoreApplication,
     )
     from okta.models.ws_federation_application import WsFederationApplication
-    from okta.models.active_directory_application import ActiveDirectoryApplication
 
 
-class Application(BaseModel):
+class Application(BaseModel):  # noqa: F811  # fmt: skip
     """
     Application
     """  # noqa: E501
-
     accessibility: Optional[ApplicationAccessibility] = None
+    authentication_pipeline: Optional[StrictStr] = Field(
+        default="ORG_DEFAULT",
+        description="<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Controls which "
+                    "authentication pipeline the app operates in. `ORG_DEFAULT` uses the org's configured pipeline (Identity "
+                    "Engine on an OIE org, Classic Engine on a Classic org). `CLASSIC` pins the app to the Classic auth "
+                    "pipeline regardless of the org's engine.  The field is optional. When omitted, the app behaves as "
+                    "`ORG_DEFAULT`. Existing apps that predate this field are treated as `ORG_DEFAULT` implicitly.  > "
+                    "**Note:** On Identity Engine orgs, to encourage Identity Engine pipeline adoption, setting `CLASSIC` "
+                    "when creating a new app isn't allowed. Setting `CLASSIC` on an existing app is allowed.",
+        alias="authenticationPipeline",
+    )
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the application object was created"
     )
@@ -73,8 +81,10 @@ class Application(BaseModel):
     )
     features: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Enabled app features > **Note:** See [Application Features]("
-        "/openapi/okta-management/management/tag/ApplicationFeatures/) for app provisioning features. ",
+        description="Enabled app features. Examples include `SSO` (single sign-on), `IMPORT_NEW_USERS` (create or link users "
+                    "in Okta from the app), and `PUSH_NEW_USERS` (create or link users in the app on assignment). These "
+                    "examples aren't exhaustive.  > **Note:** See [Application "
+                    "Features](/openapi/okta-management/management/tags/applicationfeatures/) for app provisioning features. ",
     )
     id: Optional[StrictStr] = Field(
         default=None, description="Unique ID for the app instance"
@@ -93,11 +103,11 @@ class Application(BaseModel):
     profile: Optional[Dict[str, Any]] = Field(
         default=None,
         description="Contains any valid JSON schema for specifying properties that can be referenced from a request (only "
-        "available to OAuth 2.0 client apps). For example, add an app manager contact email address or define an "
-        "allowlist of groups that you can then reference using the Okta Expression Language `getFilteredGroups` "
-        "function.  > **Notes:** > * `profile` isn't encrypted, so don't store sensitive data in it. > * "
-        "`profile` doesn't limit the level of nesting in the JSON schema you created, but there is a practical "
-        "size limit. Okta recommends a JSON schema size of 1 MB or less for best performance.",
+                    "available to OAuth 2.0 client apps). For example, add an app manager contact email address or define an "
+                    "allowlist of groups that you can then reference using the Okta Expression Language `getFilteredGroups` "
+                    "function.  > **Notes:** > * `profile` isn't encrypted, so don't store sensitive data in it. > * "
+                    "`profile` doesn't limit the level of nesting in the JSON schema you created, but there is a practical "
+                    "size limit. Okta recommends a JSON schema size of 1 MB or less for best performance.",
     )
     sign_on_mode: Optional[ApplicationSignOnMode] = Field(
         default=None, alias="signOnMode"
@@ -111,6 +121,7 @@ class Application(BaseModel):
     links: Optional[ApplicationLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
         "accessibility",
+        "authenticationPipeline",
         "created",
         "expressConfiguration",
         "features",
@@ -128,72 +139,14 @@ class Application(BaseModel):
         "_links",
     ]
 
-    @field_validator("features")
-    def features_validate_enum(cls, value):
+    @field_validator("authentication_pipeline")
+    def authentication_pipeline_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
 
-        for i in value:
-            if i not in set(
-                [
-                    "GROUP_PUSH",
-                    "IMPORT_NEW_USERS",
-                    "IMPORT_PROFILE_UPDATES",
-                    "IMPORT_USER_SCHEMA",
-                    "PROFILE_MASTERING",
-                    "PUSH_NEW_USERS",
-                    "PUSH_PASSWORD_UPDATES",
-                    "PUSH_PROFILE_UPDATES",
-                    "PUSH_USER_DEACTIVATION",
-                    "REACTIVATE_USERS",
-                    "OUTBOUND_DEL_AUTH",
-                    "DESKTOP_SSO",
-                    "FEDERATED_PROFILE",
-                    "SUPPRESS_ACTIVATION_EMAIL",
-                    "PUSH_PENDING_USERS",
-                    "MFA",
-                    "UPDATE_EXISTING_USERNAME",
-                    "EXCLUDE_USERNAME_UPDATE_ON_PROFILE_PUSH",
-                    "EXCHANGE_ACTIVE_SYNC",
-                    "IMPORT_SYNC",
-                    "IMPORT_SYNC_CONTACTS",
-                    "DEVICE_COMPLIANCE",
-                    "VPN_CONFIG",
-                    "IMPORT_SCHEMA_ENUM_VALUES",
-                    "SCIM_PROVISIONING",
-                    "DEVICE_FILTER_IN_SIGN_ON_RULES",
-                    "PROFILE_TEMPLATE_UPGRADE",
-                    "DEFAULT_PUSH_STATUS_TO_PUSH",
-                    "REAL_TIME_SYNC",
-                    "SSO",
-                    "AUTHN_CONTEXT",
-                    "JIT_PROVISIONING",
-                    "GROUP_SYNC",
-                    "OPP_SCIM_INCREMENTAL_IMPORTS",
-                    "IN_MEMORY_APP_USER",
-                    "LOG_STREAMING",
-                    "OAUTH_INTEGRATION",
-                    "IDP",
-                    "PUSH_NEW_USERS_WITHOUT_PASSWORD",
-                    "SKYHOOK_SERVICE",
-                    "ENTITLEMENT_MANAGEMENT",
-                    "PUSH_NEW_USERS_WITH_HASHED_PASSWORD",
-                ]
-            ):
-                raise ValueError(
-                    "each list item must be one of ('GROUP_PUSH', 'IMPORT_NEW_USERS', 'IMPORT_PROFILE_UPDATES', "
-                    "'IMPORT_USER_SCHEMA', 'PROFILE_MASTERING', 'PUSH_NEW_USERS', 'PUSH_PASSWORD_UPDATES', "
-                    "'PUSH_PROFILE_UPDATES', 'PUSH_USER_DEACTIVATION', 'REACTIVATE_USERS', 'OUTBOUND_DEL_AUTH', "
-                    "'DESKTOP_SSO', 'FEDERATED_PROFILE', 'SUPPRESS_ACTIVATION_EMAIL', 'PUSH_PENDING_USERS', 'MFA', "
-                    "'UPDATE_EXISTING_USERNAME', 'EXCLUDE_USERNAME_UPDATE_ON_PROFILE_PUSH', 'EXCHANGE_ACTIVE_SYNC', "
-                    "'IMPORT_SYNC', 'IMPORT_SYNC_CONTACTS', 'DEVICE_COMPLIANCE', 'VPN_CONFIG', 'IMPORT_SCHEMA_ENUM_VALUES', "
-                    "'SCIM_PROVISIONING', 'DEVICE_FILTER_IN_SIGN_ON_RULES', 'PROFILE_TEMPLATE_UPGRADE', "
-                    "'DEFAULT_PUSH_STATUS_TO_PUSH', 'REAL_TIME_SYNC', 'SSO', 'AUTHN_CONTEXT', 'JIT_PROVISIONING', "
-                    "'GROUP_SYNC', 'OPP_SCIM_INCREMENTAL_IMPORTS', 'IN_MEMORY_APP_USER', 'LOG_STREAMING', "
-                    "'OAUTH_INTEGRATION', 'IDP', 'PUSH_NEW_USERS_WITHOUT_PASSWORD', 'SKYHOOK_SERVICE', "
-                    "'ENTITLEMENT_MANAGEMENT', 'PUSH_NEW_USERS_WITH_HASHED_PASSWORD')"
-                )
+        if value not in set(["CLASSIC", "ORG_DEFAULT"]):
+            raise ValueError("must be one of enum values ('CLASSIC', 'ORG_DEFAULT')")
         return value
 
     model_config = ConfigDict(

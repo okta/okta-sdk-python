@@ -7,7 +7,7 @@ Attributes for the entitlement type
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **required** | **bool** | A boolean value to indicate if this entitlement type is required for the user | [optional] [default to False]
-**multivalued** | **bool** | A boolean value to indicate if a user can have multiple entitlements of this type | [optional] [default to False]
+**multi_valued** | **bool** | A boolean value to indicate if a user can have multiple entitlements of this type | [optional] [default to False]
 
 ## Example
 

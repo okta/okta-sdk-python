@@ -6,10 +6,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **alias** | **str** | Human-readable name for your SMTP server | [optional] 
-**enabled** | **bool** | If &#x60;true&#x60;, routes all email traffic through your SMTP server | [optional] 
+**auth_type** | [**SmtpAuthType**](SmtpAuthType.md) |  | 
+**enabled** | **bool** | If &#x60;true&#x60;, all email traffic is routed through your SMTP server | [optional] 
 **host** | **str** | Hostname or IP address of your SMTP server | [optional] 
+**id** | **str** | ID of your SMTP server | [optional] [readonly] 
 **port** | **int** | Port number of your SMTP server | [optional] 
-**username** | **str** | Username used to access your SMTP server | [optional] 
+**username** | **str** | Username that&#39;s used to access your SMTP server | [optional] 
 
 ## Example
 

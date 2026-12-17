@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -42,13 +41,13 @@ class OpenIdConnectApplicationNetwork(BaseModel):
     )
     exclude: Optional[List[StrictStr]] = Field(
         default=None,
-        description="If `ZONE` is specified as a connection, then specify the excluded IP network zones here. Value can be "
-        '"ALL_IP_ZONES" or an array of zone IDs.',
+        description='If `ZONE` is specified as a connection, then specify the excluded IP network zones here. Value can be '
+                    '"ALL_IP_ZONES" or an array of zone IDs.',
     )
     include: Optional[List[StrictStr]] = Field(
         default=None,
-        description="If `ZONE` is specified as a connection, then specify the included IP network zones here. Value can be "
-        '"ALL_IP_ZONES" or an array of zone IDs.',
+        description='If `ZONE` is specified as a connection, then specify the included IP network zones here. Value can be '
+                    '"ALL_IP_ZONES" or an array of zone IDs.',
     )
     __properties: ClassVar[List[str]] = ["connection", "exclude", "include"]
 

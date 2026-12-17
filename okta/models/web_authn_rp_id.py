@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -36,15 +35,17 @@ from okta.models.web_authn_rp_id_domain import WebAuthnRpIdDomain
 
 class WebAuthnRpId(BaseModel):
     """
-    The [RP ID](https://www.w3.org/TR/webauthn/#relying-party-identifier) object for WebAuthn configuration
+    The [RP ID](https://www.w3.org/TR/webauthn/#relying-party-identifier) object for WebAuthn configuration  > **Note:**
+    Changing the RP ID `domain` invalidates all existing passkeys for all users. You must notify your users that they need to
+    re-enroll their passkeys if you replace an existing RP ID.
     """  # noqa: E501
 
     domain: Optional[WebAuthnRpIdDomain] = None
     enabled: Optional[StrictBool] = Field(
         default=False,
         description="Indicates whether the RP ID is active and is used for WebAuthn operations. It can only be set to `true` "
-        "once the `validationStatus` of the `domain` object is `VERIFIED`. `enabled` can only be `true` for this "
-        "same `domain`. Its value must be `false` to be able to configure the `domain`.",
+                    "once the `validationStatus` of the `domain` object is `VERIFIED`. `enabled` can only be `true` for this "
+                    "same `domain`. Its value must be `false` to be able to configure the `domain`.",
     )
     __properties: ClassVar[List[str]] = ["domain", "enabled"]
 

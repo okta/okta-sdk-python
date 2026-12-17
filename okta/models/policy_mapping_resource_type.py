@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,14 +30,15 @@ from typing_extensions import Self
 
 class PolicyMappingResourceType(str, Enum):
     """
-    Specifies the type of resource to map. You can only map an app sign-in policy to a device signal collection policy (the
-    `policyId` path parameter).
+    Specifies the type of resource to map. Use `PROFILE_ENROLLMENT` to map a self-service registration policy to a profile
+    enrollment policy.
     """
 
     """
     allowed enum values
     """
     ACCESS_POLICY = "ACCESS_POLICY"
+    PROFILE_ENROLLMENT = "PROFILE_ENROLLMENT"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

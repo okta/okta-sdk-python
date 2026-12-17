@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -34,6 +33,7 @@ from typing_extensions import Self
 from okta.models.domain_links_all_of_brand import DomainLinksAllOfBrand
 from okta.models.domain_links_all_of_certificate import DomainLinksAllOfCertificate
 from okta.models.domain_links_all_of_verify import DomainLinksAllOfVerify
+from okta.models.href_object import HrefObject
 from okta.models.href_object_self_link import HrefObjectSelfLink
 
 
@@ -45,8 +45,15 @@ class DomainLinks(BaseModel):
     var_self: Optional[HrefObjectSelfLink] = Field(default=None, alias="self")
     brand: Optional[DomainLinksAllOfBrand] = None
     certificate: Optional[DomainLinksAllOfCertificate] = None
+    classic_brand: Optional[HrefObject] = Field(default=None, alias="classicBrand")
     verify: Optional[DomainLinksAllOfVerify] = None
-    __properties: ClassVar[List[str]] = ["self", "brand", "certificate", "verify"]
+    __properties: ClassVar[List[str]] = [
+        "self",
+        "brand",
+        "certificate",
+        "classicBrand",
+        "verify",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -106,6 +113,13 @@ class DomainLinks(BaseModel):
             else:
                 _dict["certificate"] = self.certificate
 
+        # override the default output from pydantic by calling `to_dict()` of classic_brand
+        if self.classic_brand:
+            if not isinstance(self.classic_brand, dict):
+                _dict["classicBrand"] = self.classic_brand.to_dict()
+            else:
+                _dict["classicBrand"] = self.classic_brand
+
         # override the default output from pydantic by calling `to_dict()` of verify
         if self.verify:
             if not isinstance(self.verify, dict):
@@ -139,6 +153,11 @@ class DomainLinks(BaseModel):
                 "certificate": (
                     DomainLinksAllOfCertificate.from_dict(obj["certificate"])
                     if obj.get("certificate") is not None
+                    else None
+                ),
+                "classicBrand": (
+                    HrefObject.from_dict(obj["classicBrand"])
+                    if obj.get("classicBrand") is not None
                     else None
                 ),
                 "verify": (

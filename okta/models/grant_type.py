@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -68,6 +68,9 @@ class GrantType(str, Enum):
     )
     HTTP_COLON_SLASH_SLASH_AUTH0_DOT_COM_SLASH_OAUTH_SLASH_GRANT_MINUS_TYPE_SLASH_MFA_MINUS_OOB = (
         "http://auth0.com/oauth/grant-type/mfa-oob"
+    )
+    URN_COLON_OKTA_COLON_PARAMS_COLON_OAUTH_COLON_GRANT_MINUS_TYPE_COLON_IDENTITY_MINUS_ASSURANCE = (
+        "urn:okta:params:oauth:grant-type:identity-assurance"
     )
 
     @classmethod

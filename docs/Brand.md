@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **default_app** | [**DefaultApp**](DefaultApp.md) |  | [optional] 
 **email_domain_id** | **str** | The ID of the email domain | [optional] 
 **id** | **str** | The Brand ID | [optional] [readonly] 
+**is_classic** | **bool** | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;If &#x60;true&#x60;, the brand is a classic brand that was created during the OIE upgrade process. These brands are system-managed and can&#39;t be created or deleted through the API. | [optional] [readonly] 
 **is_default** | **bool** | If &#x60;true&#x60;, the Brand is used for the Okta subdomain | [optional] [readonly] 
 **locale** | **str** | The language specified as an [IETF BCP 47 language tag](https://datatracker.ietf.org/doc/html/rfc5646) | [optional] 
 **name** | **str** | The name of the Brand | [optional] 

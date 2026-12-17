@@ -6,8 +6,8 @@ Specifies the details of the patterns to match against
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**match_type** | [**UserIdentifierMatchType**](UserIdentifierMatchType.md) |  | 
-**value** | **str** | The regular expression or simple match string | 
+**match_type** | [**UserIdentifierMatchType**](UserIdentifierMatchType.md) |  | [optional] 
+**value** | **str** | The regular expression or simple match string | [optional] 
 
 ## Example
 

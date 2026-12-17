@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -39,8 +38,8 @@ class ImportUsernameObject(BaseModel):
 
     user_name_expression: Optional[StrictStr] = Field(
         default=None,
-        description="For `usernameFormat=CUSTOM`, specifies the Okta Expression Language statement for a username format "
-        "that imported users use to sign in to Okta",
+        description="For `usernameFormat=CUSTOM`, specifies the Okta Expression Language statement for a username format that "
+                    "imported users use to sign in to Okta",
         alias="userNameExpression",
     )
     username_format: StrictStr = Field(

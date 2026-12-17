@@ -6,8 +6,8 @@ The result of the user behavior detection models associated with the event
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** | The name of the user behavior detection model [configured by admins](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Behavior/) | [optional] [readonly] 
 **id** | **str** | The unique identifier of the user behavior detection model | [optional] [readonly] 
+**name** | **str** | The name of the user behavior detection model [configured by admins](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Behavior/) | [optional] [readonly] 
 **result** | **str** | The result of the user behavior analysis | [optional] [readonly] 
 
 ## Example

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing_extensions import Self
@@ -34,19 +33,19 @@ from typing_extensions import Self
 
 class LogGeolocation(BaseModel):
     """
-    The latitude and longitude of the geolocation where an action was performed. The object is formatted according to the [
-    ISO 6709](https://www.iso.org/obp/ui/fr/#iso:std:iso:6709:ed-3:v1:en) standard.
+    The latitude and longitude of the geolocation where an action was performed. The object is formatted according to the [ISO
+    6709](https://www.iso.org/obp/ui/fr/#iso:std:iso:6709:ed-3:v1:en) standard.
     """  # noqa: E501
 
     lat: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
-        description="Latitude which uses two digits for the [integer part]("
-        "https://www.iso.org/obp/ui/fr/#iso:std:iso:6709:ed-3:v1:en#Latitude)",
+        description="Latitude which uses two digits for the [integer "
+                    "part](https://www.iso.org/obp/ui/fr/#iso:std:iso:6709:ed-3:v1:en#Latitude)",
     )
     lon: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
-        description="Longitude which uses three digits for the [integer part]("
-        "https://www.iso.org/obp/ui/fr/#iso:std:iso:6709:ed-3:v1:en#Longitude)",
+        description="Longitude which uses three digits for the [integer "
+                    "part](https://www.iso.org/obp/ui/fr/#iso:std:iso:6709:ed-3:v1:en#Longitude)",
     )
     __properties: ClassVar[List[str]] = ["lat", "lon"]
 

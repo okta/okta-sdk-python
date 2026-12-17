@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,13 +25,12 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
 
-from okta.models.email_server_response import EmailServerResponse
+from okta.models.base_email_server import BaseEmailServer
 
 
 class EmailServerListResponse(BaseModel):
@@ -39,8 +38,8 @@ class EmailServerListResponse(BaseModel):
     EmailServerListResponse
     """  # noqa: E501
 
-    email_servers: Optional[List[EmailServerResponse]] = Field(
-        default=None, alias="email-servers"
+    email_servers: Optional[List[BaseEmailServer]] = Field(
+        default=None, description="List of enrolled SMTP servers", alias="email-servers"
     )
     __properties: ClassVar[List[str]] = ["email-servers"]
 
@@ -102,10 +101,7 @@ class EmailServerListResponse(BaseModel):
         _obj = cls.model_validate(
             {
                 "email-servers": (
-                    [
-                        EmailServerResponse.from_dict(_item)
-                        for _item in obj["email-servers"]
-                    ]
+                    [BaseEmailServer.from_dict(_item) for _item in obj["email-servers"]]
                     if obj.get("email-servers") is not None
                     else None
                 )

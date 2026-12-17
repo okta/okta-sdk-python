@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class UserFactorEmailProfile(BaseModel):
@@ -41,8 +39,7 @@ class UserFactorEmailProfile(BaseModel):
     email: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(
         default=None,
         description="Email address of the user. This must be either the primary or secondary email address associated with "
-        "the Okta user account.  > **Note:** For Identity Engine orgs, you can only enroll the primary email "
-        "address of the user.",
+                    "the Okta user account.",
     )
     __properties: ClassVar[List[str]] = ["email"]
 

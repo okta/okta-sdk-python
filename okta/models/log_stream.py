@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 
@@ -43,11 +41,10 @@ if TYPE_CHECKING:
     from okta.models.log_stream_splunk import LogStreamSplunk
 
 
-class LogStream(BaseModel):
+class LogStream(BaseModel):  # noqa: F811  # fmt: skip
     """
     LogStream
     """  # noqa: E501
-
     created: datetime = Field(
         description="Timestamp when the log stream object was created"
     )

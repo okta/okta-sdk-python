@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -51,8 +50,8 @@ class UserFactorSupported(BaseModel):
     status: Optional[UserFactorStatus] = None
     vendor_name: Optional[StrictStr] = Field(
         default=None,
-        description="Name of the factor vendor. This is usually the same as the provider except for On-Prem MFA, "
-        "which depends on admin settings.",
+        description="Name of the factor vendor. This is usually the same as the provider except for On-Prem MFA, which "
+                    "depends on admin settings.",
         alias="vendorName",
     )
     embedded: Optional[Dict[str, Dict[str, Any]]] = Field(

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,35 +38,38 @@ class RegistrationResponseCommandsInner(BaseModel):
 
     type: Optional[StrictStr] = Field(
         default=None,
-        description="The location where you specify the command. To set attributes in the user's Okta profile, "
-        "supply a `type` property set to `com.okta.user.profile.update`, together with a `value` property set to "
-        "a list of key-value pairs corresponding to the Okta user profile attributes you want to set. The "
-        "attributes must already exist in your user profile schema.  To explicitly allow or deny registration to "
-        "the user, supply a type property set to `com.okta.action.update`, together with a value property set to "
-        '`{"registration": "ALLOW"}` or `{"registration": "DENY"}`. The default is to allow registration.  In '
-        "Okta Identity Engine, to set attributes in the user's profile, supply a `type` property set to "
-        "`com.okta.user.progressive.profile.update`, together with a `value` property set to a list of key-value "
-        "pairs corresponding to the Progressive Enrollment attributes that you want to set. See [Registration "
-        "inline hook - Send response]("
-        "https://developer.okta.com/docs/guides/registration-inline-hook/nodejs/main/#send-response).  Commands "
-        "are applied in the order that they appear in the array. Within a single `com.okta.user.profile.update` "
-        "or `com.okta.user.progressive.profile.update command`, attributes are updated in the order that they "
-        "appear in the `value` object.  You can never use a command to update the user's password, but you are "
-        "allowed to set the values of attributes other than password that are designated sensitive in your Okta "
-        "user schema. However, the values of those sensitive attributes, if included as fields in the Profile "
-        "Enrollment form, aren't included in the `data.userProfile` object sent to your external service by "
-        "Okta. See [data.userProfile]("
-        "/openapi/okta-management/management/tag/InlineHook/#tag/InlineHook/operation/create-registration-hook"
-        "!path=0/data/userProfile&t=request).",
+        description='The location where you specify the command. To set attributes in the user\'s Okta profile, supply a '
+                    '`type` property set to `com.okta.user.profile.update`, together with a `value` property set to a list of '
+                    'key-value pairs corresponding to the Okta user profile attributes you want to set. The attributes must '
+                    'already exist in your user profile schema.  To explicitly allow or deny registration to the user, supply '
+                    'a type property set to `com.okta.action.update`, together with a value property set to `{"registration": '
+                    '"ALLOW"}` or `{"registration": "DENY"}`. The default is to allow registration, except in the case of '
+                    'orgs with Identity Threat Protection enabled where registration may be denied based on threat detection. '
+                    '(See [Self-service registration](https://help.okta.com/okta_help.htm?type=oie&id=itp-ssr).)  In Okta '
+                    'Identity Engine, to set attributes in the user\'s profile, supply a `type` property set to '
+                    '`com.okta.user.progressive.profile.update`, together with a `value` property set to a list of key-value '
+                    'pairs corresponding to the Progressive Enrollment attributes that you want to set. See [Registration '
+                    'inline hook - Send response](https://developer.okta.com/docs/guides/registration-inline-hook/nodejs/main/'
+                    '#send-response).  Commands are applied in the order that they appear in the array. Within a single '
+                    '`com.okta.user.profile.update` or `com.okta.user.progressive.profile.update command`, attributes are '
+                    'updated in the order that they appear in the `value` object.  You can never use a command to update the '
+                    'user\'s password, but you are allowed to set the values of attributes other than password that are '
+                    'designated sensitive in your Okta user schema. However, the values of those sensitive attributes, if '
+                    'included as fields in the Profile Enrollment form, aren\'t included in the `data.userProfile` object '
+                    'sent to your external service by Okta. See '
+                    '[data.userProfile](/openapi/okta-management/management/tags/inlinehook/#tag/InlineHook/operation/create-'
+                    'registration-hook!path=0/data/userProfile&t=request).',
     )
     value: Optional[Dict[str, Any]] = Field(
         default=None,
         description="The `value` object is the parameter to pass to the command.  For `com.okta.user.profile.update` "
-        "commands, `value` should be an object containing one or more name-value pairs for the attributes you "
-        "wish to update.  For `com.okta.action.update` commands, the value should be an object containing the "
-        "attribute `action` set to a value of either `ALLOW` or `DENY`, indicating whether the registration "
-        "should be permitted or not.  Registrations are allowed by default, so setting a value of `ALLOW` for "
-        "the action field is valid but superfluous.",
+                    "commands, `value` should be an object containing one or more name-value pairs for the attributes you "
+                    "wish to update.  For `com.okta.action.update` commands, the value should be an object containing the "
+                    "attribute `action` set to a value of either `ALLOW` or `DENY`, indicating whether the registration "
+                    "should be permitted or not.  Registrations are allowed by default, so setting a value of `ALLOW` for the "
+                    "action field is valid but superfluous. This default doesn't apply to self-service registration (SSR) for "
+                    "orgs with Identity Threat Protection enabled, where the default can instead come from the hook and be "
+                    "`DENY`.",
     )
     __properties: ClassVar[List[str]] = ["type", "value"]
 

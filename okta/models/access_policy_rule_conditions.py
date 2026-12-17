@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -37,6 +36,7 @@ from okta.models.access_policy_rule_custom_condition import (
 from okta.models.device_access_policy_rule_condition import (
     DeviceAccessPolicyRuleCondition,
 )
+from okta.models.office365_client_condition import Office365ClientCondition
 from okta.models.platform_policy_rule_condition import PlatformPolicyRuleCondition
 from okta.models.policy_network_condition import PolicyNetworkCondition
 from okta.models.policy_people_condition import PolicyPeopleCondition
@@ -54,6 +54,9 @@ class AccessPolicyRuleConditions(BaseModel):
         default=None, alias="elCondition"
     )
     network: Optional[PolicyNetworkCondition] = None
+    office365_client: Optional[Office365ClientCondition] = Field(
+        default=None, alias="office365Client"
+    )
     people: Optional[PolicyPeopleCondition] = None
     platform: Optional[PlatformPolicyRuleCondition] = None
     risk_score: Optional[RiskScorePolicyRuleCondition] = Field(
@@ -64,6 +67,7 @@ class AccessPolicyRuleConditions(BaseModel):
         "device",
         "elCondition",
         "network",
+        "office365Client",
         "people",
         "platform",
         "riskScore",
@@ -128,6 +132,13 @@ class AccessPolicyRuleConditions(BaseModel):
             else:
                 _dict["network"] = self.network
 
+        # override the default output from pydantic by calling `to_dict()` of office365_client
+        if self.office365_client:
+            if not isinstance(self.office365_client, dict):
+                _dict["office365Client"] = self.office365_client.to_dict()
+            else:
+                _dict["office365Client"] = self.office365_client
+
         # override the default output from pydantic by calling `to_dict()` of people
         if self.people:
             if not isinstance(self.people, dict):
@@ -182,6 +193,11 @@ class AccessPolicyRuleConditions(BaseModel):
                 "network": (
                     PolicyNetworkCondition.from_dict(obj["network"])
                     if obj.get("network") is not None
+                    else None
+                ),
+                "office365Client": (
+                    Office365ClientCondition.from_dict(obj["office365Client"])
+                    if obj.get("office365Client") is not None
                     else None
                 ),
                 "people": (

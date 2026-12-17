@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class AppServiceAccountForUpdate(BaseModel):
@@ -41,7 +39,7 @@ class AppServiceAccountForUpdate(BaseModel):
     description: Optional[
         Annotated[str, Field(min_length=0, strict=True, max_length=255)]
     ] = Field(default=None, description="The description of the app service account")
-    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=50)]] = (
+    name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=100)]] = (
         Field(
             default=None,
             description="The user-defined name for the app service account",

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,29 +25,30 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
 from okta.models.policy_access import PolicyAccess
 from okta.models.sspr_requirement import SsprRequirement
+from okta.models.sspr_settings import SsprSettings
 
 
 class SelfServicePasswordResetAction(BaseModel):
     """
-    Enables or disables users to reset their own password and defines the authenticators and constraints needed to complete
-    the reset
+    Enables or disables users to reset their own password and defines the authenticators and constraints needed to complete the
+    reset
     """  # noqa: E501
 
     access: Optional[PolicyAccess] = None
     requirement: Optional[SsprRequirement] = None
+    settings: Optional[SsprSettings] = None
     type: Optional[StrictStr] = Field(
         default=None,
         description='<x-lifecycle class="oie"></x-lifecycle> The type of rule action',
     )
-    __properties: ClassVar[List[str]] = ["access", "requirement", "type"]
+    __properties: ClassVar[List[str]] = ["access", "requirement", "settings", "type"]
 
     @field_validator("type")
     def type_validate_enum(cls, value):
@@ -103,6 +104,13 @@ class SelfServicePasswordResetAction(BaseModel):
             else:
                 _dict["requirement"] = self.requirement
 
+        # override the default output from pydantic by calling `to_dict()` of settings
+        if self.settings:
+            if not isinstance(self.settings, dict):
+                _dict["settings"] = self.settings.to_dict()
+            else:
+                _dict["settings"] = self.settings
+
         return _dict
 
     @classmethod
@@ -120,6 +128,11 @@ class SelfServicePasswordResetAction(BaseModel):
                 "requirement": (
                     SsprRequirement.from_dict(obj["requirement"])
                     if obj.get("requirement") is not None
+                    else None
+                ),
+                "settings": (
+                    SsprSettings.from_dict(obj["settings"])
+                    if obj.get("settings") is not None
                     else None
                 ),
                 "type": obj.get("type"),

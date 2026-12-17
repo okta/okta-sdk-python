@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -52,9 +51,9 @@ class CatalogApplication(BaseModel):
     )
     features: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Features supported by the app. See app [features]("
-        "/openapi/okta-management/management/tag/Application/#tag/Application/operation/listApplications!c=200"
-        "&path=0/features&t=response).",
+        description="Features supported by the app. See app "
+                    "[features](/openapi/okta-management/management/tags/application/other/listapplications#application/"
+                    "listapplications/t=response&c=200&path=&d=0/features).",
     )
     id: Optional[StrictStr] = Field(
         default=None,
@@ -71,9 +70,9 @@ class CatalogApplication(BaseModel):
     )
     sign_on_modes: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Authentication mode for the app. See app [signOnMode]("
-        "/openapi/okta-management/management/tag/Application/#tag/Application/operation/listApplications!c=200"
-        "&path=0/signOnMode&t=response).",
+        description="Authentication mode for the app. See app "
+                    "[signOnMode](/openapi/okta-management/management/tags/application/other/listapplications#application/"
+                    "listapplications/t=response&c=200&path=&d=0/signonmode).",
         alias="signOnModes",
     )
     status: Optional[CatalogApplicationStatus] = None

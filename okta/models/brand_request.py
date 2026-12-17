@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -63,7 +62,7 @@ class BrandRequest(BaseModel):
     remove_powered_by_okta: Optional[StrictBool] = Field(
         default=False,
         description='Removes "Powered by Okta" from the sign-in page in redirect authentication deployments, and "© [current '
-        'year] Okta, Inc." from the Okta End-User Dashboard',
+                    'year] Okta, Inc." from the Okta End-User Dashboard',
         alias="removePoweredByOkta",
     )
     __properties: ClassVar[List[str]] = [

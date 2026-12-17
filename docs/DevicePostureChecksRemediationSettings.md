@@ -6,8 +6,8 @@ Represents the remediation instructions shown to the end user when the device po
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**link** | [**DevicePostureChecksRemediationSettingsLink**](DevicePostureChecksRemediationSettingsLink.md) |  | [optional] 
-**message** | [**DevicePostureChecksRemediationSettingsMessage**](DevicePostureChecksRemediationSettingsMessage.md) |  | [optional] 
+**link** | [**DevicePostureChecksRemediationSettingsLink**](DevicePostureChecksRemediationSettingsLink.md) |  | 
+**message** | [**DevicePostureChecksRemediationSettingsMessage**](DevicePostureChecksRemediationSettingsMessage.md) |  | 
 
 ## Example
 

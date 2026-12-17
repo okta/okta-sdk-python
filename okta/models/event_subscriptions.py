@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -43,10 +42,10 @@ class EventSubscriptions(BaseModel):
     filter: Optional[EventHookFilters] = None
     items: List[StrictStr] = Field(
         description="The subscribed event types that trigger the event hook. When you register an event hook you need to "
-        "specify which events you want to subscribe to. To see the list of event types currently eligible for "
-        "use in event hooks, use the [Event Types catalog]("
-        "https://developer.okta.com/docs/reference/api/event-types/#catalog) and search with the parameter "
-        "`event-hook-eligible`."
+                    "specify which events you want to subscribe to. To see the list of event types currently eligible for use "
+                    "in event hooks, use the [Event Types "
+                    "catalog](https://developer.okta.com/docs/reference/api/event-types/#catalog) and search with the "
+                    "parameter `event-hook-eligible`."
     )
     type: EventSubscriptionType
     __properties: ClassVar[List[str]] = ["filter", "items", "type"]

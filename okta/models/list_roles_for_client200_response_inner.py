@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.custom_role import CustomRole
@@ -57,6 +51,8 @@ class ListRolesForClient200ResponseInner(BaseModel):
         validate_assignment=True,
         protected_namespaces=(),
     )
+
+    discriminator_value_class_map: Dict[str, str] = {}
 
     def __init__(self, *args, **kwargs) -> None:
         if args:
@@ -99,7 +95,8 @@ class ListRolesForClient200ResponseInner(BaseModel):
             # no match
             raise ValueError(
                 "No match found when setting `actual_instance` in ListRolesForClient200ResponseInner with oneOf schemas: "
-                "CustomRole, StandardRole. Details: " + ", ".join(error_messages)
+                "CustomRole, StandardRole. Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -114,6 +111,88 @@ class ListRolesForClient200ResponseInner(BaseModel):
         instance = cls.model_construct()
         error_messages = []
         match = 0
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError(
+                "Failed to lookup data type from the field `type` in the input."
+            )
+
+        # check if data type is `CustomRole`
+        if _data_type == "ACCESS_CERTIFICATIONS_ADMIN":
+            instance.actual_instance = CustomRole.from_json(json_str)
+            return instance
+
+        # check if data type is `CustomRole`
+        if _data_type == "ACCESS_REQUESTS_ADMIN":
+            instance.actual_instance = CustomRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "API_ACCESS_MANAGEMENT_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "APP_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `CustomRole`
+        if _data_type == "CUSTOM":
+            instance.actual_instance = CustomRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "GROUP_MEMBERSHIP_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "HELP_DESK_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "ORG_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "READ_ONLY_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "REPORT_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "SUPER_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "USER_ADMIN":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
+
+        # check if data type is `CustomRole`
+        if _data_type == "WORKFLOWS_ADMIN":
+            instance.actual_instance = CustomRole.from_json(json_str)
+            return instance
+
+        # check if data type is `CustomRole`
+        if _data_type == "CustomRole":
+            instance.actual_instance = CustomRole.from_json(json_str)
+            return instance
+
+        # check if data type is `StandardRole`
+        if _data_type == "StandardRole":
+            instance.actual_instance = StandardRole.from_json(json_str)
+            return instance
 
         # deserialize data into StandardRole
         try:
@@ -131,8 +210,8 @@ class ListRolesForClient200ResponseInner(BaseModel):
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when deserializing the JSON string into ListRolesForClient200ResponseInner with "
-                "oneOf schemas: CustomRole, StandardRole. Details: "
+                "Multiple matches found when deserializing the JSON string into ListRolesForClient200ResponseInner with oneOf "
+                "schemas: CustomRole, StandardRole. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:

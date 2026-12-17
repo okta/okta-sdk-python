@@ -1,6 +1,6 @@
 # SecurityEventTokenRequestJwtBody
 
-JSON Web Token body payload for a Security Event Token
+JSON web token body payload for a security event token
 
 ## Properties
 

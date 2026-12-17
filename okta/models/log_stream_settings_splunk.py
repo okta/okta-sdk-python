@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.splunk_edition import SplunkEdition
 
@@ -43,11 +41,11 @@ class LogStreamSettingsSplunk(BaseModel):
     edition: SplunkEdition
     host: Annotated[str, Field(min_length=17, strict=True, max_length=116)] = Field(
         description="The domain name for your Splunk Cloud instance. Don't include `http` or `https` in the string. For "
-        "example: `acme.splunkcloud.com`"
+                    "example: `acme.splunkcloud.com`"
     )
     token: Annotated[str, Field(strict=True)] = Field(
-        description="The HEC token for your Splunk Cloud HTTP Event Collector. The token value is set at object creation, "
-        "but isn't returned."
+        description="The HEC token for your Splunk Cloud HTTP Event Collector. The token value is set at object creation, but "
+                    "isn't returned."
     )
     __properties: ClassVar[List[str]] = ["edition", "host", "token"]
 
@@ -59,8 +57,8 @@ class LogStreamSettingsSplunk(BaseModel):
             value,
         ):
             raise ValueError(
-                r"must validate the regular expression /(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-["
-                r"0-9a-f]{12}$/"
+                r"must validate the regular expression "
+                r"/(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/"
             )
         return value
 

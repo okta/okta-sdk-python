@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,16 +25,13 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
 
-from okta.models.ai_agent_operation_list_response_links import (
-    AIAgentOperationListResponseLinks,
-)
 from okta.models.role_governance_resource import RoleGovernanceResource
+from okta.models.role_governance_resources_links import RoleGovernanceResourcesLinks
 
 
 class RoleGovernanceResources(BaseModel):
@@ -43,9 +40,7 @@ class RoleGovernanceResources(BaseModel):
     """  # noqa: E501
 
     resources: Optional[List[RoleGovernanceResource]] = None
-    links: Optional[AIAgentOperationListResponseLinks] = Field(
-        default=None, alias="_links"
-    )
+    links: Optional[RoleGovernanceResourcesLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = ["resources", "_links"]
 
     model_config = ConfigDict(
@@ -121,7 +116,7 @@ class RoleGovernanceResources(BaseModel):
                     else None
                 ),
                 "_links": (
-                    AIAgentOperationListResponseLinks.from_dict(obj["_links"])
+                    RoleGovernanceResourcesLinks.from_dict(obj["_links"])
                     if obj.get("_links") is not None
                     else None
                 ),

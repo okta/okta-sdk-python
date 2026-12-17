@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -22,8 +22,7 @@ Do not edit the class manually.
 
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import Field, StrictStr
-from pydantic import validate_call, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -68,8 +67,8 @@ class OktaApplicationSettingsApi(ApiClient):
 
         Retrieves the settings for an Okta app (also known as an Okta first-party app)
 
-        :param app_name: The key name for the Okta app.<br> Supported apps:   * Okta Admin Console (`admin-console`)  (
-        required)
+        :param app_name: The key name for the Okta app.<br> Supported apps:   * Okta Admin Console (`admin-console`)
+        (required)
         :type app_name: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -232,8 +231,8 @@ class OktaApplicationSettingsApi(ApiClient):
 
         Replaces the settings for an Okta app (also known as an Okta first-party app)
 
-        :param app_name: The key name for the Okta app.<br> Supported apps:   * Okta Admin Console (`admin-console`)  (
-        required)
+        :param app_name: The key name for the Okta app.<br> Supported apps:   * Okta Admin Console (`admin-console`)
+        (required)
         :type app_name: str
         :param admin_console_settings: (required)
         :type admin_console_settings: AdminConsoleSettings

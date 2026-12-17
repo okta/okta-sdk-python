@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,7 +30,9 @@ from typing_extensions import Self
 
 class AuthenticatorEnrollmentPolicyAuthenticatorType(str, Enum):
     """
-    A label that identifies the authenticator
+    A label that identifies the authenticator.   > <x-lifecycle class=\"ea\"></x-lifecycle> **Note:** When the Flexible Okta
+    Verify authenticator configuration feature is enabled, `okta_verify` is no longer accepted. Use `okta_verify_totp`,
+    `okta_verify_push`, or `okta_verify_fastpass` instead.
     """
 
     """
@@ -51,6 +53,9 @@ class AuthenticatorEnrollmentPolicyAuthenticatorType(str, Enum):
     SYMANTEC_VIP = "symantec_vip"
     WEBAUTHN = "webauthn"
     YUBIKEY_TOKEN = "yubikey_token"
+    OKTA_VERIFY_TOTP = "okta_verify_totp"
+    OKTA_VERIFY_PUSH = "okta_verify_push"
+    OKTA_VERIFY_FASTPASS = "okta_verify_fastpass"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

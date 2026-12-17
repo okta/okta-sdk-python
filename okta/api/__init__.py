@@ -1,8 +1,10 @@
 # The Okta software accompanied by this notice is provided pursuant to the following terms:
 # Copyright © 2025-Present, Okta, Inc.
-# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the
+# License.
 # You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
-# Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS
+# IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and limitations under the License.
 # coding: utf-8
 
@@ -21,10 +23,10 @@ _LAZY_IMPORT_MAP = {
     "ApiTokenApi": "okta.api.api_token_api",
     "ApplicationApi": "okta.api.application_api",
     "ApplicationConnectionsApi": "okta.api.application_connections_api",
-    "ApplicationCrossAppAccessConnectionsApi": "okta.api.application_cross_app_access_connections_api",
     "ApplicationFeaturesApi": "okta.api.application_features_api",
     "ApplicationGrantsApi": "okta.api.application_grants_api",
     "ApplicationGroupsApi": "okta.api.application_groups_api",
+    "ApplicationInterclientTrustMappingsApi": "okta.api.application_interclient_trust_mappings_api",
     "ApplicationLogosApi": "okta.api.application_logos_api",
     "ApplicationPoliciesApi": "okta.api.application_policies_api",
     "ApplicationSSOApi": "okta.api.application_sso_api",
@@ -33,9 +35,11 @@ _LAZY_IMPORT_MAP = {
     "ApplicationSSOPublicKeysApi": "okta.api.application_sso_public_keys_api",
     "ApplicationTokensApi": "okta.api.application_tokens_api",
     "ApplicationUsersApi": "okta.api.application_users_api",
+    "ApplicationXAAConfigurationApi": "okta.api.application_xaa_configuration_api",
     "AssociatedDomainCustomizationsApi": "okta.api.associated_domain_customizations_api",
     "AttackProtectionApi": "okta.api.attack_protection_api",
     "AuthenticatorApi": "okta.api.authenticator_api",
+    "AuthenticatorGroupApi": "okta.api.authenticator_group_api",
     "AuthorizationServerApi": "okta.api.authorization_server_api",
     "AuthorizationServerAssocApi": "okta.api.authorization_server_assoc_api",
     "AuthorizationServerClaimsApi": "okta.api.authorization_server_claims_api",
@@ -45,16 +49,24 @@ _LAZY_IMPORT_MAP = {
     "AuthorizationServerRulesApi": "okta.api.authorization_server_rules_api",
     "AuthorizationServerScopesApi": "okta.api.authorization_server_scopes_api",
     "BehaviorApi": "okta.api.behavior_api",
+    "BotProtectionApi": "okta.api.bot_protection_api",
     "BrandsApi": "okta.api.brands_api",
+    "BreachedCredentialProtectionApi": "okta.api.breached_credential_protection_api",
     "CAPTCHAApi": "okta.api.captcha_api",
+    "CertificateAuthorityApi": "okta.api.certificate_authority_api",
+    "CertificateAuthorityToScopeMappingApi": "okta.api.certificate_authority_to_scope_mapping_api",
     "CustomDomainApi": "okta.api.custom_domain_api",
     "CustomPagesApi": "okta.api.custom_pages_api",
+    "CustomTelephonyProviderApi": "okta.api.custom_telephony_provider_api",
     "CustomTemplatesApi": "okta.api.custom_templates_api",
     "DeviceApi": "okta.api.device_api",
     "DeviceAssuranceApi": "okta.api.device_assurance_api",
     "DeviceIntegrationsApi": "okta.api.device_integrations_api",
     "DevicePostureCheckApi": "okta.api.device_posture_check_api",
+    "DevicePreRegistrationApi": "okta.api.device_pre_registration_api",
+    "DeviceRegistrationSecretApi": "okta.api.device_registration_secret_api",
     "DirectoriesIntegrationApi": "okta.api.directories_integration_api",
+    "DisasterRecoveryApi": "okta.api.disaster_recovery_api",
     "EmailCustomizationApi": "okta.api.email_customization_api",
     "EmailDomainApi": "okta.api.email_domain_api",
     "EmailServerApi": "okta.api.email_server_api",
@@ -77,7 +89,7 @@ _LAZY_IMPORT_MAP = {
     "NetworkZoneApi": "okta.api.network_zone_api",
     "OAuth2ResourceServerCredentialsKeysApi": "okta.api.o_auth2_resource_server_credentials_keys_api",
     "OktaApplicationSettingsApi": "okta.api.okta_application_settings_api",
-    "OktaPersonalSettingsApi": "okta.api.okta_personal_settings_api",
+    "OktaManagedUserAccountApi": "okta.api.okta_managed_user_account_api",
     "OrgCreatorApi": "okta.api.org_creator_api",
     "OrgSettingAdminApi": "okta.api.org_setting_admin_api",
     "OrgSettingCommunicationApi": "okta.api.org_setting_communication_api",
@@ -87,8 +99,10 @@ _LAZY_IMPORT_MAP = {
     "OrgSettingMetadataApi": "okta.api.org_setting_metadata_api",
     "OrgSettingSupportApi": "okta.api.org_setting_support_api",
     "PolicyApi": "okta.api.policy_api",
+    "PolicyBranchApi": "okta.api.policy_branch_api",
     "PrincipalRateLimitApi": "okta.api.principal_rate_limit_api",
     "ProfileMappingApi": "okta.api.profile_mapping_api",
+    "ProximityProviderApi": "okta.api.proximity_provider_api",
     "PushProviderApi": "okta.api.push_provider_api",
     "RateLimitSettingsApi": "okta.api.rate_limit_settings_api",
     "RealmApi": "okta.api.realm_api",
@@ -111,6 +125,7 @@ _LAZY_IMPORT_MAP = {
     "SchemaApi": "okta.api.schema_api",
     "ServiceAccountApi": "okta.api.service_account_api",
     "SessionApi": "okta.api.session_api",
+    "SpiffeTrustDomainRegistrationApi": "okta.api.spiffe_trust_domain_registration_api",
     "SubscriptionApi": "okta.api.subscription_api",
     "SystemLogApi": "okta.api.system_log_api",
     "TemplateApi": "okta.api.template_api",
@@ -132,8 +147,8 @@ _LAZY_IMPORT_MAP = {
     "UserSessionsApi": "okta.api.user_sessions_api",
     "UserTypeApi": "okta.api.user_type_api",
     "WebAuthnPreregistrationApi": "okta.api.web_authn_preregistration_api",
-
 }
+
 
 def __getattr__(name):
     """Lazy load API classes on first access to improve import performance."""
@@ -150,6 +165,7 @@ def __getattr__(name):
             globals()[name] = attr
             return attr
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 def __dir__():
     """Support for dir() to show available lazy-loaded attributes."""

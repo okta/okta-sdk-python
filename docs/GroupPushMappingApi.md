@@ -105,7 +105,7 @@ Name | Type | Description  | Notes
 
 Delete a group push mapping
 
-Deletes a specific group push mapping. The group push mapping must be in an `INACTIVE` state.
+Deletes a specific group push mapping. The group push mapping must be in an `INACTIVE` or `ERROR` state.
 
 ### Example
 
@@ -142,7 +142,7 @@ with okta.ApiClient(configuration) as api_client:
     api_instance = okta.GroupPushMappingApi(api_client)
     app_id = '0oafxqCAJWWGELFTYASJ' # str | Application ID
     mapping_id = 'gPm00000000000000000' # str | Group push mapping ID
-    delete_target_group = False # bool | If set to `true`, the target group is also deleted. If set to `false`, the target group isn't deleted. (default to False)
+    delete_target_group = True # bool | If set to `true`, the target group is also deleted. If set to `false`, the target group isn't deleted.
 
     try:
         # Delete a group push mapping
@@ -160,7 +160,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**| Application ID | 
  **mapping_id** | **str**| Group push mapping ID | 
- **delete_target_group** | **bool**| If set to &#x60;true&#x60;, the target group is also deleted. If set to &#x60;false&#x60;, the target group isn&#39;t deleted. | [default to False]
+ **delete_target_group** | **bool**| If set to &#x60;true&#x60;, the target group is also deleted. If set to &#x60;false&#x60;, the target group isn&#39;t deleted. | 
 
 ### Return type
 
@@ -321,7 +321,7 @@ with okta.ApiClient(configuration) as api_client:
     after = 'after_example' # str | Specifies the pagination cursor for the next page of mappings (optional)
     limit = 100 # int | Specifies the number of results returned (optional) (default to 100)
     last_updated = '2025-01-01T00:00:00Z' # str | Filters group push mappings by last updated date. The `lastUpdated` parameter supports the following format: `YYYY-MM-DDTHH:mm:ssZ`. This filters mappings updated on or after the specified date and time in UTC.  If you don't specify a value, all group push mappings are returned. (optional)
-    source_group_id = '00g00000000000000000' # str | Filters group push mappings by source group ID. If you don't specify a value, all group push mappings are returned. (optional)
+    source_group_id = '00g00000000000000000' # str | Filters group push mappings by source group ID (optional)
     status = okta.GroupPushMappingStatus() # GroupPushMappingStatus | Filters group push mappings by status. If you don't specify a value, all group push mappings are returned. (optional)
 
     try:
@@ -344,7 +344,7 @@ Name | Type | Description  | Notes
  **after** | **str**| Specifies the pagination cursor for the next page of mappings | [optional] 
  **limit** | **int**| Specifies the number of results returned | [optional] [default to 100]
  **last_updated** | **str**| Filters group push mappings by last updated date. The &#x60;lastUpdated&#x60; parameter supports the following format: &#x60;YYYY-MM-DDTHH:mm:ssZ&#x60;. This filters mappings updated on or after the specified date and time in UTC.  If you don&#39;t specify a value, all group push mappings are returned. | [optional] 
- **source_group_id** | **str**| Filters group push mappings by source group ID. If you don&#39;t specify a value, all group push mappings are returned. | [optional] 
+ **source_group_id** | **str**| Filters group push mappings by source group ID | [optional] 
  **status** | [**GroupPushMappingStatus**](.md)| Filters group push mappings by status. If you don&#39;t specify a value, all group push mappings are returned. | [optional] 
 
 ### Return type

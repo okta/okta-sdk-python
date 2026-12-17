@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -38,8 +37,7 @@ from pydantic import (
     StrictStr,
     field_validator,
 )
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.authorization_server_policy_all_of_links import (
     AuthorizationServerPolicyAllOfLinks,
@@ -69,7 +67,7 @@ class AuthorizationServerPolicy(BaseModel):
     priority: Optional[StrictInt] = Field(
         default=None,
         description="Specifies the order in which this Policy is evaluated in relation to the other Policies in a custom "
-        "authorization server",
+                    "authorization server",
     )
     status: Optional[StrictStr] = Field(
         default=None,

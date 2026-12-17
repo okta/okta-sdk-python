@@ -454,7 +454,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_agent_pools_update_settings**
-> AgentPoolUpdateSetting get_agent_pools_update_settings(pool_id)
+> AgentPoolUpdateSettingResponse get_agent_pools_update_settings(pool_id)
 
 Retrieve an agent pool update's settings
 
@@ -467,7 +467,7 @@ Retrieves the current state of the agent pool update instance settings
 
 ```python
 import okta
-from okta.models.agent_pool_update_setting import AgentPoolUpdateSetting
+from okta.models.agent_pool_update_setting_response import AgentPoolUpdateSettingResponse
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -516,7 +516,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AgentPoolUpdateSetting**](AgentPoolUpdateSetting.md)
+[**AgentPoolUpdateSettingResponse**](AgentPoolUpdateSettingResponse.md)
 
 ### Authorization
 
@@ -1153,7 +1153,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_agent_pools_update_settings**
-> AgentPoolUpdateSetting update_agent_pools_update_settings(pool_id, agent_pool_update_setting)
+> AgentPoolUpdateSettingResponse update_agent_pools_update_settings(pool_id, agent_pool_update_setting_request)
 
 Update an agent pool update settings
 
@@ -1166,7 +1166,8 @@ Updates an agent pool update instance settings
 
 ```python
 import okta
-from okta.models.agent_pool_update_setting import AgentPoolUpdateSetting
+from okta.models.agent_pool_update_setting_request import AgentPoolUpdateSettingRequest
+from okta.models.agent_pool_update_setting_response import AgentPoolUpdateSettingResponse
 from okta.rest import ApiException
 from pprint import pprint
 
@@ -1194,11 +1195,11 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.AgentPoolsApi(api_client)
     pool_id = 'pool_id_example' # str | ID of the agent pool for which the settings apply to
-    agent_pool_update_setting = okta.AgentPoolUpdateSetting() # AgentPoolUpdateSetting | 
+    agent_pool_update_setting_request = okta.AgentPoolUpdateSettingRequest() # AgentPoolUpdateSettingRequest | 
 
     try:
         # Update an agent pool update settings
-        api_response = api_instance.update_agent_pools_update_settings(pool_id, agent_pool_update_setting)
+        api_response = api_instance.update_agent_pools_update_settings(pool_id, agent_pool_update_setting_request)
         print("The response of AgentPoolsApi->update_agent_pools_update_settings:\n")
         pprint(api_response)
     except Exception as e:
@@ -1213,11 +1214,11 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pool_id** | **str**| ID of the agent pool for which the settings apply to | 
- **agent_pool_update_setting** | [**AgentPoolUpdateSetting**](AgentPoolUpdateSetting.md)|  | 
+ **agent_pool_update_setting_request** | [**AgentPoolUpdateSettingRequest**](AgentPoolUpdateSettingRequest.md)|  | 
 
 ### Return type
 
-[**AgentPoolUpdateSetting**](AgentPoolUpdateSetting.md)
+[**AgentPoolUpdateSettingResponse**](AgentPoolUpdateSettingResponse.md)
 
 ### Authorization
 

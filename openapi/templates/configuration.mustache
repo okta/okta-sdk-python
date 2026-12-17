@@ -1,8 +1,10 @@
 # The Okta software accompanied by this notice is provided pursuant to the following terms:
 # Copyright © 2025-Present, Okta, Inc.
-# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the
+# License.
 # You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
-# Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS
+# IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and limitations under the License.
 # coding: utf-8
 
@@ -56,6 +58,18 @@ class Configuration:
       values before.
     :param ssl_ca_cert: str - the path to a file of concatenated CA certificates
       in PEM format.
+    :param authorization_mode: Authorization scheme prefix for the access token
+      (e.g. "Bearer " or "DPoP ").
+    :param dpop_enabled: Enable DPoP (Demonstrating Proof-of-Possession) per RFC 9449.
+    :param dpop_private_key: Private key used for DPoP proof generation.
+    :param dpop_key_rotation_interval: DPoP key rotation interval in seconds
+      (default: 86400 = 24 hours).
+
+    warning::
+        **Thread Safety**: Configuration objects should be treated as immutable
+        after initialization. Modifying configuration attributes after passing
+        to Client/ApiClient may result in undefined behavior in multi-threaded
+        or async environments.
 
 {{#hasAuthMethods}}
     :Example:
@@ -154,6 +168,8 @@ conf = {{{packageName}}}.Configuration(
                  server_index=None, server_variables=None,
                  server_operation_index=None, server_operation_variables=None,
                  ssl_ca_cert=None, authorization_mode=None,
+                 dpop_enabled=False, dpop_private_key=None,
+                 dpop_key_rotation_interval=86400,
                  ) -> None:
         """Constructor
         """
@@ -193,6 +209,16 @@ conf = {{{packageName}}}.Configuration(
         """
         self.access_token = access_token
         """Access token
+        """
+        # DPoP Settings
+        self.dpop_enabled = dpop_enabled
+        """Enable DPoP (Demonstrating Proof-of-Possession) per RFC 9449
+        """
+        self.dpop_private_key = dpop_private_key
+        """Private key for DPoP proof generation
+        """
+        self.dpop_key_rotation_interval = dpop_key_rotation_interval
+        """Key rotation interval in seconds (default: 86400 = 24 hours)
         """
 {{#hasHttpSignatureMethods}}
         if signing_info is not None:
@@ -507,7 +533,7 @@ conf = {{{packageName}}}.Configuration(
                 'format': '{{{.}}}',
                 {{/bearerFormat}}
                 'key': 'Authorization',
-                'value': 'asd' + self.access_token
+                'value': 'Bearer ' + self.access_token
             }
   {{/isBasicBearer}}
   {{#isHttpSignature}}
@@ -540,8 +566,8 @@ conf = {{{packageName}}}.Configuration(
         return "Python SDK Debug Report:\n"\
                "OS: {env}\n"\
                "Python Version: {pyversion}\n"\
-               "Version of the API: 5.1.0\n"\
-               "SDK Package Version: 1.0.0".\
+               "Version of the API: {{version}}\n"\
+               "SDK Package Version: {{packageVersion}}".\
                format(env=sys.platform, pyversion=sys.version)
 
     def get_host_settings(self):

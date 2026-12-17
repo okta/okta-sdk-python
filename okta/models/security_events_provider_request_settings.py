@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.security_events_provider_settings_non_ssf_compliant import (
@@ -50,7 +44,7 @@ SECURITYEVENTSPROVIDERREQUESTSETTINGS_ONE_OF_SCHEMAS = [
 
 class SecurityEventsProviderRequestSettings(BaseModel):
     """
-    Information about the Security Events Provider for signal ingestion
+    Information about the security events provider for signal ingestion
     """
 
     # data type: SecurityEventsProviderSettingsSSFCompliant
@@ -159,7 +153,8 @@ class SecurityEventsProviderRequestSettings(BaseModel):
             raise ValueError(
                 "Multiple matches found when deserializing the JSON string into SecurityEventsProviderRequestSettings with "
                 "oneOf schemas: SecurityEventsProviderSettingsNonSSFCompliant, SecurityEventsProviderSettingsSSFCompliant. "
-                "Details: " + ", ".join(error_messages)
+                "Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match

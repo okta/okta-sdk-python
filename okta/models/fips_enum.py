@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,7 +30,10 @@ from typing_extensions import Self
 
 class FipsEnum(str, Enum):
     """
-    FipsEnum
+    The FIPS compliance mode.   > <x-lifecycle class=\"ea\"></x-lifecycle> **Note:** When the Flexible Okta Verify
+    authenticator configuration feature is enabled, this is a common setting shared across all per-method authenticators
+    (`okta_verify_totp`, `okta_verify_push`, `okta_verify_fastpass`). Updating this value on any one authenticator applies the
+    change to all three.
     """
 
     """

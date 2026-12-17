@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,13 +33,13 @@ from typing_extensions import Self
 
 class SecurityEventTokenError(BaseModel):
     """
-    Error object thrown when parsing the Security Event Token
+    Error object thrown when parsing the security event token
     """  # noqa: E501
 
     description: Optional[StrictStr] = Field(
         default=None,
         description="Describes the error > **Note:** SET claim fields with underscores (snake case) are presented in "
-        "camelcase. For example, `previous_status` appears as `previousStatus`. ",
+                    "camelcase. For example, `previous_status` appears as `previousStatus`. ",
     )
     err: Optional[StrictStr] = Field(
         default=None, description="A code that describes the category of the error"

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 Retrieve a session
 
-Retrieves information about the Session specified by the given session ID
+Retrieves information about the session specified by the given session ID
 
 ### Example
 
@@ -50,7 +50,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SessionApi(api_client)
-    session_id = 'l7FbDVqS8zHSy65uJD85' # str | `id` of the Session
+    session_id = 'l7FbDVqS8zHSy65uJD85' # str | `id` of the session
 
     try:
         # Retrieve a session
@@ -68,7 +68,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **session_id** | **str**| &#x60;id&#x60; of the Session | 
+ **session_id** | **str**| &#x60;id&#x60; of the session | 
 
 ### Return type
 
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 
 Refresh a session
 
-Refreshes an existing Session using the `id` for that Session. A successful response contains the refreshed Session with an updated `expiresAt` timestamp.
+Refreshes an existing session using the `id` for that session. A successful response contains the refreshed session with an updated `expiresAt` timestamp.
 
 ### Example
 
@@ -136,7 +136,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SessionApi(api_client)
-    session_id = 'l7FbDVqS8zHSy65uJD85' # str | `id` of the Session
+    session_id = 'l7FbDVqS8zHSy65uJD85' # str | `id` of the session
 
     try:
         # Refresh a session
@@ -154,7 +154,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **session_id** | **str**| &#x60;id&#x60; of the Session | 
+ **session_id** | **str**| &#x60;id&#x60; of the session | 
 
 ### Return type
 
@@ -185,7 +185,7 @@ Name | Type | Description  | Notes
 
 Revoke a session
 
-Revokes the specified Session
+Revokes the specified session
 
 ### Example
 
@@ -220,7 +220,7 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.SessionApi(api_client)
-    session_id = 'l7FbDVqS8zHSy65uJD85' # str | `id` of the Session
+    session_id = 'l7FbDVqS8zHSy65uJD85' # str | `id` of the session
 
     try:
         # Revoke a session
@@ -236,7 +236,7 @@ with okta.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **session_id** | **str**| &#x60;id&#x60; of the Session | 
+ **session_id** | **str**| &#x60;id&#x60; of the session | 
 
 ### Return type
 

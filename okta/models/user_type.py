@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Self
@@ -72,8 +71,8 @@ class UserType(BaseModel):
         alias="lastUpdatedBy",
     )
     name: StrictStr = Field(
-        description="The name of the user type. The name must start with A-Z or a-z and contain only A-Z, a-z, 0-9, "
-        "or underscore (_) characters. This value becomes read-only after creation and can't be updated."
+        description="The name of the user type. The name must start with A-Z or a-z and contain only A-Z, a-z, 0-9, or "
+                    "underscore (_) characters. This value becomes read-only after creation and can't be updated."
     )
     links: Optional[UserTypeLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
@@ -118,6 +117,12 @@ class UserType(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set(
             [

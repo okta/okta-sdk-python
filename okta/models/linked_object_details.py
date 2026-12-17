@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -45,7 +44,7 @@ class LinkedObjectDetails(BaseModel):
     )
     name: StrictStr = Field(
         description="API name of the `primary` or the `associated` link. The `name` parameter can't start with a number and "
-        "can only contain the following characters: `a-z`, `A-Z`,` 0-9`, and `_`."
+                    "can only contain the following characters: `a-z`, `A-Z`,` 0-9`, and `_`."
     )
     title: StrictStr = Field(
         description="Display name of the `primary` or the `associated` link"

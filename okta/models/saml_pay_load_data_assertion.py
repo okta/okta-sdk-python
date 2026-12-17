@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -59,8 +58,8 @@ class SAMLPayLoadDataAssertion(BaseModel):
     claims: Optional[Dict[str, SAMLPayLoadDataAssertionClaimsValue]] = Field(
         default=None,
         description="Provides a JSON representation of the `<saml:AttributeStatement>` element contained in the generated "
-        "SAML assertion. Contains any optional SAML attribute statements that you have defined for the app using "
-        "the Admin Console's **SAML Settings**.",
+                    "SAML assertion. Contains any optional SAML attribute statements that you have defined for the app using "
+                    "the Admin Console's **SAML Settings**.",
     )
     lifetime: Optional[SAMLPayLoadDataAssertionLifetime] = None
     __properties: ClassVar[List[str]] = [

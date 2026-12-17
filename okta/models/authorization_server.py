@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,11 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.access_token_key_encryption_algorithm import (
     AccessTokenKeyEncryptionAlgorithm,
@@ -49,13 +48,32 @@ class AuthorizationServer(BaseModel):
     access_token_encrypted_response_algorithm: Optional[
         AccessTokenKeyEncryptionAlgorithm
     ] = Field(default=None, alias="accessTokenEncryptedResponseAlgorithm")
-    audiences: Optional[List[StrictStr]] = Field(
+    audiences: Optional[Annotated[List[StrictStr], Field(max_length=100)]] = Field(
         default=None,
-        description="The recipients that the tokens are intended for. This becomes the `aud` claim in an access token. Okta "
-        "currently supports only one audience.",
+        description="The recipients that the tokens are intended for. Each value is a valid `aud` claim for access tokens, "
+                    "but each access token is issued for a single audience. Use the `resource` parameter in a token or "
+                    "authorization request to select the audience that the token's `aud` claim is set to. If the token "
+                    "request doesn't specify a resource, the `aud` claim is the resource from the original authorization "
+                    "request, or the `defaultAudience` if that request didn't specify one. A maximum of 100 audience URLs are "
+                    "supported.  > **Note:** Multiple audiences for custom authorization servers is a [self-service Early "
+                    "Access (EA)](https://developer.okta.com/docs/concepts/feature-lifecycle-management#self-service-"
+                    "features) feature. See [Manage Early Access and Beta "
+                    "features](https://help.okta.com/okta_help.htm?id=ext_secur_manage_ea_bata) to enable the feature.",
     )
     created: Optional[datetime] = None
     credentials: Optional[AuthorizationServerCredentials] = None
+    default_audience: Optional[StrictStr] = Field(
+        default=None,
+        description="<x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>The default "
+                    "audience URL that's used as the `aud` claim in access tokens when the request doesn't specify a "
+                    "`resource` parameter and there is no resource from an earlier authorization request. It must be one of "
+                    "the values in the `audiences` array.  > **Note:** Multiple audiences for custom authorization servers is "
+                    "a [self-service Early Access "
+                    "(EA)](https://developer.okta.com/docs/concepts/feature-lifecycle-management#self-service-features) "
+                    "feature. See [Manage Early Access and Beta "
+                    "features](https://help.okta.com/okta_help.htm?id=ext_secur_manage_ea_bata) to enable the feature.",
+        alias="defaultAudience",
+    )
     description: Optional[StrictStr] = Field(
         default=None, description="The description of the custom authorization server"
     )
@@ -69,26 +87,26 @@ class AuthorizationServer(BaseModel):
     issuer_mode: Optional[StrictStr] = Field(
         default=None,
         description="Indicates which value is specified in the issuer of the tokens that a custom authorization server "
-        "returns: the Okta org domain URL or a custom domain URL.  `issuerMode` is visible if you have a custom "
-        "URL domain configured or the Dynamic Issuer Mode feature enabled. If you have a custom URL domain "
-        "configured, you can set a custom domain URL in a custom authorization server, and this property is "
-        "returned in the appropriate responses.  When set to `ORG_URL`, then in responses, `issuer` is the Okta "
-        "org domain URL: `https://${yourOktaDomain}`.  When set to `CUSTOM_URL`, then in responses, `issuer` is "
-        "the custom domain URL configured in the administration user interface.  When set to `DYNAMIC`, "
-        "then in responses, `issuer` is the custom domain URL if the OAuth 2.0 request was sent to the custom "
-        "domain, or is the Okta org's domain URL if the OAuth 2.0 request was sent to the original Okta org "
-        "domain.  After you configure a custom URL domain, all new custom authorization servers use `CUSTOM_URL` "
-        "by default. If the Dynamic Issuer Mode feature is enabled, then all new custom authorization servers "
-        "use `DYNAMIC` by default. All existing custom authorization servers continue to use the original value "
-        "until they're changed using the Admin Console or the API. This way, existing integrations with the "
-        "client and resource server continue to work after the feature is enabled.",
+                    "returns: the Okta org domain URL or a custom domain URL.  `issuerMode` is visible if you have a custom "
+                    "URL domain configured or the Dynamic Issuer Mode feature enabled. If you have a custom URL domain "
+                    "configured, you can set a custom domain URL in a custom authorization server, and this property is "
+                    "returned in the appropriate responses.  When set to `ORG_URL`, then in responses, `issuer` is the Okta "
+                    "org domain URL: `https://${yourOktaDomain}`.  When set to `CUSTOM_URL`, then in responses, `issuer` is "
+                    "the custom domain URL configured in the administration user interface.  When set to `DYNAMIC`, then in "
+                    "responses, `issuer` is the custom domain URL if the OAuth 2.0 request was sent to the custom domain, or "
+                    "is the Okta org's domain URL if the OAuth 2.0 request was sent to the original Okta org domain.  After "
+                    "you configure a custom URL domain, all new custom authorization servers use `CUSTOM_URL` by default. If "
+                    "the Dynamic Issuer Mode feature is enabled, then all new custom authorization servers use `DYNAMIC` by "
+                    "default. All existing custom authorization servers continue to use the original value until they're "
+                    "changed using the Admin Console or the API. This way, existing integrations with the client and resource "
+                    "server continue to work after the feature is enabled.",
         alias="issuerMode",
     )
     jwks: Optional[ResourceServerJsonWebKeys] = None
     jwks_uri: Optional[StrictStr] = Field(
         default=None,
-        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>URL string that '
-        "references a JSON Web Key Set for encrypting JWTs minted by the custom authorization server",
+        description="URL string that references a JSON Web Key Set for encrypting JWTs minted by the custom authorization "
+                    "server",
     )
     last_updated: Optional[datetime] = Field(default=None, alias="lastUpdated")
     name: Optional[StrictStr] = Field(
@@ -101,6 +119,7 @@ class AuthorizationServer(BaseModel):
         "audiences",
         "created",
         "credentials",
+        "defaultAudience",
         "description",
         "id",
         "issuer",
@@ -203,6 +222,7 @@ class AuthorizationServer(BaseModel):
                     if obj.get("credentials") is not None
                     else None
                 ),
+                "defaultAudience": obj.get("defaultAudience"),
                 "description": obj.get("description"),
                 "id": obj.get("id"),
                 "issuer": obj.get("issuer"),

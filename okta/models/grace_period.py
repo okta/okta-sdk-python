@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -36,8 +35,7 @@ from okta.models.grace_period_expiry import GracePeriodExpiry
 
 class GracePeriod(BaseModel):
     """
-    <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>Represents the Grace Period
-    configuration for the device assurance policy
+    Represents the Grace Period configuration for the device assurance policy
     """  # noqa: E501
 
     expiry: Optional[GracePeriodExpiry] = None

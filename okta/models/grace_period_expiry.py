@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,21 +24,13 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from datetime import datetime
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
-from typing_extensions import Self
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from typing_extensions import Annotated, Self
 
-from okta.models.by_date_time_expiry import ByDateTimeExpiry
-from okta.models.by_duration_expiry import ByDurationExpiry
-
-GRACEPERIODEXPIRY_ONE_OF_SCHEMAS = ["ByDateTimeExpiry", "ByDurationExpiry"]
+GRACEPERIODEXPIRY_ONE_OF_SCHEMAS = ["datetime", "str"]
 
 
 class GracePeriodExpiry(BaseModel):
@@ -46,12 +38,19 @@ class GracePeriodExpiry(BaseModel):
     GracePeriodExpiry
     """
 
-    # data type: ByDateTimeExpiry
-    oneof_schema_1_validator: Optional[ByDateTimeExpiry] = None
-    # data type: ByDurationExpiry
-    oneof_schema_2_validator: Optional[ByDurationExpiry] = None
-    actual_instance: Optional[Union[ByDateTimeExpiry, ByDurationExpiry]] = None
-    one_of_schemas: Set[str] = {"ByDateTimeExpiry", "ByDurationExpiry"}
+    # data type: datetime
+    oneof_schema_1_validator: Optional[datetime] = Field(
+        default=None,
+        description="An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Combined_date_and_time_representations) formatted "
+                    "date and time.",
+    )
+    # data type: str
+    oneof_schema_2_validator: Optional[Annotated[str, Field(strict=True)]] = Field(
+        default=None,
+        description="A time duration specified as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations).",
+    )
+    actual_instance: Optional[Union[datetime, str]] = None
+    one_of_schemas: Set[str] = {"datetime", "str"}
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -76,32 +75,33 @@ class GracePeriodExpiry(BaseModel):
     def actual_instance_must_validate_oneof(cls, v):
         error_messages = []
         match = 0
-        # validate data type: ByDateTimeExpiry
-        if not isinstance(v, ByDateTimeExpiry):
-            error_messages.append(
-                f"Error! Input type `{type(v)}` is not `ByDateTimeExpiry`"
-            )
-        else:
+        # validate data type: datetime
+        try:
+            instance = GracePeriodExpiry.model_construct()
+            instance.oneof_schema_1_validator = v
             match += 1
-        # validate data type: ByDurationExpiry
-        if not isinstance(v, ByDurationExpiry):
-            error_messages.append(
-                f"Error! Input type `{type(v)}` is not `ByDurationExpiry`"
-            )
-        else:
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # validate data type: str
+        try:
+            instance = GracePeriodExpiry.model_construct()
+            instance.oneof_schema_2_validator = v
             match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         if match > 1:
             # more than 1 match
             raise ValueError(
-                "Multiple matches found when setting `actual_instance` in GracePeriodExpiry with oneOf schemas: "
-                "ByDateTimeExpiry, ByDurationExpiry. Details: "
+                "Multiple matches found when setting `actual_instance` in GracePeriodExpiry with oneOf schemas: datetime, "
+                "str. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when setting `actual_instance` in GracePeriodExpiry with oneOf schemas: ByDateTimeExpiry, "
-                "ByDurationExpiry. Details: " + ", ".join(error_messages)
+                "No match found when setting `actual_instance` in GracePeriodExpiry with oneOf schemas: datetime, str. "
+                "Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -117,69 +117,37 @@ class GracePeriodExpiry(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into ByDateTimeExpiry
+        # deserialize data into datetime
         try:
-            instance.actual_instance = ByDateTimeExpiry.from_json(json_str)
+            # validation
+            instance.oneof_schema_1_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.oneof_schema_1_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into ByDurationExpiry
+        # deserialize data into str
         try:
-            instance.actual_instance = ByDurationExpiry.from_json(json_str)
+            # validation
+            instance.oneof_schema_2_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.oneof_schema_2_validator
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-
-        # If no match found and the data is a primitive value, retry by wrapping
-        # it into each oneOf schema's single-property structure. This handles API
-        # responses where a scalar is returned for a oneOf field whose schemas
-        # are single-property objects.
-        if match == 0:
-            try:
-                _parsed_value = json.loads(json_str)
-            except (json.JSONDecodeError, TypeError):
-                _parsed_value = None
-            if _parsed_value is not None and isinstance(
-                _parsed_value, (str, int, float, bool)
-            ):
-                _retry_error_messages = []
-                # retry ByDateTimeExpiry with wrapped primitive
-                try:
-                    _model_fields = list(ByDateTimeExpiry.model_fields.keys())
-                    if len(_model_fields) == 1:
-                        instance.actual_instance = ByDateTimeExpiry.model_validate(
-                            {_model_fields[0]: _parsed_value}
-                        )
-                        match += 1
-                except (ValidationError, ValueError) as e:
-                    _retry_error_messages.append(str(e))
-                # retry ByDurationExpiry with wrapped primitive
-                try:
-                    _model_fields = list(ByDurationExpiry.model_fields.keys())
-                    if len(_model_fields) == 1:
-                        instance.actual_instance = ByDurationExpiry.model_validate(
-                            {_model_fields[0]: _parsed_value}
-                        )
-                        match += 1
-                except (ValidationError, ValueError) as e:
-                    _retry_error_messages.append(str(e))
-                if match > 0:
-                    error_messages = _retry_error_messages
-                else:
-                    error_messages.extend(_retry_error_messages)
 
         if match > 1:
             # more than 1 match
             raise ValueError(
                 "Multiple matches found when deserializing the JSON string into GracePeriodExpiry with oneOf schemas: "
-                "ByDateTimeExpiry, ByDurationExpiry. Details: "
+                "datetime, str. Details: "
                 + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
-                "No match found when deserializing the JSON string into GracePeriodExpiry with oneOf schemas: "
-                "ByDateTimeExpiry, ByDurationExpiry. Details: "
+                "No match found when deserializing the JSON string into GracePeriodExpiry with oneOf schemas: datetime, str. "
+                "Details: "
                 + ", ".join(error_messages)
             )
         else:
@@ -197,9 +165,7 @@ class GracePeriodExpiry(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(
-        self,
-    ) -> Optional[Union[Dict[str, Any], ByDateTimeExpiry, ByDurationExpiry]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], datetime, str]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

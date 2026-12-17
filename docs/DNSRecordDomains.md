@@ -1,6 +1,6 @@
 # DNSRecordDomains
 
-DNS TXT and CNAME records to be registered for the Domain
+DNS records to be registered for the domain
 
 ## Properties
 

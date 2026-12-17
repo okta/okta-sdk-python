@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -40,20 +39,24 @@ class AuthenticationMethod(BaseModel):
     hardware_protection: Optional[StrictStr] = Field(
         default="OPTIONAL",
         description="Indicates if any secrets or private keys used during authentication must be hardware protected and not "
-        "exportable. This property is only set for `POSSESSION` constraints.",
+                    "exportable. This property is only set for `POSSESSION` constraints.",
         alias="hardwareProtection",
     )
     id: Optional[StrictStr] = Field(
         default=None, description="An ID that identifies the authenticator"
     )
-    key: StrictStr = Field(description="A label that identifies the authenticator")
+    key: StrictStr = Field(
+        description='A label that identifies the authenticator.   > <x-lifecycle class="ea"></x-lifecycle> **Note:** When the '
+                    'Flexible Okta Verify authenticator configuration feature is enabled, `okta_verify` is no longer '
+                    'accepted. Use `okta_verify_totp`, `okta_verify_push`, or `okta_verify_fastpass` instead.'
+    )
     method: StrictStr = Field(
         description="Specifies the method used for the authenticator"
     )
     phishing_resistant: Optional[StrictStr] = Field(
         default="OPTIONAL",
         description="Indicates if phishing-resistant Factors are required. This property is only set for `POSSESSION` "
-        "constraints",
+                    "constraints",
         alias="phishingResistant",
     )
     user_verification: Optional[StrictStr] = Field(
@@ -64,7 +67,7 @@ class AuthenticationMethod(BaseModel):
     user_verification_methods: Optional[List[StrictStr]] = Field(
         default=None,
         description="Indicates which methods can be used for user verification. `userVerificationMethods` can only be used "
-        "when `userVerification` is `REQUIRED`. `BIOMETRICS` is currently the only supported method.",
+                    "when `userVerification` is `REQUIRED`. `BIOMETRICS` is currently the only supported method.",
         alias="userVerificationMethods",
     )
     __properties: ClassVar[List[str]] = [

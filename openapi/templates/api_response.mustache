@@ -1,8 +1,10 @@
 # The Okta software accompanied by this notice is provided pursuant to the following terms:
 # Copyright © 2025-Present, Okta, Inc.
-# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the
+# License.
 # You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
-# Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS
+# IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and limitations under the License.
 # coding: utf-8
 
@@ -10,6 +12,7 @@ from __future__ import annotations
 from typing import Optional, Generic, Mapping, TypeVar
 from pydantic import Field, StrictInt, StrictBytes, BaseModel
 import json
+import warnings
 import xmltodict
 from okta.models import Group, GroupSchema, User, UserSchema
 
@@ -20,10 +23,21 @@ class OktaAPIResponse():
     """
     Class for defining the wrapper of an Okta API response.
     Allows for paginated results to be retrieved easily.
+
+    .. deprecated:: 4.0.0
+        ``OktaAPIResponse`` is not used by the generated API methods and will be
+        removed in v5.0.0. Use :class:`ApiResponse` instead.
     """
 
     def __init__(self, request_executor, req, res_details, response_body="",
                  data_type=None):
+        warnings.warn(
+            "OktaAPIResponse is deprecated and will be removed in v5.0.0. "
+            "Generated API methods return (data, ApiResponse, error); use "
+            "okta.api_response.ApiResponse instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         self._url = res_details.url
         self._headers = req["headers"]
         self._resp_headers = res_details.headers

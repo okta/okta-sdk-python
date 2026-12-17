@@ -6,7 +6,7 @@ Google Chrome Device Trust Connector provider
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**antivirus_enabled** | **bool** | &lt;x-lifecycle-container&gt;&lt;x-lifecycle class&#x3D;\&quot;ea\&quot;&gt;&lt;/x-lifecycle&gt;&lt;/x-lifecycle-container&gt;Indicates whether antivirus software is enabled | [optional] 
+**antivirus_enabled** | **bool** | Indicates whether antivirus software is enabled | [optional] 
 **browser_version** | [**ChromeBrowserVersion**](ChromeBrowserVersion.md) |  | [optional] 
 **built_in_dns_client_enabled** | **bool** | Indicates if a software stack is used to communicate with the DNS server | [optional] 
 **chrome_remote_desktop_app_blocked** | **bool** | Indicates whether access to the Chrome Remote Desktop application is blocked through a policy | [optional] 

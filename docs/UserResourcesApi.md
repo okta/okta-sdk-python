@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**list_app_links**](UserResourcesApi.md#list_app_links) | **GET** /api/v1/users/{id}/appLinks | List all assigned app links
 [**list_user_clients**](UserResourcesApi.md#list_user_clients) | **GET** /api/v1/users/{userId}/clients | List all clients
-[**list_user_devices**](UserResourcesApi.md#list_user_devices) | **GET** /api/v1/users/{userId}/devices | List all devices
+[**list_user_devices**](UserResourcesApi.md#list_user_devices) | **GET** /api/v1/users/{userId}/devices | List all devices for an enrolled user
 [**list_user_groups**](UserResourcesApi.md#list_user_groups) | **GET** /api/v1/users/{id}/groups | List all groups
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 List all assigned app links
 
-Lists all app links for all direct or indirect (through group membership) assigned apps.  > **Note:** To list all apps in an org, use the [List all applications endpoint in the Applications API](/openapi/okta-management/management/tag/Application/#tag/Application/operation/listApplications).
+Lists all app links for all direct or indirect (through group membership) assigned apps  > **Note:** To list all apps in an org, use the [List all applications endpoint in the Applications API](/openapi/okta-management/management/tags/application/other/listapplications).
 
 ### Example
 
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 
 List all clients
 
-Lists all client resources for which the specified user has grants or tokens.  > **Note:** To list all client resources for which a specified authorization server has tokens, use the [List all client resources for an authorization server in the Authorization Servers API](/openapi/okta-management/management/tag/AuthorizationServerClients/#tag/AuthorizationServerClients/operation/listOAuth2ClientsForAuthorizationServer).
+Lists all client resources for which the specified user has grants or tokens  > **Note:** To list all client resources for which a specified authorization server has tokens, use the [List all client resources for an authorization server in the Authorization Servers API](/openapi/okta-management/management/tags/authorizationserverclients/other/listoauth2clientsforauthorizationserver).
 
 ### Example
 
@@ -183,9 +183,9 @@ Name | Type | Description  | Notes
 # **list_user_devices**
 > List[UserDevice] list_user_devices(user_id)
 
-List all devices
+List all devices for an enrolled user
 
-Lists all devices enrolled by a user.  > **Note:** To list all devices registered to an org, use the [List all devices endpoint in the Devices API](/openapi/okta-management/management/tag/Device/#tag/Device/operation/listDevices).
+Lists all devices enrolled by a user  > **Note:** To list all devices registered to an org, use the [List all devices endpoint in the Devices API](/openapi/okta-management/management/tags/device/other/listdevices).
 
 ### Example
 
@@ -224,7 +224,7 @@ with okta.ApiClient(configuration) as api_client:
     user_id = '00ub0oNGTSWTBKOLGLNR' # str | ID of an existing Okta user
 
     try:
-        # List all devices
+        # List all devices for an enrolled user
         api_response = api_instance.list_user_devices(user_id)
         print("The response of UserResourcesApi->list_user_devices:\n")
         pprint(api_response)
@@ -266,11 +266,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_user_groups**
-> List[Group] list_user_groups(id)
+> List[Group] list_user_groups(id, after=after, limit=limit)
 
 List all groups
 
-Lists all groups of which the user is a member. > **Note:** To list all groups in your org, use the [List all groups endpoints in the Groups API](/openapi/okta-management/management/tag/Group/#tag/Group/operation/listGroups).
+Lists all groups of which the user is a member > **Note:** To list all groups in your org, use the [List all groups endpoints in the Groups API](/openapi/okta-management/management/tags/group/other/listgroups).
 
 ### Example
 
@@ -307,10 +307,12 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.UserResourcesApi(api_client)
     id = 'id_example' # str | An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user
+    after = 'after_example' # str | The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the `Link` response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header). (optional)
+    limit = 200 # int | A limit on the number of objects to return (optional) (default to 200)
 
     try:
         # List all groups
-        api_response = api_instance.list_user_groups(id)
+        api_response = api_instance.list_user_groups(id, after=after, limit=limit)
         print("The response of UserResourcesApi->list_user_groups:\n")
         pprint(api_response)
     except Exception as e:
@@ -325,6 +327,8 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| An ID, login, or login shortname (as long as the shortname is unambiguous) of an existing Okta user | 
+ **after** | **str**| The cursor to use for pagination. It is an opaque string that specifies your current location in the list and is obtained from the &#x60;Link&#x60; response header. See [Pagination](https://developer.okta.com/docs/api/#pagination) and [Link header](https://developer.okta.com/docs/api/#link-header). | [optional] 
+ **limit** | **int**| A limit on the number of objects to return | [optional] [default to 200]
 
 ### Return type
 

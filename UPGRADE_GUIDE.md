@@ -1,3 +1,253 @@
+# Upgrading from 3.x to 4.0.0
+
+**Date:** 2026-12
+
+Version 4.0.0 regenerates the SDK from the latest Okta Management API specification. Client setup, authentication (SSWS and OAuth 2.0 / DPoP), pagination, error handling and the `(result, response, error)` return pattern are unchanged. What changed are a number of APIs and models, to match the published spec.
+
+The complete list of removed, added and modified API methods and models is in [CHANGELOG.md](CHANGELOG.md#400), under **API AND SCHEMA CHANGES FROM VERSION 3.4.7 TO 4.0.0**. This guide covers the changes most likely to need code updates.
+
+## Step 1: Update the SDK version
+
+```
+okta>=4.0.0,<5.0.0
+```
+
+Python 3.10 or later is required.
+
+## Step 2: Fix imports of removed models
+
+Importing a removed model raises `ImportError` (`from okta.models import X`) or `AttributeError` (`okta.X`). Replace them as follows:
+
+| Removed in 4.0.0 | Use instead |
+|---|---|
+| `AgentPoolUpdateSetting` | `AgentPoolUpdateSettingRequest` (request) / `AgentPoolUpdateSettingResponse` (response) |
+| `EmailServerPost`, `EmailServerRequest`, `EmailServerResponse` | `BaseEmailServerCreate` (request) / `BaseEmailServer` (request and response) |
+| `ByDateTimeExpiry`, `ByDurationExpiry` | `GracePeriodExpiry` with a `datetime` or ISO-8601 duration `str` |
+| `UserGetSingleton`, `UserGetSingletonAllOfEmbedded` | `User` |
+| `AssignRoleToClient200Response` | `ListRolesForClient200ResponseInner` |
+| `IdentityProviderPropertiesIdvMetadata` | `IdvMetadata` |
+| `SamlAcsInner` | `Saml.acs_urls` |
+| `DevicePostureChecks` | Removed from `DeviceAssurance`; there is no replacement |
+| `AIAgent*`, `ManagedConnection*`, `PotentialConnection*`, `STS*Connection*`, `IdentityAssertion*Connection*`, `AgentJson*`, `DNSRecord*` | None. These models had no API operations. |
+
+## Step 3: Update removed and renamed methods
+
+### `ApplicationCrossAppAccessConnectionsApi` and `OktaPersonalSettingsApi` are removed
+
+These operations are behind feature flags and are no longer in the published spec, so the methods no longer exist on `Client`. For cross-app access, see `ApplicationXAAConfigurationApi` and `ApplicationInterclientTrustMappingsApi`.
+
+### IdentitySource session methods are removed
+
+`create_identity_source_session`, `list_identity_source_sessions`, `get_identity_source_session`, `delete_identity_source_session` and `start_import_from_identity_source` are no longer in the published spec. The bulk upload methods remain (`upload_identity_source_data_for_upsert`, `upload_identity_source_data_for_delete`), and new group, membership and device methods were added.
+
+### `update_ad_group_membership` is renamed to `update_group_membership`
+
+The arguments are unchanged. `AgentAction` now requires `id` and `parameters` (see Step 5).
+
+**Before:**
+```python
+result, resp, err = await client.update_ad_group_membership(app_instance_id, agent_action)
+```
+
+**After:**
+```python
+result, resp, err = await client.update_group_membership(app_instance_id, agent_action)
+```
+
+## Step 4: Update changed method signatures and return types
+
+### `get_user()` no longer accepts `expand`
+
+**Before:**
+```python
+user, resp, err = await client.get_user(user_id, expand="blocks")
+```
+
+**After:**
+```python
+user, resp, err = await client.get_user(user_id)   # returns okta.models.User
+```
+
+### `expire_password_with_temp_password()` returns `TempPassword`
+
+**Before:**
+```python
+user, resp, err = await client.expire_password_with_temp_password(user_id)
+assert isinstance(user, models.User)
+```
+
+**After:**
+```python
+temp, resp, err = await client.expire_password_with_temp_password(user_id)
+print(temp.temp_password)   # okta.models.TempPassword
+```
+
+### `get_device()` returns `DeviceWithProviders`
+
+`DeviceWithProviders` has every `Device` field plus `providers`. It is **not** a subclass of `Device`, so `isinstance` checks against `Device` fail.
+
+**Before:**
+```python
+device, resp, err = await client.get_device(device_id)
+assert isinstance(device, models.Device)
+```
+
+**After:**
+```python
+device, resp, err = await client.get_device(device_id)
+assert isinstance(device, models.DeviceWithProviders)
+print(device.id, device.status, device.providers)
+```
+
+### Email servers use the `BaseEmailServer` family
+
+Request and response models are now polymorphic on `authType`. `BaseEmailServer.from_dict()` returns `BASICSMTPAUTH`, `OAUTH2CLIENTCREDENTIALS` or `OAUTH2JWTBEARERGRANT`.
+
+**Before:**
+```python
+body = models.EmailServerPost(alias="smtp", host="smtp.example.com", port=587,
+                              username="user", password="secret")
+server, resp, err = await client.create_email_server(email_server_post=body)
+```
+
+**After:**
+```python
+body = models.BaseEmailServerCreate.from_dict({
+    "alias": "smtp", "host": "smtp.example.com", "port": 587, "enabled": True,
+    "authType": "BASIC_SMTP_AUTH", "username": "user", "password": "secret",
+})
+server, resp, err = await client.create_email_server(base_email_server_create=body)
+# update_email_server(email_server_id, base_email_server=...) takes a BaseEmailServer
+```
+
+### Agent pool update settings
+
+**Before:**
+```python
+settings = models.AgentPoolUpdateSetting(pool_id=pool_id, continue_on_error=True,
+                                         release_channel=models.ReleaseChannel.GA)
+result, resp, err = await client.update_agent_pools_update_settings(pool_id, settings)
+```
+
+**After:**
+```python
+settings = models.AgentPoolUpdateSettingRequest(
+    agent_type=models.AgentType.AD,          # now required
+    pool_id=pool_id, continue_on_error=True,
+    release_channel=models.ReleaseChannel.GA,
+)
+result, resp, err = await client.update_agent_pools_update_settings(pool_id, settings)
+# result is an AgentPoolUpdateSettingResponse
+```
+
+### Adding a JSON Web Key
+
+`OAuth2ClientJsonSigningKeyRequest` is now a `oneOf` wrapper. Build the RSA or EC key model and wrap it. The request models no longer have `alg` or `use`.
+
+**Before:**
+```python
+key = models.OAuth2ClientJsonSigningKeyRequest(kty="RSA", use="sig", kid="my-key",
+                                               e="AQAB", n="...")
+added, resp, err = await client.add_jwk(app_id, models.AddJwkRequest(actual_instance=key))
+```
+
+**After:**
+```python
+rsa = models.OAuth2ClientJsonWebKeyRsaRequest(kty="RSA", kid="my-key", e="AQAB", n="...")
+key = models.OAuth2ClientJsonSigningKeyRequest(actual_instance=rsa)
+added, resp, err = await client.add_jwk(app_id, models.AddJwkRequest(actual_instance=key))
+```
+
+### `list_group_owners()`: `search` is replaced by `filter`
+
+**Before:**
+```python
+owners, resp, err = await client.list_group_owners(group_id, search='type eq "USER"')
+```
+
+**After:**
+```python
+owners, resp, err = await client.list_group_owners(group_id, filter='type eq "USER"')
+```
+
+### Other return-type changes
+
+| Method | 3.x | 4.0.0 |
+|---|---|---|
+| `get_authenticator_settings()`, `get_user_lockout_settings()` | `List[...]` | a single object |
+| `get_sign_in_page()` | `PageRoot` | `SignInPageRoot` |
+| `assign_role_to_client()`, `retrieve_client_role()` | `AssignRoleToClient200Response` | `ListRolesForClient200ResponseInner` |
+| `list_policies(type=...)` | `str` | `PolicyType` (matching strings still work) |
+
+The `RoleBTarget*Api` target-listing methods now accept `limit` up to 20 (it was 200). `list_event_hooks()` gained optional `status` and `category` parameters, so pass them by keyword.
+
+## Step 5: Review model field changes
+
+These changes affect code that builds models or reads their fields:
+
+- **`Saml`:** `acs` is replaced by the required `acs_urls`, and `groups` items are `SamlGroupsInner` objects.
+- **Newly required fields** (constructing without them raises `ValidationError`):
+  - `AgentAction`: `id`, `parameters`
+  - `AppConfig`: `type`
+  - `AppServiceAccount`: `password`
+  - `Parameters`: `action`, `attribute`, `values`
+  - `SamlClaimsInner`: `name`, `values`
+  - `UserRiskRequest`: `risk_level`
+  - `DevicePostureChecksRemediationSettings`: `link`, `message`
+  - `WorkflowsValidationDetailProvider`: `code`, `flow_name`, `link`, `message`
+- **Removed fields:**
+  - `ActionProvider.url`
+  - `DeviceAssurance.device_posture_checks`
+  - `DevicePostureCheck.last_update`
+  - `OktaActiveDirectoryGroupProfile`: `group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid`. Arbitrary extra attributes are also no longer kept.
+  - `OktaUserGroupProfile.object_class`
+  - `Scim.auth_mode`
+  - `SubmissionRequest`/`SubmissionResponse`: `actions`, `last_updated_by`
+- **`GracePeriodExpiry`:** wraps a `datetime` (date-time expiry) or an ISO-8601 duration `str` (`"P7D"`) instead of `ByDateTimeExpiry`/`ByDurationExpiry`.
+- **Enums:**
+  - `BehaviorRuleType.ANOMALOUS_ASN` is now `NEW_ASN`.
+  - `PolicyPlatformOperatingSystemType.OSX` is removed.
+  - Use `PolicyType.DEVICE_SIGNAL_COLLECTION`.
+
+**Before:**
+```python
+expiry = models.GracePeriodExpiry(actual_instance=models.ByDurationExpiry("P7D"))
+```
+
+**After:**
+```python
+expiry = models.GracePeriodExpiry(actual_instance="P7D")
+```
+
+## Step 6: Replace deprecated APIs (removal in v5.0.0)
+
+These still work in 4.x but emit a `DeprecationWarning`:
+
+| Deprecated | Replacement |
+|---|---|
+| `OAuth.get_access_token()`, returning `(token, error)` | `OAuth.get_oauth_token()`, returning `(token, token_type, error)` |
+| `okta.api_response.OktaAPIResponse` | `okta.api_response.ApiResponse` |
+| A legacy string OAuth token in a custom cache | Cache `(token, token_type)` tuples, which the SDK has written since 3.4.0 |
+
+**Before:**
+```python
+token, err = await oauth.get_access_token()
+```
+
+**After:**
+```python
+token, token_type, err = await oauth.get_oauth_token()
+```
+
+To find remaining uses, run your tests with `python -W error::DeprecationWarning -m pytest`.
+
+## Step 7: Test thoroughly
+
+Run your test suite against a non-production org. Most upgrade problems surface as `ImportError` (a removed model), `TypeError` (a renamed parameter) or pydantic `ValidationError` (a newly required field).
+
+---
+
+
 # Release Notes: Python SDK V3.0.0 - OpenAPI 3.0 Migration
 
 **Date:** 2025-10-25

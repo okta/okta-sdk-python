@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -36,8 +35,7 @@ from pydantic import (
     StrictStr,
     field_validator,
 )
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class OAuthCredentialsClient(BaseModel):
@@ -49,13 +47,13 @@ class OAuthCredentialsClient(BaseModel):
     client_id: Optional[Annotated[str, Field(strict=True, max_length=1024)]] = Field(
         default=None,
         description="The [Unique identifier](https://tools.ietf.org/html/rfc6749#section-2.2) issued by the AS for the Okta "
-        "IdP instance",
+                    "IdP instance",
     )
     client_secret: Optional[Annotated[str, Field(strict=True, max_length=1024)]] = (
         Field(
             default=None,
-            description="The [Client secret](https://tools.ietf.org/html/rfc6749#section-2.3.1) issued by the AS for the "
-            "Okta IdP instance",
+            description="The [Client secret](https://tools.ietf.org/html/rfc6749#section-2.3.1) issued by the AS for the Okta "
+                        "IdP instance",
         )
     )
     pkce_required: Optional[StrictBool] = Field(

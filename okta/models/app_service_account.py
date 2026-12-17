@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,12 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.service_account_status import ServiceAccountStatus
 from okta.models.service_account_status_detail import ServiceAccountStatusDetail
@@ -54,8 +52,8 @@ class AppServiceAccount(BaseModel):
     )
     container_orn: StrictStr = Field(
         description="The [ORN](/openapi/okta-management/guides/roles/#okta-resource-name-orn) of the relevant resource.  Use "
-        "the specific app ORN format (`orn:{partition}:idp:{yourOrgId}:apps:{appType}:{appId}`) to identify an "
-        "Okta app instance in your org.",
+                    "the specific app ORN format (`orn:{partition}:idp:{yourOrgId}:apps:{appType}:{appId}`) to identify an "
+                    "Okta app instance in your org.",
         alias="containerOrn",
     )
     created: Optional[datetime] = Field(
@@ -72,7 +70,7 @@ class AppServiceAccount(BaseModel):
         description="Timestamp when the app service account was last updated",
         alias="lastUpdated",
     )
-    name: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(
+    name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(
         description="The user-defined name for the app service account"
     )
     owner_group_ids: Optional[
@@ -89,18 +87,14 @@ class AppServiceAccount(BaseModel):
         description="A list of IDs of the Okta users who own the app service account",
         alias="ownerUserIds",
     )
-    password: Optional[SecretStr] = Field(
-        default=None,
-        description="The app service account password. Required for apps that don't have provisioning enabled or don't "
-        "support password synchronization.",
-    )
+    password: SecretStr = Field(description="The app service account password")
     status: Optional[ServiceAccountStatus] = None
     status_detail: Optional[ServiceAccountStatusDetail] = Field(
         default=None, alias="statusDetail"
     )
     username: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(
         description="The username that serves as the direct link to your managed app account. Ensure that this value "
-        "precisely matches the identifier of the target app account."
+                    "precisely matches the identifier of the target app account."
     )
     __properties: ClassVar[List[str]] = [
         "containerGlobalName",
@@ -130,8 +124,8 @@ class AppServiceAccount(BaseModel):
             value,
         ):
             raise ValueError(
-                r"must validate the regular expression /(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-["
-                r"0-9a-f]{12}$/"
+                r"must validate the regular expression "
+                r"/(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/"
             )
         return value
 

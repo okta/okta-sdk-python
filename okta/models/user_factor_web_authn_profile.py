@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -40,7 +39,7 @@ class UserFactorWebAuthnProfile(BaseModel):
     authenticator_name: Optional[StrictStr] = Field(
         default=None,
         description="Human-readable name of the authenticator  > **Note:** This name is set from the AAGUID metadata during "
-        "enrollment. It can't be changed in the Admin Console or by using any Okta APIs.",
+                    "enrollment. It can't be changed in the Admin Console or by using any Okta APIs.",
         alias="authenticatorName",
     )
     credential_id: Optional[StrictStr] = Field(

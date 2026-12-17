@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -49,9 +48,9 @@ class ThreatInsightConfiguration(BaseModel):
     )
     exclude_zones: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Accepts a list of [Network Zone](/openapi/okta-management/management/tag/NetworkZone/) IDs. IPs in the "
-        "excluded network zones aren't logged or blocked. This ensures that traffic from known, trusted IPs "
-        "isn't accidentally logged or blocked.",
+        description="Accepts a list of [Network Zone](/openapi/okta-management/management/tags/networkzone) IDs. IPs in the "
+                    "excluded network zones aren't logged or blocked. This ensures that traffic from known, trusted IPs isn't "
+                    "accidentally logged or blocked.",
         alias="excludeZones",
     )
     last_updated: Optional[datetime] = Field(

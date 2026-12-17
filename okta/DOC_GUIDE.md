@@ -39,7 +39,10 @@ Class | Method | HTTP request | Description
 *ApplicationApi* | [**deactivate_application**](docs/ApplicationApi.md#deactivate_application) | **POST** /api/v1/apps/{appId}/lifecycle/deactivate | Deactivate an application
 *ApplicationApi* | [**delete_application**](docs/ApplicationApi.md#delete_application) | **DELETE** /api/v1/apps/{appId} | Delete an application
 *ApplicationApi* | [**get_application**](docs/ApplicationApi.md#get_application) | **GET** /api/v1/apps/{appId} | Retrieve an application
+*ApplicationApi* | [**get_applications_csv_export**](docs/ApplicationApi.md#get_applications_csv_export) | **GET** /api/v1/apps/export | Retrieve a CSV export of filtered applications
+*ApplicationApi* | [**list_app_type_usage**](docs/ApplicationApi.md#list_app_type_usage) | **GET** /api/v1/apps/types | List all app types with instance counts
 *ApplicationApi* | [**list_applications**](docs/ApplicationApi.md#list_applications) | **GET** /api/v1/apps | List all applications
+*ApplicationApi* | [**list_applications_by_search**](docs/ApplicationApi.md#list_applications_by_search) | **GET** /api/v1/apps/search | List all applications that match search filters
 *ApplicationApi* | [**replace_application**](docs/ApplicationApi.md#replace_application) | **PUT** /api/v1/apps/{appId} | Replace an application
 *ApplicationConnectionsApi* | [**activate_default_provisioning_connection_for_application**](docs/ApplicationConnectionsApi.md#activate_default_provisioning_connection_for_application) | **POST** /api/v1/apps/{appId}/connections/default/lifecycle/activate | Activate the default provisioning connection
 *ApplicationConnectionsApi* | [**deactivate_default_provisioning_connection_for_application**](docs/ApplicationConnectionsApi.md#deactivate_default_provisioning_connection_for_application) | **POST** /api/v1/apps/{appId}/connections/default/lifecycle/deactivate | Deactivate the default provisioning connection
@@ -47,11 +50,6 @@ Class | Method | HTTP request | Description
 *ApplicationConnectionsApi* | [**get_user_provisioning_connection_jwks**](docs/ApplicationConnectionsApi.md#get_user_provisioning_connection_jwks) | **GET** /api/v1/apps/{appId}/connections/default/jwks | Retrieve a JSON Web Key Set (JWKS) for the default provisioning connection
 *ApplicationConnectionsApi* | [**update_default_provisioning_connection_for_application**](docs/ApplicationConnectionsApi.md#update_default_provisioning_connection_for_application) | **POST** /api/v1/apps/{appId}/connections/default | Update the default provisioning connection
 *ApplicationConnectionsApi* | [**verify_provisioning_connection_for_application**](docs/ApplicationConnectionsApi.md#verify_provisioning_connection_for_application) | **POST** /api/v1/apps/{appName}/{appId}/oauth2/callback | Verify the provisioning connection
-*ApplicationCrossAppAccessConnectionsApi* | [**create_cross_app_access_connection**](docs/ApplicationCrossAppAccessConnectionsApi.md#create_cross_app_access_connection) | **POST** /api/v1/apps/{appId}/cwo/connections | Create a Cross App Access connection
-*ApplicationCrossAppAccessConnectionsApi* | [**delete_cross_app_access_connection**](docs/ApplicationCrossAppAccessConnectionsApi.md#delete_cross_app_access_connection) | **DELETE** /api/v1/apps/{appId}/cwo/connections/{connectionId} | Delete a Cross App Access connection
-*ApplicationCrossAppAccessConnectionsApi* | [**get_all_cross_app_access_connections**](docs/ApplicationCrossAppAccessConnectionsApi.md#get_all_cross_app_access_connections) | **GET** /api/v1/apps/{appId}/cwo/connections | Retrieve all Cross App Access connections
-*ApplicationCrossAppAccessConnectionsApi* | [**get_cross_app_access_connection**](docs/ApplicationCrossAppAccessConnectionsApi.md#get_cross_app_access_connection) | **GET** /api/v1/apps/{appId}/cwo/connections/{connectionId} | Retrieve a Cross App Access connection
-*ApplicationCrossAppAccessConnectionsApi* | [**update_cross_app_access_connection**](docs/ApplicationCrossAppAccessConnectionsApi.md#update_cross_app_access_connection) | **PATCH** /api/v1/apps/{appId}/cwo/connections/{connectionId} | Update a Cross App Access connection
 *ApplicationFeaturesApi* | [**get_feature_for_application**](docs/ApplicationFeaturesApi.md#get_feature_for_application) | **GET** /api/v1/apps/{appId}/features/{featureName} | Retrieve a feature
 *ApplicationFeaturesApi* | [**list_features_for_application**](docs/ApplicationFeaturesApi.md#list_features_for_application) | **GET** /api/v1/apps/{appId}/features | List all features
 *ApplicationFeaturesApi* | [**update_feature_for_application**](docs/ApplicationFeaturesApi.md#update_feature_for_application) | **PUT** /api/v1/apps/{appId}/features/{featureName} | Update a feature
@@ -64,6 +62,10 @@ Class | Method | HTTP request | Description
 *ApplicationGroupsApi* | [**list_application_group_assignments**](docs/ApplicationGroupsApi.md#list_application_group_assignments) | **GET** /api/v1/apps/{appId}/groups | List all application groups
 *ApplicationGroupsApi* | [**unassign_application_from_group**](docs/ApplicationGroupsApi.md#unassign_application_from_group) | **DELETE** /api/v1/apps/{appId}/groups/{groupId} | Unassign an application group
 *ApplicationGroupsApi* | [**update_group_assignment_to_application**](docs/ApplicationGroupsApi.md#update_group_assignment_to_application) | **PATCH** /api/v1/apps/{appId}/groups/{groupId} | Update an application group
+*ApplicationInterclientTrustMappingsApi* | [**create_interclient_trust_mapping**](docs/ApplicationInterclientTrustMappingsApi.md#create_interclient_trust_mapping) | **POST** /api/v1/apps/{appId}/interclient-allowed-apps | Create an allowed app mapping for a target app
+*ApplicationInterclientTrustMappingsApi* | [**delete_interclient_trust_mapping**](docs/ApplicationInterclientTrustMappingsApi.md#delete_interclient_trust_mapping) | **DELETE** /api/v1/apps/{appId}/interclient-allowed-apps/{allowedAppId} | Delete an interclient trust mapping
+*ApplicationInterclientTrustMappingsApi* | [**list_interclient_allowed_applications**](docs/ApplicationInterclientTrustMappingsApi.md#list_interclient_allowed_applications) | **GET** /api/v1/apps/{appId}/interclient-allowed-apps | List all allowed apps for a target app
+*ApplicationInterclientTrustMappingsApi* | [**list_interclient_target_applications**](docs/ApplicationInterclientTrustMappingsApi.md#list_interclient_target_applications) | **GET** /api/v1/apps/{appId}/interclient-target-apps | List all target apps for an allowed app
 *ApplicationLogosApi* | [**upload_application_logo**](docs/ApplicationLogosApi.md#upload_application_logo) | **POST** /api/v1/apps/{appId}/logo | Upload an application logo
 *ApplicationPoliciesApi* | [**assign_application_policy**](docs/ApplicationPoliciesApi.md#assign_application_policy) | **PUT** /api/v1/apps/{appId}/policies/{policyId} | Assign an app sign-in policy
 *ApplicationSSOApi* | [**preview_sam_lmetadata_for_application**](docs/ApplicationSSOApi.md#preview_sam_lmetadata_for_application) | **GET** /api/v1/apps/{appId}/sso/saml/metadata | Preview the application SAML metadata
@@ -102,6 +104,7 @@ Class | Method | HTTP request | Description
 *ApplicationUsersApi* | [**list_application_users**](docs/ApplicationUsersApi.md#list_application_users) | **GET** /api/v1/apps/{appId}/users | List all application users
 *ApplicationUsersApi* | [**unassign_user_from_application**](docs/ApplicationUsersApi.md#unassign_user_from_application) | **DELETE** /api/v1/apps/{appId}/users/{userId} | Unassign an application user
 *ApplicationUsersApi* | [**update_application_user**](docs/ApplicationUsersApi.md#update_application_user) | **POST** /api/v1/apps/{appId}/users/{userId} | Update an application user
+*ApplicationXAAConfigurationApi* | [**get_xaa_resource_server**](docs/ApplicationXAAConfigurationApi.md#get_xaa_resource_server) | **GET** /api/v1/apps/{appId}/xaa/resource-server | Retrieve the XAA resource server metadata
 *AssociatedDomainCustomizationsApi* | [**get_all_well_known_uris**](docs/AssociatedDomainCustomizationsApi.md#get_all_well_known_uris) | **GET** /api/v1/brands/{brandId}/well-known-uris | Retrieve all the well-known URIs
 *AssociatedDomainCustomizationsApi* | [**get_apple_app_site_association_well_known_uri**](docs/AssociatedDomainCustomizationsApi.md#get_apple_app_site_association_well_known_uri) | **GET** /.well-known/apple-app-site-association | Retrieve the customized apple-app-site-association URI content
 *AssociatedDomainCustomizationsApi* | [**get_asset_links_well_known_uri**](docs/AssociatedDomainCustomizationsApi.md#get_asset_links_well_known_uri) | **GET** /.well-known/assetlinks.json | Retrieve the customized assetlinks.json URI content
@@ -132,6 +135,11 @@ Class | Method | HTTP request | Description
 *AuthenticatorApi* | [**replace_custom_aaguid**](docs/AuthenticatorApi.md#replace_custom_aaguid) | **PUT** /api/v1/authenticators/{authenticatorId}/aaguids/{aaguid} | Replace a custom AAGUID
 *AuthenticatorApi* | [**update_custom_aaguid**](docs/AuthenticatorApi.md#update_custom_aaguid) | **PATCH** /api/v1/authenticators/{authenticatorId}/aaguids/{aaguid} | Update a custom AAGUID
 *AuthenticatorApi* | [**verify_rp_id_domain**](docs/AuthenticatorApi.md#verify_rp_id_domain) | **POST** /api/v1/authenticators/{authenticatorId}/methods/{webAuthnMethodType}/verify-rp-id-domain | Verify a Relying Party ID domain
+*AuthenticatorGroupApi* | [**create_authenticator_group**](docs/AuthenticatorGroupApi.md#create_authenticator_group) | **POST** /api/v1/authenticator-groups | Create an authenticator group
+*AuthenticatorGroupApi* | [**delete_authenticator_group**](docs/AuthenticatorGroupApi.md#delete_authenticator_group) | **DELETE** /api/v1/authenticator-groups/{groupId} | Delete an authenticator group
+*AuthenticatorGroupApi* | [**get_authenticator_group**](docs/AuthenticatorGroupApi.md#get_authenticator_group) | **GET** /api/v1/authenticator-groups/{groupId} | Retrieve an authenticator group
+*AuthenticatorGroupApi* | [**list_authenticator_groups**](docs/AuthenticatorGroupApi.md#list_authenticator_groups) | **GET** /api/v1/authenticator-groups | List all authenticator groups
+*AuthenticatorGroupApi* | [**replace_authenticator_group**](docs/AuthenticatorGroupApi.md#replace_authenticator_group) | **PUT** /api/v1/authenticator-groups/{groupId} | Replace an authenticator group
 *AuthorizationServerApi* | [**activate_authorization_server**](docs/AuthorizationServerApi.md#activate_authorization_server) | **POST** /api/v1/authorizationServers/{authServerId}/lifecycle/activate | Activate an authorization server
 *AuthorizationServerApi* | [**create_authorization_server**](docs/AuthorizationServerApi.md#create_authorization_server) | **POST** /api/v1/authorizationServers | Create an authorization server
 *AuthorizationServerApi* | [**deactivate_authorization_server**](docs/AuthorizationServerApi.md#deactivate_authorization_server) | **POST** /api/v1/authorizationServers/{authServerId}/lifecycle/deactivate | Deactivate an authorization server
@@ -181,12 +189,16 @@ Class | Method | HTTP request | Description
 *BehaviorApi* | [**get_behavior_detection_rule**](docs/BehaviorApi.md#get_behavior_detection_rule) | **GET** /api/v1/behaviors/{behaviorId} | Retrieve a behavior detection rule
 *BehaviorApi* | [**list_behavior_detection_rules**](docs/BehaviorApi.md#list_behavior_detection_rules) | **GET** /api/v1/behaviors | List all behavior detection rules
 *BehaviorApi* | [**replace_behavior_detection_rule**](docs/BehaviorApi.md#replace_behavior_detection_rule) | **PUT** /api/v1/behaviors/{behaviorId} | Replace a behavior detection rule
+*BotProtectionApi* | [**get_bot_protection_configuration**](docs/BotProtectionApi.md#get_bot_protection_configuration) | **GET** /api/v1/bot-protection/configuration | Retrieve the bot protection configuration
+*BotProtectionApi* | [**update_bot_protection_configuration**](docs/BotProtectionApi.md#update_bot_protection_configuration) | **POST** /api/v1/bot-protection/configuration | Update the bot protection configuration
 *BrandsApi* | [**create_brand**](docs/BrandsApi.md#create_brand) | **POST** /api/v1/brands | Create a brand
 *BrandsApi* | [**delete_brand**](docs/BrandsApi.md#delete_brand) | **DELETE** /api/v1/brands/{brandId} | Delete a brand
 *BrandsApi* | [**get_brand**](docs/BrandsApi.md#get_brand) | **GET** /api/v1/brands/{brandId} | Retrieve a brand
 *BrandsApi* | [**list_brand_domains**](docs/BrandsApi.md#list_brand_domains) | **GET** /api/v1/brands/{brandId}/domains | List all domains associated with a brand
 *BrandsApi* | [**list_brands**](docs/BrandsApi.md#list_brands) | **GET** /api/v1/brands | List all brands
 *BrandsApi* | [**replace_brand**](docs/BrandsApi.md#replace_brand) | **PUT** /api/v1/brands/{brandId} | Replace a brand
+*BreachedCredentialProtectionApi* | [**get_breached_credential_protection_configuration**](docs/BreachedCredentialProtectionApi.md#get_breached_credential_protection_configuration) | **GET** /api/v1/breached-credential-protection/configuration | Retrieve the breached credential protection configuration
+*BreachedCredentialProtectionApi* | [**replace_breached_credential_protection_configuration**](docs/BreachedCredentialProtectionApi.md#replace_breached_credential_protection_configuration) | **PUT** /api/v1/breached-credential-protection/configuration | Replace the breached credential protection configuration
 *CAPTCHAApi* | [**create_captcha_instance**](docs/CAPTCHAApi.md#create_captcha_instance) | **POST** /api/v1/captchas | Create a CAPTCHA instance
 *CAPTCHAApi* | [**delete_captcha_instance**](docs/CAPTCHAApi.md#delete_captcha_instance) | **DELETE** /api/v1/captchas/{captchaId} | Delete a CAPTCHA instance
 *CAPTCHAApi* | [**delete_org_captcha_settings**](docs/CAPTCHAApi.md#delete_org_captcha_settings) | **DELETE** /api/v1/org/captcha | Delete the org-wide CAPTCHA settings
@@ -196,6 +208,16 @@ Class | Method | HTTP request | Description
 *CAPTCHAApi* | [**replace_captcha_instance**](docs/CAPTCHAApi.md#replace_captcha_instance) | **PUT** /api/v1/captchas/{captchaId} | Replace a CAPTCHA instance
 *CAPTCHAApi* | [**replaces_org_captcha_settings**](docs/CAPTCHAApi.md#replaces_org_captcha_settings) | **PUT** /api/v1/org/captcha | Replace the org-wide CAPTCHA settings
 *CAPTCHAApi* | [**update_captcha_instance**](docs/CAPTCHAApi.md#update_captcha_instance) | **POST** /api/v1/captchas/{captchaId} | Update a CAPTCHA instance
+*CertificateAuthorityApi* | [**get_certificate_authority**](docs/CertificateAuthorityApi.md#get_certificate_authority) | **GET** /pki/api/v2/certificate-authorities/{authorityInstanceId} | Retrieve a certificate authority
+*CertificateAuthorityApi* | [**get_certificate_authority_certificate**](docs/CertificateAuthorityApi.md#get_certificate_authority_certificate) | **GET** /pki/api/v2/certificate-authorities/{authorityInstanceId}/certificates/{ski} | Retrieve a certificate from a certificate authority
+*CertificateAuthorityApi* | [**get_certificate_authority_certificate_file**](docs/CertificateAuthorityApi.md#get_certificate_authority_certificate_file) | **GET** /pki/api/v2/certificate-authorities/{authorityInstanceId}/certificates/{ski}/download | Retrieve a certificate file from a certificate authority
+*CertificateAuthorityApi* | [**get_registration_authority**](docs/CertificateAuthorityApi.md#get_registration_authority) | **GET** /pki/api/v2/certificate-authorities/{authorityInstanceId}/registration-authorities/{raId} | Retrieve a registration authority
+*CertificateAuthorityApi* | [**list_certificate_authorities**](docs/CertificateAuthorityApi.md#list_certificate_authorities) | **GET** /pki/api/v2/certificate-authorities | List all certificate authorities
+*CertificateAuthorityApi* | [**list_certificate_authority_certificates**](docs/CertificateAuthorityApi.md#list_certificate_authority_certificates) | **GET** /pki/api/v2/certificate-authorities/{authorityInstanceId}/certificates | List all certificates for a certificate authority
+*CertificateAuthorityApi* | [**list_registration_authorities**](docs/CertificateAuthorityApi.md#list_registration_authorities) | **GET** /pki/api/v2/certificate-authorities/{authorityInstanceId}/registration-authorities | List all registration authorities for a certificate authority
+*CertificateAuthorityApi* | [**renew_certificate_authority**](docs/CertificateAuthorityApi.md#renew_certificate_authority) | **POST** /pki/api/v2/certificate-authorities/{authorityInstanceId}/renew | Renew a certificate authority
+*CertificateAuthorityToScopeMappingApi* | [**list_certificate_authorities_for_scope**](docs/CertificateAuthorityToScopeMappingApi.md#list_certificate_authorities_for_scope) | **GET** /device-identity/api/v1/certificate-authority-mappings/certificate-authorities | List all Certificate Authorities for a scope
+*CertificateAuthorityToScopeMappingApi* | [**replace_certificate_authority_mappings**](docs/CertificateAuthorityToScopeMappingApi.md#replace_certificate_authority_mappings) | **PUT** /device-identity/api/v1/certificate-authority-mappings | Replace all Certificate Authority mappings for a scope
 *CustomDomainApi* | [**create_custom_domain**](docs/CustomDomainApi.md#create_custom_domain) | **POST** /api/v1/domains | Create a custom domain
 *CustomDomainApi* | [**delete_custom_domain**](docs/CustomDomainApi.md#delete_custom_domain) | **DELETE** /api/v1/domains/{domainId} | Delete a custom domain
 *CustomDomainApi* | [**get_custom_domain**](docs/CustomDomainApi.md#get_custom_domain) | **GET** /api/v1/domains/{domainId} | Retrieve a custom domain
@@ -222,6 +244,15 @@ Class | Method | HTTP request | Description
 *CustomPagesApi* | [**replace_preview_error_page**](docs/CustomPagesApi.md#replace_preview_error_page) | **PUT** /api/v1/brands/{brandId}/pages/error/preview | Replace the preview error page
 *CustomPagesApi* | [**replace_preview_sign_in_page**](docs/CustomPagesApi.md#replace_preview_sign_in_page) | **PUT** /api/v1/brands/{brandId}/pages/sign-in/preview | Replace the preview sign-in page
 *CustomPagesApi* | [**replace_sign_out_page_settings**](docs/CustomPagesApi.md#replace_sign_out_page_settings) | **PUT** /api/v1/brands/{brandId}/pages/sign-out/customized | Replace the sign-out page settings
+*CustomTelephonyProviderApi* | [**activate_custom_telephony_credential**](docs/CustomTelephonyProviderApi.md#activate_custom_telephony_credential) | **POST** /api/v1/telephony-providers/{customTelephonyProviderId}/lifecycle/activate | Activate a custom telephony provider
+*CustomTelephonyProviderApi* | [**create_custom_telephony_provider_credentials**](docs/CustomTelephonyProviderApi.md#create_custom_telephony_provider_credentials) | **POST** /api/v1/telephony-providers | Create a custom telephony provider
+*CustomTelephonyProviderApi* | [**deactivate_custom_telephony_credential**](docs/CustomTelephonyProviderApi.md#deactivate_custom_telephony_credential) | **POST** /api/v1/telephony-providers/{customTelephonyProviderId}/lifecycle/deactivate | Deactivate a custom telephony provider
+*CustomTelephonyProviderApi* | [**delete_custom_telephony_provider_credential**](docs/CustomTelephonyProviderApi.md#delete_custom_telephony_provider_credential) | **DELETE** /api/v1/telephony-providers/{customTelephonyProviderId} | Delete a custom telephony provider
+*CustomTelephonyProviderApi* | [**get_custom_telephony_provider_credential**](docs/CustomTelephonyProviderApi.md#get_custom_telephony_provider_credential) | **GET** /api/v1/telephony-providers/{customTelephonyProviderId} | Retrieve a custom telephony provider
+*CustomTelephonyProviderApi* | [**list_all_custom_telephony_provider_credentials**](docs/CustomTelephonyProviderApi.md#list_all_custom_telephony_provider_credentials) | **GET** /api/v1/telephony-providers | List all custom telephony providers
+*CustomTelephonyProviderApi* | [**send_test_custom_telephony_provider_credential**](docs/CustomTelephonyProviderApi.md#send_test_custom_telephony_provider_credential) | **POST** /api/v1/telephony-providers/{customTelephonyProviderId}/test | Send a test message from a custom telephony provider
+*CustomTelephonyProviderApi* | [**set_as_primary_custom_telephony_credential**](docs/CustomTelephonyProviderApi.md#set_as_primary_custom_telephony_credential) | **POST** /api/v1/telephony-providers/{customTelephonyProviderId}/setAsPrimary | Set a custom telephony provider as a primary telephony provider
+*CustomTelephonyProviderApi* | [**update_custom_telephony_provider_credential**](docs/CustomTelephonyProviderApi.md#update_custom_telephony_provider_credential) | **PATCH** /api/v1/telephony-providers/{customTelephonyProviderId} | Update a custom telephony provider credential
 *CustomTemplatesApi* | [**create_email_customization**](docs/CustomTemplatesApi.md#create_email_customization) | **POST** /api/v1/brands/{brandId}/templates/email/{templateName}/customizations | Create an email customization
 *CustomTemplatesApi* | [**delete_all_customizations**](docs/CustomTemplatesApi.md#delete_all_customizations) | **DELETE** /api/v1/brands/{brandId}/templates/email/{templateName}/customizations | Delete all email customizations
 *CustomTemplatesApi* | [**delete_email_customization**](docs/CustomTemplatesApi.md#delete_email_customization) | **DELETE** /api/v1/brands/{brandId}/templates/email/{templateName}/customizations/{customizationId} | Delete an email customization
@@ -240,6 +271,12 @@ Class | Method | HTTP request | Description
 *DeviceApi* | [**deactivate_device**](docs/DeviceApi.md#deactivate_device) | **POST** /api/v1/devices/{deviceId}/lifecycle/deactivate | Deactivate a device
 *DeviceApi* | [**delete_device**](docs/DeviceApi.md#delete_device) | **DELETE** /api/v1/devices/{deviceId} | Delete a device
 *DeviceApi* | [**get_device**](docs/DeviceApi.md#get_device) | **GET** /api/v1/devices/{deviceId} | Retrieve a device
+*DeviceApi* | [**get_device_capabilities**](docs/DeviceApi.md#get_device_capabilities) | **GET** /api/v1/devices/{deviceId}/capabilities | Retrieve the capabilities for a device
+*DeviceApi* | [**get_device_os_account**](docs/DeviceApi.md#get_device_os_account) | **GET** /api/v1/devices/{deviceId}/os-accounts/{osAccountId} | Retrieve an OS account
+*DeviceApi* | [**get_device_os_account_capabilities**](docs/DeviceApi.md#get_device_os_account_capabilities) | **GET** /api/v1/devices/{deviceId}/os-accounts/{osAccountId}/capabilities | Retrieve the capability readiness for an OS account
+*DeviceApi* | [**list_device_enrollment_authenticators**](docs/DeviceApi.md#list_device_enrollment_authenticators) | **GET** /api/v1/devices/{deviceId}/authenticator-enrollments | List all enrollment authenticators for a device
+*DeviceApi* | [**list_device_os_accounts**](docs/DeviceApi.md#list_device_os_accounts) | **GET** /api/v1/devices/{deviceId}/os-accounts | List all OS accounts for a device
+*DeviceApi* | [**list_device_sessions**](docs/DeviceApi.md#list_device_sessions) | **GET** /api/v1/devices/{deviceId}/device-sessions | List all Device-Bound SSO sessions for a device
 *DeviceApi* | [**list_device_users**](docs/DeviceApi.md#list_device_users) | **GET** /api/v1/devices/{deviceId}/users | List all users for a device
 *DeviceApi* | [**list_devices**](docs/DeviceApi.md#list_devices) | **GET** /api/v1/devices | List all devices
 *DeviceApi* | [**suspend_device**](docs/DeviceApi.md#suspend_device) | **POST** /api/v1/devices/{deviceId}/lifecycle/suspend | Suspend a Device
@@ -259,7 +296,21 @@ Class | Method | HTTP request | Description
 *DevicePostureCheckApi* | [**list_default_device_posture_checks**](docs/DevicePostureCheckApi.md#list_default_device_posture_checks) | **GET** /api/v1/device-posture-checks/default | List all default device posture checks
 *DevicePostureCheckApi* | [**list_device_posture_checks**](docs/DevicePostureCheckApi.md#list_device_posture_checks) | **GET** /api/v1/device-posture-checks | List all device posture checks
 *DevicePostureCheckApi* | [**replace_device_posture_check**](docs/DevicePostureCheckApi.md#replace_device_posture_check) | **PUT** /api/v1/device-posture-checks/{postureCheckId} | Replace a device posture check
-*DirectoriesIntegrationApi* | [**update_ad_group_membership**](docs/DirectoriesIntegrationApi.md#update_ad_group_membership) | **POST** /api/v1/directories/{appInstanceId}/groups/modify | Update an Active Directory group membership
+*DevicePreRegistrationApi* | [**add_device_pre_registrations**](docs/DevicePreRegistrationApi.md#add_device_pre_registrations) | **POST** /device-identity/api/v1/registration-grants | Add multiple devices for pre-registration
+*DevicePreRegistrationApi* | [**list_pre_registered_devices**](docs/DevicePreRegistrationApi.md#list_pre_registered_devices) | **GET** /device-identity/api/v1/registration-grants | List all registration grants
+*DeviceRegistrationSecretApi* | [**create_device_registration_secret**](docs/DeviceRegistrationSecretApi.md#create_device_registration_secret) | **POST** /device-identity/api/v1/registration-secrets | Create a device registration secret
+*DeviceRegistrationSecretApi* | [**delete_device_registration_secret**](docs/DeviceRegistrationSecretApi.md#delete_device_registration_secret) | **DELETE** /device-identity/api/v1/registration-secrets/{registrationSecretId} | Delete a device registration secret
+*DeviceRegistrationSecretApi* | [**get_device_registration_secret**](docs/DeviceRegistrationSecretApi.md#get_device_registration_secret) | **GET** /device-identity/api/v1/registration-secrets/{registrationSecretId} | Retrieve a device registration secret
+*DeviceRegistrationSecretApi* | [**list_device_registration_secrets**](docs/DeviceRegistrationSecretApi.md#list_device_registration_secrets) | **GET** /device-identity/api/v1/registration-secrets | List all device registration secrets
+*DeviceRegistrationSecretApi* | [**replace_device_registration_secret**](docs/DeviceRegistrationSecretApi.md#replace_device_registration_secret) | **PUT** /device-identity/api/v1/registration-secrets/{registrationSecretId} | Replace a device registration secret
+*DirectoriesIntegrationApi* | [**get_group_attribute_query_result**](docs/DirectoriesIntegrationApi.md#get_group_attribute_query_result) | **GET** /api/v1/directories/{appInstanceId}/groups/{groupId}/query/{resultId} | Retrieve the results of an AD group query
+*DirectoriesIntegrationApi* | [**invoke_remote_script**](docs/DirectoriesIntegrationApi.md#invoke_remote_script) | **POST** /api/v1/directories/{appInstanceId}/invoke-remote-script | Invoke a remote script on the AD agent
+*DirectoriesIntegrationApi* | [**submit_group_attribute_query**](docs/DirectoriesIntegrationApi.md#submit_group_attribute_query) | **POST** /api/v1/directories/{appInstanceId}/groups/{groupId}/query | Submit a query for AD Group
+*DirectoriesIntegrationApi* | [**update_group_membership**](docs/DirectoriesIntegrationApi.md#update_group_membership) | **POST** /api/v1/directories/{appInstanceId}/groups/modify | Update an external directory group membership
+*DisasterRecoveryApi* | [**get_dr_status**](docs/DisasterRecoveryApi.md#get_dr_status) | **GET** /api/v1/dr/status | Retrieve the disaster recovery status for all domains
+*DisasterRecoveryApi* | [**get_dr_status_for_domain**](docs/DisasterRecoveryApi.md#get_dr_status_for_domain) | **GET** /api/v1/dr/status/{domain} | Retrieve the disaster recovery status for a domain
+*DisasterRecoveryApi* | [**start_org_failback**](docs/DisasterRecoveryApi.md#start_org_failback) | **POST** /api/v1/dr/failback | Start the failback of your org
+*DisasterRecoveryApi* | [**start_org_failover**](docs/DisasterRecoveryApi.md#start_org_failover) | **POST** /api/v1/dr/failover | Start the failover of your org
 *EmailCustomizationApi* | [**bulk_remove_email_address_bounces**](docs/EmailCustomizationApi.md#bulk_remove_email_address_bounces) | **POST** /api/v1/org/email/bounces/remove-list | Remove bounced emails
 *EmailDomainApi* | [**create_email_domain**](docs/EmailDomainApi.md#create_email_domain) | **POST** /api/v1/email-domains | Create an email domain
 *EmailDomainApi* | [**delete_email_domain**](docs/EmailDomainApi.md#delete_email_domain) | **DELETE** /api/v1/email-domains/{emailDomainId} | Delete an email domain
@@ -301,6 +352,7 @@ Class | Method | HTTP request | Description
 *GroupApi* | [**delete_group**](docs/GroupApi.md#delete_group) | **DELETE** /api/v1/groups/{groupId} | Delete a group
 *GroupApi* | [**get_group**](docs/GroupApi.md#get_group) | **GET** /api/v1/groups/{groupId} | Retrieve a group
 *GroupApi* | [**list_assigned_applications_for_group**](docs/GroupApi.md#list_assigned_applications_for_group) | **GET** /api/v1/groups/{groupId}/apps | List all assigned apps
+*GroupApi* | [**list_group_rules_for_user_in_group**](docs/GroupApi.md#list_group_rules_for_user_in_group) | **GET** /api/v1/groups/{groupId}/users/{userId}/group-rules | List all group rules for a user
 *GroupApi* | [**list_group_users**](docs/GroupApi.md#list_group_users) | **GET** /api/v1/groups/{groupId}/users | List all member users
 *GroupApi* | [**list_groups**](docs/GroupApi.md#list_groups) | **GET** /api/v1/groups | List all groups
 *GroupApi* | [**replace_group**](docs/GroupApi.md#replace_group) | **PUT** /api/v1/groups/{groupId} | Replace a group
@@ -354,18 +406,22 @@ Class | Method | HTTP request | Description
 *IdentityProviderUsersApi* | [**list_social_auth_tokens**](docs/IdentityProviderUsersApi.md#list_social_auth_tokens) | **GET** /api/v1/idps/{idpId}/users/{userId}/credentials/tokens | List all tokens from OIDC IdP
 *IdentityProviderUsersApi* | [**list_user_identity_providers**](docs/IdentityProviderUsersApi.md#list_user_identity_providers) | **GET** /api/v1/users/{id}/idps | List all IdPs for user
 *IdentityProviderUsersApi* | [**unlink_user_from_identity_provider**](docs/IdentityProviderUsersApi.md#unlink_user_from_identity_provider) | **DELETE** /api/v1/idps/{idpId}/users/{userId} | Unlink a user from IdP
-*IdentitySourceApi* | [**create_identity_source_session**](docs/IdentitySourceApi.md#create_identity_source_session) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions | Create an identity source session
+*IdentitySourceApi* | [**create_identity_source_groups**](docs/IdentitySourceApi.md#create_identity_source_groups) | **POST** /api/v1/identity-sources/{identitySourceId}/groups | Create an identity source group
+*IdentitySourceApi* | [**create_identity_source_groups_memberships**](docs/IdentitySourceApi.md#create_identity_source_groups_memberships) | **POST** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership | Create the memberships for the given identity source group
 *IdentitySourceApi* | [**create_identity_source_user**](docs/IdentitySourceApi.md#create_identity_source_user) | **POST** /api/v1/identity-sources/{identitySourceId}/users | Create an identity source user
-*IdentitySourceApi* | [**delete_identity_source_session**](docs/IdentitySourceApi.md#delete_identity_source_session) | **DELETE** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId} | Delete an identity source session
+*IdentitySourceApi* | [**delete_identity_source_group**](docs/IdentitySourceApi.md#delete_identity_source_group) | **DELETE** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId} | Delete an identity source group
+*IdentitySourceApi* | [**delete_identity_source_group_memberships**](docs/IdentitySourceApi.md#delete_identity_source_group_memberships) | **DELETE** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership/{memberExternalId} | Delete the memberships for the specified identity source group
 *IdentitySourceApi* | [**delete_identity_source_user**](docs/IdentitySourceApi.md#delete_identity_source_user) | **DELETE** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Delete an identity source user
-*IdentitySourceApi* | [**get_identity_source_session**](docs/IdentitySourceApi.md#get_identity_source_session) | **GET** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId} | Retrieve an identity source session
+*IdentitySourceApi* | [**get_identity_source_group**](docs/IdentitySourceApi.md#get_identity_source_group) | **GET** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId} | Retrieve an identity source group
+*IdentitySourceApi* | [**get_identity_source_group_memberships**](docs/IdentitySourceApi.md#get_identity_source_group_memberships) | **GET** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId}/membership | Retrieve the memberships for the given identity source group
 *IdentitySourceApi* | [**get_identity_source_user**](docs/IdentitySourceApi.md#get_identity_source_user) | **GET** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Retrieve an identity source user
-*IdentitySourceApi* | [**list_identity_source_sessions**](docs/IdentitySourceApi.md#list_identity_source_sessions) | **GET** /api/v1/identity-sources/{identitySourceId}/sessions | List all identity source sessions
 *IdentitySourceApi* | [**replace_existing_identity_source_user**](docs/IdentitySourceApi.md#replace_existing_identity_source_user) | **PUT** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Replace an existing identity source user
-*IdentitySourceApi* | [**start_import_from_identity_source**](docs/IdentitySourceApi.md#start_import_from_identity_source) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/start-import | Start the import from the identity source
+*IdentitySourceApi* | [**update_identity_source_groups**](docs/IdentitySourceApi.md#update_identity_source_groups) | **POST** /api/v1/identity-sources/{identitySourceId}/groups/{groupOrExternalId} | Update an identity source group
 *IdentitySourceApi* | [**update_identity_source_users**](docs/IdentitySourceApi.md#update_identity_source_users) | **PATCH** /api/v1/identity-sources/{identitySourceId}/users/{externalId} | Update an identity source user
 *IdentitySourceApi* | [**upload_identity_source_data_for_delete**](docs/IdentitySourceApi.md#upload_identity_source_data_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-delete | Upload the data to be deleted in Okta
 *IdentitySourceApi* | [**upload_identity_source_data_for_upsert**](docs/IdentitySourceApi.md#upload_identity_source_data_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-upsert | Upload the data to be upserted in Okta
+*IdentitySourceApi* | [**upload_identity_source_devices_for_delete**](docs/IdentitySourceApi.md#upload_identity_source_devices_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-devices-delete | Upload the device external IDs to be deleted in Okta
+*IdentitySourceApi* | [**upload_identity_source_devices_for_upsert**](docs/IdentitySourceApi.md#upload_identity_source_devices_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-devices-upsert | Upload the device profiles to be upserted in Okta
 *IdentitySourceApi* | [**upload_identity_source_group_memberships_for_delete**](docs/IdentitySourceApi.md#upload_identity_source_group_memberships_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-group-memberships-delete | Upload the group memberships to be deleted in Okta
 *IdentitySourceApi* | [**upload_identity_source_group_memberships_for_upsert**](docs/IdentitySourceApi.md#upload_identity_source_group_memberships_for_upsert) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-group-memberships-upsert | Upload the group memberships to be upserted in Okta
 *IdentitySourceApi* | [**upload_identity_source_groups_data_for_delete**](docs/IdentitySourceApi.md#upload_identity_source_groups_data_for_delete) | **POST** /api/v1/identity-sources/{identitySourceId}/sessions/{sessionId}/bulk-groups-delete | Upload the group external IDs to be deleted in Okta
@@ -405,9 +461,11 @@ Class | Method | HTTP request | Description
 *OAuth2ResourceServerCredentialsKeysApi* | [**list_o_auth2_resource_server_json_web_keys**](docs/OAuth2ResourceServerCredentialsKeysApi.md#list_o_auth2_resource_server_json_web_keys) | **GET** /api/v1/authorizationServers/{authServerId}/resourceservercredentials/keys | List all Custom Authorization Server Public JSON Web Keys
 *OktaApplicationSettingsApi* | [**get_first_party_app_settings**](docs/OktaApplicationSettingsApi.md#get_first_party_app_settings) | **GET** /api/v1/first-party-app-settings/{appName} | Retrieve the Okta application settings
 *OktaApplicationSettingsApi* | [**replace_first_party_app_settings**](docs/OktaApplicationSettingsApi.md#replace_first_party_app_settings) | **PUT** /api/v1/first-party-app-settings/{appName} | Replace the Okta application settings
-*OktaPersonalSettingsApi* | [**list_personal_apps_export_block_list**](docs/OktaPersonalSettingsApi.md#list_personal_apps_export_block_list) | **GET** /okta-personal-settings/api/v1/export-blocklists | List all blocked email domains
-*OktaPersonalSettingsApi* | [**replace_blocked_email_domains**](docs/OktaPersonalSettingsApi.md#replace_blocked_email_domains) | **PUT** /okta-personal-settings/api/v1/export-blocklists | Replace the blocked email domains
-*OktaPersonalSettingsApi* | [**replace_okta_personal_admin_settings**](docs/OktaPersonalSettingsApi.md#replace_okta_personal_admin_settings) | **PUT** /okta-personal-settings/api/v1/edit-feature | Replace the Okta Personal admin settings
+*OktaManagedUserAccountApi* | [**create_okta_managed_user_account**](docs/OktaManagedUserAccountApi.md#create_okta_managed_user_account) | **POST** /privileged-access/api/v1/okta-service-accounts | Create an Okta managed user account
+*OktaManagedUserAccountApi* | [**delete_okta_managed_user_account**](docs/OktaManagedUserAccountApi.md#delete_okta_managed_user_account) | **DELETE** /privileged-access/api/v1/okta-service-accounts/{id} | Delete an Okta managed user account
+*OktaManagedUserAccountApi* | [**get_okta_managed_user_account**](docs/OktaManagedUserAccountApi.md#get_okta_managed_user_account) | **GET** /privileged-access/api/v1/okta-service-accounts/{id} | Retrieve an Okta managed user account
+*OktaManagedUserAccountApi* | [**list_okta_managed_user_accounts**](docs/OktaManagedUserAccountApi.md#list_okta_managed_user_accounts) | **GET** /privileged-access/api/v1/okta-service-accounts | List all Okta managed user accounts
+*OktaManagedUserAccountApi* | [**update_okta_managed_user_account**](docs/OktaManagedUserAccountApi.md#update_okta_managed_user_account) | **PATCH** /privileged-access/api/v1/okta-service-accounts/{id} | Update an Okta managed user account
 *OrgCreatorApi* | [**create_child_org**](docs/OrgCreatorApi.md#create_child_org) | **POST** /api/v1/orgs | Create an org
 *OrgSettingAdminApi* | [**assign_client_privileges_setting**](docs/OrgSettingAdminApi.md#assign_client_privileges_setting) | **PUT** /api/v1/org/settings/clientPrivilegesSetting | Assign the default public client app role setting
 *OrgSettingAdminApi* | [**get_auto_assign_admin_app_setting**](docs/OrgSettingAdminApi.md#get_auto_assign_admin_app_setting) | **GET** /api/v1/org/settings/autoAssignAdminAppSetting | Retrieve the Okta Admin Console assignment setting
@@ -458,6 +516,25 @@ Class | Method | HTTP request | Description
 *PolicyApi* | [**map_resource_to_policy**](docs/PolicyApi.md#map_resource_to_policy) | **POST** /api/v1/policies/{policyId}/mappings | Map a resource to a policy
 *PolicyApi* | [**replace_policy**](docs/PolicyApi.md#replace_policy) | **PUT** /api/v1/policies/{policyId} | Replace a policy
 *PolicyApi* | [**replace_policy_rule**](docs/PolicyApi.md#replace_policy_rule) | **PUT** /api/v1/policies/{policyId}/rules/{ruleId} | Replace a policy rule
+*PolicyBranchApi* | [**activate_policy_branch_rule**](docs/PolicyBranchApi.md#activate_policy_branch_rule) | **POST** /api/v1/policies/{policyId}/branches/{branchId}/rules/{ruleId}/lifecycle/activate | Activate a policy branch rule
+*PolicyBranchApi* | [**create_policy_branch**](docs/PolicyBranchApi.md#create_policy_branch) | **POST** /api/v1/policies/{policyId}/branches | Create a policy branch
+*PolicyBranchApi* | [**create_policy_branch_rule**](docs/PolicyBranchApi.md#create_policy_branch_rule) | **POST** /api/v1/policies/{policyId}/branches/{branchId}/rules | Create a policy branch rule
+*PolicyBranchApi* | [**deactivate_policy_branch_rule**](docs/PolicyBranchApi.md#deactivate_policy_branch_rule) | **POST** /api/v1/policies/{policyId}/branches/{branchId}/rules/{ruleId}/lifecycle/deactivate | Deactivate a policy branch rule
+*PolicyBranchApi* | [**delete_policy_branch**](docs/PolicyBranchApi.md#delete_policy_branch) | **DELETE** /api/v1/policies/{policyId}/branches/{branchId} | Delete a policy branch
+*PolicyBranchApi* | [**delete_policy_branch_rule**](docs/PolicyBranchApi.md#delete_policy_branch_rule) | **DELETE** /api/v1/policies/{policyId}/branches/{branchId}/rules/{ruleId} | Delete a policy branch rule
+*PolicyBranchApi* | [**get_policy_branch**](docs/PolicyBranchApi.md#get_policy_branch) | **GET** /api/v1/policies/{policyId}/branches/{branchId} | Retrieve a policy branch
+*PolicyBranchApi* | [**get_policy_branch_rule**](docs/PolicyBranchApi.md#get_policy_branch_rule) | **GET** /api/v1/policies/{policyId}/branches/{branchId}/rules/{ruleId} | Retrieve a policy branch rule
+*PolicyBranchApi* | [**get_policy_history_entry**](docs/PolicyBranchApi.md#get_policy_history_entry) | **GET** /api/v1/policies/{policyId}/history/{branchId} | Retrieve a policy history entry
+*PolicyBranchApi* | [**list_policy_branch_rules**](docs/PolicyBranchApi.md#list_policy_branch_rules) | **GET** /api/v1/policies/{policyId}/branches/{branchId}/rules | List all policy branch rules
+*PolicyBranchApi* | [**list_policy_branches**](docs/PolicyBranchApi.md#list_policy_branches) | **GET** /api/v1/policies/{policyId}/branches | List all policy branches
+*PolicyBranchApi* | [**list_policy_history**](docs/PolicyBranchApi.md#list_policy_history) | **GET** /api/v1/policies/{policyId}/history | List the policy&#39;s branch history
+*PolicyBranchApi* | [**list_policy_history_branch_rules**](docs/PolicyBranchApi.md#list_policy_history_branch_rules) | **GET** /api/v1/policies/{policyId}/history/{branchId}/rules | List all rules in a policy history entry
+*PolicyBranchApi* | [**preview_policy_branch_promotion**](docs/PolicyBranchApi.md#preview_policy_branch_promotion) | **GET** /api/v1/policies/{policyId}/branches/{branchId}/lifecycle/promote/preview | Preview a policy branch promotion
+*PolicyBranchApi* | [**promote_policy_branch**](docs/PolicyBranchApi.md#promote_policy_branch) | **POST** /api/v1/policies/{policyId}/branches/{branchId}/lifecycle/promote | Promote a policy branch
+*PolicyBranchApi* | [**replace_policy_branch**](docs/PolicyBranchApi.md#replace_policy_branch) | **PUT** /api/v1/policies/{policyId}/branches/{branchId} | Replace a policy branch
+*PolicyBranchApi* | [**replace_policy_branch_rule**](docs/PolicyBranchApi.md#replace_policy_branch_rule) | **PUT** /api/v1/policies/{policyId}/branches/{branchId}/rules/{ruleId} | Replace a policy branch rule
+*PolicyBranchApi* | [**restore_from_history**](docs/PolicyBranchApi.md#restore_from_history) | **POST** /api/v1/policies/{policyId}/history/{branchId}/lifecycle/rollback | Restore a policy branch
+*PolicyBranchApi* | [**stage_policy_branch**](docs/PolicyBranchApi.md#stage_policy_branch) | **POST** /api/v1/policies/{policyId}/branches/{branchId}/lifecycle/stage | Stage a policy branch
 *PrincipalRateLimitApi* | [**create_principal_rate_limit_entity**](docs/PrincipalRateLimitApi.md#create_principal_rate_limit_entity) | **POST** /api/v1/principal-rate-limits | Create a principal rate limit
 *PrincipalRateLimitApi* | [**get_principal_rate_limit_entity**](docs/PrincipalRateLimitApi.md#get_principal_rate_limit_entity) | **GET** /api/v1/principal-rate-limits/{principalRateLimitId} | Retrieve a principal rate limit
 *PrincipalRateLimitApi* | [**list_principal_rate_limit_entities**](docs/PrincipalRateLimitApi.md#list_principal_rate_limit_entities) | **GET** /api/v1/principal-rate-limits | List all principal rate limits
@@ -465,6 +542,8 @@ Class | Method | HTTP request | Description
 *ProfileMappingApi* | [**get_profile_mapping**](docs/ProfileMappingApi.md#get_profile_mapping) | **GET** /api/v1/mappings/{mappingId} | Retrieve a profile mapping
 *ProfileMappingApi* | [**list_profile_mappings**](docs/ProfileMappingApi.md#list_profile_mappings) | **GET** /api/v1/mappings | List all profile mappings
 *ProfileMappingApi* | [**update_profile_mapping**](docs/ProfileMappingApi.md#update_profile_mapping) | **POST** /api/v1/mappings/{mappingId} | Update a profile mapping
+*ProximityProviderApi* | [**get_by_proximity_provider_type**](docs/ProximityProviderApi.md#get_by_proximity_provider_type) | **GET** /api/v1/proximity-providers/{proximityProviderType} | Retrieve the supported items for a proximity provider type
+*ProximityProviderApi* | [**list_proximity_provider_types**](docs/ProximityProviderApi.md#list_proximity_provider_types) | **GET** /api/v1/proximity-providers | List all proximity provider types
 *PushProviderApi* | [**create_push_provider**](docs/PushProviderApi.md#create_push_provider) | **POST** /api/v1/push-providers | Create a push provider
 *PushProviderApi* | [**delete_push_provider**](docs/PushProviderApi.md#delete_push_provider) | **DELETE** /api/v1/push-providers/{pushProviderId} | Delete a push provider
 *PushProviderApi* | [**get_push_provider**](docs/PushProviderApi.md#get_push_provider) | **GET** /api/v1/push-providers/{pushProviderId} | Retrieve a push provider
@@ -571,7 +650,7 @@ Class | Method | HTTP request | Description
 *SSFSecurityEventTokenApi* | [**publish_security_event_tokens**](docs/SSFSecurityEventTokenApi.md#publish_security_event_tokens) | **POST** /security/api/v1/security-events | Publish a security event token
 *SSFTransmitterApi* | [**create_ssf_stream**](docs/SSFTransmitterApi.md#create_ssf_stream) | **POST** /api/v1/ssf/stream | Create an SSF stream
 *SSFTransmitterApi* | [**delete_ssf_stream**](docs/SSFTransmitterApi.md#delete_ssf_stream) | **DELETE** /api/v1/ssf/stream | Delete an SSF stream
-*SSFTransmitterApi* | [**get_ssf_stream_status**](docs/SSFTransmitterApi.md#get_ssf_stream_status) | **GET** /api/v1/ssf/stream/status | Retrieve the SSF Stream status
+*SSFTransmitterApi* | [**get_ssf_stream_status**](docs/SSFTransmitterApi.md#get_ssf_stream_status) | **GET** /api/v1/ssf/stream/status | Retrieve the SSF stream status
 *SSFTransmitterApi* | [**get_ssf_streams**](docs/SSFTransmitterApi.md#get_ssf_streams) | **GET** /api/v1/ssf/stream | Retrieve the SSF stream configuration(s)
 *SSFTransmitterApi* | [**get_wellknown_ssf_metadata**](docs/SSFTransmitterApi.md#get_wellknown_ssf_metadata) | **GET** /.well-known/ssf-configuration | Retrieve the SSF transmitter metadata
 *SSFTransmitterApi* | [**replace_ssf_stream**](docs/SSFTransmitterApi.md#replace_ssf_stream) | **PUT** /api/v1/ssf/stream | Replace an SSF stream
@@ -593,6 +672,11 @@ Class | Method | HTTP request | Description
 *SessionApi* | [**get_session**](docs/SessionApi.md#get_session) | **GET** /api/v1/sessions/{sessionId} | Retrieve a session
 *SessionApi* | [**refresh_session**](docs/SessionApi.md#refresh_session) | **POST** /api/v1/sessions/{sessionId}/lifecycle/refresh | Refresh a session
 *SessionApi* | [**revoke_session**](docs/SessionApi.md#revoke_session) | **DELETE** /api/v1/sessions/{sessionId} | Revoke a session
+*SpiffeTrustDomainRegistrationApi* | [**create_spiffe_trust_domain_registration**](docs/SpiffeTrustDomainRegistrationApi.md#create_spiffe_trust_domain_registration) | **POST** /spiffe/api/v1/trust-domains | Create a SPIFFE trust domain registration
+*SpiffeTrustDomainRegistrationApi* | [**delete_spiffe_trust_domain_registration**](docs/SpiffeTrustDomainRegistrationApi.md#delete_spiffe_trust_domain_registration) | **DELETE** /spiffe/api/v1/trust-domains/{id} | Delete a SPIFFE trust domain registration
+*SpiffeTrustDomainRegistrationApi* | [**get_spiffe_trust_domain_registration**](docs/SpiffeTrustDomainRegistrationApi.md#get_spiffe_trust_domain_registration) | **GET** /spiffe/api/v1/trust-domains/{id} | Retrieve a SPIFFE trust domain registration
+*SpiffeTrustDomainRegistrationApi* | [**list_spiffe_trust_domain_registrations**](docs/SpiffeTrustDomainRegistrationApi.md#list_spiffe_trust_domain_registrations) | **GET** /spiffe/api/v1/trust-domains | List all SPIFFE trust domain registrations
+*SpiffeTrustDomainRegistrationApi* | [**replace_spiffe_trust_domain_registration**](docs/SpiffeTrustDomainRegistrationApi.md#replace_spiffe_trust_domain_registration) | **PUT** /spiffe/api/v1/trust-domains/{id} | Replace a SPIFFE trust domain registration
 *SubscriptionApi* | [**get_subscriptions_notification_type_role**](docs/SubscriptionApi.md#get_subscriptions_notification_type_role) | **GET** /api/v1/roles/{roleRef}/subscriptions/{notificationType} | Retrieve a subscription for a role
 *SubscriptionApi* | [**get_subscriptions_notification_type_user**](docs/SubscriptionApi.md#get_subscriptions_notification_type_user) | **GET** /api/v1/users/{userId}/subscriptions/{notificationType} | Retrieve a subscription for a user
 *SubscriptionApi* | [**list_subscriptions_role**](docs/SubscriptionApi.md#list_subscriptions_role) | **GET** /api/v1/roles/{roleRef}/subscriptions | List all subscriptions for a role
@@ -631,6 +715,7 @@ Class | Method | HTTP request | Description
 *UISchemaApi* | [**get_ui_schema**](docs/UISchemaApi.md#get_ui_schema) | **GET** /api/v1/meta/uischemas/{id} | Retrieve a UI schema
 *UISchemaApi* | [**list_ui_schemas**](docs/UISchemaApi.md#list_ui_schemas) | **GET** /api/v1/meta/uischemas | List all UI schemas
 *UISchemaApi* | [**replace_ui_schemas**](docs/UISchemaApi.md#replace_ui_schemas) | **PUT** /api/v1/meta/uischemas/{id} | Replace a UI schema
+*UserApi* | [**clear_chrome_data**](docs/UserApi.md#clear_chrome_data) | **POST** /api/v1/users/{id}/clear-chrome-data | Clear the managed Chrome profile browsing data
 *UserApi* | [**create_user**](docs/UserApi.md#create_user) | **POST** /api/v1/users | Create a user
 *UserApi* | [**delete_user**](docs/UserApi.md#delete_user) | **DELETE** /api/v1/users/{id} | Delete a user
 *UserApi* | [**get_user**](docs/UserApi.md#get_user) | **GET** /api/v1/users/{id} | Retrieve a user
@@ -687,7 +772,7 @@ Class | Method | HTTP request | Description
 *UserOAuthApi* | [**revoke_tokens_for_user_and_client**](docs/UserOAuthApi.md#revoke_tokens_for_user_and_client) | **DELETE** /api/v1/users/{userId}/clients/{clientId}/tokens | Revoke all refresh tokens for a client
 *UserResourcesApi* | [**list_app_links**](docs/UserResourcesApi.md#list_app_links) | **GET** /api/v1/users/{id}/appLinks | List all assigned app links
 *UserResourcesApi* | [**list_user_clients**](docs/UserResourcesApi.md#list_user_clients) | **GET** /api/v1/users/{userId}/clients | List all clients
-*UserResourcesApi* | [**list_user_devices**](docs/UserResourcesApi.md#list_user_devices) | **GET** /api/v1/users/{userId}/devices | List all devices
+*UserResourcesApi* | [**list_user_devices**](docs/UserResourcesApi.md#list_user_devices) | **GET** /api/v1/users/{userId}/devices | List all devices for an enrolled user
 *UserResourcesApi* | [**list_user_groups**](docs/UserResourcesApi.md#list_user_groups) | **GET** /api/v1/users/{id}/groups | List all groups
 *UserRiskApi* | [**get_user_risk**](docs/UserRiskApi.md#get_user_risk) | **GET** /api/v1/users/{userId}/risk | Retrieve the user&#39;s risk
 *UserRiskApi* | [**upsert_user_risk**](docs/UserRiskApi.md#upsert_user_risk) | **PUT** /api/v1/users/{userId}/risk | Upsert the user&#39;s risk
@@ -711,12 +796,6 @@ Class | Method | HTTP request | Description
 
  - [AAGUIDAuthenticatorCharacteristics](docs/AAGUIDAuthenticatorCharacteristics.md)
  - [AAGUIDGroupObject](docs/AAGUIDGroupObject.md)
- - [AIAgent](docs/AIAgent.md)
- - [AIAgentOperationListResponse](docs/AIAgentOperationListResponse.md)
- - [AIAgentOperationListResponseLinks](docs/AIAgentOperationListResponseLinks.md)
- - [AIAgentOperationResponse](docs/AIAgentOperationResponse.md)
- - [AIAgentProfile](docs/AIAgentProfile.md)
- - [AIAgentResource](docs/AIAgentResource.md)
  - [APIServiceIntegrationInstance](docs/APIServiceIntegrationInstance.md)
  - [APIServiceIntegrationInstanceSecret](docs/APIServiceIntegrationInstanceSecret.md)
  - [APIServiceIntegrationLinks](docs/APIServiceIntegrationLinks.md)
@@ -724,6 +803,9 @@ Class | Method | HTTP request | Description
  - [APNSConfiguration](docs/APNSConfiguration.md)
  - [APNSPushProvider](docs/APNSPushProvider.md)
  - [AccessPolicy](docs/AccessPolicy.md)
+ - [AccessPolicyAllOfEmbedded](docs/AccessPolicyAllOfEmbedded.md)
+ - [AccessPolicyBranchRule](docs/AccessPolicyBranchRule.md)
+ - [AccessPolicyBranchRuleBranchInformation](docs/AccessPolicyBranchRuleBranchInformation.md)
  - [AccessPolicyConstraint](docs/AccessPolicyConstraint.md)
  - [AccessPolicyConstraints](docs/AccessPolicyConstraints.md)
  - [AccessPolicyLink](docs/AccessPolicyLink.md)
@@ -734,11 +816,17 @@ Class | Method | HTTP request | Description
  - [AccessPolicyRuleConditions](docs/AccessPolicyRuleConditions.md)
  - [AccessPolicyRuleCustomCondition](docs/AccessPolicyRuleCustomCondition.md)
  - [AccessTokenKeyEncryptionAlgorithm](docs/AccessTokenKeyEncryptionAlgorithm.md)
+ - [AccountLinkedEnrollment](docs/AccountLinkedEnrollment.md)
+ - [AccountLinkedEnrollmentEmbedded](docs/AccountLinkedEnrollmentEmbedded.md)
+ - [AccountLinkedEnrollmentProfile](docs/AccountLinkedEnrollmentProfile.md)
  - [AcsEndpoint](docs/AcsEndpoint.md)
  - [ActionProvider](docs/ActionProvider.md)
  - [ActionProviderPayloadType](docs/ActionProviderPayloadType.md)
  - [ActionProviderType](docs/ActionProviderType.md)
  - [Actions](docs/Actions.md)
+ - [ActiveDirectoryApplication](docs/ActiveDirectoryApplication.md)
+ - [ActiveDirectoryApplicationSettings](docs/ActiveDirectoryApplicationSettings.md)
+ - [ActiveDirectoryApplicationSettingsApplication](docs/ActiveDirectoryApplicationSettingsApplication.md)
  - [ActiveDirectoryGroupScope](docs/ActiveDirectoryGroupScope.md)
  - [ActiveDirectoryGroupType](docs/ActiveDirectoryGroupType.md)
  - [AddGroupRequest](docs/AddGroupRequest.md)
@@ -746,24 +834,17 @@ Class | Method | HTTP request | Description
  - [AdminConsoleSettings](docs/AdminConsoleSettings.md)
  - [Agent](docs/Agent.md)
  - [AgentAction](docs/AgentAction.md)
- - [AgentJsonSigningKeyCommon](docs/AgentJsonSigningKeyCommon.md)
- - [AgentJsonSigningKeyRequest](docs/AgentJsonSigningKeyRequest.md)
- - [AgentJsonSigningKeyResponse](docs/AgentJsonSigningKeyResponse.md)
- - [AgentJsonWebKeyECRequest](docs/AgentJsonWebKeyECRequest.md)
- - [AgentJsonWebKeyECResponse](docs/AgentJsonWebKeyECResponse.md)
- - [AgentJsonWebKeyRequestBase](docs/AgentJsonWebKeyRequestBase.md)
- - [AgentJsonWebKeyResponseBase](docs/AgentJsonWebKeyResponseBase.md)
- - [AgentJsonWebKeyRsaRequest](docs/AgentJsonWebKeyRsaRequest.md)
- - [AgentJsonWebKeyRsaResponse](docs/AgentJsonWebKeyRsaResponse.md)
  - [AgentPool](docs/AgentPool.md)
  - [AgentPoolUpdate](docs/AgentPoolUpdate.md)
- - [AgentPoolUpdateSetting](docs/AgentPoolUpdateSetting.md)
- - [AgentSecretLinks](docs/AgentSecretLinks.md)
+ - [AgentPoolUpdateSettingRequest](docs/AgentPoolUpdateSettingRequest.md)
+ - [AgentPoolUpdateSettingResponse](docs/AgentPoolUpdateSettingResponse.md)
  - [AgentType](docs/AgentType.md)
  - [AgentUpdateInstanceStatus](docs/AgentUpdateInstanceStatus.md)
  - [AgentUpdateJobStatus](docs/AgentUpdateJobStatus.md)
  - [AllowedForEnum](docs/AllowedForEnum.md)
  - [AndroidDeviceTrust](docs/AndroidDeviceTrust.md)
+ - [ApiService](docs/ApiService.md)
+ - [ApiServiceCapability](docs/ApiServiceCapability.md)
  - [ApiToken](docs/ApiToken.md)
  - [ApiTokenNetwork](docs/ApiTokenNetwork.md)
  - [ApiTokenUpdate](docs/ApiTokenUpdate.md)
@@ -772,18 +853,24 @@ Class | Method | HTTP request | Description
  - [AppAndInstanceConditionEvaluatorAppOrInstance](docs/AppAndInstanceConditionEvaluatorAppOrInstance.md)
  - [AppAndInstancePolicyRuleCondition](docs/AppAndInstancePolicyRuleCondition.md)
  - [AppAndInstanceType](docs/AppAndInstanceType.md)
+ - [AppAssignmentTask](docs/AppAssignmentTask.md)
+ - [AppAssignmentTaskAction](docs/AppAssignmentTaskAction.md)
+ - [AppAssignmentTaskActionRequest](docs/AppAssignmentTaskActionRequest.md)
  - [AppConfig](docs/AppConfig.md)
  - [AppConfigActiveDirectory](docs/AppConfigActiveDirectory.md)
+ - [AppConfigOffice365](docs/AppConfigOffice365.md)
  - [AppConfigType](docs/AppConfigType.md)
  - [AppConnectionUserProvisionJWKList](docs/AppConnectionUserProvisionJWKList.md)
  - [AppConnectionUserProvisionJWKResponse](docs/AppConnectionUserProvisionJWKResponse.md)
  - [AppCustomHrefObject](docs/AppCustomHrefObject.md)
  - [AppCustomHrefObjectHints](docs/AppCustomHrefObjectHints.md)
  - [AppGroup](docs/AppGroup.md)
- - [AppInstanceAuthorizationServer](docs/AppInstanceAuthorizationServer.md)
  - [AppInstanceContainerStatus](docs/AppInstanceContainerStatus.md)
  - [AppInstancePolicyRuleCondition](docs/AppInstancePolicyRuleCondition.md)
  - [AppInstanceProperty](docs/AppInstanceProperty.md)
+ - [AppInstanceSearchType](docs/AppInstanceSearchType.md)
+ - [AppInstanceSearchTypes](docs/AppInstanceSearchTypes.md)
+ - [AppInstanceStatus](docs/AppInstanceStatus.md)
  - [AppPropertiesValue](docs/AppPropertiesValue.md)
  - [AppResourceHrefObject](docs/AppResourceHrefObject.md)
  - [AppServiceAccount](docs/AppServiceAccount.md)
@@ -835,7 +922,6 @@ Class | Method | HTTP request | Description
  - [ApplicationVisibilityHide](docs/ApplicationVisibilityHide.md)
  - [AssignGroupOwnerRequestBody](docs/AssignGroupOwnerRequestBody.md)
  - [AssignRoleRequest](docs/AssignRoleRequest.md)
- - [AssignRoleToClient200Response](docs/AssignRoleToClient200Response.md)
  - [AssignRoleToClientRequest](docs/AssignRoleToClientRequest.md)
  - [AssignRoleToGroup200Response](docs/AssignRoleToGroup200Response.md)
  - [AssignRoleToGroupRequest](docs/AssignRoleToGroupRequest.md)
@@ -847,6 +933,17 @@ Class | Method | HTTP request | Description
  - [AssuranceMethod](docs/AssuranceMethod.md)
  - [AssuranceMethodFactorMode](docs/AssuranceMethodFactorMode.md)
  - [AttackProtectionAuthenticatorSettings](docs/AttackProtectionAuthenticatorSettings.md)
+ - [AttackProtectionBotLikelinessLevel](docs/AttackProtectionBotLikelinessLevel.md)
+ - [AttackProtectionBotLikelinessPolicyRuleCondition](docs/AttackProtectionBotLikelinessPolicyRuleCondition.md)
+ - [AttackProtectionFlowsPolicyRuleCondition](docs/AttackProtectionFlowsPolicyRuleCondition.md)
+ - [AttackProtectionPolicy](docs/AttackProtectionPolicy.md)
+ - [AttackProtectionPolicyRule](docs/AttackProtectionPolicyRule.md)
+ - [AttackProtectionPolicyRuleActions](docs/AttackProtectionPolicyRuleActions.md)
+ - [AttackProtectionPolicyRuleActionsObject](docs/AttackProtectionPolicyRuleActionsObject.md)
+ - [AttackProtectionPolicyRuleAttackProtection](docs/AttackProtectionPolicyRuleAttackProtection.md)
+ - [AttackProtectionPolicyRuleConditions](docs/AttackProtectionPolicyRuleConditions.md)
+ - [AttackProtectionRuleActionType](docs/AttackProtectionRuleActionType.md)
+ - [AttackProtectionSupportedFlow](docs/AttackProtectionSupportedFlow.md)
  - [AttestationRootCertificatesRequestInner](docs/AttestationRootCertificatesRequestInner.md)
  - [AttestationRootCertificatesResponseInner](docs/AttestationRootCertificatesResponseInner.md)
  - [AuthServerLinks](docs/AuthServerLinks.md)
@@ -886,6 +983,14 @@ Class | Method | HTTP request | Description
  - [AuthenticatorEnrollmentPolicyRuleConditionsPeopleUsers](docs/AuthenticatorEnrollmentPolicyRuleConditionsPeopleUsers.md)
  - [AuthenticatorEnrollmentPolicySettings](docs/AuthenticatorEnrollmentPolicySettings.md)
  - [AuthenticatorEnrollmentPolicySettingsType](docs/AuthenticatorEnrollmentPolicySettingsType.md)
+ - [AuthenticatorGroup](docs/AuthenticatorGroup.md)
+ - [AuthenticatorGroupAuthenticatorCountCriteria](docs/AuthenticatorGroupAuthenticatorCountCriteria.md)
+ - [AuthenticatorGroupCriteria](docs/AuthenticatorGroupCriteria.md)
+ - [AuthenticatorGroupCriteriaAuthenticatorCountSettings](docs/AuthenticatorGroupCriteriaAuthenticatorCountSettings.md)
+ - [AuthenticatorGroupLinks](docs/AuthenticatorGroupLinks.md)
+ - [AuthenticatorGroupMember](docs/AuthenticatorGroupMember.md)
+ - [AuthenticatorGroupReference](docs/AuthenticatorGroupReference.md)
+ - [AuthenticatorGroupRequest](docs/AuthenticatorGroupRequest.md)
  - [AuthenticatorIdentity](docs/AuthenticatorIdentity.md)
  - [AuthenticatorKeyCustomApp](docs/AuthenticatorKeyCustomApp.md)
  - [AuthenticatorKeyCustomAppAllOfProvider](docs/AuthenticatorKeyCustomAppAllOfProvider.md)
@@ -893,6 +998,7 @@ Class | Method | HTTP request | Description
  - [AuthenticatorKeyCustomAppAllOfProviderConfigurationApns](docs/AuthenticatorKeyCustomAppAllOfProviderConfigurationApns.md)
  - [AuthenticatorKeyCustomAppAllOfProviderConfigurationFcm](docs/AuthenticatorKeyCustomAppAllOfProviderConfigurationFcm.md)
  - [AuthenticatorKeyCustomAppAllOfSettings](docs/AuthenticatorKeyCustomAppAllOfSettings.md)
+ - [AuthenticatorKeyCustomOtp](docs/AuthenticatorKeyCustomOtp.md)
  - [AuthenticatorKeyDuo](docs/AuthenticatorKeyDuo.md)
  - [AuthenticatorKeyDuoAllOfProvider](docs/AuthenticatorKeyDuoAllOfProvider.md)
  - [AuthenticatorKeyDuoAllOfProviderConfiguration](docs/AuthenticatorKeyDuoAllOfProviderConfiguration.md)
@@ -902,8 +1008,18 @@ Class | Method | HTTP request | Description
  - [AuthenticatorKeyEnum](docs/AuthenticatorKeyEnum.md)
  - [AuthenticatorKeyExternalIdp](docs/AuthenticatorKeyExternalIdp.md)
  - [AuthenticatorKeyGoogleOtp](docs/AuthenticatorKeyGoogleOtp.md)
+ - [AuthenticatorKeyNfc](docs/AuthenticatorKeyNfc.md)
+ - [AuthenticatorKeyNfcAllOfProvider](docs/AuthenticatorKeyNfcAllOfProvider.md)
+ - [AuthenticatorKeyNfcAllOfProviderConfiguration](docs/AuthenticatorKeyNfcAllOfProviderConfiguration.md)
+ - [AuthenticatorKeyNfcAllOfProviderConfigurationAuthenticatorGroups](docs/AuthenticatorKeyNfcAllOfProviderConfigurationAuthenticatorGroups.md)
+ - [AuthenticatorKeyNfcAllOfProviderConfigurationPinSettings](docs/AuthenticatorKeyNfcAllOfProviderConfigurationPinSettings.md)
  - [AuthenticatorKeyOktaVerify](docs/AuthenticatorKeyOktaVerify.md)
  - [AuthenticatorKeyOktaVerifyAllOfSettings](docs/AuthenticatorKeyOktaVerifyAllOfSettings.md)
+ - [AuthenticatorKeyOktaVerifyFastpass](docs/AuthenticatorKeyOktaVerifyFastpass.md)
+ - [AuthenticatorKeyOktaVerifyFastpassAllOfSettings](docs/AuthenticatorKeyOktaVerifyFastpassAllOfSettings.md)
+ - [AuthenticatorKeyOktaVerifyPush](docs/AuthenticatorKeyOktaVerifyPush.md)
+ - [AuthenticatorKeyOktaVerifyPushAllOfSettings](docs/AuthenticatorKeyOktaVerifyPushAllOfSettings.md)
+ - [AuthenticatorKeyOktaVerifyTotp](docs/AuthenticatorKeyOktaVerifyTotp.md)
  - [AuthenticatorKeyOnprem](docs/AuthenticatorKeyOnprem.md)
  - [AuthenticatorKeyPassword](docs/AuthenticatorKeyPassword.md)
  - [AuthenticatorKeyPhone](docs/AuthenticatorKeyPhone.md)
@@ -922,6 +1038,7 @@ Class | Method | HTTP request | Description
  - [AuthenticatorMethodAlgorithm](docs/AuthenticatorMethodAlgorithm.md)
  - [AuthenticatorMethodBase](docs/AuthenticatorMethodBase.md)
  - [AuthenticatorMethodConstraint](docs/AuthenticatorMethodConstraint.md)
+ - [AuthenticatorMethodNfc](docs/AuthenticatorMethodNfc.md)
  - [AuthenticatorMethodOtp](docs/AuthenticatorMethodOtp.md)
  - [AuthenticatorMethodProperty](docs/AuthenticatorMethodProperty.md)
  - [AuthenticatorMethodPush](docs/AuthenticatorMethodPush.md)
@@ -941,6 +1058,7 @@ Class | Method | HTTP request | Description
  - [AuthenticatorProfile](docs/AuthenticatorProfile.md)
  - [AuthenticatorProfileTacRequest](docs/AuthenticatorProfileTacRequest.md)
  - [AuthenticatorProfileTacResponsePost](docs/AuthenticatorProfileTacResponsePost.md)
+ - [AuthenticatorPromotionCooldown](docs/AuthenticatorPromotionCooldown.md)
  - [AuthenticatorSimple](docs/AuthenticatorSimple.md)
  - [AuthenticatorType](docs/AuthenticatorType.md)
  - [AuthorizationServer](docs/AuthorizationServer.md)
@@ -960,6 +1078,7 @@ Class | Method | HTTP request | Description
  - [AuthorizationServerPolicyRuleGroupCondition](docs/AuthorizationServerPolicyRuleGroupCondition.md)
  - [AuthorizationServerPolicyRuleRequest](docs/AuthorizationServerPolicyRuleRequest.md)
  - [AuthorizationServerPolicyRuleUserCondition](docs/AuthorizationServerPolicyRuleUserCondition.md)
+ - [AuthorizationServerPolicyRuleXaaIdpCondition](docs/AuthorizationServerPolicyRuleXaaIdpCondition.md)
  - [AuthorizationServerResourceHrefObject](docs/AuthorizationServerResourceHrefObject.md)
  - [AutoAssignAdminAppSetting](docs/AutoAssignAdminAppSetting.md)
  - [AutoLoginApplication](docs/AutoLoginApplication.md)
@@ -970,6 +1089,10 @@ Class | Method | HTTP request | Description
  - [AvailableActionProvider](docs/AvailableActionProvider.md)
  - [AvailableActions](docs/AvailableActions.md)
  - [AwsRegion](docs/AwsRegion.md)
+ - [BASICSMTPAUTH](docs/BASICSMTPAUTH.md)
+ - [BASICSMTPAUTHCREATE](docs/BASICSMTPAUTHCREATE.md)
+ - [BackwardsCompatibilityRequired](docs/BackwardsCompatibilityRequired.md)
+ - [BackwardsCompatibilityWindow](docs/BackwardsCompatibilityWindow.md)
  - [BaseContext](docs/BaseContext.md)
  - [BaseContextSession](docs/BaseContextSession.md)
  - [BaseContextUser](docs/BaseContextUser.md)
@@ -977,6 +1100,7 @@ Class | Method | HTTP request | Description
  - [BaseContextUserProfile](docs/BaseContextUserProfile.md)
  - [BaseEmailDomain](docs/BaseEmailDomain.md)
  - [BaseEmailServer](docs/BaseEmailServer.md)
+ - [BaseEmailServerCreate](docs/BaseEmailServerCreate.md)
  - [BaseToken](docs/BaseToken.md)
  - [BaseTokenToken](docs/BaseTokenToken.md)
  - [BaseTokenTokenLifetime](docs/BaseTokenTokenLifetime.md)
@@ -1001,6 +1125,11 @@ Class | Method | HTTP request | Description
  - [BookmarkApplication](docs/BookmarkApplication.md)
  - [BookmarkApplicationSettings](docs/BookmarkApplicationSettings.md)
  - [BookmarkApplicationSettingsApplication](docs/BookmarkApplicationSettingsApplication.md)
+ - [BotProtectionConfiguration](docs/BotProtectionConfiguration.md)
+ - [BotProtectionEnforcementType](docs/BotProtectionEnforcementType.md)
+ - [BotProtectionLevel](docs/BotProtectionLevel.md)
+ - [BotProtectionMode](docs/BotProtectionMode.md)
+ - [BotProtectionSupportedFlow](docs/BotProtectionSupportedFlow.md)
  - [BouncesRemoveListError](docs/BouncesRemoveListError.md)
  - [BouncesRemoveListObj](docs/BouncesRemoveListObj.md)
  - [BouncesRemoveListResult](docs/BouncesRemoveListResult.md)
@@ -1008,8 +1137,16 @@ Class | Method | HTTP request | Description
  - [BrandDomains](docs/BrandDomains.md)
  - [BrandRequest](docs/BrandRequest.md)
  - [BrandWithEmbedded](docs/BrandWithEmbedded.md)
+ - [BrandWithEmbeddedAllOfEmbedded](docs/BrandWithEmbeddedAllOfEmbedded.md)
+ - [BrandWithEmbeddedAllOfLinks](docs/BrandWithEmbeddedAllOfLinks.md)
+ - [BreachedCredentialDetectionMethod](docs/BreachedCredentialDetectionMethod.md)
+ - [BreachedCredentialProtectionConfiguration](docs/BreachedCredentialProtectionConfiguration.md)
+ - [BreachedCredentialProtectionConfigurationRequest](docs/BreachedCredentialProtectionConfigurationRequest.md)
  - [BrowserPluginApplication](docs/BrowserPluginApplication.md)
  - [BulkDeleteRequestBody](docs/BulkDeleteRequestBody.md)
+ - [BulkDeviceDeleteRequestBody](docs/BulkDeviceDeleteRequestBody.md)
+ - [BulkDeviceUpsertRequestBody](docs/BulkDeviceUpsertRequestBody.md)
+ - [BulkDeviceUpsertRequestBodyProfilesInner](docs/BulkDeviceUpsertRequestBodyProfilesInner.md)
  - [BulkGroupDeleteRequestBody](docs/BulkGroupDeleteRequestBody.md)
  - [BulkGroupMembershipsDeleteRequestBody](docs/BulkGroupMembershipsDeleteRequestBody.md)
  - [BulkGroupMembershipsUpsertRequestBody](docs/BulkGroupMembershipsUpsertRequestBody.md)
@@ -1024,10 +1161,11 @@ Class | Method | HTTP request | Description
  - [BundleEntitlementsResponseLinks](docs/BundleEntitlementsResponseLinks.md)
  - [BundleLink](docs/BundleLink.md)
  - [ByDateTimeAuthenticatorGracePeriodExpiry](docs/ByDateTimeAuthenticatorGracePeriodExpiry.md)
- - [ByDateTimeExpiry](docs/ByDateTimeExpiry.md)
- - [ByDurationExpiry](docs/ByDurationExpiry.md)
+ - [BySkipCountAuthenticatorGracePeriod](docs/BySkipCountAuthenticatorGracePeriod.md)
  - [CAPTCHAInstance](docs/CAPTCHAInstance.md)
  - [CAPTCHAType](docs/CAPTCHAType.md)
+ - [CAScope](docs/CAScope.md)
+ - [CAType](docs/CAType.md)
  - [CSRLinks](docs/CSRLinks.md)
  - [CaepCredentialChangeEvent](docs/CaepCredentialChangeEvent.md)
  - [CaepCredentialChangeEventReasonAdmin](docs/CaepCredentialChangeEventReasonAdmin.md)
@@ -1038,6 +1176,7 @@ Class | Method | HTTP request | Description
  - [CaepEvent](docs/CaepEvent.md)
  - [CaepSecurityEvent](docs/CaepSecurityEvent.md)
  - [CaepSessionRevokedEvent](docs/CaepSessionRevokedEvent.md)
+ - [CallerContext](docs/CallerContext.md)
  - [CapabilitiesCreateObject](docs/CapabilitiesCreateObject.md)
  - [CapabilitiesImportRulesObject](docs/CapabilitiesImportRulesObject.md)
  - [CapabilitiesImportRulesUserCreateAndMatchObject](docs/CapabilitiesImportRulesUserCreateAndMatchObject.md)
@@ -1046,10 +1185,27 @@ Class | Method | HTTP request | Description
  - [CapabilitiesObject](docs/CapabilitiesObject.md)
  - [CapabilitiesUpdateObject](docs/CapabilitiesUpdateObject.md)
  - [Capability](docs/Capability.md)
- - [CapabilityType](docs/CapabilityType.md)
  - [CatalogApplication](docs/CatalogApplication.md)
  - [CatalogApplicationLinks](docs/CatalogApplicationLinks.md)
  - [CatalogApplicationStatus](docs/CatalogApplicationStatus.md)
+ - [CertificateAuthority](docs/CertificateAuthority.md)
+ - [CertificateAuthorityCaType](docs/CertificateAuthorityCaType.md)
+ - [CertificateAuthorityCertificate](docs/CertificateAuthorityCertificate.md)
+ - [CertificateAuthorityCertificateFormat](docs/CertificateAuthorityCertificateFormat.md)
+ - [CertificateAuthorityCertificateInclude](docs/CertificateAuthorityCertificateInclude.md)
+ - [CertificateAuthorityCertificateList](docs/CertificateAuthorityCertificateList.md)
+ - [CertificateAuthorityCertificateStatus](docs/CertificateAuthorityCertificateStatus.md)
+ - [CertificateAuthorityEmbedded](docs/CertificateAuthorityEmbedded.md)
+ - [CertificateAuthorityExpand](docs/CertificateAuthorityExpand.md)
+ - [CertificateAuthorityJsonWebKey](docs/CertificateAuthorityJsonWebKey.md)
+ - [CertificateAuthorityList](docs/CertificateAuthorityList.md)
+ - [CertificateAuthorityRotationState](docs/CertificateAuthorityRotationState.md)
+ - [CertificateAuthorityToScopeMapping](docs/CertificateAuthorityToScopeMapping.md)
+ - [CertificateAuthorityToScopeMappingRequest](docs/CertificateAuthorityToScopeMappingRequest.md)
+ - [CertificateAuthorityToScopeMappingResponse](docs/CertificateAuthorityToScopeMappingResponse.md)
+ - [CertificateAuthorityToScopeMappingResponseMapping](docs/CertificateAuthorityToScopeMappingResponseMapping.md)
+ - [CertificateAuthorityType](docs/CertificateAuthorityType.md)
+ - [CertificateStatus](docs/CertificateStatus.md)
  - [ChallengeType](docs/ChallengeType.md)
  - [ChangeEnum](docs/ChangeEnum.md)
  - [ChangePasswordRequest](docs/ChangePasswordRequest.md)
@@ -1057,18 +1213,36 @@ Class | Method | HTTP request | Description
  - [ChannelBinding](docs/ChannelBinding.md)
  - [ChildOrg](docs/ChildOrg.md)
  - [ChromeBrowserVersion](docs/ChromeBrowserVersion.md)
+ - [CimdBoundEntityType](docs/CimdBoundEntityType.md)
+ - [CimdClientCondition](docs/CimdClientCondition.md)
+ - [CimdClientEntity](docs/CimdClientEntity.md)
+ - [CimdClientEntityBinding](docs/CimdClientEntityBinding.md)
+ - [CimdClientEntityBindingLinks](docs/CimdClientEntityBindingLinks.md)
+ - [CimdClientEntityBindingRequest](docs/CimdClientEntityBindingRequest.md)
+ - [CimdClientEntityEmbedded](docs/CimdClientEntityEmbedded.md)
+ - [CimdClientEntityLinks](docs/CimdClientEntityLinks.md)
+ - [CimdClientEntityLinksMetadataRequirements](docs/CimdClientEntityLinksMetadataRequirements.md)
+ - [CimdClientEntityLinksSelf](docs/CimdClientEntityLinksSelf.md)
+ - [CimdClientIdMatchStrategy](docs/CimdClientIdMatchStrategy.md)
+ - [CimdDocumentRequirements](docs/CimdDocumentRequirements.md)
+ - [CimdMatchType](docs/CimdMatchType.md)
+ - [CimdRequirementEntry](docs/CimdRequirementEntry.md)
+ - [CimdRequirementType](docs/CimdRequirementType.md)
  - [ClassificationType](docs/ClassificationType.md)
  - [Client](docs/Client.md)
  - [ClientPolicyCondition](docs/ClientPolicyCondition.md)
  - [ClientPrivilegesSetting](docs/ClientPrivilegesSetting.md)
+ - [ClientUpdatePolicy](docs/ClientUpdatePolicy.md)
+ - [ClientUpdatePolicyRule](docs/ClientUpdatePolicyRule.md)
+ - [ClientUpdatePolicyRuleActionsObject](docs/ClientUpdatePolicyRuleActionsObject.md)
+ - [ClientUpdatePolicyRuleAllOfActions](docs/ClientUpdatePolicyRuleAllOfActions.md)
+ - [ClientUpdatePolicyRuleAllOfActionsUpdateControls](docs/ClientUpdatePolicyRuleAllOfActionsUpdateControls.md)
  - [CodeChallengeMethod](docs/CodeChallengeMethod.md)
  - [Compliance](docs/Compliance.md)
  - [Conditions](docs/Conditions.md)
- - [ConnectionType](docs/ConnectionType.md)
  - [ConnectionsSigningRotationMode](docs/ConnectionsSigningRotationMode.md)
  - [ContentSecurityPolicySetting](docs/ContentSecurityPolicySetting.md)
  - [ContextPolicyRuleCondition](docs/ContextPolicyRuleCondition.md)
- - [CreateAIAgentRequest](docs/CreateAIAgentRequest.md)
  - [CreateBrandRequest](docs/CreateBrandRequest.md)
  - [CreateGroupPushMappingRequest](docs/CreateGroupPushMappingRequest.md)
  - [CreateGroupRuleRequest](docs/CreateGroupRuleRequest.md)
@@ -1084,21 +1258,46 @@ Class | Method | HTTP request | Description
  - [CreateUserRequestType](docs/CreateUserRequestType.md)
  - [CredentialSyncInfo](docs/CredentialSyncInfo.md)
  - [CredentialSyncState](docs/CredentialSyncState.md)
+ - [CredentialVerificationErrorCode](docs/CredentialVerificationErrorCode.md)
+ - [CredentialVerificationInfo](docs/CredentialVerificationInfo.md)
+ - [CredentialVerificationState](docs/CredentialVerificationState.md)
  - [Csr](docs/Csr.md)
  - [CsrMetadata](docs/CsrMetadata.md)
  - [CsrMetadataSubject](docs/CsrMetadataSubject.md)
  - [CsrMetadataSubjectAltNames](docs/CsrMetadataSubjectAltNames.md)
  - [CsrPublishHrefHints](docs/CsrPublishHrefHints.md)
  - [CsrSelfHrefHints](docs/CsrSelfHrefHints.md)
+ - [CsvImportSettings](docs/CsvImportSettings.md)
+ - [CsvImportSettingsDestructiveChangeDetail](docs/CsvImportSettingsDestructiveChangeDetail.md)
+ - [CsvImportSettingsDestructiveChangeDiff](docs/CsvImportSettingsDestructiveChangeDiff.md)
+ - [CsvImportSettingsDestructiveChangeError](docs/CsvImportSettingsDestructiveChangeError.md)
+ - [CsvImportSettingsEntitlementColumn](docs/CsvImportSettingsEntitlementColumn.md)
+ - [CsvImportSettingsErrorCause](docs/CsvImportSettingsErrorCause.md)
+ - [CsvImportSettingsHeaderColumn](docs/CsvImportSettingsHeaderColumn.md)
+ - [CsvImportSettingsLinks](docs/CsvImportSettingsLinks.md)
+ - [CsvImportSettingsRequest](docs/CsvImportSettingsRequest.md)
+ - [CsvImportSettingsValidationError](docs/CsvImportSettingsValidationError.md)
+ - [CsvImportSettingsValueDelimiter](docs/CsvImportSettingsValueDelimiter.md)
  - [CustomAAGUIDCreateRequestObject](docs/CustomAAGUIDCreateRequestObject.md)
  - [CustomAAGUIDResponseObject](docs/CustomAAGUIDResponseObject.md)
  - [CustomAAGUIDUpdateRequestObject](docs/CustomAAGUIDUpdateRequestObject.md)
  - [CustomAppUserVerificationEnum](docs/CustomAppUserVerificationEnum.md)
  - [CustomAuthSettings](docs/CustomAuthSettings.md)
- - [CustomAuthorizationServer](docs/CustomAuthorizationServer.md)
- - [CustomAuthorizationServerLinks](docs/CustomAuthorizationServerLinks.md)
  - [CustomRole](docs/CustomRole.md)
  - [CustomRoleAssignmentSchema](docs/CustomRoleAssignmentSchema.md)
+ - [CustomTelephonyProviderCredentialCreateRequest](docs/CustomTelephonyProviderCredentialCreateRequest.md)
+ - [CustomTelephonyProviderCredentialResponse](docs/CustomTelephonyProviderCredentialResponse.md)
+ - [CustomTelephonyProviderCredentialSendTestRequest](docs/CustomTelephonyProviderCredentialSendTestRequest.md)
+ - [CustomTelephonyProviderCredentialUpdateRequest](docs/CustomTelephonyProviderCredentialUpdateRequest.md)
+ - [CustomTelephonyProviderSettings](docs/CustomTelephonyProviderSettings.md)
+ - [CustomTelephonyProviderSettingsCall](docs/CustomTelephonyProviderSettingsCall.md)
+ - [CustomTelephonyProviderSettingsSms](docs/CustomTelephonyProviderSettingsSms.md)
+ - [CustomTelephonyProviderSettingsTelesignServiceCall](docs/CustomTelephonyProviderSettingsTelesignServiceCall.md)
+ - [CustomTelephonyProviderSettingsTelesignServiceSms](docs/CustomTelephonyProviderSettingsTelesignServiceSms.md)
+ - [CustomTelephonyProviderSettingsTwilioCallerId](docs/CustomTelephonyProviderSettingsTwilioCallerId.md)
+ - [CustomTelephonyProviderSettingsTwilioMessagingService](docs/CustomTelephonyProviderSettingsTwilioMessagingService.md)
+ - [CustomTelephonyProviderSettingsTwilioPhoneNumber](docs/CustomTelephonyProviderSettingsTwilioPhoneNumber.md)
+ - [CustomTelephonyProviderSettingsTwilioVerify](docs/CustomTelephonyProviderSettingsTwilioVerify.md)
  - [CustomizablePage](docs/CustomizablePage.md)
  - [DNSRecordAuthenticators](docs/DNSRecordAuthenticators.md)
  - [DNSRecordDomains](docs/DNSRecordDomains.md)
@@ -1108,7 +1307,14 @@ Class | Method | HTTP request | Description
  - [DTCChromeOS](docs/DTCChromeOS.md)
  - [DTCMacOS](docs/DTCMacOS.md)
  - [DTCWindows](docs/DTCWindows.md)
+ - [DbscCredential](docs/DbscCredential.md)
+ - [DbscRefreshResponse](docs/DbscRefreshResponse.md)
+ - [DbscScope](docs/DbscScope.md)
+ - [DbscStartResponse](docs/DbscStartResponse.md)
  - [DefaultApp](docs/DefaultApp.md)
+ - [DeprovisionTask](docs/DeprovisionTask.md)
+ - [DeprovisionTaskActionRequest](docs/DeprovisionTaskActionRequest.md)
+ - [DeprovisionTaskPurpose](docs/DeprovisionTaskPurpose.md)
  - [DesktopMFAEnforceNumberMatchingChallengeOrgSetting](docs/DesktopMFAEnforceNumberMatchingChallengeOrgSetting.md)
  - [DesktopMFARecoveryPinOrgSetting](docs/DesktopMFARecoveryPinOrgSetting.md)
  - [DetailedHookKeyInstance](docs/DetailedHookKeyInstance.md)
@@ -1129,9 +1335,15 @@ Class | Method | HTTP request | Description
  - [DeviceAssuranceMacOSPlatformAllOfThirdPartySignalProviders](docs/DeviceAssuranceMacOSPlatformAllOfThirdPartySignalProviders.md)
  - [DeviceAssuranceWindowsPlatform](docs/DeviceAssuranceWindowsPlatform.md)
  - [DeviceAssuranceWindowsPlatformAllOfThirdPartySignalProviders](docs/DeviceAssuranceWindowsPlatformAllOfThirdPartySignalProviders.md)
+ - [DeviceCapabilitiesResponse](docs/DeviceCapabilitiesResponse.md)
+ - [DeviceCapability](docs/DeviceCapability.md)
  - [DeviceContextProvider](docs/DeviceContextProvider.md)
  - [DeviceDisplayName](docs/DeviceDisplayName.md)
+ - [DeviceEnrollmentAuthenticator](docs/DeviceEnrollmentAuthenticator.md)
+ - [DeviceEnrollmentAuthenticatorLinks](docs/DeviceEnrollmentAuthenticatorLinks.md)
+ - [DeviceEnrollmentAuthenticatorProfile](docs/DeviceEnrollmentAuthenticatorProfile.md)
  - [DeviceIntegrations](docs/DeviceIntegrations.md)
+ - [DeviceIntegrationsClaimLifetimeUnit](docs/DeviceIntegrationsClaimLifetimeUnit.md)
  - [DeviceIntegrationsMetadata](docs/DeviceIntegrationsMetadata.md)
  - [DeviceIntegrationsMetadataOneOf](docs/DeviceIntegrationsMetadataOneOf.md)
  - [DeviceIntegrationsMetadataOneOf1](docs/DeviceIntegrationsMetadataOneOf1.md)
@@ -1150,7 +1362,6 @@ Class | Method | HTTP request | Description
  - [DevicePolicyRuleConditionPlatform](docs/DevicePolicyRuleConditionPlatform.md)
  - [DevicePolicyTrustLevel](docs/DevicePolicyTrustLevel.md)
  - [DevicePostureCheck](docs/DevicePostureCheck.md)
- - [DevicePostureChecks](docs/DevicePostureChecks.md)
  - [DevicePostureChecksMappingType](docs/DevicePostureChecksMappingType.md)
  - [DevicePostureChecksPlatform](docs/DevicePostureChecksPlatform.md)
  - [DevicePostureChecksRemediationSettings](docs/DevicePostureChecksRemediationSettings.md)
@@ -1158,14 +1369,31 @@ Class | Method | HTTP request | Description
  - [DevicePostureChecksRemediationSettingsMessage](docs/DevicePostureChecksRemediationSettingsMessage.md)
  - [DevicePostureChecksType](docs/DevicePostureChecksType.md)
  - [DevicePostureIdP](docs/DevicePostureIdP.md)
+ - [DevicePreRegistrationEntry](docs/DevicePreRegistrationEntry.md)
  - [DeviceProfile](docs/DeviceProfile.md)
+ - [DeviceProvider](docs/DeviceProvider.md)
+ - [DeviceRegistrationGrantRequest](docs/DeviceRegistrationGrantRequest.md)
+ - [DeviceRegistrationSecretRequest](docs/DeviceRegistrationSecretRequest.md)
+ - [DeviceRegistrationSecretResponse](docs/DeviceRegistrationSecretResponse.md)
+ - [DeviceRegistrationSecretResponseWithSecret](docs/DeviceRegistrationSecretResponseWithSecret.md)
+ - [DeviceRegistrationSecretStatus](docs/DeviceRegistrationSecretStatus.md)
+ - [DeviceRegistrationSecretUpdateRequest](docs/DeviceRegistrationSecretUpdateRequest.md)
+ - [DeviceSession](docs/DeviceSession.md)
+ - [DeviceSessionFactor](docs/DeviceSessionFactor.md)
+ - [DeviceSessionLinks](docs/DeviceSessionLinks.md)
+ - [DeviceSignalCollectionPlatformConditionEvaluatorPlatform](docs/DeviceSignalCollectionPlatformConditionEvaluatorPlatform.md)
+ - [DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem](docs/DeviceSignalCollectionPlatformConditionEvaluatorPlatformOperatingSystem.md)
+ - [DeviceSignalCollectionPlatformPolicyRuleCondition](docs/DeviceSignalCollectionPlatformPolicyRuleCondition.md)
  - [DeviceSignalCollectionPolicy](docs/DeviceSignalCollectionPolicy.md)
+ - [DeviceSignalCollectionPolicyPlatformOperatingSystemType](docs/DeviceSignalCollectionPolicyPlatformOperatingSystemType.md)
+ - [DeviceSignalCollectionPolicyPlatformType](docs/DeviceSignalCollectionPolicyPlatformType.md)
  - [DeviceSignalCollectionPolicyRule](docs/DeviceSignalCollectionPolicyRule.md)
  - [DeviceSignalCollectionPolicyRuleActions](docs/DeviceSignalCollectionPolicyRuleActions.md)
  - [DeviceSignalCollectionPolicyRuleConditions](docs/DeviceSignalCollectionPolicyRuleConditions.md)
  - [DeviceSignalCollectionPolicyRuleDeviceSignalCollection](docs/DeviceSignalCollectionPolicyRuleDeviceSignalCollection.md)
  - [DeviceStatus](docs/DeviceStatus.md)
  - [DeviceUser](docs/DeviceUser.md)
+ - [DeviceWithProviders](docs/DeviceWithProviders.md)
  - [DigestAlgorithm](docs/DigestAlgorithm.md)
  - [DiskEncryptionTypeAndroid](docs/DiskEncryptionTypeAndroid.md)
  - [DiskEncryptionTypeDef](docs/DiskEncryptionTypeDef.md)
@@ -1194,13 +1422,11 @@ Class | Method | HTTP request | Description
  - [EmailDomainDNSRecordType](docs/EmailDomainDNSRecordType.md)
  - [EmailDomainResponse](docs/EmailDomainResponse.md)
  - [EmailDomainResponseWithEmbedded](docs/EmailDomainResponseWithEmbedded.md)
+ - [EmailDomainResponseWithEmbeddedAllOfEmbedded](docs/EmailDomainResponseWithEmbeddedAllOfEmbedded.md)
  - [EmailDomainStatus](docs/EmailDomainStatus.md)
  - [EmailPreview](docs/EmailPreview.md)
  - [EmailPreviewLinks](docs/EmailPreviewLinks.md)
  - [EmailServerListResponse](docs/EmailServerListResponse.md)
- - [EmailServerPost](docs/EmailServerPost.md)
- - [EmailServerRequest](docs/EmailServerRequest.md)
- - [EmailServerResponse](docs/EmailServerResponse.md)
  - [EmailSettings](docs/EmailSettings.md)
  - [EmailSettingsResponse](docs/EmailSettingsResponse.md)
  - [EmailSettingsResponseLinks](docs/EmailSettingsResponseLinks.md)
@@ -1223,6 +1449,12 @@ Class | Method | HTTP request | Description
  - [EnrollmentInitializationRequest](docs/EnrollmentInitializationRequest.md)
  - [EnrollmentInitializationResponse](docs/EnrollmentInitializationResponse.md)
  - [EnrollmentPolicyAuthenticatorGracePeriod](docs/EnrollmentPolicyAuthenticatorGracePeriod.md)
+ - [EnrollmentPolicyAuthenticatorPromotion](docs/EnrollmentPolicyAuthenticatorPromotion.md)
+ - [EnrollmentSecurityLevelEnum](docs/EnrollmentSecurityLevelEnum.md)
+ - [EntitlementManagementStatusValidationReason](docs/EntitlementManagementStatusValidationReason.md)
+ - [EntitlementManagementStatusValidationResponse](docs/EntitlementManagementStatusValidationResponse.md)
+ - [EntitlementManagementStatusValidationResponseOneOf](docs/EntitlementManagementStatusValidationResponseOneOf.md)
+ - [EntitlementManagementStatusValidationResponseOneOf1](docs/EntitlementManagementStatusValidationResponseOneOf1.md)
  - [EntitlementTypesInner](docs/EntitlementTypesInner.md)
  - [EntitlementTypesInnerAttributes](docs/EntitlementTypesInnerAttributes.md)
  - [EntitlementTypesInnerMappings](docs/EntitlementTypesInnerMappings.md)
@@ -1230,6 +1462,7 @@ Class | Method | HTTP request | Description
  - [EntitlementValueLinks](docs/EntitlementValueLinks.md)
  - [EntitlementValuesResponse](docs/EntitlementValuesResponse.md)
  - [EntitlementValuesResponseLinks](docs/EntitlementValuesResponseLinks.md)
+ - [EntitlementsCapability](docs/EntitlementsCapability.md)
  - [EntitlementsLink](docs/EntitlementsLink.md)
  - [EntityRiskPolicy](docs/EntityRiskPolicy.md)
  - [EntityRiskPolicyRule](docs/EntityRiskPolicyRule.md)
@@ -1244,10 +1477,10 @@ Class | Method | HTTP request | Description
  - [Error](docs/Error.md)
  - [Error409](docs/Error409.md)
  - [ErrorCause](docs/ErrorCause.md)
- - [ErrorDetails](docs/ErrorDetails.md)
  - [ErrorPage](docs/ErrorPage.md)
  - [ErrorPageTouchPointVariant](docs/ErrorPageTouchPointVariant.md)
  - [EventHook](docs/EventHook.md)
+ - [EventHookCategory](docs/EventHookCategory.md)
  - [EventHookChannel](docs/EventHookChannel.md)
  - [EventHookChannelConfig](docs/EventHookChannelConfig.md)
  - [EventHookChannelConfigAuthScheme](docs/EventHookChannelConfigAuthScheme.md)
@@ -1258,11 +1491,18 @@ Class | Method | HTTP request | Description
  - [EventHookFilterMapObjectCondition](docs/EventHookFilterMapObjectCondition.md)
  - [EventHookFilters](docs/EventHookFilters.md)
  - [EventHookLinks](docs/EventHookLinks.md)
+ - [EventHookStatus](docs/EventHookStatus.md)
  - [EventHookVerificationStatus](docs/EventHookVerificationStatus.md)
  - [EventSubscriptionType](docs/EventSubscriptionType.md)
  - [EventSubscriptions](docs/EventSubscriptions.md)
  - [ExecuteInlineHook200Response](docs/ExecuteInlineHook200Response.md)
  - [ExecuteInlineHookRequest](docs/ExecuteInlineHookRequest.md)
+ - [Execution](docs/Execution.md)
+ - [ExecutionAcceptedResponse](docs/ExecutionAcceptedResponse.md)
+ - [ExecutionAcceptedResponseStatus](docs/ExecutionAcceptedResponseStatus.md)
+ - [ExecutionStatus](docs/ExecutionStatus.md)
+ - [ExpressConfiguration](docs/ExpressConfiguration.md)
+ - [ExpressConfigureCapabilityType](docs/ExpressConfigureCapabilityType.md)
  - [Expression](docs/Expression.md)
  - [FCMConfiguration](docs/FCMConfiguration.md)
  - [FCMPushProvider](docs/FCMPushProvider.md)
@@ -1283,8 +1523,10 @@ Class | Method | HTTP request | Description
  - [ForgotPasswordResponse](docs/ForgotPasswordResponse.md)
  - [FulfillmentDataOrderDetails](docs/FulfillmentDataOrderDetails.md)
  - [FulfillmentRequest](docs/FulfillmentRequest.md)
+ - [GetDRStatus200Response](docs/GetDRStatus200Response.md)
  - [GetJwk200Response](docs/GetJwk200Response.md)
  - [GetSsfStreams200Response](docs/GetSsfStreams200Response.md)
+ - [GlobalTokenRevocation](docs/GlobalTokenRevocation.md)
  - [GoogleApplication](docs/GoogleApplication.md)
  - [GoogleApplicationSettings](docs/GoogleApplicationSettings.md)
  - [GoogleApplicationSettingsApplication](docs/GoogleApplicationSettingsApplication.md)
@@ -1297,6 +1539,7 @@ Class | Method | HTTP request | Description
  - [GovernanceSourceType](docs/GovernanceSourceType.md)
  - [GracePeriod](docs/GracePeriod.md)
  - [GracePeriodExpiry](docs/GracePeriodExpiry.md)
+ - [GracePeriodRequiredSoon](docs/GracePeriodRequiredSoon.md)
  - [GrantOrTokenStatus](docs/GrantOrTokenStatus.md)
  - [GrantResourcesHrefObject](docs/GrantResourcesHrefObject.md)
  - [GrantType](docs/GrantType.md)
@@ -1307,6 +1550,7 @@ Class | Method | HTTP request | Description
  - [GroupEmbeddedApp](docs/GroupEmbeddedApp.md)
  - [GroupEmbeddedStats](docs/GroupEmbeddedStats.md)
  - [GroupLinks](docs/GroupLinks.md)
+ - [GroupMembershipRule](docs/GroupMembershipRule.md)
  - [GroupMembershipsRequestSchema](docs/GroupMembershipsRequestSchema.md)
  - [GroupMembershipsResponseSchema](docs/GroupMembershipsResponseSchema.md)
  - [GroupOwner](docs/GroupOwner.md)
@@ -1314,13 +1558,17 @@ Class | Method | HTTP request | Description
  - [GroupOwnerType](docs/GroupOwnerType.md)
  - [GroupPolicyRuleCondition](docs/GroupPolicyRuleCondition.md)
  - [GroupProfile](docs/GroupProfile.md)
+ - [GroupProfileResult](docs/GroupProfileResult.md)
  - [GroupPushMapping](docs/GroupPushMapping.md)
  - [GroupPushMappingLinks](docs/GroupPushMappingLinks.md)
  - [GroupPushMappingStatus](docs/GroupPushMappingStatus.md)
  - [GroupPushMappingStatusUpsert](docs/GroupPushMappingStatusUpsert.md)
+ - [GroupQueryRequest](docs/GroupQueryRequest.md)
+ - [GroupQueryResponse](docs/GroupQueryResponse.md)
  - [GroupRule](docs/GroupRule.md)
  - [GroupRuleAction](docs/GroupRuleAction.md)
  - [GroupRuleConditions](docs/GroupRuleConditions.md)
+ - [GroupRuleEmbedded](docs/GroupRuleEmbedded.md)
  - [GroupRuleExpression](docs/GroupRuleExpression.md)
  - [GroupRuleGroupAssignment](docs/GroupRuleGroupAssignment.md)
  - [GroupRuleGroupCondition](docs/GroupRuleGroupCondition.md)
@@ -1376,6 +1624,7 @@ Class | Method | HTTP request | Description
  - [HrefObjectSuspendLink](docs/HrefObjectSuspendLink.md)
  - [HrefObjectUnsuspendLink](docs/HrefObjectUnsuspendLink.md)
  - [HrefObjectUserLink](docs/HrefObjectUserLink.md)
+ - [HrefObjectWebLink](docs/HrefObjectWebLink.md)
  - [HttpMethod](docs/HttpMethod.md)
  - [IAMBundleEntitlement](docs/IAMBundleEntitlement.md)
  - [IDVAuthorizationEndpoint](docs/IDVAuthorizationEndpoint.md)
@@ -1396,24 +1645,30 @@ Class | Method | HTTP request | Description
  - [IdPKeyCredential](docs/IdPKeyCredential.md)
  - [IdProofingMethod](docs/IdProofingMethod.md)
  - [IdTokenKeyEncryptionAlgorithm](docs/IdTokenKeyEncryptionAlgorithm.md)
- - [IdentityAssertionAppInstanceConnection](docs/IdentityAssertionAppInstanceConnection.md)
- - [IdentityAssertionAppInstanceConnectionCreatable](docs/IdentityAssertionAppInstanceConnectionCreatable.md)
- - [IdentityAssertionAppInstanceConnectionCreatableApp](docs/IdentityAssertionAppInstanceConnectionCreatableApp.md)
- - [IdentityAssertionCustomASConnection](docs/IdentityAssertionCustomASConnection.md)
- - [IdentityAssertionCustomASConnectionCreatable](docs/IdentityAssertionCustomASConnectionCreatable.md)
- - [IdentityAssertionCustomASConnectionCreatableAuthorizationServer](docs/IdentityAssertionCustomASConnectionCreatableAuthorizationServer.md)
+ - [IdentityClaimSourcingPolicy](docs/IdentityClaimSourcingPolicy.md)
+ - [IdentityClaimSourcingPolicyRule](docs/IdentityClaimSourcingPolicyRule.md)
+ - [IdentityClaimSourcingPolicyRuleAction](docs/IdentityClaimSourcingPolicyRuleAction.md)
+ - [IdentityClaimSourcingPolicyRuleActionClaimSourcing](docs/IdentityClaimSourcingPolicyRuleActionClaimSourcing.md)
+ - [IdentityClaimSourcingPolicyRuleActionClaimSourcingRefresh](docs/IdentityClaimSourcingPolicyRuleActionClaimSourcingRefresh.md)
+ - [IdentityClaimSourcingPolicyRuleActionClaimSourcingRefreshFilter](docs/IdentityClaimSourcingPolicyRuleActionClaimSourcingRefreshFilter.md)
+ - [IdentityClaimSourcingRefreshFallback](docs/IdentityClaimSourcingRefreshFallback.md)
+ - [IdentityClaimSourcingRefreshFallbackRedirectType](docs/IdentityClaimSourcingRefreshFallbackRedirectType.md)
+ - [IdentityClaimSourcingRefreshFilterIdp](docs/IdentityClaimSourcingRefreshFilterIdp.md)
  - [IdentityProvider](docs/IdentityProvider.md)
  - [IdentityProviderApplicationUser](docs/IdentityProviderApplicationUser.md)
  - [IdentityProviderApplicationUserLinks](docs/IdentityProviderApplicationUserLinks.md)
+ - [IdentityProviderCapability](docs/IdentityProviderCapability.md)
  - [IdentityProviderIssuerMode](docs/IdentityProviderIssuerMode.md)
  - [IdentityProviderLinks](docs/IdentityProviderLinks.md)
  - [IdentityProviderPolicy](docs/IdentityProviderPolicy.md)
+ - [IdentityProviderPolicyBinding](docs/IdentityProviderPolicyBinding.md)
+ - [IdentityProviderPolicyBindingAmr](docs/IdentityProviderPolicyBindingAmr.md)
  - [IdentityProviderPolicyProvider](docs/IdentityProviderPolicyProvider.md)
  - [IdentityProviderPolicyRuleCondition](docs/IdentityProviderPolicyRuleCondition.md)
  - [IdentityProviderProperties](docs/IdentityProviderProperties.md)
- - [IdentityProviderPropertiesIdvMetadata](docs/IdentityProviderPropertiesIdvMetadata.md)
  - [IdentityProviderProtocol](docs/IdentityProviderProtocol.md)
  - [IdentityProviderType](docs/IdentityProviderType.md)
+ - [IdentitySourceDeviceProfileForUpsert](docs/IdentitySourceDeviceProfileForUpsert.md)
  - [IdentitySourceGroupMembershipsDeleteProfileInner](docs/IdentitySourceGroupMembershipsDeleteProfileInner.md)
  - [IdentitySourceGroupMembershipsUpsertProfileInner](docs/IdentitySourceGroupMembershipsUpsertProfileInner.md)
  - [IdentitySourceGroupProfileForUpsert](docs/IdentitySourceGroupProfileForUpsert.md)
@@ -1421,7 +1676,12 @@ Class | Method | HTTP request | Description
  - [IdentitySourceSessionStatus](docs/IdentitySourceSessionStatus.md)
  - [IdentitySourceUserProfileForDelete](docs/IdentitySourceUserProfileForDelete.md)
  - [IdentitySourceUserProfileForUpsert](docs/IdentitySourceUserProfileForUpsert.md)
+ - [IdentitySourceUserProfileForUpsertRequired](docs/IdentitySourceUserProfileForUpsertRequired.md)
+ - [IdpDiscoveryPlatformConditionEvaluatorPlatform](docs/IdpDiscoveryPlatformConditionEvaluatorPlatform.md)
+ - [IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem](docs/IdpDiscoveryPlatformConditionEvaluatorPlatformOperatingSystem.md)
+ - [IdpDiscoveryPlatformPolicyRuleCondition](docs/IdpDiscoveryPlatformPolicyRuleCondition.md)
  - [IdpDiscoveryPolicy](docs/IdpDiscoveryPolicy.md)
+ - [IdpDiscoveryPolicyPlatformOperatingSystemType](docs/IdpDiscoveryPolicyPlatformOperatingSystemType.md)
  - [IdpDiscoveryPolicyRule](docs/IdpDiscoveryPolicyRule.md)
  - [IdpDiscoveryPolicyRuleCondition](docs/IdpDiscoveryPolicyRuleCondition.md)
  - [IdpPolicyRuleAction](docs/IdpPolicyRuleAction.md)
@@ -1429,8 +1689,20 @@ Class | Method | HTTP request | Description
  - [IdpPolicyRuleActionMatchCriteria](docs/IdpPolicyRuleActionMatchCriteria.md)
  - [IdpPolicyRuleActionProvider](docs/IdpPolicyRuleActionProvider.md)
  - [IdpSelectionType](docs/IdpSelectionType.md)
+ - [Idv](docs/Idv.md)
+ - [IdvCapability](docs/IdvCapability.md)
+ - [IdvMetadata](docs/IdvMetadata.md)
  - [IframeEmbedScopeAllowedApps](docs/IframeEmbedScopeAllowedApps.md)
  - [ImageUploadResponse](docs/ImageUploadResponse.md)
+ - [ImportRoadblock](docs/ImportRoadblock.md)
+ - [ImportRoadblockAction](docs/ImportRoadblockAction.md)
+ - [ImportRoadblockAffectedApp](docs/ImportRoadblockAffectedApp.md)
+ - [ImportRoadblockEntitlementChanges](docs/ImportRoadblockEntitlementChanges.md)
+ - [ImportRoadblockEntitlementSettings](docs/ImportRoadblockEntitlementSettings.md)
+ - [ImportRoadblockEntitlementSettingsEntitlementRoadblock](docs/ImportRoadblockEntitlementSettingsEntitlementRoadblock.md)
+ - [ImportRoadblockEntitlementSettingsEntitlementSchemaLock](docs/ImportRoadblockEntitlementSettingsEntitlementSchemaLock.md)
+ - [ImportRoadblockEntitlementThreshold](docs/ImportRoadblockEntitlementThreshold.md)
+ - [ImportRoadblocks](docs/ImportRoadblocks.md)
  - [ImportScheduleObject](docs/ImportScheduleObject.md)
  - [ImportScheduleObjectFullImport](docs/ImportScheduleObjectFullImport.md)
  - [ImportScheduleObjectIncrementalImport](docs/ImportScheduleObjectIncrementalImport.md)
@@ -1472,6 +1744,7 @@ Class | Method | HTTP request | Description
  - [InlineHookResponseCommands](docs/InlineHookResponseCommands.md)
  - [InlineHookStatus](docs/InlineHookStatus.md)
  - [InlineHookType](docs/InlineHookType.md)
+ - [IntegrationCapability](docs/IntegrationCapability.md)
  - [InterclientTrustMapping](docs/InterclientTrustMapping.md)
  - [InterclientTrustMappingRequestBody](docs/InterclientTrustMappingRequestBody.md)
  - [IssuerMode](docs/IssuerMode.md)
@@ -1542,6 +1815,7 @@ Class | Method | HTTP request | Description
  - [LinksUserRef](docs/LinksUserRef.md)
  - [LinksVerify](docs/LinksVerify.md)
  - [LinksVerifyVerify](docs/LinksVerifyVerify.md)
+ - [ListDeviceOSAccounts200ResponseInner](docs/ListDeviceOSAccounts200ResponseInner.md)
  - [ListGroupAssignedRoles200ResponseInner](docs/ListGroupAssignedRoles200ResponseInner.md)
  - [ListJwk200ResponseInner](docs/ListJwk200ResponseInner.md)
  - [ListProfileMappings](docs/ListProfileMappings.md)
@@ -1552,6 +1826,7 @@ Class | Method | HTTP request | Description
  - [LogActor](docs/LogActor.md)
  - [LogAuthenticationContext](docs/LogAuthenticationContext.md)
  - [LogAuthenticationProvider](docs/LogAuthenticationProvider.md)
+ - [LogBotProtection](docs/LogBotProtection.md)
  - [LogClient](docs/LogClient.md)
  - [LogCredentialProvider](docs/LogCredentialProvider.md)
  - [LogCredentialType](docs/LogCredentialType.md)
@@ -1562,9 +1837,12 @@ Class | Method | HTTP request | Description
  - [LogGeographicalContext](docs/LogGeographicalContext.md)
  - [LogGeolocation](docs/LogGeolocation.md)
  - [LogIpAddress](docs/LogIpAddress.md)
+ - [LogIpDetails](docs/LogIpDetails.md)
+ - [LogIpServiceCategory](docs/LogIpServiceCategory.md)
  - [LogIssuer](docs/LogIssuer.md)
  - [LogOutcome](docs/LogOutcome.md)
  - [LogRequest](docs/LogRequest.md)
+ - [LogRisk](docs/LogRisk.md)
  - [LogScreenLockType](docs/LogScreenLockType.md)
  - [LogSecurityContext](docs/LogSecurityContext.md)
  - [LogSeverity](docs/LogSeverity.md)
@@ -1586,20 +1864,13 @@ Class | Method | HTTP request | Description
  - [LogStreamType](docs/LogStreamType.md)
  - [LogTarget](docs/LogTarget.md)
  - [LogTargetChangeDetails](docs/LogTargetChangeDetails.md)
+ - [LogTlsFingerprint](docs/LogTlsFingerprint.md)
  - [LogTransaction](docs/LogTransaction.md)
  - [LogUserAgent](docs/LogUserAgent.md)
+ - [LogUserBehavior](docs/LogUserBehavior.md)
  - [MDMEnrollmentPolicyEnrollment](docs/MDMEnrollmentPolicyEnrollment.md)
  - [MDMEnrollmentPolicyRuleCondition](docs/MDMEnrollmentPolicyRuleCondition.md)
- - [ManagedConnection](docs/ManagedConnection.md)
- - [ManagedConnectionAppInstance](docs/ManagedConnectionAppInstance.md)
- - [ManagedConnectionCreatable](docs/ManagedConnectionCreatable.md)
- - [ManagedConnectionList](docs/ManagedConnectionList.md)
- - [ManagedConnectionListLinks](docs/ManagedConnectionListLinks.md)
- - [ManagedConnectionPatchable](docs/ManagedConnectionPatchable.md)
- - [ManagedConnectionPatchableScopeCondition](docs/ManagedConnectionPatchableScopeCondition.md)
- - [ManagedConnectionServiceAccount](docs/ManagedConnectionServiceAccount.md)
- - [ManagedConnectionStatus](docs/ManagedConnectionStatus.md)
- - [ManagedConnectionVaultedSecret](docs/ManagedConnectionVaultedSecret.md)
+ - [MacOSAccountProfile](docs/MacOSAccountProfile.md)
  - [MembershipRequestSchema](docs/MembershipRequestSchema.md)
  - [MetadataLink](docs/MetadataLink.md)
  - [MtlsCredentials](docs/MtlsCredentials.md)
@@ -1617,6 +1888,10 @@ Class | Method | HTTP request | Description
  - [NotificationType](docs/NotificationType.md)
  - [NumberFactorChallengeEmbeddedLinks](docs/NumberFactorChallengeEmbeddedLinks.md)
  - [NumberFactorChallengeEmbeddedLinksChallenge](docs/NumberFactorChallengeEmbeddedLinksChallenge.md)
+ - [OAUTH2CLIENTCREDENTIALS](docs/OAUTH2CLIENTCREDENTIALS.md)
+ - [OAUTH2CLIENTCREDENTIALSCREATE](docs/OAUTH2CLIENTCREDENTIALSCREATE.md)
+ - [OAUTH2JWTBEARERGRANT](docs/OAUTH2JWTBEARERGRANT.md)
+ - [OAUTH2JWTBEARERGRANTCREATE](docs/OAUTH2JWTBEARERGRANTCREATE.md)
  - [OAuth2Actor](docs/OAuth2Actor.md)
  - [OAuth2Claim](docs/OAuth2Claim.md)
  - [OAuth2ClaimConditions](docs/OAuth2ClaimConditions.md)
@@ -1638,6 +1913,7 @@ Class | Method | HTTP request | Description
  - [OAuth2ClientLinks](docs/OAuth2ClientLinks.md)
  - [OAuth2ClientSecret](docs/OAuth2ClientSecret.md)
  - [OAuth2ClientSecretRequestBody](docs/OAuth2ClientSecretRequestBody.md)
+ - [OAuth2GrantType](docs/OAuth2GrantType.md)
  - [OAuth2RefreshToken](docs/OAuth2RefreshToken.md)
  - [OAuth2RefreshTokenEmbedded](docs/OAuth2RefreshTokenEmbedded.md)
  - [OAuth2RefreshTokenLinks](docs/OAuth2RefreshTokenLinks.md)
@@ -1657,6 +1933,7 @@ Class | Method | HTTP request | Description
  - [OAuth2ScopeMetadataPublish](docs/OAuth2ScopeMetadataPublish.md)
  - [OAuth2ScopesMediationPolicyRuleCondition](docs/OAuth2ScopesMediationPolicyRuleCondition.md)
  - [OAuth2Settings](docs/OAuth2Settings.md)
+ - [OAuth2SettingsPublicKey](docs/OAuth2SettingsPublicKey.md)
  - [OAuth2Token](docs/OAuth2Token.md)
  - [OAuthApplicationCredentials](docs/OAuthApplicationCredentials.md)
  - [OAuthAuthorizationEndpoint](docs/OAuthAuthorizationEndpoint.md)
@@ -1673,6 +1950,15 @@ Class | Method | HTTP request | Description
  - [OINApplication](docs/OINApplication.md)
  - [OINSaml11ApplicationSettingsSignOn](docs/OINSaml11ApplicationSettingsSignOn.md)
  - [OINSaml20ApplicationSettingsSignOn](docs/OINSaml20ApplicationSettingsSignOn.md)
+ - [OSAccount](docs/OSAccount.md)
+ - [OSAccountDisplayName](docs/OSAccountDisplayName.md)
+ - [OSAccountEmbedded](docs/OSAccountEmbedded.md)
+ - [OSAccountLinks](docs/OSAccountLinks.md)
+ - [OSAccountMacOS](docs/OSAccountMacOS.md)
+ - [OSAccountManagementStatus](docs/OSAccountManagementStatus.md)
+ - [OSAccountPlatform](docs/OSAccountPlatform.md)
+ - [OSAccountScreenLockType](docs/OSAccountScreenLockType.md)
+ - [OSAccountWindows](docs/OSAccountWindows.md)
  - [OSVersion](docs/OSVersion.md)
  - [OSVersionConstraint](docs/OSVersionConstraint.md)
  - [OSVersionConstraintDynamicVersionRequirement](docs/OSVersionConstraintDynamicVersionRequirement.md)
@@ -1682,10 +1968,16 @@ Class | Method | HTTP request | Description
  - [Office365Application](docs/Office365Application.md)
  - [Office365ApplicationSettings](docs/Office365ApplicationSettings.md)
  - [Office365ApplicationSettingsApplication](docs/Office365ApplicationSettingsApplication.md)
+ - [Office365ClientCondition](docs/Office365ClientCondition.md)
+ - [Office365ClientType](docs/Office365ClientType.md)
  - [Office365ProvisioningSettings](docs/Office365ProvisioningSettings.md)
  - [OfflineAccessScopeResourceHrefObject](docs/OfflineAccessScopeResourceHrefObject.md)
+ - [OfflineFactor](docs/OfflineFactor.md)
+ - [OfflineFactorProfile](docs/OfflineFactorProfile.md)
+ - [OfflineFactorType](docs/OfflineFactorType.md)
  - [Oidc](docs/Oidc.md)
  - [OidcAlgorithms](docs/OidcAlgorithms.md)
+ - [OidcIssuer](docs/OidcIssuer.md)
  - [OidcJwksEndpoint](docs/OidcJwksEndpoint.md)
  - [OidcRequestAlgorithm](docs/OidcRequestAlgorithm.md)
  - [OidcRequestSignatureAlgorithm](docs/OidcRequestSignatureAlgorithm.md)
@@ -1696,6 +1988,9 @@ Class | Method | HTTP request | Description
  - [OktaActiveDirectoryGroupProfile](docs/OktaActiveDirectoryGroupProfile.md)
  - [OktaDeviceRiskChangeEvent](docs/OktaDeviceRiskChangeEvent.md)
  - [OktaIpChangeEvent](docs/OktaIpChangeEvent.md)
+ - [OktaManagedUserAccountForUpdate](docs/OktaManagedUserAccountForUpdate.md)
+ - [OktaManagedUserAccountRequest](docs/OktaManagedUserAccountRequest.md)
+ - [OktaManagedUserAccountResponse](docs/OktaManagedUserAccountResponse.md)
  - [OktaPersonalAdminFeatureSettings](docs/OktaPersonalAdminFeatureSettings.md)
  - [OktaSignOnPolicy](docs/OktaSignOnPolicy.md)
  - [OktaSignOnPolicyConditions](docs/OktaSignOnPolicyConditions.md)
@@ -1714,6 +2009,7 @@ Class | Method | HTTP request | Description
  - [OktaUserGroupProfile](docs/OktaUserGroupProfile.md)
  - [OktaUserRiskChangeEvent](docs/OktaUserRiskChangeEvent.md)
  - [OktaUserServiceAccountCredentials](docs/OktaUserServiceAccountCredentials.md)
+ - [OktaVerifyPayload](docs/OktaVerifyPayload.md)
  - [OpenIdConnectApplication](docs/OpenIdConnectApplication.md)
  - [OpenIdConnectApplicationConsentMethod](docs/OpenIdConnectApplicationConsentMethod.md)
  - [OpenIdConnectApplicationIdpInitiatedLogin](docs/OpenIdConnectApplicationIdpInitiatedLogin.md)
@@ -1788,6 +2084,8 @@ Class | Method | HTTP request | Description
  - [PageRoot](docs/PageRoot.md)
  - [PageRootEmbedded](docs/PageRootEmbedded.md)
  - [PageRootLinks](docs/PageRootLinks.md)
+ - [ParallelScepChallengeType](docs/ParallelScepChallengeType.md)
+ - [ParallelScepConfig](docs/ParallelScepConfig.md)
  - [Parameters](docs/Parameters.md)
  - [PasswordCredential](docs/PasswordCredential.md)
  - [PasswordCredentialHash](docs/PasswordCredentialHash.md)
@@ -1832,8 +2130,6 @@ Class | Method | HTTP request | Description
  - [PasswordPolicySettings](docs/PasswordPolicySettings.md)
  - [PasswordProtectionWarningTrigger](docs/PasswordProtectionWarningTrigger.md)
  - [PasswordSettingObject](docs/PasswordSettingObject.md)
- - [PatchAIAgentProfile](docs/PatchAIAgentProfile.md)
- - [PatchAIAgentRequest](docs/PatchAIAgentRequest.md)
  - [PatchAction](docs/PatchAction.md)
  - [PerClientRateLimitMode](docs/PerClientRateLimitMode.md)
  - [PerClientRateLimitSettings](docs/PerClientRateLimitSettings.md)
@@ -1859,6 +2155,20 @@ Class | Method | HTTP request | Description
  - [PolicyAccountLinkFilter](docs/PolicyAccountLinkFilter.md)
  - [PolicyAccountLinkFilterGroups](docs/PolicyAccountLinkFilterGroups.md)
  - [PolicyAccountLinkFilterUsers](docs/PolicyAccountLinkFilterUsers.md)
+ - [PolicyBranch](docs/PolicyBranch.md)
+ - [PolicyBranchCommentsRequest](docs/PolicyBranchCommentsRequest.md)
+ - [PolicyBranchInformation](docs/PolicyBranchInformation.md)
+ - [PolicyBranchLinks](docs/PolicyBranchLinks.md)
+ - [PolicyBranchMonitoringSettings](docs/PolicyBranchMonitoringSettings.md)
+ - [PolicyBranchPromotePreview](docs/PolicyBranchPromotePreview.md)
+ - [PolicyBranchReplaceRequest](docs/PolicyBranchReplaceRequest.md)
+ - [PolicyBranchRequest](docs/PolicyBranchRequest.md)
+ - [PolicyBranchRequestBranchInformation](docs/PolicyBranchRequestBranchInformation.md)
+ - [PolicyBranchRuleLinks](docs/PolicyBranchRuleLinks.md)
+ - [PolicyBranchSettings](docs/PolicyBranchSettings.md)
+ - [PolicyBranchStageRequest](docs/PolicyBranchStageRequest.md)
+ - [PolicyBranchStageSettings](docs/PolicyBranchStageSettings.md)
+ - [PolicyBranchStatus](docs/PolicyBranchStatus.md)
  - [PolicyCommon](docs/PolicyCommon.md)
  - [PolicyContext](docs/PolicyContext.md)
  - [PolicyContextDevice](docs/PolicyContextDevice.md)
@@ -1866,6 +2176,9 @@ Class | Method | HTTP request | Description
  - [PolicyContextRisk](docs/PolicyContextRisk.md)
  - [PolicyContextUser](docs/PolicyContextUser.md)
  - [PolicyContextZones](docs/PolicyContextZones.md)
+ - [PolicyHistoryEntry](docs/PolicyHistoryEntry.md)
+ - [PolicyHistoryEntryPolicy](docs/PolicyHistoryEntryPolicy.md)
+ - [PolicyHistoryLinks](docs/PolicyHistoryLinks.md)
  - [PolicyLinks](docs/PolicyLinks.md)
  - [PolicyMapping](docs/PolicyMapping.md)
  - [PolicyMappingLinks](docs/PolicyMappingLinks.md)
@@ -1904,10 +2217,13 @@ Class | Method | HTTP request | Description
  - [PostAuthSessionPolicyRuleAllOfConditions](docs/PostAuthSessionPolicyRuleAllOfConditions.md)
  - [PostAuthSessionPolicyRuleRunWorkflow](docs/PostAuthSessionPolicyRuleRunWorkflow.md)
  - [PostAuthSessionPolicyRuleTerminateSession](docs/PostAuthSessionPolicyRuleTerminateSession.md)
- - [PotentialConnection](docs/PotentialConnection.md)
- - [PotentialConnectionList](docs/PotentialConnectionList.md)
- - [PotentialConnectionListLinks](docs/PotentialConnectionListLinks.md)
+ - [PreRegisteredDeviceListResponse](docs/PreRegisteredDeviceListResponse.md)
+ - [PreRegisteredDeviceResponse](docs/PreRegisteredDeviceResponse.md)
+ - [PreRegistrationAction](docs/PreRegistrationAction.md)
+ - [PreRegistrationError](docs/PreRegistrationError.md)
+ - [PreRegistrationErrorCause](docs/PreRegistrationErrorCause.md)
  - [PreRegistrationInlineHook](docs/PreRegistrationInlineHook.md)
+ - [PreRegistrationPlatform](docs/PreRegistrationPlatform.md)
  - [PrincipalRateLimitEntity](docs/PrincipalRateLimitEntity.md)
  - [PrincipalType](docs/PrincipalType.md)
  - [PrivilegedResource](docs/PrivilegedResource.md)
@@ -1915,6 +2231,7 @@ Class | Method | HTTP request | Description
  - [PrivilegedResourceAccountAppResponse](docs/PrivilegedResourceAccountAppResponse.md)
  - [PrivilegedResourceAccountOkta](docs/PrivilegedResourceAccountOkta.md)
  - [PrivilegedResourceCredentials](docs/PrivilegedResourceCredentials.md)
+ - [PrivilegedResourceFederationRevokeResponse](docs/PrivilegedResourceFederationRevokeResponse.md)
  - [PrivilegedResourceFilters](docs/PrivilegedResourceFilters.md)
  - [PrivilegedResourceStatus](docs/PrivilegedResourceStatus.md)
  - [PrivilegedResourceType](docs/PrivilegedResourceType.md)
@@ -1932,6 +2249,8 @@ Class | Method | HTTP request | Description
  - [ProfileMappingSource](docs/ProfileMappingSource.md)
  - [ProfileMappingTarget](docs/ProfileMappingTarget.md)
  - [ProfileSettingObject](docs/ProfileSettingObject.md)
+ - [ProtectedResource](docs/ProtectedResource.md)
+ - [ProtectedResourceType](docs/ProtectedResourceType.md)
  - [Protocol](docs/Protocol.md)
  - [ProtocolAlgorithmRequestScope](docs/ProtocolAlgorithmRequestScope.md)
  - [ProtocolAlgorithmResponseScope](docs/ProtocolAlgorithmResponseScope.md)
@@ -1941,10 +2260,10 @@ Class | Method | HTTP request | Description
  - [ProtocolOAuth](docs/ProtocolOAuth.md)
  - [ProtocolOidc](docs/ProtocolOidc.md)
  - [ProtocolSaml](docs/ProtocolSaml.md)
- - [ProtocolType](docs/ProtocolType.md)
  - [ProviderType](docs/ProviderType.md)
  - [Provisioning](docs/Provisioning.md)
  - [ProvisioningAction](docs/ProvisioningAction.md)
+ - [ProvisioningCapability](docs/ProvisioningCapability.md)
  - [ProvisioningConditions](docs/ProvisioningConditions.md)
  - [ProvisioningConnectionAuthScheme](docs/ProvisioningConnectionAuthScheme.md)
  - [ProvisioningConnectionOauthAuthScheme](docs/ProvisioningConnectionOauthAuthScheme.md)
@@ -1965,6 +2284,14 @@ Class | Method | HTTP request | Description
  - [ProvisioningGroupsAction](docs/ProvisioningGroupsAction.md)
  - [ProvisioningSuspendedAction](docs/ProvisioningSuspendedAction.md)
  - [ProvisioningSuspendedCondition](docs/ProvisioningSuspendedCondition.md)
+ - [ProvisioningTaskAction](docs/ProvisioningTaskAction.md)
+ - [ProvisioningTaskAssignmentType](docs/ProvisioningTaskAssignmentType.md)
+ - [ProvisioningTaskOutcome](docs/ProvisioningTaskOutcome.md)
+ - [ProvisioningTaskReason](docs/ProvisioningTaskReason.md)
+ - [ProximityProvider](docs/ProximityProvider.md)
+ - [ProximityProviderAuthenticatorCharacteristics](docs/ProximityProviderAuthenticatorCharacteristics.md)
+ - [ProximityProviderListInner](docs/ProximityProviderListInner.md)
+ - [PublicAppInstance](docs/PublicAppInstance.md)
  - [PushMethodKeyProtection](docs/PushMethodKeyProtection.md)
  - [PushProvider](docs/PushProvider.md)
  - [RateLimitAdminNotifications](docs/RateLimitAdminNotifications.md)
@@ -1980,6 +2307,17 @@ Class | Method | HTTP request | Description
  - [RealmProfile](docs/RealmProfile.md)
  - [RecoveryQuestionCredential](docs/RecoveryQuestionCredential.md)
  - [RefreshToken](docs/RefreshToken.md)
+ - [RegistrationAuthority](docs/RegistrationAuthority.md)
+ - [RegistrationAuthorityChallengeType](docs/RegistrationAuthorityChallengeType.md)
+ - [RegistrationAuthorityConfigInfo](docs/RegistrationAuthorityConfigInfo.md)
+ - [RegistrationAuthorityList](docs/RegistrationAuthorityList.md)
+ - [RegistrationAuthorityProtocol](docs/RegistrationAuthorityProtocol.md)
+ - [RegistrationAuthorityStatus](docs/RegistrationAuthorityStatus.md)
+ - [RegistrationGrant](docs/RegistrationGrant.md)
+ - [RegistrationGrantRequest](docs/RegistrationGrantRequest.md)
+ - [RegistrationGrantStatus](docs/RegistrationGrantStatus.md)
+ - [RegistrationGrantStatusFilter](docs/RegistrationGrantStatusFilter.md)
+ - [RegistrationGrantType](docs/RegistrationGrantType.md)
  - [RegistrationInlineHook](docs/RegistrationInlineHook.md)
  - [RegistrationInlineHookCommand](docs/RegistrationInlineHookCommand.md)
  - [RegistrationInlineHookPPData](docs/RegistrationInlineHookPPData.md)
@@ -2055,6 +2393,7 @@ Class | Method | HTTP request | Description
  - [RoleGovernance](docs/RoleGovernance.md)
  - [RoleGovernanceResource](docs/RoleGovernanceResource.md)
  - [RoleGovernanceResources](docs/RoleGovernanceResources.md)
+ - [RoleGovernanceResourcesLinks](docs/RoleGovernanceResourcesLinks.md)
  - [RoleGovernanceSource](docs/RoleGovernanceSource.md)
  - [RoleGovernanceSourceLinks](docs/RoleGovernanceSourceLinks.md)
  - [RoleTarget](docs/RoleTarget.md)
@@ -2083,12 +2422,6 @@ Class | Method | HTTP request | Description
  - [SAMLPayLoadDataContextAllOfProtocol](docs/SAMLPayLoadDataContextAllOfProtocol.md)
  - [SAMLPayLoadDataContextAllOfProtocolIssuer](docs/SAMLPayLoadDataContextAllOfProtocolIssuer.md)
  - [SAMLPayloadExecute](docs/SAMLPayloadExecute.md)
- - [STSServiceAccountConnection](docs/STSServiceAccountConnection.md)
- - [STSServiceAccountConnectionCreatable](docs/STSServiceAccountConnectionCreatable.md)
- - [STSServiceAccountConnectionCreatableServiceAccount](docs/STSServiceAccountConnectionCreatableServiceAccount.md)
- - [STSVaultSecretConnection](docs/STSVaultSecretConnection.md)
- - [STSVaultSecretConnectionCreatable](docs/STSVaultSecretConnectionCreatable.md)
- - [STSVaultSecretConnectionCreatableSecret](docs/STSVaultSecretConnectionCreatableSecret.md)
  - [SafeBrowsingProtectionLevel](docs/SafeBrowsingProtectionLevel.md)
  - [SalesforceApplication](docs/SalesforceApplication.md)
  - [SalesforceApplicationSettings](docs/SalesforceApplicationSettings.md)
@@ -2098,7 +2431,7 @@ Class | Method | HTTP request | Description
  - [Saml11ApplicationSettings](docs/Saml11ApplicationSettings.md)
  - [Saml11ApplicationSettingsSignOn](docs/Saml11ApplicationSettingsSignOn.md)
  - [SamlAcsEndpoint](docs/SamlAcsEndpoint.md)
- - [SamlAcsInner](docs/SamlAcsInner.md)
+ - [SamlAcsUrlsInner](docs/SamlAcsUrlsInner.md)
  - [SamlAlgorithms](docs/SamlAlgorithms.md)
  - [SamlApplication](docs/SamlApplication.md)
  - [SamlApplicationSettings](docs/SamlApplicationSettings.md)
@@ -2111,10 +2444,12 @@ Class | Method | HTTP request | Description
  - [SamlCredentials](docs/SamlCredentials.md)
  - [SamlEndpointType](docs/SamlEndpointType.md)
  - [SamlEndpoints](docs/SamlEndpoints.md)
+ - [SamlGroupsInner](docs/SamlGroupsInner.md)
  - [SamlNameIdFormat](docs/SamlNameIdFormat.md)
  - [SamlRelayState](docs/SamlRelayState.md)
  - [SamlRelayStateFormat](docs/SamlRelayStateFormat.md)
  - [SamlRequestAlgorithm](docs/SamlRequestAlgorithm.md)
+ - [SamlRequestDigestAlgorithm](docs/SamlRequestDigestAlgorithm.md)
  - [SamlRequestSignatureAlgorithm](docs/SamlRequestSignatureAlgorithm.md)
  - [SamlResponseAlgorithm](docs/SamlResponseAlgorithm.md)
  - [SamlResponseSignatureAlgorithm](docs/SamlResponseSignatureAlgorithm.md)
@@ -2131,10 +2466,11 @@ Class | Method | HTTP request | Description
  - [ScimScimServerConfig](docs/ScimScimServerConfig.md)
  - [ScimScimServerConfigChangePassword](docs/ScimScimServerConfigChangePassword.md)
  - [ScimScimServerConfigPatch](docs/ScimScimServerConfigPatch.md)
- - [ScopeCondition](docs/ScopeCondition.md)
  - [ScopeResourceHrefObject](docs/ScopeResourceHrefObject.md)
  - [ScreenLockComplexity](docs/ScreenLockComplexity.md)
  - [ScreenLockType](docs/ScreenLockType.md)
+ - [ScriptInvokeRequest](docs/ScriptInvokeRequest.md)
+ - [ScriptInvokeResponse](docs/ScriptInvokeResponse.md)
  - [SecurePasswordStoreApplication](docs/SecurePasswordStoreApplication.md)
  - [SecurePasswordStoreApplicationSettings](docs/SecurePasswordStoreApplicationSettings.md)
  - [SecurePasswordStoreApplicationSettingsApplication](docs/SecurePasswordStoreApplicationSettingsApplication.md)
@@ -2155,8 +2491,17 @@ Class | Method | HTTP request | Description
  - [SecurityEventsProviderSettingsResponse](docs/SecurityEventsProviderSettingsResponse.md)
  - [SecurityEventsProviderSettingsSSFCompliant](docs/SecurityEventsProviderSettingsSSFCompliant.md)
  - [SeedEnum](docs/SeedEnum.md)
+ - [SelectiveRenewalRequest](docs/SelectiveRenewalRequest.md)
+ - [SelectiveRenewalResponse](docs/SelectiveRenewalResponse.md)
  - [SelfAssignedStatus](docs/SelfAssignedStatus.md)
  - [SelfServicePasswordResetAction](docs/SelfServicePasswordResetAction.md)
+ - [SelfServiceRegistrationEmailDomainsCondition](docs/SelfServiceRegistrationEmailDomainsCondition.md)
+ - [SelfServiceRegistrationEmailDomainsValue](docs/SelfServiceRegistrationEmailDomainsValue.md)
+ - [SelfServiceRegistrationPolicy](docs/SelfServiceRegistrationPolicy.md)
+ - [SelfServiceRegistrationPolicyRule](docs/SelfServiceRegistrationPolicyRule.md)
+ - [SelfServiceRegistrationPolicyRuleActions](docs/SelfServiceRegistrationPolicyRuleActions.md)
+ - [SelfServiceRegistrationPolicyRuleConditions](docs/SelfServiceRegistrationPolicyRuleConditions.md)
+ - [SelfServiceRegistrationPolicyRuleRegistration](docs/SelfServiceRegistrationPolicyRuleRegistration.md)
  - [ServiceAccount](docs/ServiceAccount.md)
  - [ServiceAccountDetailsAppAccount](docs/ServiceAccountDetailsAppAccount.md)
  - [ServiceAccountDetailsAppAccountSub](docs/ServiceAccountDetailsAppAccountSub.md)
@@ -2171,9 +2516,18 @@ Class | Method | HTTP request | Description
  - [SessionIdentityProvider](docs/SessionIdentityProvider.md)
  - [SessionIdentityProviderType](docs/SessionIdentityProviderType.md)
  - [SessionStatus](docs/SessionStatus.md)
+ - [SessionViolationDetectionPolicy](docs/SessionViolationDetectionPolicy.md)
+ - [SessionViolationDetectionPolicyEvaluation](docs/SessionViolationDetectionPolicyEvaluation.md)
+ - [SessionViolationDetectionPolicyRule](docs/SessionViolationDetectionPolicyRule.md)
+ - [SessionViolationDetectionPolicyRuleAllOfActions](docs/SessionViolationDetectionPolicyRuleAllOfActions.md)
+ - [SessionViolationDetectionPolicyRuleAllOfActionsSessionViolationDetection](docs/SessionViolationDetectionPolicyRuleAllOfActionsSessionViolationDetection.md)
+ - [SessionViolationDetectionPolicyRuleAllOfConditions](docs/SessionViolationDetectionPolicyRuleAllOfConditions.md)
+ - [SessionViolationDetectionRiskScoreCondition](docs/SessionViolationDetectionRiskScoreCondition.md)
  - [ShowSignInWithOV](docs/ShowSignInWithOV.md)
  - [SignInPage](docs/SignInPage.md)
  - [SignInPageAllOfWidgetCustomizations](docs/SignInPageAllOfWidgetCustomizations.md)
+ - [SignInPageRoot](docs/SignInPageRoot.md)
+ - [SignInPageRootAllOfEmbedded](docs/SignInPageRootAllOfEmbedded.md)
  - [SignInPageTouchPointVariant](docs/SignInPageTouchPointVariant.md)
  - [SignOnInlineHook](docs/SignOnInlineHook.md)
  - [SigningAlgorithm](docs/SigningAlgorithm.md)
@@ -2193,21 +2547,31 @@ Class | Method | HTTP request | Description
  - [SloParticipate](docs/SloParticipate.md)
  - [SmsTemplate](docs/SmsTemplate.md)
  - [SmsTemplateType](docs/SmsTemplateType.md)
+ - [SmtpAuthType](docs/SmtpAuthType.md)
  - [SocialAuthToken](docs/SocialAuthToken.md)
  - [SourceLinks](docs/SourceLinks.md)
  - [SourceLinksAllOfSchema](docs/SourceLinksAllOfSchema.md)
+ - [SpiffeTrustDomainRegistration](docs/SpiffeTrustDomainRegistration.md)
  - [SplunkEdition](docs/SplunkEdition.md)
  - [SsfTransmitterCaepSessionRevokedEvent](docs/SsfTransmitterCaepSessionRevokedEvent.md)
  - [SsfTransmitterSecurityEventSubject](docs/SsfTransmitterSecurityEventSubject.md)
  - [Sso](docs/Sso.md)
+ - [SsoCapability](docs/SsoCapability.md)
  - [SsprPrimaryRequirement](docs/SsprPrimaryRequirement.md)
  - [SsprRequirement](docs/SsprRequirement.md)
+ - [SsprSettings](docs/SsprSettings.md)
  - [SsprStepUpRequirement](docs/SsprStepUpRequirement.md)
  - [StandardRole](docs/StandardRole.md)
  - [StandardRoleAssignmentSchema](docs/StandardRoleAssignmentSchema.md)
  - [StandardRoleEmbedded](docs/StandardRoleEmbedded.md)
  - [StandardRoleEmbeddedTargets](docs/StandardRoleEmbeddedTargets.md)
  - [StandardRoleEmbeddedTargetsCatalog](docs/StandardRoleEmbeddedTargetsCatalog.md)
+ - [StartOrgFailback200Response](docs/StartOrgFailback200Response.md)
+ - [StartOrgFailback200ResponseResultsInner](docs/StartOrgFailback200ResponseResultsInner.md)
+ - [StartOrgFailbackRequest](docs/StartOrgFailbackRequest.md)
+ - [StartOrgFailover200Response](docs/StartOrgFailover200Response.md)
+ - [StartOrgFailover200ResponseResultsInner](docs/StartOrgFailover200ResponseResultsInner.md)
+ - [StartOrgFailoverRequest](docs/StartOrgFailoverRequest.md)
  - [StreamConfiguration](docs/StreamConfiguration.md)
  - [StreamConfigurationAud](docs/StreamConfigurationAud.md)
  - [StreamConfigurationCreateRequest](docs/StreamConfigurationCreateRequest.md)
@@ -2220,11 +2584,15 @@ Class | Method | HTTP request | Description
  - [SubmissionActions](docs/SubmissionActions.md)
  - [SubmissionCapabilities](docs/SubmissionCapabilities.md)
  - [SubmissionCapability](docs/SubmissionCapability.md)
+ - [SubmissionCapabilityEnhanced](docs/SubmissionCapabilityEnhanced.md)
+ - [SubmissionPersona](docs/SubmissionPersona.md)
  - [SubmissionRequest](docs/SubmissionRequest.md)
  - [SubmissionResponse](docs/SubmissionResponse.md)
  - [SubmissionResponseAppContactDetailsInner](docs/SubmissionResponseAppContactDetailsInner.md)
- - [SubmissionResponseConfigInner](docs/SubmissionResponseConfigInner.md)
- - [SubmissionResponseGlobalTokenRevocation](docs/SubmissionResponseGlobalTokenRevocation.md)
+ - [SubmissionSupportCapabilityInfo](docs/SubmissionSupportCapabilityInfo.md)
+ - [SubmissionSupportInfo](docs/SubmissionSupportInfo.md)
+ - [SubmissionSupportProtocolInfo](docs/SubmissionSupportProtocolInfo.md)
+ - [SubmissionSupportProtocolUnsupportedReason](docs/SubmissionSupportProtocolUnsupportedReason.md)
  - [Subscription](docs/Subscription.md)
  - [SubscriptionLinks](docs/SubscriptionLinks.md)
  - [SubscriptionStatus](docs/SubscriptionStatus.md)
@@ -2234,9 +2602,15 @@ Class | Method | HTTP request | Description
  - [SupportedMethodsSettings](docs/SupportedMethodsSettings.md)
  - [SwaApplicationSettings](docs/SwaApplicationSettings.md)
  - [SwaApplicationSettingsApplication](docs/SwaApplicationSettingsApplication.md)
+ - [SyncPasswordTask](docs/SyncPasswordTask.md)
+ - [SyncPasswordTaskAction](docs/SyncPasswordTaskAction.md)
+ - [SyncPasswordTaskActionRequest](docs/SyncPasswordTaskActionRequest.md)
+ - [SyncPasswordTaskOutcome](docs/SyncPasswordTaskOutcome.md)
  - [TacAuthenticatorEnrollment](docs/TacAuthenticatorEnrollment.md)
  - [TelephonyRequest](docs/TelephonyRequest.md)
  - [TelephonyRequestData](docs/TelephonyRequestData.md)
+ - [TelephonyRequestDataContext](docs/TelephonyRequestDataContext.md)
+ - [TelephonyRequestDataContextApp](docs/TelephonyRequestDataContextApp.md)
  - [TelephonyRequestDataMessageProfile](docs/TelephonyRequestDataMessageProfile.md)
  - [TelephonyRequestDataUserProfile](docs/TelephonyRequestDataUserProfile.md)
  - [TelephonyRequestExecute](docs/TelephonyRequestExecute.md)
@@ -2246,10 +2620,14 @@ Class | Method | HTTP request | Description
  - [TempPassword](docs/TempPassword.md)
  - [TenantSettings](docs/TenantSettings.md)
  - [TestInfo](docs/TestInfo.md)
+ - [TestInfoApiServiceTestConfiguration](docs/TestInfoApiServiceTestConfiguration.md)
  - [TestInfoOidcTestConfiguration](docs/TestInfoOidcTestConfiguration.md)
  - [TestInfoSamlTestConfiguration](docs/TestInfoSamlTestConfiguration.md)
  - [TestInfoScimTestConfiguration](docs/TestInfoScimTestConfiguration.md)
  - [TestInfoTestAccount](docs/TestInfoTestAccount.md)
+ - [TestInfoXaaTestConfiguration](docs/TestInfoXaaTestConfiguration.md)
+ - [TestInstance](docs/TestInstance.md)
+ - [TestInstanceLinks](docs/TestInstanceLinks.md)
  - [ThemeResponse](docs/ThemeResponse.md)
  - [ThirdPartyAdminSetting](docs/ThirdPartyAdminSetting.md)
  - [ThreatInsightConfiguration](docs/ThreatInsightConfiguration.md)
@@ -2261,6 +2639,7 @@ Class | Method | HTTP request | Description
  - [TokenHookResponseCommandsInnerValueInner](docs/TokenHookResponseCommandsInnerValueInner.md)
  - [TokenHookResponseCommandsInnerValueInnerValue](docs/TokenHookResponseCommandsInnerValueInnerValue.md)
  - [TokenHookResponseError](docs/TokenHookResponseError.md)
+ - [TokenInlineHookGrantType](docs/TokenInlineHookGrantType.md)
  - [TokenPayLoad](docs/TokenPayLoad.md)
  - [TokenPayLoadData](docs/TokenPayLoadData.md)
  - [TokenPayLoadDataAccess](docs/TokenPayLoadDataAccess.md)
@@ -2289,7 +2668,9 @@ Class | Method | HTTP request | Description
  - [UIElementOptions](docs/UIElementOptions.md)
  - [UISchemaObject](docs/UISchemaObject.md)
  - [UISchemasResponseObject](docs/UISchemasResponseObject.md)
- - [UpdateAIAgentRequest](docs/UpdateAIAgentRequest.md)
+ - [UnconfirmedUserResponseSchema](docs/UnconfirmedUserResponseSchema.md)
+ - [UnconfirmedUserResponseSchemaUsersInner](docs/UnconfirmedUserResponseSchemaUsersInner.md)
+ - [UniversalLogoutCapability](docs/UniversalLogoutCapability.md)
  - [UpdateDefaultProvisioningConnectionForApplicationRequest](docs/UpdateDefaultProvisioningConnectionForApplicationRequest.md)
  - [UpdateDomain](docs/UpdateDomain.md)
  - [UpdateEmailDomain](docs/UpdateEmailDomain.md)
@@ -2340,6 +2721,9 @@ Class | Method | HTTP request | Description
  - [UserFactorSMSProfile](docs/UserFactorSMSProfile.md)
  - [UserFactorSecurityQuestion](docs/UserFactorSecurityQuestion.md)
  - [UserFactorSecurityQuestionProfile](docs/UserFactorSecurityQuestionProfile.md)
+ - [UserFactorSignedNonce](docs/UserFactorSignedNonce.md)
+ - [UserFactorSignedNonceProfile](docs/UserFactorSignedNonceProfile.md)
+ - [UserFactorSignedNonceProfileKey](docs/UserFactorSignedNonceProfileKey.md)
  - [UserFactorStatus](docs/UserFactorStatus.md)
  - [UserFactorSupported](docs/UserFactorSupported.md)
  - [UserFactorToken](docs/UserFactorToken.md)
@@ -2367,8 +2751,15 @@ Class | Method | HTTP request | Description
  - [UserFactorWebAuthnProfile](docs/UserFactorWebAuthnProfile.md)
  - [UserFactorWebProfile](docs/UserFactorWebProfile.md)
  - [UserFactorYubikeyOtpToken](docs/UserFactorYubikeyOtpToken.md)
- - [UserGetSingleton](docs/UserGetSingleton.md)
- - [UserGetSingletonAllOfEmbedded](docs/UserGetSingletonAllOfEmbedded.md)
+ - [UserIdentificationFastpassSettings](docs/UserIdentificationFastpassSettings.md)
+ - [UserIdentificationPasskeySettings](docs/UserIdentificationPasskeySettings.md)
+ - [UserIdentificationPolicy](docs/UserIdentificationPolicy.md)
+ - [UserIdentificationPolicyRule](docs/UserIdentificationPolicyRule.md)
+ - [UserIdentificationPolicyRuleActions](docs/UserIdentificationPolicyRuleActions.md)
+ - [UserIdentificationPolicyRuleConditions](docs/UserIdentificationPolicyRuleConditions.md)
+ - [UserIdentificationPolicyRuleIdentification](docs/UserIdentificationPolicyRuleIdentification.md)
+ - [UserIdentificationSecurityMethods](docs/UserIdentificationSecurityMethods.md)
+ - [UserIdentificationSettings](docs/UserIdentificationSettings.md)
  - [UserIdentifierConditionEvaluatorPattern](docs/UserIdentifierConditionEvaluatorPattern.md)
  - [UserIdentifierMatchType](docs/UserIdentifierMatchType.md)
  - [UserIdentifierPolicyRuleCondition](docs/UserIdentifierPolicyRuleCondition.md)
@@ -2432,12 +2823,17 @@ Class | Method | HTTP request | Description
  - [UserTypeLinksAllOfSchema](docs/UserTypeLinksAllOfSchema.md)
  - [UserTypePostRequest](docs/UserTypePostRequest.md)
  - [UserTypePutRequest](docs/UserTypePutRequest.md)
+ - [UserTypeRef](docs/UserTypeRef.md)
  - [UserVerificationEnum](docs/UserVerificationEnum.md)
+ - [UserVerificationEnumEnrollment](docs/UserVerificationEnumEnrollment.md)
+ - [UserVerificationEnumForVerify](docs/UserVerificationEnumForVerify.md)
+ - [UserVerificationMethodEnum](docs/UserVerificationMethodEnum.md)
  - [UsersLink](docs/UsersLink.md)
  - [UsersUpdateRequestSchema](docs/UsersUpdateRequestSchema.md)
  - [ValidationDetail](docs/ValidationDetail.md)
  - [ValidationDetailProvider](docs/ValidationDetailProvider.md)
  - [VerificationMethod](docs/VerificationMethod.md)
+ - [VerifyCredentialsRequest](docs/VerifyCredentialsRequest.md)
  - [WebAuthnAttachmentEnum](docs/WebAuthnAttachmentEnum.md)
  - [WebAuthnCredRequest](docs/WebAuthnCredRequest.md)
  - [WebAuthnCredResponse](docs/WebAuthnCredResponse.md)
@@ -2445,6 +2841,7 @@ Class | Method | HTTP request | Description
  - [WebAuthnRpId](docs/WebAuthnRpId.md)
  - [WebAuthnRpIdDomain](docs/WebAuthnRpIdDomain.md)
  - [WebAuthnRpIdDomainDnsRecord](docs/WebAuthnRpIdDomainDnsRecord.md)
+ - [WebAuthnSettingResidentKeyRequirement](docs/WebAuthnSettingResidentKeyRequirement.md)
  - [WellKnownAppAuthenticatorConfiguration](docs/WellKnownAppAuthenticatorConfiguration.md)
  - [WellKnownAppAuthenticatorConfigurationSettings](docs/WellKnownAppAuthenticatorConfigurationSettings.md)
  - [WellKnownOrgMetadata](docs/WellKnownOrgMetadata.md)
@@ -2462,14 +2859,29 @@ Class | Method | HTTP request | Description
  - [WellKnownURIsRootEmbeddedAppleAppSiteAssociation](docs/WellKnownURIsRootEmbeddedAppleAppSiteAssociation.md)
  - [WellKnownURIsRootEmbeddedAssetlinksJson](docs/WellKnownURIsRootEmbeddedAssetlinksJson.md)
  - [WellKnownURIsRootLinks](docs/WellKnownURIsRootLinks.md)
+ - [WidgetConfiguration](docs/WidgetConfiguration.md)
+ - [WidgetConfigurationBrandColors](docs/WidgetConfigurationBrandColors.md)
+ - [WidgetConfigurationFeatures](docs/WidgetConfigurationFeatures.md)
+ - [WidgetConfigurationHelpLinks](docs/WidgetConfigurationHelpLinks.md)
+ - [WidgetConfigurationHelpLinksFactorPage](docs/WidgetConfigurationHelpLinksFactorPage.md)
+ - [WidgetConfigurationTheme](docs/WidgetConfigurationTheme.md)
+ - [WidgetConfigurationThemeTokens](docs/WidgetConfigurationThemeTokens.md)
  - [WidgetGeneration](docs/WidgetGeneration.md)
+ - [WindowsOSAccountProfile](docs/WindowsOSAccountProfile.md)
  - [WorkflowActionProvider](docs/WorkflowActionProvider.md)
  - [WorkflowAvailableActionProvider](docs/WorkflowAvailableActionProvider.md)
  - [WorkflowsValidationDetailProvider](docs/WorkflowsValidationDetailProvider.md)
- - [WorkflowsValidationErrorType](docs/WorkflowsValidationErrorType.md)
  - [WsFederationApplication](docs/WsFederationApplication.md)
  - [WsFederationApplicationSettings](docs/WsFederationApplicationSettings.md)
  - [WsFederationApplicationSettingsApplication](docs/WsFederationApplicationSettingsApplication.md)
+ - [XAAResourceServer](docs/XAAResourceServer.md)
+ - [Xaa](docs/Xaa.md)
+ - [XaaCapability](docs/XaaCapability.md)
+ - [XaaConformanceLogSlot](docs/XaaConformanceLogSlot.md)
+ - [XaaRequestingApp](docs/XaaRequestingApp.md)
+ - [XaaResourceApp](docs/XaaResourceApp.md)
+ - [XaaResourceRegistration](docs/XaaResourceRegistration.md)
+ - [XaaSupportedIdentityProviderType](docs/XaaSupportedIdentityProviderType.md)
  - [ZoomUsApplication](docs/ZoomUsApplication.md)
  - [ZoomUsApplicationSettings](docs/ZoomUsApplicationSettings.md)
  - [ZoomUsApplicationSettingsApplication](docs/ZoomUsApplicationSettingsApplication.md)
@@ -2496,11 +2908,9 @@ Authentication schemes defined for the API:
 - **Type**: OAuth
 - **Flow**: accessCode
 - **Authorization URL**: /oauth2/v1/authorize
-- **Scopes**:
+- **Scopes**: 
  - **okta.agentPools.manage**: Allows the app to create and manage agent pools in your Okta organization
  - **okta.agentPools.read**: Allows the app to read agent pools in your Okta organization
- - **okta.aiAgents.manage**: Allows the app to manage AI agents in your Okta organization.
- - **okta.aiAgents.read**: Allows the app to read information about AI agents in your Okta organization.
  - **okta.apiTokens.manage**: Allows the app to manage API Tokens in your Okta organization
  - **okta.apiTokens.read**: Allows the app to read API Tokens in your Okta organization
  - **okta.appGrants.manage**: Allows the app to create and manage grants in your Okta organization
@@ -2510,16 +2920,25 @@ Authentication schemes defined for the API:
  - **okta.apps.manage**: Allows the app to create and manage Apps in your Okta organization
  - **okta.apps.read**: Allows the app to read information about Apps in your Okta organization
  - **okta.authenticators.manage**: Allows the app to manage all authenticators. For example, enrollments or resets.
- - **okta.authenticators.manage.self**: Allows the app to manage a user's own authenticators. For example, enrollments or resets.
  - **okta.authenticators.read**: Allows the app to read org authenticators information
  - **okta.authorizationServers.manage**: Allows the app to create and manage Authorization Servers in your Okta organization
  - **okta.authorizationServers.read**: Allows the app to read information about Authorization Servers in your Okta organization
  - **okta.behaviors.manage**: Allows the app to create and manage behavior detection rules in your Okta organization
- - **okta.behaviors.read**: Allows the app to read behavior detection rules in your Okta organization
+ - **okta.behaviors.read**: Allows the app to read behavior detection rules in your Okta org
+ - **okta.botProtection.manage**: Allows the app to manage bot protection configuration in your Okta org
+ - **okta.botProtection.read**: Allows the app to read bot protection configuration in your Okta org
  - **okta.brands.manage**: Allows the app to create and manage Brands and Themes in your Okta organization
  - **okta.brands.read**: Allows the app to read information about Brands and Themes in your Okta organization
+ - **okta.breachedCredentialProtection.manage**: Allows the app to manage breached credential protection configuration in your Okta org
+ - **okta.breachedCredentialProtection.read**: Allows the app to read breached credential protection configuration in your Okta org
  - **okta.captchas.manage**: Allows the app to create and manage CAPTCHAs in your Okta organization
  - **okta.captchas.read**: Allows the app to read information about CAPTCHAs in your Okta organization
+ - **okta.certificateAuthorities.manage**: Allows the app to manage Certificate Authorities and their mappings in your Okta organization
+ - **okta.certificateAuthorities.read**: Allows the app to read Certificate Authorities and their mappings in your Okta organization
+ - **okta.clients.manage**: Allows the app to manage information about OAuth clients.
+ - **okta.clients.read**: Allows the app to read information about OAuth clients in your Okta organization.
+ - **okta.customTelephonyProvider.manage**: Allows the app to create and manage custom telephony provider credentials
+ - **okta.customTelephonyProvider.read**: Allows the app to read custom telephony provider credentials
  - **okta.deviceAssurance.manage**: Allows the app to manage device assurances
  - **okta.deviceAssurance.read**: Allows the app to read device assurances
  - **okta.deviceIntegrations.manage**: Allows the app to manage device integrations
@@ -2529,6 +2948,8 @@ Authentication schemes defined for the API:
  - **okta.devices.manage**: Allows the app to manage device status transitions and delete a device
  - **okta.devices.read**: Allows the app to read the existing device's profile and search devices
  - **okta.directories.groups.manage**: Allows the app to manage AD/LDAP groups for your Okta organization
+ - **okta.directories.groups.read**: Allows the app to read AD/LDAP groups for your Okta organization
+ - **okta.directories.scripts.manage**: Allows the app to invoke scripts via the AD Agents configured in your Okta organization
  - **okta.domains.manage**: Allows the app to manage custom Domains for your Okta organization
  - **okta.domains.read**: Allows the app to read information about custom Domains for your Okta organization
  - **okta.dr.manage**: Allows the app to manage disaster recovery
@@ -2541,6 +2962,7 @@ Authentication schemes defined for the API:
  - **okta.eventHooks.read**: Allows the app to read information about Event Hooks in your Okta organization
  - **okta.features.manage**: Allows the app to create and manage Features in your Okta organization
  - **okta.features.read**: Allows the app to read information about Features in your Okta organization
+ - **okta.governance.labels.read**: Allows the app to read governance labels in your Okta organization
  - **okta.groups.manage**: Allows the app to create and manage groups in your Okta organization
  - **okta.groups.read**: Allows the app to read information about groups and their members in your Okta organization
  - **okta.identitySources.manage**: Allows the custom identity sources to manage user entities in your Okta organization
@@ -2554,23 +2976,16 @@ Authentication schemes defined for the API:
  - **okta.logStreams.manage**: Allows the app to create and manage log streams in your Okta organization
  - **okta.logStreams.read**: Allows the app to read information about log streams in your Okta organization
  - **okta.logs.read**: Allows the app to read information about System Log entries in your Okta organization
- - **okta.manifests.manage**: Allows the app to manage OIN submissions in your Okta organization
- - **okta.manifests.read**: Allows the app to read OIN submissions in your Okta organization
  - **okta.networkZones.manage**: Allows the app to create and manage Network Zones in your Okta organization
  - **okta.networkZones.read**: Allows the app to read Network Zones in your Okta organization
  - **okta.oauthIntegrations.manage**: Allows the app to create and manage API service Integration instances in your Okta organization
  - **okta.oauthIntegrations.read**: Allows the app to read API service Integration instances in your Okta organization
- - **okta.operations.read**: Allows the app to read the status of asynchronous operations in your Okta organization
  - **okta.orgs.manage**: Allows the app to manage organization-specific details for your Okta organization
  - **okta.orgs.read**: Allows the app to read organization-specific details about your Okta organization
- - **okta.personal.adminSettings.manage**: Allows the app to manage the personal admin settings for the signed-in user
- - **okta.personal.adminSettings.read**: Allows the app to read the personal admin settings for the signed-in user
  - **okta.policies.manage**: Allows the app to manage policies in your Okta organization
  - **okta.policies.read**: Allows the app to read information about policies in your Okta organization
  - **okta.principalRateLimits.manage**: Allows the app to create and manage Principal Rate Limits in your Okta organization
  - **okta.principalRateLimits.read**: Allows the app to read information about Principal Rate Limits in your Okta organization
- - **okta.privilegedResources.manage**: Allows the app to create privileged resources and manage their details
- - **okta.privilegedResources.read**: Allows the app to read the details of existing privileged resources
  - **okta.profileMappings.manage**: Allows the app to manage user profile mappings in your Okta organization
  - **okta.profileMappings.read**: Allows the app to read user profile mappings in your Okta organization
  - **okta.pushProviders.manage**: Allows the app to create and manage push notification providers such as APNs and FCM
@@ -2581,19 +2996,20 @@ Authentication schemes defined for the API:
  - **okta.realmAssignments.read**: Allows a user to read realm assignments
  - **okta.realms.manage**: Allows the app to create new realms and to manage their details
  - **okta.realms.read**: Allows the app to read the existing realms and their details
- - **okta.riskEvents.manage**: (Deprecated) Allows the app to publish risk events to your Okta organization
- - **okta.riskProviders.manage**: (Deprecated) Allows the app to create and manage risk provider integrations in your Okta organization
- - **okta.riskProviders.read**: (Deprecated) Allows the app to read all risk provider integrations in your Okta organization
  - **okta.roles.manage**: Allows the app to manage administrative role assignments for users in your Okta organization. Delegated admins with this permission can only manage user credential fields and not the credential values themselves.
- - **okta.roles.read**: Allows the app to read administrative role assignments for users in your Okta organization. Delegated admins with this permission can only manage user credential fields and not the credential values themselves.
+ - **okta.roles.read**: Allows the app to read administrative role assignments for users in your Okta organization. Delegated admins with this permission can only read user credential fields and not the credential values themselves.
  - **okta.schemas.manage**: Allows the app to create and manage Schemas in your Okta organization
  - **okta.schemas.read**: Allows the app to read information about Schemas in your Okta organization
  - **okta.securityEventsProviders.manage**: Allows the app to create and manage Security Events Providers in your Okta organization
  - **okta.securityEventsProviders.read**: Allows the app to read information about Security Events Providers in your Okta organization
  - **okta.serviceAccounts.manage**: Allows the app to manage service accounts in your Okta organization
+ - **okta.serviceAccounts.okta.manage**: Allows the app to manage Okta managed user accounts in your Okta org
+ - **okta.serviceAccounts.okta.read**: Allows the app to read Okta managed user accounts in your Okta org
  - **okta.serviceAccounts.read**: Allows the app to read service accounts in your Okta organization
  - **okta.sessions.manage**: Allows the app to manage all sessions in your Okta organization
  - **okta.sessions.read**: Allows the app to read all sessions in your Okta organization
+ - **okta.spiffe.manage**: Allows the app to create and manage SPIFFE trust domain registrations in your Okta organization
+ - **okta.spiffe.read**: Allows the app to read SPIFFE trust domain registrations in your Okta organization
  - **okta.templates.manage**: Allows the app to manage all custom templates in your Okta organization
  - **okta.templates.read**: Allows the app to read all custom templates in your Okta organization
  - **okta.threatInsights.manage**: Allows the app to manage all ThreatInsight configurations in your Okta organization
@@ -2607,9 +3023,12 @@ Authentication schemes defined for the API:
  - **okta.userTypes.manage**: Allows the app to manage user types in your Okta org
  - **okta.userTypes.read**: Allows the app to read user types in your Okta org
  - **okta.users.manage**: Allows the app to create new users and to manage all users' profile and credentials information
- - **okta.users.manage.self**: Allows the app to manage the signed-in user's profile and credentials
  - **okta.users.read**: Allows the app to read the existing users' profiles and credentials
- - **okta.users.read.self**: Allows the app to read the signed-in user's profile and credentials
  - **ssf.manage**: Allows the app to create and manage Shared Signals Framework (SSF) in your Okta organization
  - **ssf.read**: Allows the app to read information about Shared Signals Framework (SSF) in your Okta organization
+
+
+## Author
+
+devex-public@okta.com
 

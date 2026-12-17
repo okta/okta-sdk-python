@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,13 +26,12 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
+from okta.models.identity_provider_capability import IdentityProviderCapability
 from okta.models.identity_provider_issuer_mode import IdentityProviderIssuerMode
 from okta.models.identity_provider_links import IdentityProviderLinks
 from okta.models.identity_provider_policy import IdentityProviderPolicy
@@ -47,6 +46,19 @@ class IdentityProvider(BaseModel):
     IdentityProvider
     """  # noqa: E501
 
+    capabilities: Optional[List[IdentityProviderCapability]] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="oie"></x-lifecycle></x-lifecycle-container>The capabilities '
+                    'of an OIDC IdP. This array is only supported for `OIDC` IdPs. * Set `capabilities` to `["XAA"]` for an '
+                    'IdP that only issues Identity Assertion JWT Authorization Grants (ID-JAGs) for Cross App Access (XAA). '
+                    'With `["XAA"]`, `protocol.endpoints.authorization`, `protocol.endpoints.token`, and '
+                    '`protocol.credentials.client.client_secret` aren\'t required. `protocol.issuer` and '
+                    '`protocol.endpoints.jwks` are still required. * Set `capabilities` to `["SSO", "XAA"]` for an IdP that '
+                    'signs users in to Okta and also issues ID-JAGs for XAA. All the standard OIDC IdP properties are '
+                    'required.  Setting `capabilities` doesn\'t enable XAA for the IdP. To accept ID-JAGs from the IdP, set '
+                    'its IdP usage to **Cross App Access only** or **SSO and Cross App Access** in the Admin Console.  You '
+                    'can\'t set `capabilities` to `["XAA"]` on an IdP whose IdP usage includes SSO or factor authentication.',
+    )
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the object was created"
     )
@@ -69,6 +81,7 @@ class IdentityProvider(BaseModel):
     type: Optional[IdentityProviderType] = None
     links: Optional[IdentityProviderLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
+        "capabilities",
         "created",
         "id",
         "issuerMode",
@@ -174,6 +187,7 @@ class IdentityProvider(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "capabilities": obj.get("capabilities"),
                 "created": obj.get("created"),
                 "id": obj.get("id"),
                 "issuerMode": obj.get("issuerMode"),

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,8 +33,8 @@ from typing_extensions import Self
 
 class WebAuthnCredRequest(BaseModel):
     """
-    Credential request object for the initialized credential, along with the enrollment and key identifiers to associate
-    with the credential
+    Credential request object for the initialized credential, along with the enrollment and key identifiers to associate with
+    the credential
     """  # noqa: E501
 
     authenticator_enrollment_id: Optional[StrictStr] = Field(

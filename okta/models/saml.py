@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,15 +25,14 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
-from okta.models.saml_acs_inner import SamlAcsInner
+from okta.models.saml_acs_urls_inner import SamlAcsUrlsInner
 from okta.models.saml_claims_inner import SamlClaimsInner
+from okta.models.saml_groups_inner import SamlGroupsInner
 
 
 class Saml(BaseModel):
@@ -41,32 +40,40 @@ class Saml(BaseModel):
     SAML configuration details
     """  # noqa: E501
 
-    acs: Annotated[List[SamlAcsInner], Field(min_length=1)] = Field(
+    acs_urls: Annotated[List[SamlAcsUrlsInner], Field(min_length=1)] = Field(
         description="List of Assertion Consumer Service (ACS) URLs. The default ACS URL is required and is indicated by a "
-        "null `index` value. You can use the org-level variables you defined in the `config` array in the URL. "
-        "For example: `https://${org.subdomain}.example.com/saml/login`"
+                    "null `index` value. You can use the org-level variables you defined in the `config` array in the URL. "
+                    "For example: `https://${org.subdomain}.example.com/saml/login`",
+        alias="acsUrls",
     )
     claims: Optional[List[SamlClaimsInner]] = Field(
         default=None,
         description="Attribute statements to appear in the Okta SAML assertion",
     )
-    doc: StrictStr = Field(
-        description="The URL to your customer-facing instructions for configuring your SAML integration. See [Customer "
-        "configuration document guidelines]("
-        "https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-document"
-        "-guidelines)."
+    doc: Optional[StrictStr] = Field(
+        default=None,
+        description="The URL to your customer-facing instructions for configuring your SAML integration. Required for ISV "
+                    "submissions. See [Customer configuration document "
+                    "guidelines](https://developer.okta.com/docs/guides/submit-app-prereq/main/#customer-configuration-"
+                    "document-guidelines).",
     )
     entity_id: StrictStr = Field(
         description="Globally unique name for your SAML entity. For instance, your Identity Provider (IdP) or Service "
-        "Provider (SP) URL.",
+                    "Provider (SP) URL.",
         alias="entityId",
     )
-    groups: Optional[List[StrictStr]] = Field(
+    groups: Optional[List[SamlGroupsInner]] = Field(
         default=None,
         description="Defines the group attribute names for the SAML assertion statement. Okta inserts the list of Okta user "
-        "groups into the attribute names in the statement.",
+                    "groups into the attribute names in the statement.",
     )
-    __properties: ClassVar[List[str]] = ["acs", "claims", "doc", "entityId", "groups"]
+    __properties: ClassVar[List[str]] = [
+        "acsUrls",
+        "claims",
+        "doc",
+        "entityId",
+        "groups",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,13 +112,13 @@ class Saml(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in acs (list)
+        # override the default output from pydantic by calling `to_dict()` of each item in acs_urls (list)
         _items = []
-        if self.acs:
-            for _item in self.acs:
+        if self.acs_urls:
+            for _item in self.acs_urls:
                 if _item:
                     _items.append(_item.to_dict())
-            _dict["acs"] = _items
+            _dict["acsUrls"] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in claims (list)
         _items = []
         if self.claims:
@@ -119,6 +126,13 @@ class Saml(BaseModel):
                 if _item:
                     _items.append(_item.to_dict())
             _dict["claims"] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in groups (list)
+        _items = []
+        if self.groups:
+            for _item in self.groups:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict["groups"] = _items
         return _dict
 
     @classmethod
@@ -132,9 +146,9 @@ class Saml(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "acs": (
-                    [SamlAcsInner.from_dict(_item) for _item in obj["acs"]]
-                    if obj.get("acs") is not None
+                "acsUrls": (
+                    [SamlAcsUrlsInner.from_dict(_item) for _item in obj["acsUrls"]]
+                    if obj.get("acsUrls") is not None
                     else None
                 ),
                 "claims": (
@@ -144,7 +158,11 @@ class Saml(BaseModel):
                 ),
                 "doc": obj.get("doc"),
                 "entityId": obj.get("entityId"),
-                "groups": obj.get("groups"),
+                "groups": (
+                    [SamlGroupsInner.from_dict(_item) for _item in obj["groups"]]
+                    if obj.get("groups") is not None
+                    else None
+                ),
             }
         )
         return _obj

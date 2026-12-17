@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import ConfigDict, Field
 
@@ -36,25 +34,25 @@ from okta.models.authenticator_method_base import AuthenticatorMethodBase
 from okta.models.authenticator_method_property import AuthenticatorMethodProperty
 
 if TYPE_CHECKING:
-    from okta.models.authenticator_method_with_verifiable_properties import (
-        AuthenticatorMethodWithVerifiableProperties,
-    )
-    from okta.models.authenticator_method_simple import AuthenticatorMethodSimple
+    from okta.models.authenticator_method_nfc import AuthenticatorMethodNfc
     from okta.models.authenticator_method_otp import AuthenticatorMethodOtp
     from okta.models.authenticator_method_push import AuthenticatorMethodPush
     from okta.models.authenticator_method_signed_nonce import (
         AuthenticatorMethodSignedNonce,
     )
+    from okta.models.authenticator_method_simple import AuthenticatorMethodSimple
     from okta.models.authenticator_method_tac import AuthenticatorMethodTac
     from okta.models.authenticator_method_totp import AuthenticatorMethodTotp
     from okta.models.authenticator_method_web_authn import AuthenticatorMethodWebAuthn
+    from okta.models.authenticator_method_with_verifiable_properties import (
+        AuthenticatorMethodWithVerifiableProperties,
+    )
 
 
-class AuthenticatorMethodWithVerifiableProperties(AuthenticatorMethodBase):  # noqa: F811
+class AuthenticatorMethodWithVerifiableProperties(AuthenticatorMethodBase):  # noqa: F811  # fmt: skip
     """
     AuthenticatorMethodWithVerifiableProperties
     """  # noqa: E501
-
     verifiable_properties: Optional[List[AuthenticatorMethodProperty]] = Field(
         default=None, alias="verifiableProperties"
     )
@@ -80,6 +78,7 @@ class AuthenticatorMethodWithVerifiableProperties(AuthenticatorMethodBase):  # n
         "duo": "AuthenticatorMethodWithVerifiableProperties",
         "email": "AuthenticatorMethodSimple",
         "idp": "AuthenticatorMethodWithVerifiableProperties",
+        "nfc_pin": "AuthenticatorMethodNfc",
         "otp": "AuthenticatorMethodOtp",
         "password": "AuthenticatorMethodSimple",
         "push": "AuthenticatorMethodPush",
@@ -117,6 +116,7 @@ class AuthenticatorMethodWithVerifiableProperties(AuthenticatorMethodBase):  # n
             AuthenticatorMethodWithVerifiableProperties,
             AuthenticatorMethodSimple,
             AuthenticatorMethodWithVerifiableProperties,
+            AuthenticatorMethodNfc,
             AuthenticatorMethodOtp,
             AuthenticatorMethodSimple,
             AuthenticatorMethodPush,
@@ -165,6 +165,7 @@ class AuthenticatorMethodWithVerifiableProperties(AuthenticatorMethodBase):  # n
             AuthenticatorMethodWithVerifiableProperties,
             AuthenticatorMethodSimple,
             AuthenticatorMethodWithVerifiableProperties,
+            AuthenticatorMethodNfc,
             AuthenticatorMethodOtp,
             AuthenticatorMethodSimple,
             AuthenticatorMethodPush,
@@ -202,6 +203,11 @@ class AuthenticatorMethodWithVerifiableProperties(AuthenticatorMethodBase):  # n
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AuthenticatorMethodWithVerifiableProperties.from_dict(obj)
+        if object_type == "AuthenticatorMethodNfc":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AuthenticatorMethodNfc.from_dict(obj)
         if object_type == "AuthenticatorMethodOtp":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:

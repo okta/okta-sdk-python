@@ -1,12 +1,12 @@
 # AppConfig
 
-Additional app configuration for group push mappings. Currently only required for Active Directory.
+Additional app configuration for group push mappings. Currently only required for Active Directory or Office 365.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | [**AppConfigType**](AppConfigType.md) |  | [optional] 
+**type** | [**AppConfigType**](AppConfigType.md) |  | 
 
 ## Example
 

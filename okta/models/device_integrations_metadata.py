@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -24,15 +24,9 @@ from __future__ import annotations
 
 import json
 import pprint
-from typing import Any
-from typing import Union, Set, Optional, Dict
+from typing import Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.device_integrations_metadata_one_of import (
@@ -125,14 +119,16 @@ class DeviceIntegrationsMetadata(BaseModel):
             raise ValueError(
                 "Multiple matches found when setting `actual_instance` in DeviceIntegrationsMetadata with oneOf schemas: "
                 "DeviceIntegrationsMetadataOneOf, DeviceIntegrationsMetadataOneOf1, DeviceIntegrationsMetadataOneOf2. "
-                "Details: " + ", ".join(error_messages)
+                "Details: "
+                + ", ".join(error_messages)
             )
         elif match == 0:
             # no match
             raise ValueError(
                 "No match found when setting `actual_instance` in DeviceIntegrationsMetadata with oneOf schemas: "
                 "DeviceIntegrationsMetadataOneOf, DeviceIntegrationsMetadataOneOf1, DeviceIntegrationsMetadataOneOf2. "
-                "Details: " + ", ".join(error_messages)
+                "Details: "
+                + ", ".join(error_messages)
             )
         else:
             return v
@@ -186,7 +182,8 @@ class DeviceIntegrationsMetadata(BaseModel):
             raise ValueError(
                 "No match found when deserializing the JSON string into DeviceIntegrationsMetadata with oneOf schemas: "
                 "DeviceIntegrationsMetadataOneOf, DeviceIntegrationsMetadataOneOf1, DeviceIntegrationsMetadataOneOf2. "
-                "Details: " + ", ".join(error_messages)
+                "Details: "
+                + ", ".join(error_messages)
             )
         else:
             return instance

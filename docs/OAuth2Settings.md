@@ -6,9 +6,11 @@ OAuth 2.0 configuration used for authType `OAUTH2`
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**authorize_endpoint** | **str** | The URL to the authorization server&#39;s authorization endpoint | 
-**client_id** | **str** | The OAuth 2.0 client identifier | 
-**client_secret** | **str** | The OAuth 2.0 client secret | 
+**authorize_endpoint** | **str** | The URL to the authorization server&#39;s authorize endpoint. Not required when &#x60;grantType&#x60; is &#x60;CLIENT_CREDENTIALS&#x60;, which has no authorize step. | [optional] 
+**client_id** | **str** | The OAuth 2.0 client identifier. This property isn&#39;t required if &#x60;grantType&#x60; is &#x60;CLIENT_CREDENTIALS&#x60; because client ID is provided from the app instance instead of the app integration. | [optional] 
+**client_secret** | **str** | The OAuth 2.0 client secret. This property isn&#39;t required if &#x60;grantType&#x60; is  &#x60;CLIENT_CREDENTIALS&#x60; because client secret is provided from the app instance instead  of the app integration. | [optional] 
+**grant_type** | [**OAuth2GrantType**](OAuth2GrantType.md) |  | [optional] 
+**public_key** | [**OAuth2SettingsPublicKey**](OAuth2SettingsPublicKey.md) |  | [optional] 
 **scopes** | **List[str]** | List of OAuth 2.0 scopes | [optional] 
 **token_endpoint** | **str** | The URL to the authorization server&#39;s token endpoint | 
 

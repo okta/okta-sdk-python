@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
 from okta.models.user_factor import UserFactor
@@ -43,7 +42,9 @@ class UserFactorSecurityQuestion(UserFactor):
     UserFactorSecurityQuestion
     """  # noqa: E501
 
+    factor_type: Optional[Any] = Field(default=None, alias="factorType")
     profile: Optional[UserFactorSecurityQuestionProfile] = None
+    provider: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = [
         "created",
         "factorType",
@@ -56,6 +57,16 @@ class UserFactorSecurityQuestion(UserFactor):
         "_embedded",
         "_links",
     ]
+
+    @field_validator("provider")
+    def provider_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["OKTA"]):
+            raise ValueError("must be one of enum values ('OKTA')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -107,6 +118,11 @@ class UserFactorSecurityQuestion(UserFactor):
                 _dict["_links"] = self.links.to_dict()
             else:
                 _dict["_links"] = self.links
+
+        # set to None if factor_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.factor_type is None and "factor_type" in self.model_fields_set:
+            _dict["factorType"] = None
 
         return _dict
 

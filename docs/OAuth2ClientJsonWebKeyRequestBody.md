@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **alg** | **str** | Algorithm used in the key | [optional] 
 **e** | **str** | RSA key value (exponent) for key binding | [optional] 
-**kid** | **str** | Unique identifier of the JSON Web Key in the OAUth 2.0 Client&#39;s JWKS | [optional] 
+**kid** | **str** | Unique identifier of the JSON Web Key in the OAuth 2.0 client&#39;s JWKS | [optional] 
 **kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | [optional] 
 **n** | **str** | RSA key value (modulus) for key binding | [optional] 
-**status** | **str** | Status of the OAuth 2.0 Client JSON Web Key | [optional] 
+**status** | **str** | Status of the OAuth 2.0 client JSON Web Key | [optional] 
 **use** | **str** | Acceptable use of the JSON Web Key | [optional] 
 
 ## Example

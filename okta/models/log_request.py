@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -43,9 +42,9 @@ class LogRequest(BaseModel):
 
     ip_chain: Optional[List[LogIpAddress]] = Field(
         default=None,
-        description="If the incoming request passes through any proxies, the IP addresses of those proxies are stored here "
-        "in the format of clientIp, proxy1, proxy2, and so on. This field is useful when working with trusted "
-        "proxies.",
+        description="If the incoming request passes through any proxies, the IP addresses of those proxies are stored here in "
+                    "the format of clientIp, proxy1, proxy2, and so on. This field is useful when working with trusted "
+                    "proxies.",
         alias="ipChain",
     )
     __properties: ClassVar[List[str]] = ["ipChain"]

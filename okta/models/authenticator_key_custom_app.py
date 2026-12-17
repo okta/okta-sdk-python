@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field, StrictBool
 from typing_extensions import Self
@@ -48,15 +47,17 @@ class AuthenticatorKeyCustomApp(AuthenticatorSimple):
 
     agree_to_terms: Optional[StrictBool] = Field(
         default=None,
-        description="A value of `true` indicates that the administrator accepts the [terms]("
-        "https://www.okta.com/privacy-policy/) for creating a new authenticator. Okta requires that you accept "
-        "the terms when creating a new `custom_app` authenticator. Other authenticators don't require this field.",
+        description="A value of `true` indicates that the administrator accepts the "
+                    "[terms](https://www.okta.com/privacy-policy/) for creating a new authenticator. Okta requires that you "
+                    "accept the terms when creating a new `custom_app` authenticator. Other authenticators don't require this "
+                    "field.",
         alias="agreeToTerms",
     )
     provider: Optional[AuthenticatorKeyCustomAppAllOfProvider] = None
     settings: Optional[AuthenticatorKeyCustomAppAllOfSettings] = None
     __properties: ClassVar[List[str]] = [
         "created",
+        "description",
         "id",
         "key",
         "lastUpdated",
@@ -141,6 +142,7 @@ class AuthenticatorKeyCustomApp(AuthenticatorSimple):
         _obj = cls.model_validate(
             {
                 "created": obj.get("created"),
+                "description": obj.get("description"),
                 "id": obj.get("id"),
                 "key": obj.get("key"),
                 "lastUpdated": obj.get("lastUpdated"),

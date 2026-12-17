@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -35,8 +34,8 @@ from typing_extensions import Self
 class PasswordImportRequestDataAction(BaseModel):
     """
     This object specifies the default action Okta is set to take. Okta takes this action if your external service sends an
-    empty HTTP 204 response. You can override the default action by returning a commands object in your response specifying
-    the action to take.
+    empty HTTP 204 response. You can override the default action by returning a commands object in your response specifying the
+    action to take.
     """  # noqa: E501
 
     credential: Optional[StrictStr] = Field(

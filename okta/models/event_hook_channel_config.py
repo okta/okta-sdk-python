@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -48,8 +47,8 @@ class EventHookChannelConfig(BaseModel):
     headers: Optional[List[Optional[EventHookChannelConfigHeader]]] = Field(
         default=None,
         description="Optional list of key/value pairs for headers that can be sent with the request to the external service. "
-        "For example, `X-Other-Header` is an example of an optional header, with a value of `my-header-value`, "
-        "that you want Okta to pass to your external service.",
+                    "For example, `X-Other-Header` is an example of an optional header, with a value of `my-header-value`, "
+                    "that you want Okta to pass to your external service.",
     )
     method: Optional[StrictStr] = Field(
         default=None, description="The method of the Okta event hook request"

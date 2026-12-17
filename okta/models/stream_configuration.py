@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.stream_configuration_aud import StreamConfigurationAud
 from okta.models.stream_configuration_delivery import StreamConfigurationDelivery
@@ -46,8 +44,8 @@ class StreamConfiguration(BaseModel):
     events_delivered: Optional[List[StrictStr]] = Field(
         default=None,
         description="The events (mapped by the array of event type URIs) that the transmitter actually delivers to the SSF "
-        "Stream.  A read-only parameter that is set by the transmitter. If this parameter is included in the "
-        "request, the value must match the expected value from the transmitter.",
+                    "stream.  A read-only parameter that is set by the transmitter. If this parameter is included in the "
+                    "request, the value must match the expected value from the transmitter.",
     )
     events_requested: Annotated[
         List[Annotated[str, Field(strict=True, max_length=256)]], Field(max_length=50)
@@ -57,27 +55,27 @@ class StreamConfiguration(BaseModel):
     events_supported: Optional[List[StrictStr]] = Field(
         default=None,
         description="An array of event type URIs that the transmitter supports.  A read-only parameter that is set by the "
-        "transmitter. If this parameter is included in the request, the value must match the expected value from "
-        "the transmitter.",
+                    "transmitter. If this parameter is included in the request, the value must match the expected value from "
+                    "the transmitter.",
     )
     format: Optional[StrictStr] = Field(
         default=None,
-        description="The Subject Identifier format expected for any SET transmitted.",
+        description="The subject identifier format expected for any SET transmitted.",
     )
     iss: Optional[StrictStr] = Field(
         default=None,
-        description="The issuer used in Security Event Tokens (SETs). This value is set as `iss` in the claim.  A read-only "
-        "parameter that is set by the transmitter. If this parameter is included in the request, the value must "
-        "match the expected value from the transmitter.",
+        description="The issuer used in security event tokens (SETs). This value is set as `iss` in the claim.  A read-only "
+                    "parameter that is set by the transmitter. If this parameter is included in the request, the value must "
+                    "match the expected value from the transmitter.",
     )
     min_verification_interval: Optional[StrictInt] = Field(
         default=None,
         description="The minimum amount of time, in seconds, between two verification requests.  A read-only parameter that "
-        "is set by the transmitter. If this parameter is included in the request, the value must match the "
-        "expected value from the transmitter.",
+                    "is set by the transmitter. If this parameter is included in the request, the value must match the "
+                    "expected value from the transmitter.",
     )
     stream_id: Optional[StrictStr] = Field(
-        default=None, description="The ID of the SSF Stream configuration"
+        default=None, description="The ID of the SSF stream configuration"
     )
     __properties: ClassVar[List[str]] = [
         "aud",

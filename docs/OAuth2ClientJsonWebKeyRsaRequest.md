@@ -6,14 +6,11 @@ An RSA signing key
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**e** | **str** | RSA key value (exponent) for key binding | 
-**kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | [optional] 
-**n** | **str** | RSA key value (modulus) for key binding | 
-**kid** | **str** | Unique identifier of the JSON Web Key in the OAuth 2.0 client&#39;s JWKS | [optional] 
+**kid** | **str** | Unique identifier of the JSON Web Key in the OAUth 2.0 client&#39;s JWKS | [optional] 
 **status** | **str** | Status of the OAuth 2.0 client JSON Web Key | [optional] [default to 'ACTIVE']
-**alg** | **str** | Algorithm used in the key | [optional] 
-**use** | **str** | Acceptable use of the JSON Web Key | [optional] 
-**discriminator** | **object** |  | [optional] 
+**e** | **str** | RSA key value (exponent) for key binding | [optional] 
+**kty** | **str** | Cryptographic algorithm family for the certificate&#39;s key pair | [optional] 
+**n** | **str** | RSA key value (modulus) for key binding | [optional] 
 
 ## Example
 

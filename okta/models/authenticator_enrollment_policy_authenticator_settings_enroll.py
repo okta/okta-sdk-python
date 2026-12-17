@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,10 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing_extensions import Self
 
 from okta.models.authenticator_enrollment_policy_authenticator_status import (
@@ -36,6 +35,9 @@ from okta.models.authenticator_enrollment_policy_authenticator_status import (
 )
 from okta.models.enrollment_policy_authenticator_grace_period import (
     EnrollmentPolicyAuthenticatorGracePeriod,
+)
+from okta.models.enrollment_policy_authenticator_promotion import (
+    EnrollmentPolicyAuthenticatorPromotion,
 )
 
 
@@ -48,10 +50,30 @@ class AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll(BaseModel):
         default=AuthenticatorEnrollmentPolicyAuthenticatorStatus.NOT_ALLOWED,
         alias="self",
     )
+    auto_enroll: Optional[StrictBool] = Field(
+        default=None,
+        description='<x-lifecycle class="oie"></x-lifecycle> Controls whether the email authenticator is automatically '
+                    'enrolled for users during sign-up, user account creation, or if the user\'s profile email address is '
+                    'changed or updated.    * `true` or `null`: The email authenticator is auto-enrolled. This is the default '
+                    'behavior for the email authenticator in Identity Engine.   * `false`: The email authenticator '
+                    'auto-enrollment is skipped. Users see email as an optional authenticator during enrollment and can '
+                    'choose to skip it.    > **Note:** `autoEnroll` can only be set to `false` when '
+                    '[`self`](/openapi/okta-management/management/tags/policy/other/createpolicy#other/createpolicy/'
+                    't=request&path=&d=1/settings/authenticators/enroll/self) is `OPTIONAL` or `NOT_ALLOWED`. This property '
+                    'is only available if the Email auto-enrollment and recovery control [self-service '
+                    'EA](/openapi/okta-management/guides/release-lifecycle/#early-access-ea) feature is enabled.',
+        alias="autoEnroll",
+    )
     grace_period: Optional[EnrollmentPolicyAuthenticatorGracePeriod] = Field(
         default=None, alias="gracePeriod"
     )
-    __properties: ClassVar[List[str]] = ["self", "gracePeriod"]
+    promotion: Optional[EnrollmentPolicyAuthenticatorPromotion] = None
+    __properties: ClassVar[List[str]] = [
+        "self",
+        "autoEnroll",
+        "gracePeriod",
+        "promotion",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +119,18 @@ class AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll(BaseModel):
             else:
                 _dict["gracePeriod"] = self.grace_period
 
+        # override the default output from pydantic by calling `to_dict()` of promotion
+        if self.promotion:
+            if not isinstance(self.promotion, dict):
+                _dict["promotion"] = self.promotion.to_dict()
+            else:
+                _dict["promotion"] = self.promotion
+
+        # set to None if auto_enroll (nullable) is None
+        # and model_fields_set contains the field
+        if self.auto_enroll is None and "auto_enroll" in self.model_fields_set:
+            _dict["autoEnroll"] = None
+
         return _dict
 
     @classmethod
@@ -111,11 +145,17 @@ class AuthenticatorEnrollmentPolicyAuthenticatorSettingsEnroll(BaseModel):
         _obj = cls.model_validate(
             {
                 "self": obj.get("self"),
+                "autoEnroll": obj.get("autoEnroll"),
                 "gracePeriod": (
                     EnrollmentPolicyAuthenticatorGracePeriod.from_dict(
                         obj["gracePeriod"]
                     )
                     if obj.get("gracePeriod") is not None
+                    else None
+                ),
+                "promotion": (
+                    EnrollmentPolicyAuthenticatorPromotion.from_dict(obj["promotion"])
+                    if obj.get("promotion") is not None
                     else None
                 ),
             }

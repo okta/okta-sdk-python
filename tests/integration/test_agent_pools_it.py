@@ -92,7 +92,7 @@ class TestAgentPoolsResource:
             # Get agent pool update settings
             settings, _, err = await client.get_agent_pools_update_settings(pool_id)
             assert err is None
-            assert isinstance(settings, models.AgentPoolUpdateSetting)
+            assert isinstance(settings, models.AgentPoolUpdateSettingResponse)
 
     @pytest.mark.vcr()
     @pytest.mark.asyncio
@@ -127,7 +127,8 @@ class TestAgentPoolsResource:
             assert err is None
 
             # Update settings with basic configuration
-            updated_settings = models.AgentPoolUpdateSetting(
+            updated_settings = models.AgentPoolUpdateSettingRequest(
+                agent_type=models.AgentType.AD,
                 pool_id=pool_id,
                 continue_on_error=True,
                 release_channel=models.ReleaseChannel.GA,
@@ -138,7 +139,7 @@ class TestAgentPoolsResource:
                 pool_id, updated_settings
             )
             assert err is None
-            assert isinstance(result, models.AgentPoolUpdateSetting)
+            assert isinstance(result, models.AgentPoolUpdateSettingResponse)
 
     @pytest.mark.vcr()
     @pytest.mark.asyncio
@@ -159,15 +160,18 @@ class TestAgentPoolsResource:
                 models.ReleaseChannel.EA,
                 models.ReleaseChannel.TEST,
             ]:
-                updated_settings = models.AgentPoolUpdateSetting(
-                    pool_id=pool_id, continue_on_error=False, release_channel=channel
+                updated_settings = models.AgentPoolUpdateSettingRequest(
+                    agent_type=models.AgentType.AD,
+                    pool_id=pool_id,
+                    continue_on_error=False,
+                    release_channel=channel,
                 )
 
                 result, _, err = await client.update_agent_pools_update_settings(
                     pool_id, updated_settings
                 )
                 assert err is None
-                assert isinstance(result, models.AgentPoolUpdateSetting)
+                assert isinstance(result, models.AgentPoolUpdateSettingResponse)
 
     @pytest.mark.vcr()
     @pytest.mark.asyncio

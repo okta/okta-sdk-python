@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,8 +30,8 @@ from typing_extensions import Self
 
 class PolicySubjectMatchType(str, Enum):
     """
-    Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed
-    IdP username
+    Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP
+    username
     """
 
     """

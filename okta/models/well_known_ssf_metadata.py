@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -44,7 +43,7 @@ class WellKnownSSFMetadata(BaseModel):
         description="An array of JSON objects that specify the authorization scheme properties supported by the transmitter",
     )
     configuration_endpoint: Optional[StrictStr] = Field(
-        default=None, description="The URL of the SSF Stream configuration endpoint"
+        default=None, description="The URL of the SSF stream configuration endpoint"
     )
     default_subjects: Optional[StrictStr] = Field(
         default=None,
@@ -55,19 +54,19 @@ class WellKnownSSFMetadata(BaseModel):
     )
     issuer: Optional[StrictStr] = Field(
         default=None,
-        description="The issuer used in Security Event Tokens. This value is set as `iss` in the claim.",
+        description="The issuer used in security event tokens. This value is set as `iss` in the claim.",
     )
     jwks_uri: Optional[StrictStr] = Field(
         default=None,
         description="The URL of the JSON Web Key Set (JWKS) that contains the signing keys for validating the signatures of "
-        "Security Event Tokens (SETs)",
+                    "security event tokens (SETs)",
     )
     spec_version: Optional[StrictStr] = Field(
         default=None,
         description="The version identifying the implementer's draft or final specification implemented by the transmitter",
     )
     verification_endpoint: Optional[StrictStr] = Field(
-        default=None, description="The URL of the SSF Stream verification endpoint"
+        default=None, description="The URL of the SSF stream verification endpoint"
     )
     __properties: ClassVar[List[str]] = [
         "authorization_schemes",

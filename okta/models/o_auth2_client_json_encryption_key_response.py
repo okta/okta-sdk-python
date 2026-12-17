@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -36,12 +35,31 @@ from okta.models.o_auth_client_secret_links import OAuthClientSecretLinks
 
 class OAuth2ClientJsonEncryptionKeyResponse(BaseModel):
     """
-    <x-lifecycle-container><x-lifecycle class=\"ea\"></x-lifecycle></x-lifecycle-container>A [JSON Web Key (JWK)](
-    https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses an encryption key to
-    encrypt an ID token JWT minted by the org authorization server or custom authorization server. Okta supports only RSA
-    keys for encrypting tokens.
+    A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses an
+    encryption key to encrypt an ID token JWT minted by the org authorization server or custom authorization server. Okta
+    supports only RSA keys for encrypting tokens.
     """  # noqa: E501
 
+    kid: Optional[StrictStr] = Field(
+        default=None,
+        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
+    )
+    status: Optional[StrictStr] = Field(
+        default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
+    )
+    created: Optional[StrictStr] = Field(
+        default=None,
+        description="Timestamp when the OAuth 2.0 client JSON Web Key was created",
+    )
+    id: Optional[StrictStr] = Field(
+        default=None, description="The unique ID of the OAuth client JSON Web Key"
+    )
+    last_updated: Optional[StrictStr] = Field(
+        default=None,
+        description="Timestamp when the OAuth 2.0 client JSON Web Key was updated",
+        alias="lastUpdated",
+    )
+    links: Optional[OAuthClientSecretLinks] = Field(default=None, alias="_links")
     e: Optional[StrictStr] = Field(
         default=None, description="RSA key value (exponent) for key binding"
     )
@@ -55,26 +73,6 @@ class OAuth2ClientJsonEncryptionKeyResponse(BaseModel):
     use: Optional[StrictStr] = Field(
         default=None, description="Acceptable use of the JSON Web Key"
     )
-    kid: Optional[StrictStr] = Field(
-        default=None,
-        description="Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS",
-    )
-    status: Optional[StrictStr] = Field(
-        default="ACTIVE", description="Status of the OAuth 2.0 client JSON Web Key"
-    )
-    created: Optional[StrictStr] = Field(
-        default=None,
-        description="Timestamp when the OAuth 2.0 client JSON Web Key was created",
-    )
-    id: Optional[StrictStr] = Field(
-        default=None, description="The unique ID of the OAuth Client JSON Web Key"
-    )
-    last_updated: Optional[StrictStr] = Field(
-        default=None,
-        description="Timestamp when the OAuth 2.0 client JSON Web Key was updated",
-        alias="lastUpdated",
-    )
-    links: Optional[OAuthClientSecretLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
         "kid",
         "status",
@@ -82,7 +80,21 @@ class OAuth2ClientJsonEncryptionKeyResponse(BaseModel):
         "id",
         "lastUpdated",
         "_links",
+        "e",
+        "kty",
+        "n",
+        "use",
     ]
+
+    @field_validator("status")
+    def status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["ACTIVE", "INACTIVE"]):
+            raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
+        return value
 
     @field_validator("kty")
     def kty_validate_enum(cls, value):
@@ -102,16 +114,6 @@ class OAuth2ClientJsonEncryptionKeyResponse(BaseModel):
 
         if value not in set(["enc"]):
             raise ValueError("must be one of enum values ('enc')")
-        return value
-
-    @field_validator("status")
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["ACTIVE", "INACTIVE"]):
-            raise ValueError("must be one of enum values ('ACTIVE', 'INACTIVE')")
         return value
 
     model_config = ConfigDict(
@@ -172,6 +174,16 @@ class OAuth2ClientJsonEncryptionKeyResponse(BaseModel):
         if self.kid is None and "kid" in self.model_fields_set:
             _dict["kid"] = None
 
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict["created"] = None
+
+        # set to None if last_updated (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_updated is None and "last_updated" in self.model_fields_set:
+            _dict["lastUpdated"] = None
+
         return _dict
 
     @classmethod
@@ -197,6 +209,10 @@ class OAuth2ClientJsonEncryptionKeyResponse(BaseModel):
                     if obj.get("_links") is not None
                     else None
                 ),
+                "e": obj.get("e"),
+                "kty": obj.get("kty"),
+                "n": obj.get("n"),
+                "use": obj.get("use"),
             }
         )
         return _obj

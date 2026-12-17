@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **app** | [**AppAndInstancePolicyRuleCondition**](AppAndInstancePolicyRuleCondition.md) |  | [optional] 
 **network** | [**PolicyNetworkCondition**](PolicyNetworkCondition.md) |  | [optional] 
-**platform** | [**PlatformPolicyRuleCondition**](PlatformPolicyRuleCondition.md) |  | [optional] 
+**platform** | [**IdpDiscoveryPlatformPolicyRuleCondition**](IdpDiscoveryPlatformPolicyRuleCondition.md) |  | [optional] 
 **user_identifier** | [**UserIdentifierPolicyRuleCondition**](UserIdentifierPolicyRuleCondition.md) |  | [optional] 
 
 ## Example

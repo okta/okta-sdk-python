@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**value** | **str** | A time duration in ISO 8601 duration format. | [optional] 
 
 ## Example
 

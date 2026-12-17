@@ -7,8 +7,8 @@ Specifies a user identifier condition to match on
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **attribute** | **str** | The name of the profile attribute to match against. Only used when type is &#x60;ATTRIBUTE&#x60;. | [optional] 
-**patterns** | [**List[UserIdentifierConditionEvaluatorPattern]**](UserIdentifierConditionEvaluatorPattern.md) |  | 
-**type** | [**UserIdentifierType**](UserIdentifierType.md) |  | 
+**patterns** | [**List[UserIdentifierConditionEvaluatorPattern]**](UserIdentifierConditionEvaluatorPattern.md) |  | [optional] 
+**type** | [**UserIdentifierType**](UserIdentifierType.md) |  | [optional] 
 
 ## Example
 

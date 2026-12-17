@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,6 +38,7 @@ from okta.models.device_status import DeviceStatus
 from okta.models.links_self_and_full_users_lifecycle import (
     LinksSelfAndFullUsersLifecycle,
 )
+from okta.models.registration_grant import RegistrationGrant
 
 
 class DeviceList(BaseModel):
@@ -50,15 +50,24 @@ class DeviceList(BaseModel):
         default=None, description="Timestamp when the device was created"
     )
     id: Optional[StrictStr] = Field(
-        default=None, description="Unique key for the device"
+        default=None,
+        description="Unique key for the device record. This identifier must be unique across all devices. If two or more "
+                    "physical devices report a non-unique device profile attribute (such as a truncated `profile.udid`), Okta "
+                    "may map them to the same device record (shared `id`), which can cause unexpected behavior.",
     )
     last_updated: Optional[datetime] = Field(
         default=None,
         description="Timestamp when the device record was last updated. Updates occur when Okta collects and saves device "
-        "signals during authentication, and when the lifecycle state of the device changes.",
+                    "signals during authentication, and when the lifecycle state of the device changes.",
         alias="lastUpdated",
     )
     profile: Optional[DeviceProfile] = None
+    registration_grants: Optional[List[RegistrationGrant]] = Field(
+        default=None,
+        description="Registration grants associated with this device. Present only when the device was pre-registered. "
+                    "Omitted (not an empty array) if no grants exist for the device.",
+        alias="registrationGrants",
+    )
     resource_alternate_id: Optional[StrictStr] = Field(
         default=None, alias="resourceAlternateId"
     )
@@ -79,6 +88,7 @@ class DeviceList(BaseModel):
         "id",
         "lastUpdated",
         "profile",
+        "registrationGrants",
         "resourceAlternateId",
         "resourceDisplayName",
         "resourceId",
@@ -147,6 +157,13 @@ class DeviceList(BaseModel):
             else:
                 _dict["profile"] = self.profile
 
+        # override the default output from pydantic by calling `to_dict()` of each item in registration_grants (list)
+        _items = []
+        if self.registration_grants:
+            for _item in self.registration_grants:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict["registrationGrants"] = _items
         # override the default output from pydantic by calling `to_dict()` of resource_display_name
         if self.resource_display_name:
             if not isinstance(self.resource_display_name, dict):
@@ -187,6 +204,14 @@ class DeviceList(BaseModel):
                 "profile": (
                     DeviceProfile.from_dict(obj["profile"])
                     if obj.get("profile") is not None
+                    else None
+                ),
+                "registrationGrants": (
+                    [
+                        RegistrationGrant.from_dict(_item)
+                        for _item in obj["registrationGrants"]
+                    ]
+                    if obj.get("registrationGrants") is not None
                     else None
                 ),
                 "resourceAlternateId": obj.get("resourceAlternateId"),

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**caller_context** | [**CallerContext**](CallerContext.md) |  | [optional] 
 **disk_encryption_type** | [**DeviceAssuranceAndroidPlatformAllOfDiskEncryptionType**](DeviceAssuranceAndroidPlatformAllOfDiskEncryptionType.md) |  | [optional] 
 **jailbreak** | **bool** |  | [optional] 
 **os_version** | [**OSVersion**](OSVersion.md) |  | [optional] 

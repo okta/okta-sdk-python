@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,15 +25,20 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Self
-
-from okta.models.identity_provider_properties_idv_metadata import (
-    IdentityProviderPropertiesIdvMetadata,
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictStr,
+    field_validator,
 )
+from typing_extensions import Annotated, Self
+
+from okta.models.identity_provider_policy_binding import IdentityProviderPolicyBinding
+from okta.models.idv_metadata import IdvMetadata
 
 
 class IdentityProviderProperties(BaseModel):
@@ -44,37 +49,68 @@ class IdentityProviderProperties(BaseModel):
     aal_value: Optional[StrictStr] = Field(
         default=None,
         description="The [authentication assurance level](https://developers.login.gov/oidc/#aal-values) (AAL) value for the "
-        "Login.gov IdP. See [Add a Login.gov IdP](https://developer.okta.com/docs/guides/add-logingov-idp/). "
-        "Applies to `LOGINGOV` and `LOGINGOV_SANDBOX` IdP types.",
+                    "Login.gov IdP. See [Add a Login.gov IdP](https://developer.okta.com/docs/guides/add-logingov-idp/). "
+                    "Applies to `LOGINGOV` and `LOGINGOV_SANDBOX` IdP types.",
         alias="aalValue",
     )
     additional_amr: Optional[List[StrictStr]] = Field(
         default=None,
         description="The additional Assurance Methods References (AMR) values for Smart Card IdPs. Applies to `X509` IdP "
-        "type.",
+                    "type.",
         alias="additionalAmr",
+    )
+    allow_dynamic_user_matching: Optional[StrictBool] = Field(
+        default=False,
+        description="Enables authenticated users to enroll a Smart Card if the users can't be identified using the configured "
+                    "`matchAttribute`. Applies to `X509` IdP type.  > **Note:** Enrollment requires a PIN if the Smart Card "
+                    "is PIN-protected. And enrollment is also blocked if the X.509 certificate contains restricted attributes "
+                    "(`login`, `email`, `secondEmail`, and configured attributes that are used in multiple identifiers).",
+        alias="allowDynamicUserMatching",
+    )
+    allow_user_updates: Optional[StrictBool] = Field(
+        default=False,
+        description="Enables attribute synchronization from the X.509 certificate to the user's Okta profile. If it's set to "
+                    "`true`, Okta overwrites user profile attributes with values found in the X.509 certificate. Applies to "
+                    "`X509` IdP type.  > **Note:** Some attributes are restricted and won't be updated, including `login`, "
+                    "`email`, `secondEmail`, and configured attributes that are used in multiple identifiers.",
+        alias="allowUserUpdates",
     )
     ial_value: Optional[StrictStr] = Field(
         default=None,
         description="The [type of identity verification](https://developers.login.gov/oidc/#ial-values) (IAL) value for the "
-        "Login.gov IdP. See [Add a Login.gov IdP](https://developer.okta.com/docs/guides/add-logingov-idp/). "
-        "Applies to `LOGINGOV` and `LOGINGOV_SANDBOX` IdP types.",
+                    "Login.gov IdP. See [Add a Login.gov IdP](https://developer.okta.com/docs/guides/add-logingov-idp/). "
+                    "Applies to `LOGINGOV` and `LOGINGOV_SANDBOX` IdP types.",
         alias="ialValue",
     )
-    idv_metadata: Optional[IdentityProviderPropertiesIdvMetadata] = Field(
-        default=None, alias="idvMetadata"
-    )
-    inquiry_template_id: StrictStr = Field(
+    idv_metadata: Optional[IdvMetadata] = Field(default=None, alias="idvMetadata")
+    inquiry_template_id: Optional[StrictStr] = Field(
+        default=None,
         description="The ID of the inquiry template from your Persona dashboard. The inquiry template always starts with "
-        "`itmpl`. Applies to the `IDV_PERSONA` IdP type.",
+                    "`itmpl`. Applies to the legacy `IDV_PERSONA` IdP type.",
         alias="inquiryTemplateId",
+    )
+    policy_bindings: Optional[
+        Annotated[List[IdentityProviderPolicyBinding], Field(max_length=5)]
+    ] = Field(
+        default=None,
+        description='<x-lifecycle-container><x-lifecycle class="ea"></x-lifecycle></x-lifecycle-container>Maps certificate '
+                    'policy object identifiers (OIDs) to Authentication Method Reference (AMR) values for Smart Card IdPs. '
+                    'When a user signs in with a certificate whose certificate policies extension contains a mapped OID, Okta '
+                    'includes the mapped AMR values when it evaluates the app sign-in policy. This only applies to the `X509` '
+                    'IdP type.  When a binding matches, Okta uses `sc` and the matched AMR values instead of `additionalAmr`. '
+                    'When no binding matches, Okta uses `additionalAmr`.  Each `identifier` must be unique. You can define at '
+                    'most five bindings.',
+        alias="policyBindings",
     )
     __properties: ClassVar[List[str]] = [
         "aalValue",
         "additionalAmr",
+        "allowDynamicUserMatching",
+        "allowUserUpdates",
         "ialValue",
         "idvMetadata",
         "inquiryTemplateId",
+        "policyBindings",
     ]
 
     @field_validator("additional_amr")
@@ -134,6 +170,13 @@ class IdentityProviderProperties(BaseModel):
             else:
                 _dict["idvMetadata"] = self.idv_metadata
 
+        # override the default output from pydantic by calling `to_dict()` of each item in policy_bindings (list)
+        _items = []
+        if self.policy_bindings:
+            for _item in self.policy_bindings:
+                if _item:
+                    _items.append(_item.to_dict())
+            _dict["policyBindings"] = _items
         # set to None if aal_value (nullable) is None
         # and model_fields_set contains the field
         if self.aal_value is None and "aal_value" in self.model_fields_set:
@@ -148,6 +191,11 @@ class IdentityProviderProperties(BaseModel):
         # and model_fields_set contains the field
         if self.ial_value is None and "ial_value" in self.model_fields_set:
             _dict["ialValue"] = None
+
+        # set to None if policy_bindings (nullable) is None
+        # and model_fields_set contains the field
+        if self.policy_bindings is None and "policy_bindings" in self.model_fields_set:
+            _dict["policyBindings"] = None
 
         return _dict
 
@@ -164,13 +212,31 @@ class IdentityProviderProperties(BaseModel):
             {
                 "aalValue": obj.get("aalValue"),
                 "additionalAmr": obj.get("additionalAmr"),
+                "allowDynamicUserMatching": (
+                    obj.get("allowDynamicUserMatching")
+                    if obj.get("allowDynamicUserMatching") is not None
+                    else False
+                ),
+                "allowUserUpdates": (
+                    obj.get("allowUserUpdates")
+                    if obj.get("allowUserUpdates") is not None
+                    else False
+                ),
                 "ialValue": obj.get("ialValue"),
                 "idvMetadata": (
-                    IdentityProviderPropertiesIdvMetadata.from_dict(obj["idvMetadata"])
+                    IdvMetadata.from_dict(obj["idvMetadata"])
                     if obj.get("idvMetadata") is not None
                     else None
                 ),
                 "inquiryTemplateId": obj.get("inquiryTemplateId"),
+                "policyBindings": (
+                    [
+                        IdentityProviderPolicyBinding.from_dict(_item)
+                        for _item in obj["policyBindings"]
+                    ]
+                    if obj.get("policyBindings") is not None
+                    else None
+                ),
             }
         )
         return _obj

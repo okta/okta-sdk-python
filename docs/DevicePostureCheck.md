@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **created_date** | **str** | Time the device posture check was created | [optional] [readonly] 
 **description** | **str** | Description of the device posture check | [optional] 
 **id** | **str** | The ID of the device posture check | [optional] [readonly] 
-**last_update** | **str** | Time the device posture check was updated | [optional] [readonly] 
+**last_updated** | **str** | Time the device posture check was updated | [optional] [readonly] 
 **last_updated_by** | **str** | User who updated the device posture check | [optional] [readonly] 
 **mapping_type** | [**DevicePostureChecksMappingType**](DevicePostureChecksMappingType.md) |  | [optional] 
 **name** | **str** | Display name of the device posture check | [optional] 

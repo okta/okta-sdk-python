@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -39,8 +38,8 @@ class AuthenticatorKeyCustomAppAllOfProviderConfigurationFcm(BaseModel):
 
     id: Optional[StrictStr] = Field(
         default=None,
-        description="ID of the FCM (Firebase Cloud Messaging Service) [configurations]("
-        "https://developer.okta.com/docs/reference/api/push-providers/)",
+        description="ID of the FCM (Firebase Cloud Messaging Service) "
+                    "[configurations](https://developer.okta.com/docs/reference/api/push-providers/)",
     )
     __properties: ClassVar[List[str]] = ["id"]
 

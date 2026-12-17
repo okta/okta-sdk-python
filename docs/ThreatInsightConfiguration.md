@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **action** | **str** | Specifies how Okta responds to authentication requests from suspicious IP addresses | 
 **created** | **datetime** | Timestamp when the ThreatInsight Configuration object was created | [optional] [readonly] 
-**exclude_zones** | **List[str]** | Accepts a list of [Network Zone](/openapi/okta-management/management/tag/NetworkZone/) IDs. IPs in the excluded network zones aren&#39;t logged or blocked. This ensures that traffic from known, trusted IPs isn&#39;t accidentally logged or blocked. | [optional] 
+**exclude_zones** | **List[str]** | Accepts a list of [Network Zone](/openapi/okta-management/management/tags/networkzone) IDs. IPs in the excluded network zones aren&#39;t logged or blocked. This ensures that traffic from known, trusted IPs isn&#39;t accidentally logged or blocked. | [optional] 
 **last_updated** | **datetime** | Timestamp when the ThreatInsight Configuration object was last updated | [optional] [readonly] 
 **links** | [**LinksSelf**](LinksSelf.md) |  | [optional] 
 

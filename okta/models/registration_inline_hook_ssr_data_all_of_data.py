@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,13 +43,14 @@ class RegistrationInlineHookSSRDataAllOfData(BaseModel):
     context: Optional[RegistrationInlineHookSSRDataAllOfDataContext] = None
     action: Optional[StrictStr] = Field(
         default=None,
-        description="The default action the system will take. Will be `ALLOW`. `DENY` will never be sent to your external "
-        "service.",
+        description="The default action your org takes. By default, this value is set to `ALLOW`. (In the case of orgs with "
+                    "Identity Threat Protection enabled, a value of `DENY` may be set based on threat detection. See "
+                    "[Self-service registration](https://help.okta.com/okta_help.htm?type=oie&id=itp-ssr)).",
     )
     user_profile: Optional[Dict[str, Any]] = Field(
         default=None,
         description="The name-value pairs for each registration-related attribute supplied by the user in the Profile "
-        "Enrollment form.",
+                    "Enrollment form.",
         alias="userProfile",
     )
     __properties: ClassVar[List[str]] = ["context", "action", "userProfile"]

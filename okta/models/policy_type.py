@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,19 +30,13 @@ from typing_extensions import Self
 
 class PolicyType(str, Enum):
     """
-    All Okta orgs contain only one IdP discovery policy with an immutable default rule routing to your org's sign-in page,
-    one entity risk policy, and one session protection policy. Creating or replacing a policy with the `IDP_DISCOVERY` type,
-    the `ENTITY_RISK` type, or the `POST_AUTH_SESSION` type isn't supported. The following policy types are available with
-    Identity Engine: `ACCESS_POLICY`, `PROFILE_ENROLLMENT`, `POST_AUTH_SESSION`, <x-lifecycle class=\"ea\"></x-lifecycle>
-    `DEVICE_SIGNAL_COLLECTION`, `ENTITY_RISK`.
+    All Okta orgs contain only one IdP discovery policy with an immutable default rule routing to your org's sign-in page. All
+    Okta orgs also contain just one entity risk policy, one session protection policy, and one identity claims sourcing policy.
     """
 
     """
     allowed enum values
     """
-    LESS_THAN_X_MINUS_LIFECYCLE_CLASS_EQUAL_BACK_SLASH_DOUBLE_QUOTE_EA_BACK_SLASH_DOUBLE_QUOTE_GREATER_THAN_LESS_THAN_SLASH_X_MINUS_LIFECYCLE_GREATER_THAN__DEVICE_SIGNAL_COLLECTION = (  # noqa: E501
-        '<x-lifecycle class="ea"></x-lifecycle> DEVICE_SIGNAL_COLLECTION'
-    )
     ACCESS_POLICY = "ACCESS_POLICY"
     ENTITY_RISK = "ENTITY_RISK"
     IDP_DISCOVERY = "IDP_DISCOVERY"
@@ -51,6 +45,13 @@ class PolicyType(str, Enum):
     PASSWORD = "PASSWORD"
     POST_AUTH_SESSION = "POST_AUTH_SESSION"
     PROFILE_ENROLLMENT = "PROFILE_ENROLLMENT"
+    DEVICE_SIGNAL_COLLECTION = "DEVICE_SIGNAL_COLLECTION"
+    SESSION_VIOLATION_DETECTION = "SESSION_VIOLATION_DETECTION"
+    CLIENT_UPDATE = "CLIENT_UPDATE"
+    IDENTITY_CLAIM_SOURCING = "IDENTITY_CLAIM_SOURCING"
+    USER_IDENTIFICATION = "USER_IDENTIFICATION"
+    SELF_SERVICE_REGISTRATION = "SELF_SERVICE_REGISTRATION"
+    ATTACK_PROTECTION = "ATTACK_PROTECTION"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

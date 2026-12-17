@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,9 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
@@ -40,11 +38,10 @@ if TYPE_CHECKING:
     from okta.models.fcm_push_provider import FCMPushProvider
 
 
-class PushProvider(BaseModel):
+class PushProvider(BaseModel):  # noqa: F811  # fmt: skip
     """
     PushProvider
     """  # noqa: E501
-
     id: Optional[StrictStr] = Field(
         default=None, description="Unique key for the Push Provider"
     )

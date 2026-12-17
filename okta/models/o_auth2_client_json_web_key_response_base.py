@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,7 +43,7 @@ class OAuth2ClientJsonWebKeyResponseBase(BaseModel):
         description="Timestamp when the OAuth 2.0 client JSON Web Key was created",
     )
     id: Optional[StrictStr] = Field(
-        default=None, description="The unique ID of the OAuth Client JSON Web Key"
+        default=None, description="The unique ID of the OAuth client JSON Web Key"
     )
     last_updated: Optional[StrictStr] = Field(
         default=None,
@@ -106,6 +105,16 @@ class OAuth2ClientJsonWebKeyResponseBase(BaseModel):
                 _dict["_links"] = self.links.to_dict()
             else:
                 _dict["_links"] = self.links
+
+        # set to None if created (nullable) is None
+        # and model_fields_set contains the field
+        if self.created is None and "created" in self.model_fields_set:
+            _dict["created"] = None
+
+        # set to None if last_updated (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_updated is None and "last_updated" in self.model_fields_set:
+            _dict["lastUpdated"] = None
 
         return _dict
 

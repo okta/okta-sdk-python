@@ -7,11 +7,11 @@ The session of the subject was revoked
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **current_ip** | **str** | Current IP of the session | [optional] 
-**current_user_agent** | **str** | Current User Agent of the session | [optional] 
+**current_user_agent** | **str** | Current user agent of the session | [optional] 
 **event_timestamp** | **int** | The time of the event (UNIX timestamp) | 
 **initiating_entity** | **str** | The entity that initiated the event | [optional] 
 **last_known_ip** | **str** | Last known IP of the session | [optional] 
-**last_known_user_agent** | **str** | Last known User Agent of the session | [optional] 
+**last_known_user_agent** | **str** | Last known user agent of the session | [optional] 
 **reason_admin** | [**CaepDeviceComplianceChangeEventReasonAdmin**](CaepDeviceComplianceChangeEventReasonAdmin.md) |  | [optional] 
 **reason_user** | [**CaepDeviceComplianceChangeEventReasonUser**](CaepDeviceComplianceChangeEventReasonUser.md) |  | [optional] 
 **subject** | [**SecurityEventSubject**](SecurityEventSubject.md) |  | 

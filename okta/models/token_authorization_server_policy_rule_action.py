@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing_extensions import Self
@@ -56,8 +55,8 @@ class TokenAuthorizationServerPolicyRuleAction(BaseModel):
     )
     refresh_token_window_minutes: Optional[StrictInt] = Field(
         default=None,
-        description="Timeframe when the refresh token is valid. The minimum is 10 minutes. The maximum is five years (2,628,"
-        "000 minutes).",
+        description="Timeframe when the refresh token is valid. The minimum is 10 minutes. The maximum is five years "
+                    "(2,628,000 minutes).",
         alias="refreshTokenWindowMinutes",
     )
     __properties: ClassVar[List[str]] = [

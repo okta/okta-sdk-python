@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -41,10 +40,10 @@ from okta.models.scheme_application_credentials import SchemeApplicationCredenti
 
 class SalesforceApplication(BaseModel):
     """
-    Schema for the Salesforce app (key name: `salesforce`)  To create a Salesforce app, use the [Create an Application](
-    /openapi/okta-management/management/tag/Application/#tag/Application/operation/createApplication) request with the
-    following parameters in the request body. > **Note:** The Salesforce app only supports `BROWSER_PLUGIN`, `BOOKMARK`,
-    and `SAML_2_0` sign-on modes.
+    Schema for the Salesforce app (key name: `salesforce`)  To create a Salesforce app, use the [Create an
+    Application](/openapi/okta-management/management/tags/application/other/createapplication) request with the following
+    parameters in the request body. > **Note:** The Salesforce app only supports `BROWSER_PLUGIN`, `BOOKMARK`, and `SAML_2_0`
+    sign-on modes.
     """  # noqa: E501
 
     accessibility: Optional[ApplicationAccessibility] = None
@@ -55,7 +54,7 @@ class SalesforceApplication(BaseModel):
     profile: Optional[Dict[str, Dict[str, Any]]] = Field(
         default=None,
         description="Contains any valid JSON schema for specifying properties that can be referenced from a request (only "
-        "available to OAuth 2.0 client apps)",
+                    "available to OAuth 2.0 client apps)",
     )
     sign_on_mode: Optional[StrictStr] = Field(default=None, alias="signOnMode")
     status: Optional[ApplicationLifecycleStatus] = None
@@ -73,6 +72,13 @@ class SalesforceApplication(BaseModel):
         "visibility",
         "settings",
     ]
+
+    @field_validator("name")
+    def name_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(["salesforce"]):
+            raise ValueError("must be one of enum values ('salesforce')")
+        return value
 
     @field_validator("sign_on_mode")
     def sign_on_mode_validate_enum(cls, value):
@@ -187,9 +193,7 @@ class SalesforceApplication(BaseModel):
                     if obj.get("licensing") is not None
                     else None
                 ),
-                "name": (
-                    obj.get("name") if obj.get("name") is not None else "salesforce"
-                ),
+                "name": obj.get("name"),
                 "profile": obj.get("profile"),
                 "signOnMode": obj.get("signOnMode"),
                 "status": obj.get("status"),

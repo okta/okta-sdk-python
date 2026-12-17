@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -21,11 +21,9 @@ Do not edit the class manually.
 """  # noqa: E501
 
 import warnings
-from typing import Any, Dict, List, Tuple, Union
-from typing import Optional
+from typing import Any, Dict, List, Optional, Tuple, Union
 
-from pydantic import StrictStr
-from pydantic import validate_call, Field, StrictFloat, StrictInt
+from pydantic import Field, StrictFloat, StrictInt, StrictStr, validate_call
 from typing_extensions import Annotated
 
 from okta.api_client import ApiClient, RequestSerialized
@@ -67,11 +65,11 @@ class OrgSettingSupportApi(ApiClient):
     ) -> None:
         """(Deprecated) Extend Okta Support access
 
-        Extends the length of time that Okta Support can access your org by 24 hours. This means that 24 hours are added to
-        the remaining access time.  > **Note:** This resource is deprecated. Use the [Update an Okta Support case](
-        /openapi/okta-management/management/tag/OrgSettingSupport/#tag/OrgSettingSupport/operation/updateOktaSupportCase)
-        resource to extend Okta Support access for a support case. > For the corresponding Okta Admin Console feature,
-        see [Give access to Okta Support](https://help.okta.com/okta_help.htm?type=oie&id=settings-support-access).
+        Extends the length of time that Okta Support can access your org by 24 hours. This means that 24 hours are added to the
+        remaining access time.  > **Note:** This resource is deprecated. Use the [Update an Okta Support
+        case](/openapi/okta-management/management/tags/orgsettingsupport/other/updateoktasupportcase) resource to extend Okta
+        Support access for a support case. > For the corresponding Okta Admin Console feature, see [Give access to Okta
+        Support](https://help.okta.com/okta_help.htm?type=oie&id=settings-support-access).
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -511,8 +509,8 @@ class OrgSettingSupportApi(ApiClient):
     ) -> OrgAerialConsentDetails:
         """Grant Okta Aerial access to your org
 
-        Grants an Okta Aerial account consent to manage your org. If the org is a child org, consent is taken from the
-        parent org. Grant calls directly to the child are not allowed.
+        Grants an Okta Aerial account consent to manage your org. If the org is a child org, consent is taken from the parent
+        org. Grant calls directly to the child are not allowed.
 
         :param org_aerial_consent:
         :type org_aerial_consent: OrgAerialConsent
@@ -680,10 +678,10 @@ class OrgSettingSupportApi(ApiClient):
         """(Deprecated) Grant Okta Support access
 
         Grants Okta Support temporary access to your org as an administrator for eight hours  > **Note:** This resource is
-        deprecated. Use the [Update an Okta Support case](
-        /openapi/okta-management/management/tag/OrgSettingSupport/#tag/OrgSettingSupport/operation/updateOktaSupportCase)
-        resource to grant Okta Support access for a support case. > For the corresponding Okta Admin Console feature,
-        see [Give access to Okta Support](https://help.okta.com/okta_help.htm?type=oie&id=settings-support-access).
+        deprecated. Use the [Update an Okta Support
+        case](/openapi/okta-management/management/tags/orgsettingsupport/other/updateoktasupportcase) resource to grant Okta
+        Support access for a support case. > For the corresponding Okta Admin Console feature, see [Give access to Okta
+        Support](https://help.okta.com/okta_help.htm?type=oie&id=settings-support-access).
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -970,8 +968,8 @@ class OrgSettingSupportApi(ApiClient):
     ) -> OrgAerialConsentRevoked:
         """Revoke Okta Aerial access to your org
 
-        Revokes access of an Okta Aerial account to your Org. The revoke operation will fail if the org has already been
-        added to an Aerial account.
+        Revokes access of an Okta Aerial account to your Org. The revoke operation will fail if the org has already been added
+        to an Aerial account.
 
         :param org_aerial_consent:
         :type org_aerial_consent: OrgAerialConsent
@@ -1139,10 +1137,9 @@ class OrgSettingSupportApi(ApiClient):
         """(Deprecated) Revoke Okta Support access
 
         Revokes Okta Support access to your org  > **Note:** This resource is deprecated. Use the [Update an Okta Support
-        case](/openapi/okta-management/management/tag/OrgSettingSupport/#tag/OrgSettingSupport/operation
-        /updateOktaSupportCase) resource to revoke Okta Support access for a support case. > For the corresponding Okta
-        Admin Console feature, see [Give access to Okta Support](
-        https://help.okta.com/okta_help.htm?type=oie&id=settings-support-access).
+        case](/openapi/okta-management/management/tags/orgsettingsupport/other/updateoktasupportcase) resource to revoke Okta
+        Support access for a support case. > For the corresponding Okta Admin Console feature, see [Give access to Okta
+        Support](https://help.okta.com/okta_help.htm?type=oie&id=settings-support-access).
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1281,8 +1278,8 @@ class OrgSettingSupportApi(ApiClient):
         """Update an Okta Support case
 
         Updates access to the org for an Okta Support case:  * You can enable, disable, or extend access to your org for an
-        Okta Support case.  * You can approve Okta Support access to your org for self-assigned cases. A self-assigned case
-        is created and assigned by the same Okta Support user.
+        Okta Support case.  * You can approve Okta Support access to your org for self-assigned cases. A self-assigned case is
+        created and assigned by the same Okta Support user.
 
         :param case_number: (required)
         :type case_number: str

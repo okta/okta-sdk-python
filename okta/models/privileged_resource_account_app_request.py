@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,14 +25,14 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import ConfigDict, Field
 from typing_extensions import Self
 
 from okta.models.app_account_container_details import AppAccountContainerDetails
 from okta.models.credential_sync_info import CredentialSyncInfo
+from okta.models.credential_verification_info import CredentialVerificationInfo
 from okta.models.privileged_resource import PrivilegedResource
 from okta.models.privileged_resource_credentials import PrivilegedResourceCredentials
 
@@ -49,6 +49,7 @@ class PrivilegedResourceAccountAppRequest(PrivilegedResource):
     __properties: ClassVar[List[str]] = [
         "created",
         "credentialSyncInfo",
+        "credentialVerificationInfo",
         "id",
         "lastUpdated",
         "resourceType",
@@ -101,6 +102,15 @@ class PrivilegedResourceAccountAppRequest(PrivilegedResource):
             else:
                 _dict["credentialSyncInfo"] = self.credential_sync_info
 
+        # override the default output from pydantic by calling `to_dict()` of credential_verification_info
+        if self.credential_verification_info:
+            if not isinstance(self.credential_verification_info, dict):
+                _dict["credentialVerificationInfo"] = (
+                    self.credential_verification_info.to_dict()
+                )
+            else:
+                _dict["credentialVerificationInfo"] = self.credential_verification_info
+
         # override the default output from pydantic by calling `to_dict()` of container_details
         if self.container_details:
             if not isinstance(self.container_details, dict):
@@ -132,6 +142,13 @@ class PrivilegedResourceAccountAppRequest(PrivilegedResource):
                 "credentialSyncInfo": (
                     CredentialSyncInfo.from_dict(obj["credentialSyncInfo"])
                     if obj.get("credentialSyncInfo") is not None
+                    else None
+                ),
+                "credentialVerificationInfo": (
+                    CredentialVerificationInfo.from_dict(
+                        obj["credentialVerificationInfo"]
+                    )
+                    if obj.get("credentialVerificationInfo") is not None
                     else None
                 ),
                 "id": obj.get("id"),

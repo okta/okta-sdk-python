@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -34,16 +33,16 @@ from typing_extensions import Self
 
 class TokenHookResponseError(BaseModel):
     """
-    When an error object is returned, it causes Okta to return an OAuth 2.0 error to the requester of the token. In the
-    error response, the value of `error` is `server_error`, and the value of `error_description` is the string that you
-    supplied in the `errorSummary` property of the `error` object that you returned.
+    When an error object is returned, it causes Okta to return an OAuth 2.0 error to the requester of the token. In the error
+    response, the value of `error` is `server_error`, and the value of `error_description` is the string that you supplied in
+    the `errorSummary` property of the `error` object that you returned.
     """  # noqa: E501
 
     error_summary: Optional[StrictStr] = Field(
         default=None,
         description="Human-readable summary of the error. If the error object doesn't include the `errorSummary` property "
-        "defined, the following common default message is returned to the end user: `The callback service "
-        "returned an error`.",
+                    "defined, the following common default message is returned to the end user: `The callback service "
+                    "returned an error`.",
         alias="errorSummary",
     )
     __properties: ClassVar[List[str]] = ["errorSummary"]

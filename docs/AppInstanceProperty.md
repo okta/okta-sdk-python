@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**label** | **str** |  | 
-**name** | **str** |  | 
+**label** | **str** | Display name of the variable in the Admin Console | 
+**name** | **str** | Name of the variable | 
 
 ## Example
 

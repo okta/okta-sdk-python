@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -34,8 +33,9 @@ from typing_extensions import Self
 
 class AuthenticatorEnrollmentPolicyRuleActionEnroll(BaseModel):
     """
-    Specifies whether the user is to be enrolled the first time they `LOGIN`, the next time they are in the `CHALLENGE`
-    process, or `NEVER`
+    Specifies when or if the user is prompted to enroll an authenticator > **Note:** The `CHALLENGE` and `LOGIN` options have
+    identical behaviors in Identity Engine. `LOGIN` is primarily used in authenticator enrollment policies created in Classic
+    Engine orgs.
     """  # noqa: E501
 
     var_self: Optional[StrictStr] = Field(default=None, alias="self")
@@ -47,9 +47,11 @@ class AuthenticatorEnrollmentPolicyRuleActionEnroll(BaseModel):
         if value is None:
             return value
 
-        if value not in set(["CHALLENGE", "LOGIN", "NEVER"]):
+        if value not in set(
+            ["CHALLENGE", "LOGIN", "NEVER", "NEVER_INCLUDING_RECOVERY"]
+        ):
             raise ValueError(
-                "must be one of enum values ('CHALLENGE', 'LOGIN', 'NEVER')"
+                "must be one of enum values ('CHALLENGE', 'LOGIN', 'NEVER', 'NEVER_INCLUDING_RECOVERY')"
             )
         return value
 

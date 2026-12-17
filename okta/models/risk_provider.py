@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,12 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.links_self import LinksSelf
 from okta.models.risk_provider_action import RiskProviderAction
@@ -44,9 +42,9 @@ class RiskProvider(BaseModel):
 
     action: RiskProviderAction
     client_id: StrictStr = Field(
-        description="The ID of the [OAuth 2.0 service app]("
-        "https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/#create-a-service-app"
-        "-and-grant-scopes) that's used to send risk events to Okta",
+        description="The ID of the [OAuth 2.0 service "
+                    "app](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/#create-a-service-"
+                    "app-and-grant-scopes) that's used to send risk events to Okta",
         alias="clientId",
     )
     created: Optional[datetime] = Field(

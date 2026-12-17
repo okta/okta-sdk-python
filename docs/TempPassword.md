@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**temp_password** | **str** |  | [optional] [readonly] 
+**temp_password** | **str** | A temporary password that the user can sign in with. This is only returned when expiring a password with a temporary password. | [optional] [readonly] 
 
 ## Example
 

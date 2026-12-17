@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -55,7 +54,7 @@ class OINApplication(BaseModel):
     profile: Optional[Dict[str, Dict[str, Any]]] = Field(
         default=None,
         description="Contains any valid JSON schema for specifying properties that can be referenced from a request (only "
-        "available to OAuth 2.0 client apps)",
+                    "available to OAuth 2.0 client apps)",
     )
     sign_on_mode: Optional[StrictStr] = Field(
         default=None, description="Authentication mode for the app", alias="signOnMode"

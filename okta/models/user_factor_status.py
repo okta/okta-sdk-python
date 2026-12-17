@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -43,6 +43,7 @@ class UserFactorStatus(str, Enum):
     INACTIVE = "INACTIVE"
     NOT_SETUP = "NOT_SETUP"
     PENDING_ACTIVATION = "PENDING_ACTIVATION"
+    SUSPENDED = "SUSPENDED"
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,7 +30,7 @@ from typing_extensions import Self
 
 class Protocol(str, Enum):
     """
-    Protocol
+    Protocols supported by the OIN
     """
 
     """
@@ -38,6 +38,9 @@ class Protocol(str, Enum):
     """
     ACTIONS = "ACTIONS"
     GTR = "GTR"
+    ID_JAG = "ID_JAG"
+    ID_PROOFING = "ID_PROOFING"
+    OAUTH2 = "OAUTH2"
     OIDC = "OIDC"
     SAML = "SAML"
     SCIM = "SCIM"

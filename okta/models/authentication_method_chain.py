@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -44,14 +43,14 @@ class AuthenticationMethodChain(BaseModel):
     )
     next: Optional[List[Dict[str, Any]]] = Field(
         default=None,
-        description="The next steps of the authentication method chain. This is an array of `AuthenticationMethodChain`. "
-        "Only supports one item in the array.",
+        description="The next steps of the authentication method chain. This is an array of `AuthenticationMethodChain`. Only "
+                    "supports one item in the array.",
     )
     reauthenticate_in: Optional[StrictStr] = Field(
         default=None,
         description="Specifies how often the user is prompted for authentication using duration format for the time period. "
-        "For example, `PT2H30M` for two and a half hours. This parameter can't be set at the same time as the "
-        "`reauthenticateIn` property on the `verificationMethod`.",
+                    "For example, `PT2H30M` for two and a half hours. This parameter can't be set at the same time as the "
+                    "`reauthenticateIn` property on the `verificationMethod`.",
         alias="reauthenticateIn",
     )
     __properties: ClassVar[List[str]] = [

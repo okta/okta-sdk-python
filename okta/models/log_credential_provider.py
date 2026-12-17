@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,8 +30,8 @@ from typing_extensions import Self
 
 class LogCredentialProvider(str, Enum):
     """
-    A credential provider is a software service that manages identities and their associated credentials. When
-    authentication occurs through credentials provided by a credential provider, the credential provider is recorded here.
+    A credential provider is a software service that manages identities and their associated credentials. When authentication
+    occurs through credentials provided by a credential provider, the credential provider is recorded here.
     """
 
     """

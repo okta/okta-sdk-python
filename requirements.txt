@@ -19,4 +19,4 @@ pytest-asyncio==1.4.0
 pytest-mock==3.17.0
 pytest-recording==0.14.0
 tox==4.65.0
-twine==6.2.0
+twine==7.0.0

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,17 +25,16 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.content_security_policy_setting import ContentSecurityPolicySetting
 from okta.models.sign_in_page_all_of_widget_customizations import (
     SignInPageAllOfWidgetCustomizations,
 )
+from okta.models.widget_configuration import WidgetConfiguration
 
 
 class SignInPage(BaseModel):
@@ -49,19 +48,23 @@ class SignInPage(BaseModel):
     content_security_policy_setting: Optional[ContentSecurityPolicySetting] = Field(
         default=None, alias="contentSecurityPolicySetting"
     )
+    widget_configuration: Optional[WidgetConfiguration] = Field(
+        default=None, alias="widgetConfiguration"
+    )
     widget_customizations: Optional[SignInPageAllOfWidgetCustomizations] = Field(
         default=None, alias="widgetCustomizations"
     )
     widget_version: Optional[Annotated[str, Field(strict=True)]] = Field(
         default=None,
         description="The version specified as a [Semantic Version](https://semver.org/). This value can be a wildcard (`*`), "
-        "a major version range (for example, `^2`), a major-only version (for example, `7`), or a specific "
-        "`Major.Minor` version (for example, `5.15`).",
+                    "a major version range (for example, `^2`), a major-only version (for example, `7`), or a specific "
+                    "`Major.Minor` version (for example, `5.15`).",
         alias="widgetVersion",
     )
     __properties: ClassVar[List[str]] = [
         "pageContent",
         "contentSecurityPolicySetting",
+        "widgetConfiguration",
         "widgetCustomizations",
         "widgetVersion",
     ]
@@ -126,6 +129,13 @@ class SignInPage(BaseModel):
                     self.content_security_policy_setting
                 )
 
+        # override the default output from pydantic by calling `to_dict()` of widget_configuration
+        if self.widget_configuration:
+            if not isinstance(self.widget_configuration, dict):
+                _dict["widgetConfiguration"] = self.widget_configuration.to_dict()
+            else:
+                _dict["widgetConfiguration"] = self.widget_configuration
+
         # override the default output from pydantic by calling `to_dict()` of widget_customizations
         if self.widget_customizations:
             if not isinstance(self.widget_customizations, dict):
@@ -152,6 +162,11 @@ class SignInPage(BaseModel):
                         obj["contentSecurityPolicySetting"]
                     )
                     if obj.get("contentSecurityPolicySetting") is not None
+                    else None
+                ),
+                "widgetConfiguration": (
+                    WidgetConfiguration.from_dict(obj["widgetConfiguration"])
+                    if obj.get("widgetConfiguration") is not None
                     else None
                 ),
                 "widgetCustomizations": (

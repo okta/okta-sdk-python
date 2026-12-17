@@ -183,7 +183,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_group_owners**
-> List[GroupOwner] list_group_owners(group_id, search=search, after=after, limit=limit)
+> List[GroupOwner] list_group_owners(group_id, filter=filter, after=after, limit=limit)
 
 List all group owners
 
@@ -224,13 +224,13 @@ with okta.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = okta.GroupOwnerApi(api_client)
     group_id = '00g1emaKYZTWRYYRRTSK' # str | The `id` of the group
-    search = 'search_example' # str | SCIM filter expression for group owners. Allows you to filter owners by type. (optional)
+    filter = 'type eq \"USER\"' # str | SCIM filter expression for group owners. You can filter by `type` (`GROUP` or `USER`) and/or `resolved` (true or false). If you don't specify a filter, only owners with a resolved status are returned, equivalent to `resolved eq true`. (optional)
     after = 'after_example' # str | Specifies the pagination cursor for the next page of owners (optional)
     limit = 1000 # int | Specifies the number of owner results in a page (optional) (default to 1000)
 
     try:
         # List all group owners
-        api_response = api_instance.list_group_owners(group_id, search=search, after=after, limit=limit)
+        api_response = api_instance.list_group_owners(group_id, filter=filter, after=after, limit=limit)
         print("The response of GroupOwnerApi->list_group_owners:\n")
         pprint(api_response)
     except Exception as e:
@@ -245,7 +245,7 @@ with okta.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **group_id** | **str**| The &#x60;id&#x60; of the group | 
- **search** | **str**| SCIM filter expression for group owners. Allows you to filter owners by type. | [optional] 
+ **filter** | **str**| SCIM filter expression for group owners. You can filter by &#x60;type&#x60; (&#x60;GROUP&#x60; or &#x60;USER&#x60;) and/or &#x60;resolved&#x60; (true or false). If you don&#39;t specify a filter, only owners with a resolved status are returned, equivalent to &#x60;resolved eq true&#x60;. | [optional] 
  **after** | **str**| Specifies the pagination cursor for the next page of owners | [optional] 
  **limit** | **int**| Specifies the number of owner results in a page | [optional] [default to 1000]
 

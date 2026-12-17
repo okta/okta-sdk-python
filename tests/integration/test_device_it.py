@@ -57,7 +57,8 @@ class TestDeviceResource:
             # Test: Get specific device by ID
             device, _, err = await client.get_device(device_id)
             assert err is None
-            assert isinstance(device, models.Device)
+            # v4: get_device returns DeviceWithProviders (Device fields + `providers`)
+            assert isinstance(device, models.DeviceWithProviders)
             assert device.id == device_id
             assert device.profile is not None
             assert device.status in [

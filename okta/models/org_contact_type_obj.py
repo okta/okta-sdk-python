@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,13 +25,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Union, Any, Set, TYPE_CHECKING, Optional, Dict
+from typing import TYPE_CHECKING, Any, Dict, Optional, Set, Union
 
-from pydantic import (
-    BaseModel,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, ValidationError, field_validator
 from typing_extensions import Self
 
 from okta.models.org_billing_contact_type import OrgBillingContactType

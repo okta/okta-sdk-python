@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing_extensions import Annotated
@@ -45,11 +43,10 @@ if TYPE_CHECKING:
     from okta.models.ip_network_zone import IPNetworkZone
 
 
-class NetworkZone(BaseModel):
+class NetworkZone(BaseModel):  # noqa: F811  # fmt: skip
     """
     NetworkZone
     """  # noqa: E501
-
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the object was created"
     )
@@ -68,9 +65,9 @@ class NetworkZone(BaseModel):
     system: Optional[StrictBool] = Field(
         default=None,
         description="Indicates a system Network Zone: * `true` for system Network Zones * `false` for custom Network Zones  "
-        "The Okta org provides the following default system Network Zones: * `LegacyIpZone` * `BlockedIpZone` * "
-        "`DefaultEnhancedDynamicZone` * `DefaultExemptIpZone`  Admins can modify the name of the default system "
-        "Network Zone and add up to 5000 gateway or proxy IP entries. ",
+                    "The Okta org provides the following default system Network Zones: * `LegacyIpZone` * `BlockedIpZone` * "
+                    "`DefaultEnhancedDynamicZone` * `DefaultExemptIpZone`  Admins can modify the name of the default system "
+                    "Network Zone and add up to 5000 gateway or proxy IP entries. ",
     )
     type: NetworkZoneType
     usage: Optional[NetworkZoneUsage] = None

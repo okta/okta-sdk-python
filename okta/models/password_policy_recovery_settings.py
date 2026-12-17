@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict
 from typing_extensions import Self
@@ -36,11 +35,10 @@ from okta.models.password_policy_recovery_factors import PasswordPolicyRecoveryF
 
 class PasswordPolicyRecoverySettings(BaseModel):
     """
-    Specifies the password recovery settings for the policy > **Note:** With Identity Engine, you can specify recovery
-    factors inside the password policy rule instead of in the policy settings object. Recovery factors for the rule are
-    defined inside the [`selfServicePasswordReset` action](
-    https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Policy/#tag/Policy/operation/createPolicyRule
-    !path=1/actions/selfServicePasswordReset&t=request).
+    Specifies the password recovery settings for the policy > **Note:** With Identity Engine, you can specify recovery factors
+    inside the password policy rule instead of in the policy settings object. Recovery factors for the rule are defined inside
+    the [`selfServicePasswordReset`
+    action](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/policy/#tag/Policy/operation/createPolicyRule!path=1/actions/selfServicePasswordReset&t=request).
     """  # noqa: E501
 
     factors: Optional[PasswordPolicyRecoveryFactors] = None

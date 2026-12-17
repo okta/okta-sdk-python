@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -41,8 +40,8 @@ class Permissions(BaseModel):
 
     permissions: Optional[List[Permission]] = Field(
         default=None,
-        description="Array of permissions assigned to the role. See [Permissions]("
-        "/openapi/okta-management/guides/permissions).",
+        description="Array of permissions assigned to the role. See "
+                    "[Permissions](/openapi/okta-management/guides/permissions).",
     )
     __properties: ClassVar[List[str]] = ["permissions"]
 

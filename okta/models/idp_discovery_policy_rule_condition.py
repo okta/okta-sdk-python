@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import Self
@@ -34,7 +33,9 @@ from typing_extensions import Self
 from okta.models.app_and_instance_policy_rule_condition import (
     AppAndInstancePolicyRuleCondition,
 )
-from okta.models.platform_policy_rule_condition import PlatformPolicyRuleCondition
+from okta.models.idp_discovery_platform_policy_rule_condition import (
+    IdpDiscoveryPlatformPolicyRuleCondition,
+)
 from okta.models.policy_network_condition import PolicyNetworkCondition
 from okta.models.user_identifier_policy_rule_condition import (
     UserIdentifierPolicyRuleCondition,
@@ -48,7 +49,7 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
 
     app: Optional[AppAndInstancePolicyRuleCondition] = None
     network: Optional[PolicyNetworkCondition] = None
-    platform: Optional[PlatformPolicyRuleCondition] = None
+    platform: Optional[IdpDiscoveryPlatformPolicyRuleCondition] = None
     user_identifier: Optional[UserIdentifierPolicyRuleCondition] = Field(
         default=None, alias="userIdentifier"
     )
@@ -143,7 +144,7 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
                     else None
                 ),
                 "platform": (
-                    PlatformPolicyRuleCondition.from_dict(obj["platform"])
+                    IdpDiscoveryPlatformPolicyRuleCondition.from_dict(obj["platform"])
                     if obj.get("platform") is not None
                     else None
                 ),

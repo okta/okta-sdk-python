@@ -1,5 +1,6 @@
 # PolicyPlatformType
 
+The type of platform
 
 ## Properties
 

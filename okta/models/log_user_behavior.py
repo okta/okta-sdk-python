@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -37,19 +36,19 @@ class LogUserBehavior(BaseModel):
     The result of the user behavior detection models associated with the event
     """  # noqa: E501
 
-    name: Optional[StrictStr] = Field(
-        default=None,
-        description="The name of the user behavior detection model [configured by admins]("
-        "https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Behavior/)",
-    )
     id: Optional[StrictStr] = Field(
         default=None,
         description="The unique identifier of the user behavior detection model",
     )
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="The name of the user behavior detection model [configured by "
+                    "admins](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Behavior/)",
+    )
     result: Optional[StrictStr] = Field(
         default=None, description="The result of the user behavior analysis"
     )
-    __properties: ClassVar[List[str]] = ["name", "id", "result"]
+    __properties: ClassVar[List[str]] = ["id", "name", "result"]
 
     @field_validator("result")
     def result_validate_enum(cls, value):
@@ -98,8 +97,8 @@ class LogUserBehavior(BaseModel):
         """
         excluded_fields: Set[str] = set(
             [
-                "name",
                 "id",
+                "name",
                 "result",
             ]
         )
@@ -109,15 +108,15 @@ class LogUserBehavior(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict["name"] = None
-
         # set to None if id (nullable) is None
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
             _dict["id"] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict["name"] = None
 
         # set to None if result (nullable) is None
         # and model_fields_set contains the field
@@ -136,6 +135,6 @@ class LogUserBehavior(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate(
-            {"name": obj.get("name"), "id": obj.get("id"), "result": obj.get("result")}
+            {"id": obj.get("id"), "name": obj.get("name"), "result": obj.get("result")}
         )
         return _obj

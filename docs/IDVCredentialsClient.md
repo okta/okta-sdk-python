@@ -1,6 +1,6 @@
 # IDVCredentialsClient
 
-<x-lifecycle-container><x-lifecycle class=\"oie\"></x-lifecycle></x-lifecycle-container>Client credentials for `IDV_CLEAR` and `IDV_INCODE` IdP types
+<x-lifecycle-container><x-lifecycle class=\"oie\"></x-lifecycle></x-lifecycle-container>Client credentials for `IDV_CLEAR`, `IDV_INCODE`, `IDV_STANDARD`, and `IDV_INTEGRATOR-7184229_PERSONAIDV_1` IdP types
 
 ## Properties
 

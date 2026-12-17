@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -30,7 +30,7 @@ from typing_extensions import Self
 
 class ServiceAccountStatus(str, Enum):
     """
-    Describes the current status of an app service account
+    Describes the current status of a service account
     """
 
     """

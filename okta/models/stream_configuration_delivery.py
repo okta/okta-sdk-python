@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,12 +25,10 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class StreamConfigurationDelivery(BaseModel):
@@ -42,7 +40,7 @@ class StreamConfigurationDelivery(BaseModel):
         Annotated[str, Field(strict=True, max_length=8192)]
     ] = Field(
         default=None,
-        description="The HTTP Authorization header that is included for each HTTP POST request",
+        description="The HTTP authorization header that's included for each HTTP POST request",
     )
     endpoint_url: Annotated[str, Field(strict=True, max_length=2048)] = Field(
         description="The target endpoint URL where the transmitter delivers the SET using HTTP POST requests"

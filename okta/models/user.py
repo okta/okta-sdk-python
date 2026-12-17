@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,8 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -71,8 +70,8 @@ class User(BaseModel):
     profile: Optional[UserProfile] = None
     realm_id: Optional[StrictStr] = Field(
         default=None,
-        description="The ID of the realm in which the user is residing. See [Realms]("
-        "/openapi/okta-management/management/tag/Realm/).",
+        description="The ID of the realm in which the user is residing. See "
+                    "[Realms](/openapi/okta-management/management/tags/realm).",
         alias="realmId",
     )
     status: Optional[UserStatus] = None
@@ -84,14 +83,14 @@ class User(BaseModel):
     transitioning_to_status: Optional[StrictStr] = Field(
         default=None,
         description="The target status of an in-progress asynchronous status transition. This property is only returned if "
-        "the user's state is transitioning.",
+                    "the user's state is transitioning.",
         alias="transitioningToStatus",
     )
     type: Optional[UserTypeRef] = None
     embedded: Optional[Dict[str, Dict[str, Any]]] = Field(
         default=None,
-        description="Embedded resources related to the user using the [JSON Hypertext Application Language]("
-        "https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification",
+        description="Embedded resources related to the user using the [JSON Hypertext Application "
+                    "Language](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal-06) specification",
         alias="_embedded",
     )
     links: Optional[UserLinks] = Field(default=None, alias="_links")

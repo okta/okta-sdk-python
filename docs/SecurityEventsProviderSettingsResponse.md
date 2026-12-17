@@ -1,6 +1,6 @@
 # SecurityEventsProviderSettingsResponse
 
-Security Events Provider settings
+Security events provider settings
 
 ## Properties
 
@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **issuer** | **str** | Issuer URL | [optional] 
 **jwks_url** | **str** | The public URL where the JWKS public key is uploaded | [optional] 
-**well_known_url** | **str** | The well-known URL of the Security Events Provider (the SSF transmitter) | [optional] 
+**well_known_url** | **str** | The well-known URL of the security events provider (the SSF transmitter) | [optional] 
 
 ## Example
 

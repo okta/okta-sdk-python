@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
@@ -37,52 +36,42 @@ class UserFactorSignedNonceProfileKey(BaseModel):
     JSON Web Key (JWK) for signed nonce verification
     """  # noqa: E501
 
-    kty: Optional[StrictStr] = Field(default=None, description="Key type")
-    use: Optional[StrictStr] = Field(default=None, description="Key usage")
-    kid: Optional[StrictStr] = Field(default=None, description="Key ID")
-    jwk_type: Optional[StrictStr] = Field(
-        default=None, description="Purpose of the key", alias="jwkType"
+    crv: Optional[StrictStr] = Field(
+        default=None, description="EC curve name (present only for EC keys)"
     )
     e: Optional[StrictStr] = Field(
         default=None, description="RSA public exponent (present only for RSA keys)"
     )
+    jwk_type: Optional[StrictStr] = Field(
+        default=None, description="Purpose of the key", alias="jwkType"
+    )
+    kid: Optional[StrictStr] = Field(default=None, description="Key ID")
+    kty: Optional[StrictStr] = Field(default=None, description="Key type")
     n: Optional[StrictStr] = Field(
         default=None, description="RSA modulus (present only for RSA keys)"
     )
-    crv: Optional[StrictStr] = Field(
-        default=None, description="EC curve name (present only for EC keys)"
-    )
+    use: Optional[StrictStr] = Field(default=None, description="Key usage")
     x: Optional[StrictStr] = Field(
         default=None, description="EC x-coordinate (present only for EC keys)"
-    )
-    y: Optional[StrictStr] = Field(
-        default=None, description="EC y-coordinate (present only for EC keys)"
     )
     x5c: Optional[List[StrictStr]] = Field(
         default=None, description="X.509 certificate chain"
     )
+    y: Optional[StrictStr] = Field(
+        default=None, description="EC y-coordinate (present only for EC keys)"
+    )
     __properties: ClassVar[List[str]] = [
-        "kty",
-        "use",
-        "kid",
-        "jwkType",
-        "e",
-        "n",
         "crv",
+        "e",
+        "jwkType",
+        "kid",
+        "kty",
+        "n",
+        "use",
         "x",
-        "y",
         "x5c",
+        "y",
     ]
-
-    @field_validator("kty")
-    def kty_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(["RSA", "EC"]):
-            raise ValueError("must be one of enum values ('RSA', 'EC')")
-        return value
 
     @field_validator("jwk_type")
     def jwk_type_validate_enum(cls, value):
@@ -96,6 +85,16 @@ class UserFactorSignedNonceProfileKey(BaseModel):
             raise ValueError(
                 "must be one of enum values ('proofOfPossession', 'userVerification', 'userVerificationBioOrPin')"
             )
+        return value
+
+    @field_validator("kty")
+    def kty_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["RSA", "EC"]):
+            raise ValueError("must be one of enum values ('RSA', 'EC')")
         return value
 
     model_config = ConfigDict(
@@ -148,16 +147,16 @@ class UserFactorSignedNonceProfileKey(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "kty": obj.get("kty"),
-                "use": obj.get("use"),
-                "kid": obj.get("kid"),
-                "jwkType": obj.get("jwkType"),
-                "e": obj.get("e"),
-                "n": obj.get("n"),
                 "crv": obj.get("crv"),
+                "e": obj.get("e"),
+                "jwkType": obj.get("jwkType"),
+                "kid": obj.get("kid"),
+                "kty": obj.get("kty"),
+                "n": obj.get("n"),
+                "use": obj.get("use"),
                 "x": obj.get("x"),
-                "y": obj.get("y"),
                 "x5c": obj.get("x5c"),
+                "y": obj.get("y"),
             }
         )
         return _obj

@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -27,9 +27,7 @@ import pprint
 import re  # noqa: F401
 from datetime import datetime
 from importlib import import_module
-from typing import Any, ClassVar, Dict, List, Union
-from typing import Optional, Set
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 
@@ -39,23 +37,32 @@ from okta.models.policy_type import PolicyType
 
 if TYPE_CHECKING:
     from okta.models.access_policy import AccessPolicy
-    from okta.models.device_signal_collection_policy import DeviceSignalCollectionPolicy
-    from okta.models.entity_risk_policy import EntityRiskPolicy
-    from okta.models.idp_discovery_policy import IdpDiscoveryPolicy
+    from okta.models.attack_protection_policy import AttackProtectionPolicy
     from okta.models.authenticator_enrollment_policy import (
         AuthenticatorEnrollmentPolicy,
     )
+    from okta.models.client_update_policy import ClientUpdatePolicy
+    from okta.models.device_signal_collection_policy import DeviceSignalCollectionPolicy
+    from okta.models.entity_risk_policy import EntityRiskPolicy
+    from okta.models.identity_claim_sourcing_policy import IdentityClaimSourcingPolicy
+    from okta.models.idp_discovery_policy import IdpDiscoveryPolicy
     from okta.models.okta_sign_on_policy import OktaSignOnPolicy
     from okta.models.password_policy import PasswordPolicy
     from okta.models.post_auth_session_policy import PostAuthSessionPolicy
     from okta.models.profile_enrollment_policy import ProfileEnrollmentPolicy
+    from okta.models.self_service_registration_policy import (
+        SelfServiceRegistrationPolicy,
+    )
+    from okta.models.session_violation_detection_policy import (
+        SessionViolationDetectionPolicy,
+    )
+    from okta.models.user_identification_policy import UserIdentificationPolicy
 
 
-class Policy(BaseModel):
+class Policy(BaseModel):  # noqa: F811  # fmt: skip
     """
     Policy
     """  # noqa: E501
-
     created: Optional[datetime] = Field(
         default=None, description="Timestamp when the policy was created"
     )
@@ -80,9 +87,7 @@ class Policy(BaseModel):
         default=False, description="Specifies whether Okta created the policy"
     )
     type: PolicyType
-    embedded: Optional[Dict[str, Dict[str, Any]]] = Field(
-        default=None, alias="_embedded"
-    )
+    embedded: Optional[Dict[str, Any]] = Field(default=None, alias="_embedded")
     links: Optional[PolicyLinks] = Field(default=None, alias="_links")
     __properties: ClassVar[List[str]] = [
         "created",
@@ -110,14 +115,20 @@ class Policy(BaseModel):
     # discriminator mappings
     __discriminator_value_class_map: ClassVar[Dict[str, str]] = {
         "ACCESS_POLICY": "AccessPolicy",
+        "ATTACK_PROTECTION": "AttackProtectionPolicy",
+        "CLIENT_UPDATE": "ClientUpdatePolicy",
         "DEVICE_SIGNAL_COLLECTION": "DeviceSignalCollectionPolicy",
         "ENTITY_RISK": "EntityRiskPolicy",
+        "IDENTITY_CLAIM_SOURCING": "IdentityClaimSourcingPolicy",
         "IDP_DISCOVERY": "IdpDiscoveryPolicy",
         "MFA_ENROLL": "AuthenticatorEnrollmentPolicy",
         "OKTA_SIGN_ON": "OktaSignOnPolicy",
         "PASSWORD": "PasswordPolicy",
         "POST_AUTH_SESSION": "PostAuthSessionPolicy",
         "PROFILE_ENROLLMENT": "ProfileEnrollmentPolicy",
+        "SELF_SERVICE_REGISTRATION": "SelfServiceRegistrationPolicy",
+        "SESSION_VIOLATION_DETECTION": "SessionViolationDetectionPolicy",
+        "USER_IDENTIFICATION": "UserIdentificationPolicy",
     }
 
     @classmethod
@@ -142,14 +153,20 @@ class Policy(BaseModel):
     def from_json(cls, json_str: str) -> Optional[
         Union[
             AccessPolicy,
+            AttackProtectionPolicy,
+            ClientUpdatePolicy,
             DeviceSignalCollectionPolicy,
             EntityRiskPolicy,
+            IdentityClaimSourcingPolicy,
             IdpDiscoveryPolicy,
             AuthenticatorEnrollmentPolicy,
             OktaSignOnPolicy,
             PasswordPolicy,
             PostAuthSessionPolicy,
             ProfileEnrollmentPolicy,
+            SelfServiceRegistrationPolicy,
+            SessionViolationDetectionPolicy,
+            UserIdentificationPolicy,
         ]
     ]:
         """Create an instance of Policy from a JSON string"""
@@ -196,14 +213,20 @@ class Policy(BaseModel):
     def from_dict(cls, obj: Dict[str, Any]) -> Optional[
         Union[
             AccessPolicy,
+            AttackProtectionPolicy,
+            ClientUpdatePolicy,
             DeviceSignalCollectionPolicy,
             EntityRiskPolicy,
+            IdentityClaimSourcingPolicy,
             IdpDiscoveryPolicy,
             AuthenticatorEnrollmentPolicy,
             OktaSignOnPolicy,
             PasswordPolicy,
             PostAuthSessionPolicy,
             ProfileEnrollmentPolicy,
+            SelfServiceRegistrationPolicy,
+            SessionViolationDetectionPolicy,
+            UserIdentificationPolicy,
         ]
     ]:
         """Create an instance of Policy from a dict"""
@@ -216,6 +239,16 @@ class Policy(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.AccessPolicy.from_dict(obj)
+        if object_type == "AttackProtectionPolicy":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.AttackProtectionPolicy.from_dict(obj)
+        if object_type == "ClientUpdatePolicy":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.ClientUpdatePolicy.from_dict(obj)
         if object_type == "DeviceSignalCollectionPolicy":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -226,6 +259,11 @@ class Policy(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.EntityRiskPolicy.from_dict(obj)
+        if object_type == "IdentityClaimSourcingPolicy":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.IdentityClaimSourcingPolicy.from_dict(obj)
         if object_type == "IdpDiscoveryPolicy":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
@@ -256,6 +294,21 @@ class Policy(BaseModel):
             if object_type == cls.__name__:
                 return cls.model_validate(obj)
             return models.ProfileEnrollmentPolicy.from_dict(obj)
+        if object_type == "SelfServiceRegistrationPolicy":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.SelfServiceRegistrationPolicy.from_dict(obj)
+        if object_type == "SessionViolationDetectionPolicy":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.SessionViolationDetectionPolicy.from_dict(obj)
+        if object_type == "UserIdentificationPolicy":
+            # Check if the discriminator maps to the same class to avoid infinite recursion
+            if object_type == cls.__name__:
+                return cls.model_validate(obj)
+            return models.UserIdentificationPolicy.from_dict(obj)
 
         raise ValueError(
             "Policy failed to lookup discriminator value from "

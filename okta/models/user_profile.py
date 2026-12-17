@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,30 +25,27 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class UserProfile(BaseModel):
     """
     Specifies the default and custom profile properties for a user.  The default user profile is based on the [System for
     Cross-domain Identity Management: Core Schema](https://datatracker.ietf.org/doc/html/rfc7643).  The only permitted
-    customizations of the default profile are to update permissions, change whether the `firstName` and `lastName`
-    properties are nullable, and specify a [pattern](
-    https://developer.okta.com/docs/reference/api/schemas/#login-pattern-validation) for `login`. You can use the Profile
-    Editor in the Admin Console or the [Schemas API](
-    https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UISchema/#tag/UISchema) to make schema
+    customizations of the default profile are to update permissions, change whether the `firstName` and `lastName` properties
+    are nullable, and specify a [pattern](https://developer.okta.com/docs/reference/api/schemas/#login-pattern-validation) for
+    `login`. You can use the Profile Editor in the Admin Console or the [Schemas
+    API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UISchema/#tag/UISchema) to make schema
     modifications.  You can extend user profiles with custom properties. You must first add the custom property to the user
-    profile schema before you reference it. You can use the Profile Editor in the Admin Console or the [Schemas API](
-    https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UISchema/#tag/UISchema) to manage schema
-    extensions.  Custom attributes can contain HTML tags. It's the client's responsibility to escape or encode this data
-    before displaying it. Use [best-practices](
-    https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) to prevent cross-site
-    scripting.
+    profile schema before you reference it. You can use the Profile Editor in the Admin Console or the [Schemas
+    API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/UISchema/#tag/UISchema) to manage schema
+    extensions.  Custom attributes can contain HTML tags. It's the client's responsibility to escape or encode this data before
+    displaying it. Use
+    [best-practices](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) to
+    prevent cross-site scripting.
     """  # noqa: E501
 
     city: Optional[Annotated[str, Field(strict=True, max_length=128)]] = Field(
@@ -62,8 +59,8 @@ class UserProfile(BaseModel):
     )
     country_code: Optional[Annotated[str, Field(strict=True, max_length=2)]] = Field(
         default=None,
-        description="The country name component of the user's address (`country`). For validation, see [ISO 3166-1 alpha 2 "
-        '"short" code format](https://datatracker.ietf.org/doc/html/draft-ietf-scim-core-schema-22#ref-ISO3166).',
+        description='The country name component of the user\'s address (`country`). For validation, see [ISO 3166-1 alpha 2 '
+                    '"short" code format](https://datatracker.ietf.org/doc/html/draft-ietf-scim-core-schema-22#ref-ISO3166).',
         alias="countryCode",
     )
     department: Optional[StrictStr] = Field(
@@ -81,8 +78,8 @@ class UserProfile(BaseModel):
         Annotated[str, Field(min_length=5, strict=True, max_length=100)]
     ] = Field(
         default=None,
-        description="The primary email address of the user. For validation, see [RFC 5322 Section 3.2.3]("
-        "https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
+        description="The primary email address of the user. For validation, see [RFC 5322 Section "
+                    "3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
     )
     employee_number: Optional[StrictStr] = Field(
         default=None,
@@ -116,27 +113,29 @@ class UserProfile(BaseModel):
     locale: Optional[StrictStr] = Field(
         default=None,
         description="The user's default location for purposes of localizing items such as currency, date time format, "
-        "numerical representations, and so on. A locale value is a concatenation of the ISO 639-1 two-letter "
-        "language code, an underscore, and the ISO 3166-1 two-letter country code. For example, en_US specifies "
-        "the language English and country US. This value is `en_US` by default.",
+                    "numerical representations, and so on. A locale value is a concatenation of the ISO 639-1 two-letter "
+                    "language code, an underscore, and the ISO 3166-1 two-letter country code. For example, en_US specifies "
+                    "the language English and country US. This value is `en_US` by default.",
     )
-    login: Optional[Annotated[str, Field(min_length=5, strict=True)]] = Field(
+    login: Optional[
+        Annotated[str, Field(min_length=5, strict=True, max_length=100)]
+    ] = Field(
         default=None,
-        description="The unique identifier for the user (`username`). For validation, see [Login pattern validation]("
-        "https://developer.okta.com/docs/reference/api/schemas/#login-pattern-validation).  Every user within "
-        "your Okta org must have a unique identifier for a login. This constraint applies to all users you "
-        "import from other systems or applications such as Active Directory. Your organization is the top-level "
-        "namespace to mix and match logins from all your connected applications or directories. Careful "
-        "consideration of naming conventions for your login identifier will make it easier to onboard new "
-        "applications in the future.  Logins are not considered unique if they differ only in case and/or "
-        "diacritical marks. If one of your users has a login of Isaac.Brock@example.com, there cannot be another "
-        "user whose login is isaac.brock@example.com, nor isáàc.bröck@example.com.  Okta has a default ambiguous "
-        "name resolution policy for usernames that include @-signs. (By default, usernames must be formatted as "
-        "email addresses and thus always include @-signs. You can remove that restriction using either the Admin "
-        "Console or the [Schemas API]("
-        "https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/). Users can sign in "
-        "with their non-qualified short name (for example: isaac.brock with username isaac.brock@example.com) as "
-        "long as the short name is still unique within the organization. maxLength: 100",
+        description="The unique identifier for the user (`username`). For validation, see [Login pattern "
+                    "validation](https://developer.okta.com/docs/reference/api/schemas/#login-pattern-validation).  Every "
+                    "user within your Okta org must have a unique identifier for a login. This constraint applies to all "
+                    "users you import from other systems or applications such as Active Directory. Your organization is the "
+                    "top-level namespace to mix and match logins from all your connected applications or directories. Careful "
+                    "consideration of naming conventions for your login identifier will make it easier to onboard new "
+                    "applications in the future.  Logins are not considered unique if they differ only in case and/or "
+                    "diacritical marks. If one of your users has a login of `Isaac.Brock@example.com`, there cannot be "
+                    "another user whose login is `isaac.brock@example.com`, nor `isáàc.bröck@example.com`.  Okta has a "
+                    "default ambiguous name resolution policy for usernames that include @-signs. By default, usernames must "
+                    "be formatted as email addresses and thus always include @-signs. You can remove that restriction using "
+                    "either the Admin Console or the [Schemas "
+                    "API](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Schema/). Users can sign "
+                    "in with their non-qualified short name (for example: `isaac.brock` with username "
+                    "`isaac.brock@example.com`) as long as the short name is still unique within the org.",
     )
     manager: Optional[StrictStr] = Field(
         default=None, description="The `displayName` of the user's manager"
@@ -171,8 +170,8 @@ class UserProfile(BaseModel):
     )
     preferred_language: Optional[StrictStr] = Field(
         default=None,
-        description="The user's preferred written or spoken language. For validation, see [RFC 7231 Section 5.3.5]("
-        "https://datatracker.ietf.org/doc/html/rfc7231#section-5.3.5).",
+        description="The user's preferred written or spoken language. For validation, see [RFC 7231 Section "
+                    "5.3.5](https://datatracker.ietf.org/doc/html/rfc7231#section-5.3.5).",
         alias="preferredLanguage",
     )
     primary_phone: Optional[
@@ -184,14 +183,14 @@ class UserProfile(BaseModel):
     )
     profile_url: Optional[StrictStr] = Field(
         default=None,
-        description="The URL of the user's online profile. For example, a web page. See [URL]("
-        "https://datatracker.ietf.org/doc/html/rfc1808).",
+        description="The URL of the user's online profile. For example, a web page. See "
+                    "[URL](https://datatracker.ietf.org/doc/html/rfc1808).",
         alias="profileUrl",
     )
     second_email: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(
         default=None,
-        description="The secondary email address of the user typically used for account recovery. For validation, "
-        "see [RFC 5322 Section 3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
+        description="The secondary email address of the user typically used for account recovery. For validation, see [RFC "
+                    "5322 Section 3.2.3](https://datatracker.ietf.org/doc/html/rfc5322#section-3.2.3).",
         alias="secondEmail",
     )
     state: Optional[Annotated[str, Field(strict=True, max_length=128)]] = Field(
@@ -213,7 +212,12 @@ class UserProfile(BaseModel):
     )
     user_type: Optional[StrictStr] = Field(
         default=None,
-        description="The property used to describe the organization-to-user relationship, such as employee or contractor",
+        description="The property used to describe the organization-to-user relationship, such as employee or contractor  > "
+                    "**Note:** The `userType` property is a standard string attribute and should be treated as a descriptive "
+                    "label rather than a functional setting. Unlike a user's assigned user "
+                    "[`type`](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/User/#tag/User/"
+                    "operation/createUser!path=type&t=request), this property is purely informational and doesn't influence "
+                    "the behavior of the Okta platform.",
         alias="userType",
     )
     zip_code: Optional[Annotated[str, Field(strict=True, max_length=50)]] = Field(

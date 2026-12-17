@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing_extensions import Self
@@ -39,8 +38,8 @@ from okta.models.operational_status import OperationalStatus
 
 class AgentPool(BaseModel):
     """
-    An agent pool is a collection of agents that serve a common purpose. An agent pool has a unique ID within an org,
-    and contains a collection of agents disjoint to every other agent pool, meaning that no two agent pools share an agent.
+    An agent pool is a collection of agents that serve a common purpose. An agent pool has a unique ID within an org, and
+    contains a collection of agents disjoint to every other agent pool, meaning that no two agent pools share an agent.
     """  # noqa: E501
 
     agents: Optional[List[Agent]] = None

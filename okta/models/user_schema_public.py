@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -25,8 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -36,11 +35,11 @@ from okta.models.user_schema_attribute import UserSchemaAttribute
 
 class UserSchemaPublic(BaseModel):
     """
-    All custom profile properties are defined in a profile subschema with the resolution scope `#custom`.  > **Notes:** > *
+    All custom profile properties are defined in a profile subschema with the resolution scope `#custom`.  > **Notes:**  > *
     When you refer to custom profile attributes that differ only by case, name collisions occur. This includes naming custom
     profile attributes the same as base profile attributes, for example, `firstName` and `FirstName`. > * Certain attributes
-    are reserved and can't be used for custom user profiles. See [Review reserved attributes](
-    https://help.okta.com/okta_help.htm?type=oie&id=reserved-attributes).
+    are reserved and can't be used for custom user profiles. See [Review reserved
+    attributes](https://help.okta.com/okta_help.htm?type=oie&id=reserved-attributes).
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(default=None, description="The subschema name")

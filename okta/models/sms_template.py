@@ -9,7 +9,7 @@
 # coding: utf-8
 
 """
-Okta Admin Management
+Okta Admin Management API
 
 Allows customers to easily access the Okta Management APIs
 
@@ -26,12 +26,10 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List
-from typing import Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing_extensions import Annotated
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from okta.models.sms_template_type import SmsTemplateType
 
@@ -51,16 +49,17 @@ class SmsTemplate(BaseModel):
         Annotated[str, Field(min_length=1, strict=True, max_length=161)]
     ] = Field(
         default=None,
-        description="Text of the Template, including any [macros]("
-        "https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Template/)",
+        description="Text of the Template, including any "
+                    "[macros](https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Template/)",
     )
     translations: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="- Template translations are optionally provided when you want to localize the SMS messages. "
-        "Translations are provided as an object that contains `key:value` pairs: the language and the translated "
-        "Template text. The key portion is a two-letter country code that conforms to [ISO 639-1]("
-        "https://www.loc.gov/standards/iso639-2/php/code_list.php). The value is the translated SMS Template. - "
-        "Just like with regular SMS Templates, the length of the SMS message can't exceed 160 characters. ",
+        description="- Template translations are optionally provided when you want to localize the SMS messages. Translations "
+                    "are provided as an object that contains `key:value` pairs: the language and the translated Template "
+                    "text. The key portion is a two-letter country code that conforms to [ISO "
+                    "639-1](https://www.loc.gov/standards/iso639-2/php/code_list.php). The value is the translated SMS "
+                    "Template. - Just like with regular SMS Templates, the length of the SMS message can't exceed 160 "
+                    "characters. ",
     )
     type: Optional[SmsTemplateType] = None
     __properties: ClassVar[List[str]] = [
