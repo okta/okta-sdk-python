@@ -126,7 +126,7 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 ## Dependencies
 * `pyproject.toml` now declares `aiohttp` (>= 3.14.5) and the `^3.10` Python constraint, matching `setup.py` and `requirements.txt`.
 * `twine` 7.0.0 is pinned in `requirements.txt` to match its template.
-* Added the code-generation formatters to `test-requirements.txt`: `black` 26.12.0, `autoflake` 2.4.0 and `isort` 9.0.2.
+* Added the code-generation formatters to `test-requirements.txt`: `black` 26.10.1, `autoflake` 2.4.0 and `isort` 9.0.2.
 
 ## Code generation
 * Regenerated from the new spec with OpenAPI Generator 7.7.0. After `openapi/generate.sh`, run `autoflake --remove-all-unused-imports` and `isort --profile black` on the generated non-`__init__` files, then `black` on all generated files, using the file list in `.openapi-generator/FILES`. Finally, run `openapi/scripts/wrap_long_lines.py` on the same generated files, which wraps lines over flake8's 127-column limit without changing the code.
