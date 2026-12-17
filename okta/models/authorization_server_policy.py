@@ -127,6 +127,9 @@ class AuthorizationServerPolicy(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
 
     def to_str(self) -> str:
@@ -154,6 +157,7 @@ class AuthorizationServerPolicy(BaseModel):
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set(
             [
@@ -167,6 +171,12 @@ class AuthorizationServerPolicy(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
         # override the default output from pydantic by calling `to_dict()` of conditions
         if self.conditions:
             if not isinstance(self.conditions, dict):
@@ -192,8 +202,15 @@ class AuthorizationServerPolicy(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
+        # keep fields the schema doesn't define; they are stored as pydantic extras
+        _extra = {
+            _key: _value
+            for _key, _value in obj.items()
+            if _key not in cls.__properties and _key not in cls.model_fields
+        }
         _obj = cls.model_validate(
             {
+                **_extra,
                 "id": obj.get("id"),
                 "type": obj.get("type"),
                 "name": obj.get("name"),

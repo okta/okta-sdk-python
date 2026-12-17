@@ -91,6 +91,9 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
 
 {{#hasChildren}}
@@ -143,6 +146,7 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         {{#isAdditionalPropertiesTrue}}
         * Fields in `self.additional_properties` are added to the output dict.
         {{/isAdditionalPropertiesTrue}}
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         {{#vendorExtensions.x-json-converter}}
         from {{packageName}}.models.application_json_converter import {{{.}}}
@@ -163,6 +167,14 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
             exclude=excluded_fields,
             exclude_none=True,
         )
+        {{^isAdditionalPropertiesTrue}}
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
+        {{/isAdditionalPropertiesTrue}}
         {{#allVars}}
         {{#isContainer}}
         {{#isArray}}
@@ -302,7 +314,18 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
 
         {{/isAdditionalPropertiesTrue}}
         {{/disallowAdditionalPropertiesIfNotPresent}}
+        {{^isAdditionalPropertiesTrue}}
+        # keep fields the schema doesn't define; they are stored as pydantic extras
+        _extra = {
+            _key: _value
+            for _key, _value in obj.items()
+            if _key not in cls.__properties and _key not in cls.model_fields
+        }
+        {{/isAdditionalPropertiesTrue}}
         _obj = cls.model_validate({
+            {{^isAdditionalPropertiesTrue}}
+            **_extra,
+            {{/isAdditionalPropertiesTrue}}
             {{#allVars}}
             {{#isContainer}}
             {{#isArray}}
