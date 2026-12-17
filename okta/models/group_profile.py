@@ -34,6 +34,7 @@ from okta.models.okta_active_directory_group_profile import (
     OktaActiveDirectoryGroupProfile,
 )
 from okta.models.okta_user_group_profile import OktaUserGroupProfile
+from okta.schema_compat import parse_composed
 
 GROUPPROFILE_ANY_OF_SCHEMAS = [
     "OktaActiveDirectoryGroupProfile",
@@ -116,6 +117,21 @@ class GroupProfile(BaseModel):
     @classmethod
     def from_json(cls, json_str: str) -> Self:
         """Returns the object represented by the json string"""
+        # Variants are matched strictly. While an API response is parsed leniently, a response that matches
+        # no variant is parsed as the closest one instead of raising (see okta/schema_compat.py).
+        return parse_composed(
+            cls,
+            json_str,
+            cls._from_json_strict,
+            [
+                OktaUserGroupProfile,
+                OktaActiveDirectoryGroupProfile,
+            ],
+        )
+
+    @classmethod
+    def _from_json_strict(cls, json_str: str) -> Self:
+        """Returns the object represented by the json string, matching variants strictly"""
         instance = cls.model_construct()
         error_messages = []
         # anyof_schema_1_validator: Optional[OktaUserGroupProfile] = None

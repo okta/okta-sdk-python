@@ -44,6 +44,7 @@ from okta.models.o_auth_application_credentials import OAuthApplicationCredentia
 from okta.models.open_id_connect_application_settings import (
     OpenIdConnectApplicationSettings,
 )
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
 
 
 class OpenIdConnectApplication(Application):
@@ -206,8 +207,10 @@ class OpenIdConnectApplication(Application):
             for _key, _value in obj.items()
             if _key not in cls.__properties and _key not in cls.model_fields
         }
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 **_extra,
                 "accessibility": (
                     ApplicationAccessibility.from_dict(obj["accessibility"])
@@ -274,5 +277,11 @@ class OpenIdConnectApplication(Application):
                     else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj

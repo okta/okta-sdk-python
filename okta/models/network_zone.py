@@ -36,6 +36,7 @@ from okta.models.links_self_and_lifecycle import LinksSelfAndLifecycle
 from okta.models.network_zone_status import NetworkZoneStatus
 from okta.models.network_zone_type import NetworkZoneType
 from okta.models.network_zone_usage import NetworkZoneUsage
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.dynamic_network_zone import DynamicNetworkZone
@@ -184,24 +185,29 @@ class NetworkZone(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "DynamicNetworkZone":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DynamicNetworkZone.from_dict(obj)
         if object_type == "EnhancedDynamicNetworkZone":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.EnhancedDynamicNetworkZone.from_dict(obj)
         if object_type == "IPNetworkZone":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.IPNetworkZone.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "NetworkZone failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

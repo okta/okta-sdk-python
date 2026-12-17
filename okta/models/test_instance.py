@@ -39,6 +39,7 @@ from pydantic import (
 from typing_extensions import Self
 
 from okta.models.test_instance_links import TestInstanceLinks
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
 
 
 class TestInstance(BaseModel):
@@ -208,8 +209,10 @@ class TestInstance(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 "created": obj.get("created"),
                 "features": obj.get("features"),
                 "id": obj.get("id"),
@@ -225,7 +228,13 @@ class TestInstance(BaseModel):
                     else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         # store additional fields in additional_properties
         for _key in obj.keys():
             if _key not in cls.__properties:

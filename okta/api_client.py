@@ -27,6 +27,7 @@ import logging
 import mimetypes
 import os
 import re
+import sys
 import tempfile
 from enum import Enum
 from typing import Dict, List, Optional, Tuple, Union
@@ -48,6 +49,7 @@ from okta.exceptions.exceptions import (
     ApiException,
     ApiValueError,
 )
+from okta.schema_compat import is_lenient, lenient_response_parsing, record_drift
 
 RequestSerialized = Tuple[str, str, Dict[str, str], Optional[str], List[str]]
 
@@ -139,6 +141,12 @@ class ApiClient:
         # Set default User-Agent.
         self.user_agent = "OpenAPI-Generator/1.0.0/python"
         self.client_side_validation = self.configuration.client_side_validation
+        # strictDeserialization: true raises on any response that doesn't match the models (the 3.x behaviour).
+        # By default such values are kept as raw values and reported in a SchemaDriftWarning.
+        strict = configuration["client"].get("strictDeserialization", False)
+        if isinstance(strict, str):
+            strict = strict.strip().lower() in ("true", "1", "yes")
+        self._strict_deserialization = bool(strict)
 
     def __enter__(self):
         return self
@@ -374,8 +382,13 @@ class ApiClient:
                     return_data = self.__deserialize_primitive(
                         response_text, response_type
                     )
-                else:
+                elif getattr(self, "_strict_deserialization", False):
                     return_data = self.deserialize(response_text, response_type)
+                else:
+                    # name of the generated API method that called us, for the SchemaDriftWarning
+                    operation = sys._getframe(1).f_code.co_name
+                    with lenient_response_parsing(operation):
+                        return_data = self.deserialize(response_text, response_type)
         finally:
             if not 200 <= response_data.status <= 299:
                 raise ApiException.from_response(
@@ -829,6 +842,15 @@ class ApiClient:
         try:
             return klass(data)
         except ValueError:
+            if is_lenient():
+                record_drift(
+                    klass.__name__,
+                    "",
+                    "",
+                    "unknown enum value; kept the raw value",
+                    repr(data)[:60],
+                )
+                return data
             raise rest.ApiException(
                 status=0, reason=("Failed to parse `{0}` as `{1}`".format(data, klass))
             )

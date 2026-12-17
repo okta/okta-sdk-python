@@ -34,6 +34,7 @@ from typing_extensions import Annotated
 from okta.models.behavior_rule_type import BehaviorRuleType
 from okta.models.lifecycle_status import LifecycleStatus
 from okta.models.links_self import LinksSelf
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.behavior_rule_anomalous_device import BehaviorRuleAnomalousDevice
@@ -189,34 +190,39 @@ class BehaviorRule(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "BehaviorRuleAnomalousDevice":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.BehaviorRuleAnomalousDevice.from_dict(obj)
         if object_type == "BehaviorRuleAnomalousIP":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.BehaviorRuleAnomalousIP.from_dict(obj)
         if object_type == "BehaviorRuleAnomalousLocation":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.BehaviorRuleAnomalousLocation.from_dict(obj)
         if object_type == "BehaviorRuleASN":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.BehaviorRuleASN.from_dict(obj)
         if object_type == "BehaviorRuleVelocity":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.BehaviorRuleVelocity.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "BehaviorRule failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

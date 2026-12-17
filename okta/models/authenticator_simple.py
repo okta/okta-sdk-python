@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Unio
 from pydantic import ConfigDict
 
 from okta.models.authenticator_base import AuthenticatorBase
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.authenticator_key_custom_app import AuthenticatorKeyCustomApp
@@ -231,114 +232,119 @@ class AuthenticatorSimple(AuthenticatorBase):  # noqa: F811  # fmt: skip
         if object_type == "AuthenticatorKeyCustomApp":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyCustomApp.from_dict(obj)
         if object_type == "AuthenticatorKeyCustomOtp":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyCustomOtp.from_dict(obj)
         if object_type == "AuthenticatorKeyDuo":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyDuo.from_dict(obj)
         if object_type == "AuthenticatorKeyExternalIdp":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyExternalIdp.from_dict(obj)
         if object_type == "AuthenticatorKeyGoogleOtp":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyGoogleOtp.from_dict(obj)
         if object_type == "AuthenticatorKeyNfc":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyNfc.from_dict(obj)
         if object_type == "AuthenticatorKeyEmail":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyEmail.from_dict(obj)
         if object_type == "AuthenticatorKeyPassword":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyPassword.from_dict(obj)
         if object_type == "AuthenticatorKeyOktaVerify":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyOktaVerify.from_dict(obj)
         if object_type == "AuthenticatorKeyOktaVerifyFastpass":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyOktaVerifyFastpass.from_dict(obj)
         if object_type == "AuthenticatorKeyOktaVerifyPush":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyOktaVerifyPush.from_dict(obj)
         if object_type == "AuthenticatorKeyOktaVerifyTotp":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyOktaVerifyTotp.from_dict(obj)
         if object_type == "AuthenticatorKeyOnprem":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyOnprem.from_dict(obj)
         if object_type == "AuthenticatorKeyPhone":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyPhone.from_dict(obj)
         if object_type == "AuthenticatorKeySecurityKey":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeySecurityKey.from_dict(obj)
         if object_type == "AuthenticatorKeySecurityQuestion":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeySecurityQuestion.from_dict(obj)
         if object_type == "AuthenticatorKeySmartCard":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeySmartCard.from_dict(obj)
         if object_type == "AuthenticatorKeySymantecVip":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeySymantecVip.from_dict(obj)
         if object_type == "AuthenticatorKeyTac":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyTac.from_dict(obj)
         if object_type == "AuthenticatorKeyWebauthn":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyWebauthn.from_dict(obj)
         if object_type == "AuthenticatorKeyYubikey":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorKeyYubikey.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "AuthenticatorSimple failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

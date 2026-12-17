@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Unio
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 
 from okta.models.smtp_auth_type import SmtpAuthType
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.basic_smtp_auth_create import BASICSMTPAUTHCREATE
@@ -160,24 +161,29 @@ class BaseEmailServerCreate(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "BASICSMTPAUTHCREATE":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.BASICSMTPAUTHCREATE.from_dict(obj)
         if object_type == "OAUTH2CLIENTCREDENTIALSCREATE":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.OAUTH2CLIENTCREDENTIALSCREATE.from_dict(obj)
         if object_type == "OAUTH2JWTBEARERGRANTCREATE":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.OAUTH2JWTBEARERGRANTCREATE.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "BaseEmailServerCreate failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

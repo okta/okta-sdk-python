@@ -78,6 +78,11 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
   * Unknown keys in a dict request body, unknown keyword arguments to a model, and unknown keys in an API response are stored on the model and included in `to_dict()` and in request bodies.
   * Assigning an attribute the model doesn't define (`profile.customAttr = "x"`) no longer raises. The value is stored and sent. Assigning a wrong type to a defined field still raises `ValidationError`.
   * `additional_properties={...}` passed to a model that has no `additional_properties` field (for example `OktaUserGroupProfile`) is sent at the top level, as on models that define it. Before, it was dropped.
+* API responses that don't match the models no longer fail the whole call. Before, one unexpected value (a new enum value, a changed type, a missing required field, an unknown polymorphic type, or a oneOf/anyOf value that matches no variant) raised `ValidationError` or `ValueError` and discarded the response. Now:
+  * The response is returned. Values that don't match are kept as raw values (in the model's `model_extra`, and sent back unchanged by `to_dict()`); missing required fields are `None`. Only the affected object is degraded; the rest of the response is parsed normally.
+  * An unknown discriminator value (for example a new policy type in `list_policies()`) returns the base model (`Policy`).
+  * Each API call that hit a mismatch emits one `okta.schema_compat.SchemaDriftWarning` listing every mismatched field. To keep customer data out of logs, the warning shows enum-style values only; other values are described by their type.
+  * Set `strictDeserialization: true` to keep the previous behaviour of raising. Calling `from_dict()` or a model constructor directly is always strict.
 
 ### Deprecations (removal in v5.0.0)
 * `OAuth.get_access_token()` now emits a `DeprecationWarning`. Use `get_oauth_token()`, which returns `(token, token_type, error)`.
@@ -103,9 +108,12 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
   * `ApiServiceIntegrationsApi.list_api_service_integration_instances` (`limit`, `q`, `type`)
 * New polymorphic families: `BaseEmailServer` / `BaseEmailServerCreate` (`authType`), `OSAccount` (`platform`), `RegistrationGrantRequest` (`grantType`), `SubmissionCapabilityEnhanced` (`capability`), `AuthenticatorGroupCriteria` (`type`).
 * Six new policy and policy-rule types: `SESSION_VIOLATION_DETECTION`, `ATTACK_PROTECTION`, `CLIENT_UPDATE`, `IDENTITY_CLAIM_SOURCING`, `USER_IDENTIFICATION`, `SELF_SERVICE_REGISTRATION`.
+* `strictDeserialization` client option (default `false`): when `true`, an API response that doesn't match the models raises, as in 3.x. Set it in the client configuration dict, in `okta.yaml` (`okta.client.strictDeserialization`) or with the `OKTA_CLIENT_STRICTDESERIALIZATION` environment variable (`true` or `false`).
+* `okta.schema_compat.SchemaDriftWarning`, emitted when an API response doesn't match the models. Filter it with the standard `warnings` module, or turn it into an error in tests (`filterwarnings = error::okta.schema_compat.SchemaDriftWarning`).
 
 ## Fixed
 * Fixed custom user profile attributes (and any other field the schema doesn't define) being silently dropped from requests. A dict body such as `create_user(body={"profile": {..., "customAttr": "x"}})`, a nested dict passed to a model constructor, or unknown keyword arguments all lost these fields; only `from_dict()` on a few models kept them. 3.x had the same problem.
+* Fixed calls that failed on API responses the models didn't expect. Seen on live orgs: `list_applications()` with an OIN password-based (SWA) app whose `name` and app settings aren't in the spec, and `list_policy_rules()` with an access-policy rule using `factorMode: 2FA_If_Possible`. Both now return every item with a `SchemaDriftWarning`. 3.x had the same problem.
 * Kept these SDK fixes through regeneration, so they don't regress against the new spec:
   * the `Success` return type on 15 lifecycle and role-target operations
   * `ApplicationJsonConverter` handling of unknown or missing `signOnMode`, and `ActiveDirectoryApplication` (#511)
@@ -139,6 +147,7 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 * Added `tests/test_template_parity.py`, which fails if a generated module has code its template lacks.
 * Added `openapi/scripts/patch_spec.py`, which re-applies every SDK hand patch to a freshly built upstream spec (`python -I openapi/scripts/patch_spec.py openapi/api.yaml openapi/api-latest.yaml`). It is idempotent and reproduces the current `openapi/api.yaml` from the upstream spec.
 * `model_generic.mustache` sets `extra="allow"` on generated models, and `from_dict()` passes keys the schema doesn't define through to the model.
+* Lenient response parsing: the new hand-written `okta/schema_compat.py` holds the logic. `model_generic.mustache` (`from_dict()` and the unknown-discriminator branch), `model_oneof.mustache` and `model_anyof.mustache` (`from_json()` matches variants strictly, then falls back), `application_json_converter.mustache` and `api_client.mustache` (`response_deserialize()` and enum responses) call into it. `tests/conftest.py` turns `SchemaDriftWarning` into an error, so recorded responses that drift from the models still fail the test suite.
 
 ---
 

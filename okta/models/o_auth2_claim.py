@@ -36,6 +36,7 @@ from okta.models.o_auth2_claim_conditions import OAuth2ClaimConditions
 from okta.models.o_auth2_claim_group_filter_type import OAuth2ClaimGroupFilterType
 from okta.models.o_auth2_claim_type import OAuth2ClaimType
 from okta.models.o_auth2_claim_value_type import OAuth2ClaimValueType
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
 
 
 class OAuth2Claim(BaseModel):
@@ -165,8 +166,10 @@ class OAuth2Claim(BaseModel):
             for _key, _value in obj.items()
             if _key not in cls.__properties and _key not in cls.model_fields
         }
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 **_extra,
                 "alwaysIncludeInToken": obj.get("alwaysIncludeInToken"),
                 "claimType": obj.get("claimType"),
@@ -188,5 +191,11 @@ class OAuth2Claim(BaseModel):
                     else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj

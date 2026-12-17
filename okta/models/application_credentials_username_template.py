@@ -30,6 +30,8 @@ from typing import Any, ClassVar, Dict, List, Optional, Set
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Self
 
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
+
 
 class ApplicationCredentialsUsernameTemplate(BaseModel):
     """
@@ -156,8 +158,10 @@ class ApplicationCredentialsUsernameTemplate(BaseModel):
             for _key, _value in obj.items()
             if _key not in cls.__properties and _key not in cls.model_fields
         }
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 **_extra,
                 "pushStatus": obj.get("pushStatus"),
                 "template": (
@@ -168,5 +172,11 @@ class ApplicationCredentialsUsernameTemplate(BaseModel):
                 "type": obj.get("type") if obj.get("type") is not None else "BUILT_IN",
                 "userSuffix": obj.get("userSuffix"),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj

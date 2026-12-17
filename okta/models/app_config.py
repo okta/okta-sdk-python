@@ -30,6 +30,8 @@ from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Unio
 
 from pydantic import BaseModel, ConfigDict, StrictStr
 
+from okta.schema_compat import handle_unknown_discriminator, validate_model
+
 if TYPE_CHECKING:
     from okta.models.app_config_active_directory import AppConfigActiveDirectory
     from okta.models.app_config_office365 import AppConfigOffice365
@@ -123,19 +125,24 @@ class AppConfig(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "AppConfigActiveDirectory":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AppConfigActiveDirectory.from_dict(obj)
         if object_type == "AppConfigOffice365":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AppConfigOffice365.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "AppConfig failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

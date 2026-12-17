@@ -33,6 +33,7 @@ from pydantic import BaseModel, ConfigDict
 from okta.models.policy_rule_verification_method_type import (
     PolicyRuleVerificationMethodType,
 )
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.assurance_method import AssuranceMethod
@@ -135,24 +136,29 @@ class VerificationMethod(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "AssuranceMethod":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AssuranceMethod.from_dict(obj)
         if object_type == "AuthenticationMethodChainMethod":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticationMethodChainMethod.from_dict(obj)
         if object_type == "IdProofingMethod":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.IdProofingMethod.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "VerificationMethod failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

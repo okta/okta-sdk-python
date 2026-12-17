@@ -33,6 +33,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from okta.models.grace_period import GracePeriod
 from okta.models.links_self import LinksSelf
 from okta.models.platform import Platform
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.device_assurance_android_platform import (
@@ -217,34 +218,39 @@ class DeviceAssurance(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "DeviceAssuranceAndroidPlatform":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DeviceAssuranceAndroidPlatform.from_dict(obj)
         if object_type == "DeviceAssuranceChromeOSPlatform":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DeviceAssuranceChromeOSPlatform.from_dict(obj)
         if object_type == "DeviceAssuranceIOSPlatform":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DeviceAssuranceIOSPlatform.from_dict(obj)
         if object_type == "DeviceAssuranceMacOSPlatform":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DeviceAssuranceMacOSPlatform.from_dict(obj)
         if object_type == "DeviceAssuranceWindowsPlatform":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DeviceAssuranceWindowsPlatform.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "DeviceAssurance failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

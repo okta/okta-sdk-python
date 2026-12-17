@@ -33,6 +33,7 @@ from typing_extensions import Self
 from okta.models.saml_pay_load_data_assertion_claims_value_attribute_values_inner_attributes import (
     SAMLPayLoadDataAssertionClaimsValueAttributeValuesInnerAttributes,
 )
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
 
 
 class SAMLPayLoadDataAssertionClaimsValueAttributeValuesInner(BaseModel):
@@ -119,8 +120,10 @@ class SAMLPayLoadDataAssertionClaimsValueAttributeValuesInner(BaseModel):
             for _key, _value in obj.items()
             if _key not in cls.__properties and _key not in cls.model_fields
         }
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 **_extra,
                 "attributes": (
                     SAMLPayLoadDataAssertionClaimsValueAttributeValuesInnerAttributes.from_dict(
@@ -131,5 +134,11 @@ class SAMLPayLoadDataAssertionClaimsValueAttributeValuesInner(BaseModel):
                 ),
                 "value": obj.get("value"),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj

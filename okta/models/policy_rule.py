@@ -34,6 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from okta.models.lifecycle_status import LifecycleStatus
 from okta.models.policy_links import PolicyLinks
 from okta.models.policy_rule_type import PolicyRuleType
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.access_policy_rule import AccessPolicyRule
@@ -257,84 +258,89 @@ class PolicyRule(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "AccessPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AccessPolicyRule.from_dict(obj)
         if object_type == "AttackProtectionPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AttackProtectionPolicyRule.from_dict(obj)
         if object_type == "ClientUpdatePolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.ClientUpdatePolicyRule.from_dict(obj)
         if object_type == "DeviceSignalCollectionPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.DeviceSignalCollectionPolicyRule.from_dict(obj)
         if object_type == "EntityRiskPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.EntityRiskPolicyRule.from_dict(obj)
         if object_type == "IdentityClaimSourcingPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.IdentityClaimSourcingPolicyRule.from_dict(obj)
         if object_type == "IdpDiscoveryPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.IdpDiscoveryPolicyRule.from_dict(obj)
         if object_type == "AuthenticatorEnrollmentPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.AuthenticatorEnrollmentPolicyRule.from_dict(obj)
         if object_type == "PasswordPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.PasswordPolicyRule.from_dict(obj)
         if object_type == "PostAuthSessionPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.PostAuthSessionPolicyRule.from_dict(obj)
         if object_type == "ProfileEnrollmentPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.ProfileEnrollmentPolicyRule.from_dict(obj)
         if object_type == "SelfServiceRegistrationPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.SelfServiceRegistrationPolicyRule.from_dict(obj)
         if object_type == "SessionViolationDetectionPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.SessionViolationDetectionPolicyRule.from_dict(obj)
         if object_type == "OktaSignOnPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.OktaSignOnPolicyRule.from_dict(obj)
         if object_type == "UserIdentificationPolicyRule":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserIdentificationPolicyRule.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "PolicyRule failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

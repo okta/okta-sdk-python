@@ -40,6 +40,14 @@ PYTEST_RE_RECORD = "record_mode"
 MOCK_TESTS = "MOCK_TESTS"
 
 
+def pytest_configure(config):
+    # The SDK parses API responses leniently: values that don't match the models are kept and reported in a
+    # SchemaDriftWarning instead of failing the call. In the test suite that warning is an error, so a recorded
+    # response that drifts from the models still fails CI. Tests that exercise the lenient path relax it with
+    # pytest.warns() or a filterwarnings mark.
+    config.addinivalue_line("filterwarnings", "error::okta.schema_compat.SchemaDriftWarning")
+
+
 def is_mock_tests_flag_true():
     """Return True by default, i.e. variable is not set.
     Return False if env variable `MOCK_TESTS` is set to `false`, `FALSE`, etc.

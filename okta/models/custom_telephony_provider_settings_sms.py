@@ -41,6 +41,7 @@ from okta.models.custom_telephony_provider_settings_twilio_phone_number import (
 from okta.models.custom_telephony_provider_settings_twilio_verify import (
     CustomTelephonyProviderSettingsTwilioVerify,
 )
+from okta.schema_compat import parse_composed
 
 CUSTOMTELEPHONYPROVIDERSETTINGSSMS_ONE_OF_SCHEMAS = [
     "CustomTelephonyProviderSettingsTelesignServiceSms",
@@ -164,6 +165,23 @@ class CustomTelephonyProviderSettingsSms(BaseModel):
     @classmethod
     def from_json(cls, json_str: str) -> Self:
         """Returns the object represented by the json string"""
+        # Variants are matched strictly. While an API response is parsed leniently, a response that matches
+        # no variant is parsed as the closest one instead of raising (see okta/schema_compat.py).
+        return parse_composed(
+            cls,
+            json_str,
+            cls._from_json_strict,
+            [
+                CustomTelephonyProviderSettingsTwilioVerify,
+                CustomTelephonyProviderSettingsTwilioPhoneNumber,
+                CustomTelephonyProviderSettingsTwilioMessagingService,
+                CustomTelephonyProviderSettingsTelesignServiceSms,
+            ],
+        )
+
+    @classmethod
+    def _from_json_strict(cls, json_str: str) -> Self:
+        """Returns the object represented by the json string, matching variants strictly"""
         instance = cls.model_construct()
         error_messages = []
         match = 0

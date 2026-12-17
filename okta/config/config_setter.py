@@ -43,6 +43,7 @@ class ConfigSetter:
             "oauthTokenRenewalOffset": "",
             "dpopEnabled": "",
             "dpopKeyRotationInterval": "",
+            "strictDeserialization": "",
         },
         "testing": {"testingDisableHttpsCheck": ""},
     }
@@ -118,6 +119,8 @@ class ConfigSetter:
         self._config["client"]["requestTimeout"] = 0
         self._config["client"]["rateLimit"] = {"maxRetries": 2}
         self._config["client"]["oauthTokenRenewalOffset"] = 5
+        # False: response values that don't match the models are kept and reported in a SchemaDriftWarning
+        self._config["client"]["strictDeserialization"] = False
 
         self._config["testing"]["testingDisableHttpsCheck"] = False
 
