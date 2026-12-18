@@ -27,13 +27,20 @@ import pprint
 import re  # noqa: F401
 from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 from typing_extensions import Annotated, Self
 
 from okta.models.saml_acs_urls_inner import SamlAcsUrlsInner
 from okta.models.saml_claims_inner import SamlClaimsInner
 from okta.models.saml_groups_inner import SamlGroupsInner
-from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
+from okta.schema_compat import (
+    BUILD_ERRORS,
+    RenamedField,
+    is_lenient,
+    map_renamed_fields,
+    renamed_field_property,
+    validate_model,
+)
 
 
 class Saml(BaseModel):
@@ -84,6 +91,19 @@ class Saml(BaseModel):
         # in to_dict(), instead of silently dropping them.
         extra="allow",
     )
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+        RenamedField("acs", "acs", "acs_urls", "acsUrls"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+
+    acs = renamed_field_property("Saml", "acs", "acs_urls")
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

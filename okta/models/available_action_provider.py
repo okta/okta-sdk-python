@@ -28,10 +28,16 @@ import re  # noqa: F401
 from importlib import import_module
 from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
 from okta.models.action_provider_payload_type import ActionProviderPayloadType
-from okta.schema_compat import handle_unknown_discriminator, validate_model
+from okta.schema_compat import (
+    RenamedField,
+    handle_unknown_discriminator,
+    map_renamed_fields,
+    renamed_field_property,
+    validate_model,
+)
 
 if TYPE_CHECKING:
     from okta.models.workflow_available_action_provider import (
@@ -64,6 +70,19 @@ class AvailableActionProvider(BaseModel):  # noqa: F811  # fmt: skip
         # in to_dict(), instead of silently dropping them.
         extra="allow",
     )
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+        RenamedField("url", "url", "link", "link"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+
+    url = renamed_field_property("AvailableActionProvider", "url", "link")
 
     # JSON field name that stores the object type
     __discriminator_property_name: ClassVar[str] = "type"

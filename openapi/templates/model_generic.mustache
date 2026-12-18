@@ -22,6 +22,15 @@ from {{packageName}}.schema_compat import BUILD_ERRORS, is_lenient, validate_mod
 {{#isAdditionalPropertiesTrue}}
 from typing import TYPE_CHECKING
 {{/isAdditionalPropertiesTrue}}
+{{#vendorExtensions.x-okta-renamed-properties.size}}
+from pydantic import model_validator
+from {{packageName}}.schema_compat import RenamedField, map_renamed_fields, renamed_field_property
+{{/vendorExtensions.x-okta-renamed-properties.size}}
+{{#vendorExtensions.x-okta-removed-properties.size}}
+from typing import Tuple
+from pydantic import model_validator
+from {{packageName}}.schema_compat import map_removed_fields, removed_field_property
+{{/vendorExtensions.x-okta-removed-properties.size}}
 
 {{#hasChildren}}
 {{#discriminator}}
@@ -132,6 +141,44 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
                     return additional[name]
                 raise
 {{/isAdditionalPropertiesTrue}}
+{{#vendorExtensions.x-okta-renamed-properties.size}}
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+{{#vendorExtensions.x-okta-renamed-properties}}
+        RenamedField("{{oldField}}", "{{oldJson}}", "{{newField}}", "{{newJson}}"),
+{{/vendorExtensions.x-okta-renamed-properties}}
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+{{#vendorExtensions.x-okta-renamed-properties}}
+
+    {{oldField}} = renamed_field_property("{{classname}}", "{{oldField}}", "{{newField}}")
+{{/vendorExtensions.x-okta-renamed-properties}}
+{{/vendorExtensions.x-okta-renamed-properties.size}}
+{{#vendorExtensions.x-okta-removed-properties.size}}
+
+    # fields 3.x had that the API schema removed in v4.0.0 (x-okta-removed-properties in openapi/api.yaml). Reading
+    # one returns the raw value if the API still sends it; setting one sends it. Deprecated until v5.0.0.
+    __removed_fields: ClassVar[List[Tuple[str, str]]] = [
+{{#vendorExtensions.x-okta-removed-properties}}
+        ("{{field}}", "{{jsonName}}"),
+{{/vendorExtensions.x-okta-removed-properties}}
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_removed_fields(cls, data: Any) -> Any:
+        return map_removed_fields(cls, data, cls.__removed_fields)
+{{#vendorExtensions.x-okta-removed-properties}}
+
+    {{field}} = removed_field_property("{{classname}}", "{{field}}", "{{jsonName}}")
+{{/vendorExtensions.x-okta-removed-properties}}
+{{/vendorExtensions.x-okta-removed-properties.size}}
 
 {{#hasChildren}}
 {{#discriminator}}

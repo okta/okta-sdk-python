@@ -23,6 +23,7 @@ Do not edit the class manually.
 from __future__ import annotations
 
 import json
+import warnings
 from enum import Enum
 
 from typing_extensions import Self
@@ -41,6 +42,23 @@ class BehaviorRuleType(str, Enum):
     ANOMALOUS_LOCATION = "ANOMALOUS_LOCATION"
     VELOCITY = "VELOCITY"
     NEW_ASN = "NEW_ASN"
+    # deprecated 3.x name, an alias of NEW_ASN (x-okta-enum-aliases in openapi/api.yaml); removed in v5.0.0
+    ANOMALOUS_ASN = "NEW_ASN"
+
+    @classmethod
+    def _missing_(cls, value):
+        # the 3.x values of the deprecated names above, given as strings (for example in a dict request body)
+        aliases = {
+            "ANOMALOUS_ASN": "NEW_ASN",
+        }
+        if value in aliases:
+            warnings.warn(
+                f"{cls.__name__} value {value!r} is deprecated and will be removed in v5.0.0; use {aliases[value]!r}.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return cls(aliases[value])
+        return None
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

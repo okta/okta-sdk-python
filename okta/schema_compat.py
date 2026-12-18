@@ -24,6 +24,11 @@ every value that does validate, store the values that don't as raw pydantic extr
 Outside that context every helper behaves exactly like the strict code it replaces. A customer calling
 ``Model.from_dict()`` or a model constructor directly gets the same validation errors as before.
 
+It also holds the deprecated aliases for 3.x field names that v4.0.0 renamed or removed
+(``RenamedField``, ``map_renamed_fields``, ``renamed_field_property``, ``map_removed_fields``,
+``removed_field_property``). Models tagged with ``x-okta-renamed-properties`` / ``x-okta-removed-properties`` in
+``openapi/api.yaml`` call them; old names keep working with a ``DeprecationWarning`` until v5.0.0.
+
 This module is hand-written, not generated. The generated models and ``ApiClient`` call into it.
 """
 
@@ -33,7 +38,7 @@ import warnings
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple, Type, TypeVar
+from typing import Any, Callable, Dict, Iterator, List, NamedTuple, Optional, Sequence, Tuple, Type, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -46,6 +51,11 @@ __all__ = [
     "validate_model",
     "handle_unknown_discriminator",
     "parse_composed",
+    "RenamedField",
+    "map_renamed_fields",
+    "renamed_field_property",
+    "map_removed_fields",
+    "removed_field_property",
 ]
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
@@ -337,3 +347,126 @@ def parse_composed(cls: Type[ModelT], json_str: Any, strict_parse: Callable[[Any
 
     record_drift(cls.__name__, "", "", "no single variant matched; kept the raw JSON value as actual_instance")
     return cls.model_construct(actual_instance=data)
+
+
+# ------------------------------------------------------------------ deprecated 3.x field names (removed in v5.0.0)
+
+_REMOVAL = "and will be removed in v5.0.0"
+
+
+class RenamedField(NamedTuple):
+    """A field v4.0.0 renamed: its 3.x Python and JSON names and its new ones."""
+
+    old_field: str
+    old_json: str
+    new_field: str
+    new_json: str
+
+
+def _warn(message: str) -> None:
+    # stacklevel 4: model constructor / from_dict -> pydantic -> validator -> here
+    warnings.warn(message, DeprecationWarning, stacklevel=4)
+
+
+def _plain(value: Any) -> Any:
+    """Turn models (for example 3.x item models that v4 replaced) into dicts so the new field can validate them."""
+    if isinstance(value, BaseModel):
+        to_dict = getattr(value, "to_dict", None)
+        return to_dict() if callable(to_dict) else value.model_dump(by_alias=True, exclude_none=True)
+    if isinstance(value, list):
+        return [_plain(item) for item in value]
+    return value
+
+
+def map_renamed_fields(cls: Type[BaseModel], data: Any, renamed: Sequence[RenamedField]) -> Any:
+    """Before validation: move values given under a 3.x name (keyword argument or JSON key) to the new field.
+
+    The new field keeps its value if one was given, unless it is just the field's default (``from_dict()`` fills
+    in defaults before validation, so a default there doesn't mean the caller chose it).
+    """
+    if not isinstance(data, dict):
+        return data
+    data = dict(data)
+    model = cls.__name__
+    for r in renamed:
+        info = cls.model_fields.get(r.new_field)
+        default = None if info is None or info.is_required() else info.default
+        for old_key in dict.fromkeys((r.old_json, r.old_field)):
+            if old_key not in data or old_key in (r.new_json, r.new_field):
+                continue
+            value = data.pop(old_key)
+            _warn(f"{model}.{r.old_field} ({r.old_json!r}) is deprecated {_REMOVAL}; use {model}.{r.new_field} "
+                  f"({r.new_json!r}).")
+            current = data.get(r.new_json, data.get(r.new_field))
+            if current is None or current == default:
+                data.pop(r.new_field, None)
+                data[r.new_json] = _plain(value)
+    return data
+
+
+def renamed_field_property(model: str, old_field: str, new_field: str) -> property:
+    """Deprecated attribute ``old_field`` that reads and writes the renamed field ``new_field``."""
+
+    # ``model`` is the class that declares the field; warnings name the class actually used (it can be a subclass)
+    def getter(self: BaseModel) -> Any:
+        name = type(self).__name__
+        warnings.warn(f"{name}.{old_field} is deprecated {_REMOVAL}; use {name}.{new_field}.", DeprecationWarning,
+                      stacklevel=2)
+        return getattr(self, new_field)
+
+    def setter(self: BaseModel, value: Any) -> None:
+        name = type(self).__name__
+        warnings.warn(f"{name}.{old_field} is deprecated {_REMOVAL}; use {name}.{new_field}.", DeprecationWarning,
+                      stacklevel=2)
+        setattr(self, new_field, _plain(value))
+
+    return property(getter, setter, doc=f"Deprecated: use ``{new_field}``.")
+
+
+def map_removed_fields(cls: Type[BaseModel], data: Any, removed: Sequence[Tuple[str, str]]) -> Any:
+    """Before validation: a removed 3.x field given by its Python name is kept under its JSON name, so it is sent."""
+    if not isinstance(data, dict):
+        return data
+    data = dict(data)
+    model = cls.__name__
+    for field_name, json_name in removed:
+        if field_name in data and field_name != json_name:
+            _warn(f"{model}.{field_name} was removed from the Okta API schema and is deprecated {_REMOVAL}. The value "
+                  f"is sent as {json_name!r}; the API may ignore it.")
+            data.setdefault(json_name, data.pop(field_name))
+    return data
+
+
+def _raw_store(self: BaseModel) -> Dict[str, Any]:
+    """Where a model keeps fields its schema doesn't define: additional_properties if it has one, else extras."""
+    additional = self.__dict__.get("additional_properties")
+    if isinstance(additional, dict):
+        return additional
+    if self.__pydantic_extra__ is None:
+        object.__setattr__(self, "__pydantic_extra__", {})
+    return self.__pydantic_extra__  # type: ignore[return-value]
+
+
+def removed_field_property(model: str, field_name: str, json_name: str) -> property:
+    """Deprecated attribute for a field v4.0.0 removed: reads the raw value if the API still sends it; writes are sent."""
+    def message(self: BaseModel) -> str:
+        # ``model`` is the class that declares the field; warnings name the class actually used (it can be a subclass)
+        return f"{type(self).__name__}.{field_name} was removed from the Okta API schema and is deprecated {_REMOVAL}."
+
+    def getter(self: BaseModel) -> Any:
+        warnings.warn(message(self), DeprecationWarning, stacklevel=2)
+        for store in (self.__dict__.get("additional_properties"), self.__pydantic_extra__):
+            if isinstance(store, dict):
+                for key in (json_name, field_name):
+                    if key in store:
+                        return store[key]
+        return None
+
+    def setter(self: BaseModel, value: Any) -> None:
+        warnings.warn(message(self) + " The value is sent, but the API may ignore it.", DeprecationWarning, stacklevel=2)
+        extra = self.__pydantic_extra__
+        if extra is not None:
+            extra.pop(field_name, None)
+        _raw_store(self)[json_name] = value
+
+    return property(getter, setter, doc="Deprecated: removed from the Okta API schema.")

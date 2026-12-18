@@ -27,9 +27,9 @@ from okta.api.user_api import UserApi
 from okta.client import Client
 from okta.models.create_user_request import CreateUserRequest
 from okta.models.group import Group
-from okta.models.okta_user_group_profile import OktaUserGroupProfile
 from okta.models.user import User
 from okta.models.user_profile import UserProfile
+from okta.models.user_type import UserType
 from tests.mocks import CLIENT_CONFIG
 
 PROFILE: Dict[str, Any] = {
@@ -185,20 +185,23 @@ class TestCustomAttributesOnFetchedModels:
 
 
 class TestAdditionalPropertiesArgumentOnOtherModels:
-    """``additional_properties=`` on a model without that field is sent at the top level, not nested."""
+    """``additional_properties=`` on a model without that field (here ``UserType``) is sent at the top level, not
+    nested. (The group profile models used to be the example; v4.0.0 gives them ``additional_properties`` back.)"""
 
     def test_additional_properties_argument_is_flattened(self):
-        profile = OktaUserGroupProfile(
-            name="Engineering",
-            additional_properties={"customGroupAttribute": "v"},  # type: ignore[call-arg]
+        user_type = UserType(
+            name="contractor",
+            display_name="Contractor",
+            additional_properties={"customTypeAttribute": "v"},  # type: ignore[call-arg]
         )
-        out = profile.to_dict()
-        assert out["customGroupAttribute"] == "v"
+        out = user_type.to_dict()
+        assert out["customTypeAttribute"] == "v"
         assert "additional_properties" not in out
 
     def test_defined_field_wins_over_additional_properties_entry(self):
-        profile = OktaUserGroupProfile(
-            name="Engineering",
+        user_type = UserType(
+            name="contractor",
+            display_name="Contractor",
             additional_properties={"name": "ignored"},  # type: ignore[call-arg]
         )
-        assert profile.to_dict()["name"] == "Engineering"
+        assert user_type.to_dict()["name"] == "contractor"

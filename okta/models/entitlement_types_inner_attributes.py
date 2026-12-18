@@ -27,10 +27,17 @@ import pprint
 import re  # noqa: F401
 from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
 from typing_extensions import Self
 
-from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
+from okta.schema_compat import (
+    BUILD_ERRORS,
+    RenamedField,
+    is_lenient,
+    map_renamed_fields,
+    renamed_field_property,
+    validate_model,
+)
 
 
 class EntitlementTypesInnerAttributes(BaseModel):
@@ -56,6 +63,21 @@ class EntitlementTypesInnerAttributes(BaseModel):
         # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
         # in to_dict(), instead of silently dropping them.
         extra="allow",
+    )
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+        RenamedField("multivalued", "multivalued", "multi_valued", "multiValued"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+
+    multivalued = renamed_field_property(
+        "EntitlementTypesInnerAttributes", "multivalued", "multi_valued"
     )
 
     def to_str(self) -> str:

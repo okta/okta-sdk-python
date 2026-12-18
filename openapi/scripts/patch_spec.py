@@ -465,5 +465,88 @@ for opid in ("createPolicy", "replacePolicy"):
             lines[i] = lines[i].replace("CreateOrUpdatePolicy", "Policy")
             log.append(f"{opid}: CreateOrUpdatePolicy -> Policy (line {i + 1})")
 
+# (i) Backward compatibility with 3.x (removal of the aliases is planned for v5.0.0).
+#     The x-okta-* vendor extensions are read only by openapi/templates/model_generic.mustache and model_enum.mustache;
+#     the helpers they call are in okta/schema_compat.py.
+
+# (i.1) Okta group profiles are extensible (custom group attributes), and 3.x declared both profile schemas with
+#       `additionalProperties: true`. Upstream dropped it, so the models lost `additional_properties` and 3.x code
+#       using group.profile.additional_properties[...] broke. Restore it.
+for s in ("OktaUserGroupProfile", "OktaActiveDirectoryGroupProfile"):
+    b = schema_block(lines, s)
+    if "      additionalProperties: true" not in lines[b[0]:b[1]]:
+        lines.insert(b[0] + 1, "      additionalProperties: true")
+        log.append(f"{s}: + additionalProperties: true")
+
+
+def add_extension(header, key_indent, key, items):
+    """Insert `key:` (a list of mappings) as the first key of the mapping that starts after line `header`."""
+    pad = " " * key_indent
+    j = header + 1
+    while j < len(lines) and (lines[j].strip() == "" or ind(lines[j]) >= key_indent):
+        if lines[j] == f"{pad}{key}:":
+            return False
+        j += 1
+    block = [f"{pad}{key}:"]
+    for item in items:
+        for n, (k, v) in enumerate(item.items()):
+            block.append(f"{pad}  {'- ' if n == 0 else '  '}{k}: {v}")
+    lines[header + 1:header + 1] = block
+    return True
+
+
+def schema_extension(name, key, items):
+    b = schema_block(lines, name)
+    if b is None:
+        log.append(f"WARN: {name} missing; {key} not added")
+    elif add_extension(b[0], SCHEMA_INDENT + 2, key, items):
+        log.append(f"{name}: + {key} {[i.get('oldField', i.get('field', i.get('name'))) for i in items]}")
+
+
+def renamed(old_field, old_json, new_field, new_json):
+    return {"oldField": old_field, "oldJson": old_json, "newField": new_field, "newJson": new_json}
+
+
+# (i.2) Fields v4.0.0 renamed: the 3.x names keep working (keyword argument, JSON key, attribute) with a warning.
+#       WorkflowAvailableActionProvider inherits from AvailableActionProvider, so tagging the parent covers both.
+for s, items in [
+    ("Saml", [renamed("acs", "acs", "acs_urls", "acsUrls")]),
+    ("DevicePostureCheck", [renamed("last_update", "lastUpdate", "last_updated", "lastUpdated")]),
+    ("SubmissionRequest", [renamed("last_updated_by", "lastUpdatedBy", "updated_by", "updatedBy")]),
+    ("SubmissionResponse", [renamed("last_updated_by", "lastUpdatedBy", "updated_by", "updatedBy")]),
+    ("AvailableActionProvider", [renamed("url", "url", "link", "link")]),
+]:
+    schema_extension(s, "x-okta-renamed-properties", items)
+
+# EntitlementTypesInnerAttributes is generated from the inline object entitlementTypes.items.properties.attributes
+b = schema_block(lines, "entitlementTypes")
+attrs = None
+if b is not None:
+    it = sub_block(lines, b[0] + 1, b[1], "items", 6)
+    pr = it and sub_block(lines, it[0] + 1, it[1], "properties", 8)
+    attrs = pr and sub_block(lines, pr[0] + 1, pr[1], "attributes", 10)
+if attrs:
+    if add_extension(attrs[0], 12, "x-okta-renamed-properties", [renamed("multivalued", "multivalued", "multi_valued", "multiValued")]):
+        log.append("entitlementTypes.items.properties.attributes: + x-okta-renamed-properties ['multivalued']")
+else:
+    log.append("WARN: entitlementTypes.items.properties.attributes missing; x-okta-renamed-properties not added")
+
+# (i.3) Fields the v4.0.0 schema removed: deprecated attributes that read the raw value and send what is set.
+#       WorkflowActionProvider inherits from ActionProvider.
+for s, fields in [
+    ("OktaActiveDirectoryGroupProfile", [("group_scope", "groupScope"), ("group_type", "groupType"), ("managed_by", "managedBy"),
+                                         ("object_class", "objectClass"), ("object_sid", "objectSid")]),
+    ("OktaUserGroupProfile", [("object_class", "objectClass")]),
+    ("SubmissionRequest", [("actions", "actions")]),
+    ("SubmissionResponse", [("actions", "actions")]),
+    ("ActionProvider", [("url", "url")]),
+]:
+    schema_extension(s, "x-okta-removed-properties", [{"field": f, "jsonName": j} for f, j in fields])
+
+# (i.4) Enum values v4.0.0 renamed or removed. Checked on a live org: the API accepts OSX and stores it as MACOS;
+#       it rejects ANOMALOUS_ASN, which became NEW_ASN. The 3.x names are aliases of the new values.
+schema_extension("PolicyPlatformOperatingSystemType", "x-okta-enum-aliases", [{"name": "OSX", "value": "MACOS"}])
+schema_extension("BehaviorRuleType", "x-okta-enum-aliases", [{"name": "ANOMALOUS_ASN", "value": "NEW_ASN"}])
+
 open(NEW_PATH, "w").write("\n".join(lines))
 print("\n".join(log))

@@ -25,9 +25,16 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictStr,
+    model_validator,
+)
 from typing_extensions import Annotated, Self
 
 from okta.models.api_service import ApiService
@@ -42,7 +49,16 @@ from okta.models.submission_response_app_contact_details_inner import (
     SubmissionResponseAppContactDetailsInner,
 )
 from okta.models.xaa import Xaa
-from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
+from okta.schema_compat import (
+    BUILD_ERRORS,
+    RenamedField,
+    is_lenient,
+    map_removed_fields,
+    map_renamed_fields,
+    removed_field_property,
+    renamed_field_property,
+    validate_model,
+)
 
 
 class SubmissionResponse(BaseModel):
@@ -186,6 +202,34 @@ class SubmissionResponse(BaseModel):
         # in to_dict(), instead of silently dropping them.
         extra="allow",
     )
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+        RenamedField("last_updated_by", "lastUpdatedBy", "updated_by", "updatedBy"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+
+    last_updated_by = renamed_field_property(
+        "SubmissionResponse", "last_updated_by", "updated_by"
+    )
+
+    # fields 3.x had that the API schema removed in v4.0.0 (x-okta-removed-properties in openapi/api.yaml). Reading
+    # one returns the raw value if the API still sends it; setting one sends it. Deprecated until v5.0.0.
+    __removed_fields: ClassVar[List[Tuple[str, str]]] = [
+        ("actions", "actions"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_removed_fields(cls, data: Any) -> Any:
+        return map_removed_fields(cls, data, cls.__removed_fields)
+
+    actions = removed_field_property("SubmissionResponse", "actions", "actions")
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

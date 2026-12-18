@@ -26,12 +26,17 @@ import json
 import pprint
 import re  # noqa: F401
 from importlib import import_module
-from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Union
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Tuple, Union
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 
 from okta.models.action_provider_payload_type import ActionProviderPayloadType
-from okta.schema_compat import handle_unknown_discriminator, validate_model
+from okta.schema_compat import (
+    handle_unknown_discriminator,
+    map_removed_fields,
+    removed_field_property,
+    validate_model,
+)
 
 if TYPE_CHECKING:
     from okta.models.workflow_action_provider import WorkflowActionProvider
@@ -56,6 +61,19 @@ class ActionProvider(BaseModel):  # noqa: F811  # fmt: skip
         # in to_dict(), instead of silently dropping them.
         extra="allow",
     )
+
+    # fields 3.x had that the API schema removed in v4.0.0 (x-okta-removed-properties in openapi/api.yaml). Reading
+    # one returns the raw value if the API still sends it; setting one sends it. Deprecated until v5.0.0.
+    __removed_fields: ClassVar[List[Tuple[str, str]]] = [
+        ("url", "url"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_removed_fields(cls, data: Any) -> Any:
+        return map_removed_fields(cls, data, cls.__removed_fields)
+
+    url = removed_field_property("ActionProvider", "url", "url")
 
     # JSON field name that stores the object type
     __discriminator_property_name: ClassVar[str] = "type"
