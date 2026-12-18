@@ -36,6 +36,7 @@ from okta.models.saml11_application import Saml11Application
 from okta.models.saml_application import SamlApplication
 from okta.models.secure_password_store_application import SecurePasswordStoreApplication
 from okta.models.ws_federation_application import WsFederationApplication
+from okta.schema_compat import validate_model
 
 logger = logging.getLogger(__name__)
 
@@ -129,8 +130,10 @@ class ApplicationJsonConverter:
             target_type = Application
 
         # Use Pydantic's model_validate to avoid recursion
-        # (calling from_dict would trigger the converter again in subclasses)
-        instance = target_type.model_validate(obj_copy)
+        # (calling from_dict would trigger the converter again in subclasses).
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values
+        # that don't match the model are kept as raw values and reported in a SchemaDriftWarning.
+        instance = validate_model(target_type, obj_copy)
 
         # Validate consistency (in dev/test mode)
         if isinstance(instance, Application) and not isinstance(

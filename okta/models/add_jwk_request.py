@@ -35,6 +35,7 @@ from okta.models.o_auth2_client_json_encryption_key_request import (
 from okta.models.o_auth2_client_json_signing_key_request import (
     OAuth2ClientJsonSigningKeyRequest,
 )
+from okta.schema_compat import parse_composed
 
 ADDJWKREQUEST_ONE_OF_SCHEMAS = [
     "OAuth2ClientJsonEncryptionKeyRequest",
@@ -120,6 +121,21 @@ class AddJwkRequest(BaseModel):
     @classmethod
     def from_json(cls, json_str: str) -> Self:
         """Returns the object represented by the json string"""
+        # Variants are matched strictly. While an API response is parsed leniently, a response that matches
+        # no variant is parsed as the closest one instead of raising (see okta/schema_compat.py).
+        return parse_composed(
+            cls,
+            json_str,
+            cls._from_json_strict,
+            [
+                OAuth2ClientJsonSigningKeyRequest,
+                OAuth2ClientJsonEncryptionKeyRequest,
+            ],
+        )
+
+    @classmethod
+    def _from_json_strict(cls, json_str: str) -> Self:
+        """Returns the object represented by the json string, matching variants strictly"""
         instance = cls.model_construct()
         error_messages = []
         match = 0

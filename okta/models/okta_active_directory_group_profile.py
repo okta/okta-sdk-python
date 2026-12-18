@@ -25,10 +25,18 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Optional, Set
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 from typing_extensions import Self
+
+from okta.schema_compat import (
+    BUILD_ERRORS,
+    is_lenient,
+    map_removed_fields,
+    removed_field_property,
+    validate_model,
+)
 
 
 class OktaActiveDirectoryGroupProfile(BaseModel):
@@ -67,6 +75,7 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         description="Fully qualified name of the Windows group",
         alias="windowsDomainQualifiedName",
     )
+    additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "description",
         "dn",
@@ -80,6 +89,72 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
+    )
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        # An attribute the schema doesn't define (for example a custom profile attribute) is stored in
+        # additional_properties, where from_dict() puts the ones the API returns. Setting it on a fetched model
+        # (profile.customAttr = "x") then changes the value to_dict() sends.
+        if (
+            name.startswith("_")
+            or name in type(self).model_fields
+            or isinstance(getattr(type(self), name, None), property)
+        ):
+            super().__setattr__(name, value)
+            return
+        extra = self.__pydantic_extra__
+        if extra is not None:
+            extra.pop(name, None)
+        self.additional_properties[name] = value
+
+    if not TYPE_CHECKING:
+        # defined like pydantic's own __getattr__, so type checkers keep checking attribute names
+        def __getattr__(self, name: str) -> Any:
+            # read an attribute the schema doesn't define from additional_properties (profile.customAttr)
+            try:
+                return super().__getattr__(name)
+            except AttributeError:
+                additional = self.__dict__.get("additional_properties")
+                if additional is not None and name in additional:
+                    return additional[name]
+                raise
+
+    # fields 3.x had that the API schema removed in v4.0.0 (x-okta-removed-properties in openapi/api.yaml). Reading
+    # one returns the raw value if the API still sends it; setting one sends it. Deprecated until v5.0.0.
+    __removed_fields: ClassVar[List[Tuple[str, str]]] = [
+        ("group_scope", "groupScope"),
+        ("group_type", "groupType"),
+        ("managed_by", "managedBy"),
+        ("object_class", "objectClass"),
+        ("object_sid", "objectSid"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_removed_fields(cls, data: Any) -> Any:
+        return map_removed_fields(cls, data, cls.__removed_fields)
+
+    group_scope = removed_field_property(
+        "OktaActiveDirectoryGroupProfile", "group_scope", "groupScope"
+    )
+
+    group_type = removed_field_property(
+        "OktaActiveDirectoryGroupProfile", "group_type", "groupType"
+    )
+
+    managed_by = removed_field_property(
+        "OktaActiveDirectoryGroupProfile", "managed_by", "managedBy"
+    )
+
+    object_class = removed_field_property(
+        "OktaActiveDirectoryGroupProfile", "object_class", "objectClass"
+    )
+
+    object_sid = removed_field_property(
+        "OktaActiveDirectoryGroupProfile", "object_sid", "objectSid"
     )
 
     def to_str(self) -> str:
@@ -105,14 +180,25 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
-        excluded_fields: Set[str] = set([])
+        excluded_fields: Set[str] = set(
+            [
+                "additional_properties",
+            ]
+        )
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -124,8 +210,10 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 "description": obj.get("description"),
                 "dn": obj.get("dn"),
                 "externalId": obj.get("externalId"),
@@ -133,5 +221,16 @@ class OktaActiveDirectoryGroupProfile(BaseModel):
                 "samAccountName": obj.get("samAccountName"),
                 "windowsDomainQualifiedName": obj.get("windowsDomainQualifiedName"),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj

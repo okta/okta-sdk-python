@@ -6,6 +6,8 @@
 
 This major release regenerates the SDK from the latest Okta Management API specification (`okta-oas3` `494bc3d5`, published as spec version 5.1.0). It adds 15 new API classes and 386 new models, and removes or reshapes several APIs and models to match the published spec. Review **BREAKING CHANGES** and the [Upgrade Guide](UPGRADE_GUIDE.md#upgrading-from-3x-to-400) before upgrading.
 
+To keep existing 3.x code working, fields the models don't define (such as custom profile attributes) are now kept and sent, API responses that don't match the models are returned with a `SchemaDriftWarning` instead of failing the call, and the 3.x names of renamed or removed fields and enum values still work with a `DeprecationWarning`. See [Backward compatibility](UPGRADE_GUIDE.md#backward-compatibility).
+
 ## BREAKING CHANGES
 
 ### Removed APIs and methods
@@ -44,17 +46,21 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 
 ### Changed models
 * `OAuth2ClientJsonSigningKeyRequest` and `OAuth2ClientJsonSigningKeyResponse` are now `oneOf` wrappers over the RSA and EC key models. Build an `OAuth2ClientJsonWebKeyRsaRequest` or `OAuth2ClientJsonWebKeyECRequest` and pass it as `actual_instance`. The JWK request models no longer have `alg`, `use` or `discriminator`, and the EC models no longer have `crv`.
-* `Saml`: `acs` is replaced by the required `acs_urls`, and `groups` items are now `SamlGroupsInner` objects.
-* Newly required fields: `AgentAction` (`id`, `parameters`), `AppConfig.type`, `AppServiceAccount.password`, `Parameters` (`action`, `attribute`, `values`), `SamlClaimsInner` (`name`, `values`), `UserRiskRequest.risk_level`, `DevicePostureChecksRemediationSettings` (`link`, `message`), `AvailableActionProvider.link` and `WorkflowsValidationDetailProvider` (`code`, `flow_name`, `link`, `message`).
-* Removed fields:
-  * `ActionProvider.url` and `AvailableActionProvider.url`
+* `Saml`: `acs` is replaced by the required `acs_urls` (`acs` still works as a deprecated alias), and `groups` items are now `SamlGroupsInner` objects.
+* Newly required fields (building a model without them raises `ValidationError`; an API response that lacks one is returned with the field set to `None` and a `SchemaDriftWarning`): `AgentAction` (`id`, `parameters`), `AppConfig.type`, `AppServiceAccount.password`, `Parameters` (`action`, `attribute`, `values`), `SamlClaimsInner` (`name`, `values`), `UserRiskRequest.risk_level`, `DevicePostureChecksRemediationSettings` (`link`, `message`), `AvailableActionProvider.link` and `WorkflowsValidationDetailProvider` (`code`, `flow_name`, `link`, `message`).
+* Renamed fields. The 3.x name still works as a deprecated alias (keyword argument, JSON key and attribute) until v5.0.0:
+  * `AvailableActionProvider.url` → `link` (also on `WorkflowAvailableActionProvider`)
+  * `DevicePostureCheck.last_update` → `last_updated`
+  * `EntitlementTypesInnerAttributes.multivalued` → `multi_valued`
+  * `Saml.acs` → `acs_urls`
+  * `SubmissionRequest` and `SubmissionResponse`: `last_updated_by` → `updated_by`
+* Removed fields. Those marked * are kept as deprecated attributes until v5.0.0: reading one returns the raw value if the API still sends it, and setting one sends it (the API may ignore it):
+  * `ActionProvider.url` * (also on `WorkflowActionProvider`)
   * `DeviceAssurance.device_posture_checks`
-  * `DevicePostureCheck.last_update`
-  * `EntitlementTypesInnerAttributes.multivalued`
-  * `OktaActiveDirectoryGroupProfile`: `group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid`, and extra (additional) properties
-  * `OktaUserGroupProfile`: `object_class` and extra properties
+  * `OktaActiveDirectoryGroupProfile`: `group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid` *
+  * `OktaUserGroupProfile.object_class` *
   * `Scim.auth_mode`
-  * `SubmissionRequest` and `SubmissionResponse`: `actions`, `last_updated_by`
+  * `SubmissionRequest` and `SubmissionResponse`: `actions` *
   * `WorkflowsValidationDetailProvider.result`
 * Renamed or retyped field models:
   * `AuthenticatorMethodWebAuthnAllOfSettings.user_verification` → `UserVerificationEnumEnrollment`
@@ -66,19 +72,33 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
   * `UserRequestSchema.profile` and `UsersUpdateRequestSchema.profile` → `IdentitySourceUserProfileForUpsertRequired`
   * `PermissionConditions` `include`/`exclude` → `Dict[str, List[str]]`
 * Enum changes:
-  * `BehaviorRuleType.ANOMALOUS_ASN` is renamed to `NEW_ASN`.
-  * `PolicyPlatformOperatingSystemType.OSX` is removed.
+  * `BehaviorRuleType.ANOMALOUS_ASN` is renamed to `NEW_ASN`. `ANOMALOUS_ASN` is kept as a deprecated alias of `NEW_ASN`; the API no longer accepts `ANOMALOUS_ASN`.
+  * `PolicyPlatformOperatingSystemType.OSX` is replaced by `MACOS` (`LINUX` and `CHROMEOS` are new). `OSX` is kept as a deprecated alias of `MACOS`; the API stores `OSX` as `MACOS`.
   * The malformed `PolicyType` member for `DEVICE_SIGNAL_COLLECTION` is replaced by a clean `PolicyType.DEVICE_SIGNAL_COLLECTION`.
 * Tighter validation:
   * `UserProfile.login` has a maximum length of 100.
   * `AuthorizationServer.audiences` has at most 100 items.
   * `AppInstanceProperty.name` must be 1–1024 characters.
   * `ServiceAccountDetailsOktaUserAccountSub.okta_user_id` must be exactly 20 characters.
+* Fields a model doesn't define are now kept and sent, instead of being silently dropped:
+  * Unknown keys in a dict request body, unknown keyword arguments to a model, and unknown keys in an API response are stored on the model and included in `to_dict()` and in request bodies.
+  * Assigning an attribute the model doesn't define (`profile.customAttr = "x"`) no longer raises. The value is stored and sent. Assigning a wrong type to a defined field still raises `ValidationError`.
+  * On models with an `additional_properties` field (such as `UserProfile`), assigning or reading an attribute the schema doesn't define uses `additional_properties`, where the custom attributes returned by the API are. Changing a custom attribute on a fetched profile (`user.profile.customAttr = "x"`) therefore changes the value that's sent, and `user.profile.customAttr` reads it.
+  * `additional_properties={...}` passed to a model that has no `additional_properties` field (for example `UserType`) is sent at the top level, as on models that define it. Before, it was dropped.
+* API responses that don't match the models no longer fail the whole call. Before, one unexpected value (a new enum value, a changed type, a missing required field, an unknown polymorphic type, or a oneOf/anyOf value that matches no variant) raised `ValidationError` or `ValueError` and discarded the response. Now:
+  * The response is returned. Values that don't match are kept as raw values (in the model's `model_extra`, and sent back unchanged by `to_dict()`); missing required fields are `None`. Only the affected object is degraded; the rest of the response is parsed normally.
+  * An unknown discriminator value (for example a new policy type in `list_policies()`) returns the base model (`Policy`).
+  * Each API call that hit a mismatch emits one `okta.schema_compat.SchemaDriftWarning` listing every mismatched field. To keep customer data out of logs, the warning shows enum-style values only; other values are described by their type.
+  * Set `strictDeserialization: true` to keep the previous behaviour of raising. Calling `from_dict()` or a model constructor directly is always strict.
 
 ### Deprecations (removal in v5.0.0)
 * `OAuth.get_access_token()` now emits a `DeprecationWarning`. Use `get_oauth_token()`, which returns `(token, token_type, error)`.
 * `okta.api_response.OktaAPIResponse` now emits a `DeprecationWarning`. Use `okta.api_response.ApiResponse`.
 * Reading a legacy string-format OAuth token from the cache now emits a `DeprecationWarning`. Tokens are cached as `(token, token_type)` tuples, which the SDK has written since v3.4.0.
+* The 3.x names of renamed and removed model fields and enum values (listed under *Changed models*) keep working and emit a `DeprecationWarning` that names the replacement:
+  * a renamed field works under its old name as a keyword argument, a JSON key (`from_dict()`) and an attribute;
+  * a removed field is a deprecated attribute, and as a keyword argument it is sent under its JSON name;
+  * `PolicyPlatformOperatingSystemType.OSX` and `BehaviorRuleType.ANOMALOUS_ASN` are aliases of `MACOS` and `NEW_ASN`, and the strings `"OSX"` and `"ANOMALOUS_ASN"` are accepted wherever these enums are.
 
 ### Platform
 * Python 3.10 is the minimum supported version, as `python_requires` already declared. The stale Python 3.9 classifier and README note are removed.
@@ -99,8 +119,13 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
   * `ApiServiceIntegrationsApi.list_api_service_integration_instances` (`limit`, `q`, `type`)
 * New polymorphic families: `BaseEmailServer` / `BaseEmailServerCreate` (`authType`), `OSAccount` (`platform`), `RegistrationGrantRequest` (`grantType`), `SubmissionCapabilityEnhanced` (`capability`), `AuthenticatorGroupCriteria` (`type`).
 * Six new policy and policy-rule types: `SESSION_VIOLATION_DETECTION`, `ATTACK_PROTECTION`, `CLIENT_UPDATE`, `IDENTITY_CLAIM_SOURCING`, `USER_IDENTIFICATION`, `SELF_SERVICE_REGISTRATION`.
+* `strictDeserialization` client option (default `false`): when `true`, an API response that doesn't match the models raises, as in 3.x. Set it in the client configuration dict, in `okta.yaml` (`okta.client.strictDeserialization`) or with the `OKTA_CLIENT_STRICTDESERIALIZATION` environment variable (`true` or `false`).
+* `okta.schema_compat.SchemaDriftWarning`, emitted when an API response doesn't match the models. Filter it with the standard `warnings` module, or turn it into an error in tests (`filterwarnings = error::okta.schema_compat.SchemaDriftWarning`).
 
 ## Fixed
+* Fixed custom user profile attributes (and any other field the schema doesn't define) being silently dropped from requests. A dict body such as `create_user(body={"profile": {..., "customAttr": "x"}})`, a nested dict passed to a model constructor, or unknown keyword arguments all lost these fields; only `from_dict()` on a few models kept them. 3.x had the same problem.
+* Fixed calls that failed on API responses the models didn't expect. Seen on live orgs: `list_applications()` with an OIN password-based (SWA) app whose `name` and app settings aren't in the spec, and `list_policy_rules()` with an access-policy rule using `factorMode: 2FA_If_Possible`. Both now return every item with a `SchemaDriftWarning`. 3.x had the same problem.
+* Restored `additionalProperties` on `OktaUserGroupProfile` and `OktaActiveDirectoryGroupProfile`, which the new spec dropped. Custom group attributes are in `group.profile.additional_properties` as in 3.x, and they can be read and set as attributes like custom user attributes.
 * Kept these SDK fixes through regeneration, so they don't regress against the new spec:
   * the `Success` return type on 15 lifecycle and role-target operations
   * `ApplicationJsonConverter` handling of unknown or missing `signOnMode`, and `ActiveDirectoryApplication` (#511)
@@ -132,6 +157,10 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 * Regenerated from the new spec with OpenAPI Generator 7.7.0. After `openapi/generate.sh`, run `autoflake --remove-all-unused-imports` and `isort --profile black` on the generated non-`__init__` files, then `black` on all generated files, using the file list in `.openapi-generator/FILES`. Finally, run `openapi/scripts/wrap_long_lines.py` on the same generated files, which wraps lines over flake8's 127-column limit without changing the code.
 * Removed six unused lookup tables from `openapi/config.yaml`, and set `removeEnumValuePrefix: false` so that enum defaults reference existing members.
 * Added `tests/test_template_parity.py`, which fails if a generated module has code its template lacks.
+* Added `openapi/scripts/patch_spec.py`, which re-applies every SDK hand patch to a freshly built upstream spec (`python -I openapi/scripts/patch_spec.py openapi/api.yaml openapi/api-latest.yaml`). It is idempotent and reproduces the current `openapi/api.yaml` from the upstream spec.
+* `model_generic.mustache` sets `extra="allow"` on generated models, and `from_dict()` passes keys the schema doesn't define through to the model. On models with `additional_properties`, `__setattr__` and `__getattr__` route attributes the schema doesn't define to `additional_properties`.
+* `openapi/scripts/patch_spec.py` patch (i): restores `additionalProperties: true` on the two group profile schemas and adds the `x-okta-renamed-properties`, `x-okta-removed-properties` and `x-okta-enum-aliases` vendor extensions. `model_generic.mustache` and `model_enum.mustache` generate the deprecated aliases from them, using helpers in `okta/schema_compat.py`.
+* Lenient response parsing: the new hand-written `okta/schema_compat.py` holds the logic. `model_generic.mustache` (`from_dict()` and the unknown-discriminator branch), `model_oneof.mustache` and `model_anyof.mustache` (`from_json()` matches variants strictly, then falls back), `application_json_converter.mustache` and `api_client.mustache` (`response_deserialize()` and enum responses) call into it. `tests/conftest.py` turns `SchemaDriftWarning` into an error, so recorded responses that drift from the models still fail the test suite.
 
 ---
 
@@ -643,8 +672,8 @@ Fields use Python (snake_case) names. **required** marks fields that are now man
 * ~ `OAuthEndpointAuthenticationMethod`: added members: `SELF_SIGNED_TLS_CLIENT_AUTH`, `SPIFFE_JWT`
 * ~ `Office365ApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
 * ~ `Oidc`: field `doc`: `StrictStr` → `Optional[StrictStr]`; field `doc` now optional
-* ~ `OktaActiveDirectoryGroupProfile`: field `additional_properties` removed; field `group_scope` removed; field `group_type` removed; field `managed_by` removed; field `object_class` removed; field `object_sid` removed
-* ~ `OktaUserGroupProfile`: field `additional_properties` removed; field `object_class` removed
+* ~ `OktaActiveDirectoryGroupProfile`: field `group_scope` removed; field `group_type` removed; field `managed_by` removed; field `object_class` removed; field `object_sid` removed
+* ~ `OktaUserGroupProfile`: field `object_class` removed
 * ~ `OpenIdConnectApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added
 * ~ `OpenIdConnectApplicationSettingsClient`: field `cimd_client` added; field `cimd_url` added; field `spiffe_id` added
 * ~ `Org2OrgApplicationSettings`: field `account_reconciliation_enabled` added; field `import_unmanaged_accounts_enabled` added

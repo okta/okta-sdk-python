@@ -31,6 +31,7 @@ from typing_extensions import Self
 
 from okta.models.user_factor_token_verify_rsa import UserFactorTokenVerifyRSA
 from okta.models.user_factor_token_verify_symantec import UserFactorTokenVerifySymantec
+from okta.schema_compat import parse_composed
 
 USERFACTORTOKENALLOFVERIFY_ONE_OF_SCHEMAS = [
     "UserFactorTokenVerifyRSA",
@@ -116,6 +117,21 @@ class UserFactorTokenAllOfVerify(BaseModel):
     @classmethod
     def from_json(cls, json_str: str) -> Self:
         """Returns the object represented by the json string"""
+        # Variants are matched strictly. While an API response is parsed leniently, a response that matches
+        # no variant is parsed as the closest one instead of raising (see okta/schema_compat.py).
+        return parse_composed(
+            cls,
+            json_str,
+            cls._from_json_strict,
+            [
+                UserFactorTokenVerifyRSA,
+                UserFactorTokenVerifySymantec,
+            ],
+        )
+
+    @classmethod
+    def _from_json_strict(cls, json_str: str) -> Self:
+        """Returns the object represented by the json string, matching variants strictly"""
         instance = cls.model_construct()
         error_messages = []
         match = 0

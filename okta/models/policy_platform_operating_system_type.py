@@ -23,6 +23,7 @@ Do not edit the class manually.
 from __future__ import annotations
 
 import json
+import warnings
 from enum import Enum
 
 from typing_extensions import Self
@@ -44,6 +45,23 @@ class PolicyPlatformOperatingSystemType(str, Enum):
     OTHER = "OTHER"
     WINDOWS = "WINDOWS"
     LINUX = "LINUX"
+    # deprecated 3.x name, an alias of MACOS (x-okta-enum-aliases in openapi/api.yaml); removed in v5.0.0
+    OSX = "MACOS"
+
+    @classmethod
+    def _missing_(cls, value):
+        # the 3.x values of the deprecated names above, given as strings (for example in a dict request body)
+        aliases = {
+            "OSX": "MACOS",
+        }
+        if value in aliases:
+            warnings.warn(
+                f"{cls.__name__} value {value!r} is deprecated and will be removed in v5.0.0; use {aliases[value]!r}.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return cls(aliases[value])
+        return None
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

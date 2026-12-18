@@ -26,7 +26,7 @@ import json
 import pprint
 import re  # noqa: F401
 from datetime import datetime
-from typing import Any, ClassVar, Dict, List, Optional, Set
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
     BaseModel,
@@ -39,6 +39,7 @@ from pydantic import (
 from typing_extensions import Self
 
 from okta.models.test_instance_links import TestInstanceLinks
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
 
 
 class TestInstance(BaseModel):
@@ -115,7 +116,38 @@ class TestInstance(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        # An attribute the schema doesn't define (for example a custom profile attribute) is stored in
+        # additional_properties, where from_dict() puts the ones the API returns. Setting it on a fetched model
+        # (profile.customAttr = "x") then changes the value to_dict() sends.
+        if (
+            name.startswith("_")
+            or name in type(self).model_fields
+            or isinstance(getattr(type(self), name, None), property)
+        ):
+            super().__setattr__(name, value)
+            return
+        extra = self.__pydantic_extra__
+        if extra is not None:
+            extra.pop(name, None)
+        self.additional_properties[name] = value
+
+    if not TYPE_CHECKING:
+        # defined like pydantic's own __getattr__, so type checkers keep checking attribute names
+        def __getattr__(self, name: str) -> Any:
+            # read an attribute the schema doesn't define from additional_properties (profile.customAttr)
+            try:
+                return super().__getattr__(name)
+            except AttributeError:
+                additional = self.__dict__.get("additional_properties")
+                if additional is not None and name in additional:
+                    return additional[name]
+                raise
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -150,6 +182,7 @@ class TestInstance(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set(
             [
@@ -204,8 +237,10 @@ class TestInstance(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate(
-            {
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
                 "created": obj.get("created"),
                 "features": obj.get("features"),
                 "id": obj.get("id"),
@@ -221,7 +256,13 @@ class TestInstance(BaseModel):
                     else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         # store additional fields in additional_properties
         for _key in obj.keys():
             if _key not in cls.__properties:

@@ -153,6 +153,9 @@ class Application(BaseModel):  # noqa: F811  # fmt: skip
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
 
     # JSON field name that stores the object type
@@ -222,6 +225,7 @@ class Application(BaseModel):  # noqa: F811  # fmt: skip
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         from okta.models.application_json_converter import ApplicationJsonConverter
 

@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set, Unio
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
 from okta.models.log_stream_type import LogStreamType
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.log_stream_aws_put_schema import LogStreamAwsPutSchema
@@ -49,6 +50,9 @@ class LogStreamPutSchema(BaseModel):  # noqa: F811  # fmt: skip
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
 
     # JSON field name that stores the object type
@@ -94,6 +98,7 @@ class LogStreamPutSchema(BaseModel):  # noqa: F811  # fmt: skip
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set([])
 
@@ -102,6 +107,12 @@ class LogStreamPutSchema(BaseModel):  # noqa: F811  # fmt: skip
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
         return _dict
 
     @classmethod
@@ -116,19 +127,24 @@ class LogStreamPutSchema(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "LogStreamAwsPutSchema":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.LogStreamAwsPutSchema.from_dict(obj)
         if object_type == "LogStreamSplunkPutSchema":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.LogStreamSplunkPutSchema.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "LogStreamPutSchema failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

@@ -70457,6 +70457,9 @@ components:
         - url
         - index
     ActionProvider:
+      x-okta-removed-properties:
+        - field: url
+          jsonName: url
       type: object
       properties:
         externalId:
@@ -74428,6 +74431,11 @@ components:
         - id
         - provider
     AvailableActionProvider:
+      x-okta-renamed-properties:
+        - oldField: url
+          oldJson: url
+          newField: link
+          newJson: link
       type: object
       properties:
         actionName:
@@ -74934,6 +74942,9 @@ components:
           required:
             - velocityKph
     BehaviorRuleType:
+      x-okta-enum-aliases:
+        - name: ANOMALOUS_ASN
+          value: NEW_ASN
       type: string
       enum:
         - ANOMALOUS_DEVICE
@@ -78708,6 +78719,11 @@ components:
         - ANY
         - TRUSTED
     DevicePostureCheck:
+      x-okta-renamed-properties:
+        - oldField: last_update
+          oldJson: lastUpdate
+          newField: last_updated
+          newJson: lastUpdated
       title: DevicePostureCheck
       type: object
       properties:
@@ -88049,6 +88065,18 @@ components:
           description: URL of the resource server's `/userinfo` endpoint
           example: https://idp.example.com/userinfo
     OktaActiveDirectoryGroupProfile:
+      x-okta-removed-properties:
+        - field: group_scope
+          jsonName: groupScope
+        - field: group_type
+          jsonName: groupType
+        - field: managed_by
+          jsonName: managedBy
+        - field: object_class
+          jsonName: objectClass
+        - field: object_sid
+          jsonName: objectSid
+      additionalProperties: true
       description: |-
         Profile for a group that is imported from Active Directory.
 
@@ -88536,6 +88564,10 @@ components:
           items:
             $ref: '#/components/schemas/OktaSupportCase'
     OktaUserGroupProfile:
+      x-okta-removed-properties:
+        - field: object_class
+          jsonName: objectClass
+      additionalProperties: true
       description: |-
         Profile for any group that is not imported from Active Directory. Specifies the standard
         and custom profile properties for a group.
@@ -91065,6 +91097,9 @@ components:
         users:
           $ref: '#/components/schemas/UserCondition'
     PolicyPlatformOperatingSystemType:
+      x-okta-enum-aliases:
+        - name: OSX
+          value: MACOS
       description: The type of operating system
       type: string
       enum:
@@ -94357,6 +94392,11 @@ components:
         - integrationType
         - instanceType
     Saml:
+      x-okta-renamed-properties:
+        - oldField: acs
+          oldJson: acs
+          newField: acs_urls
+          newJson: acsUrls
       description: SAML configuration details
       type: object
       properties:
@@ -96924,6 +96964,14 @@ components:
         - ISV
         - NOT_APPLICABLE
     SubmissionRequest:
+      x-okta-removed-properties:
+        - field: actions
+          jsonName: actions
+      x-okta-renamed-properties:
+        - oldField: last_updated_by
+          oldJson: lastUpdatedBy
+          newField: updated_by
+          newJson: updatedBy
       x-okta-ignore-redocly-rules-for-sdk: true
       allOf:
         - $ref: '#/components/schemas/SubmissionResponse'
@@ -96931,6 +96979,14 @@ components:
         - name
         - description
     SubmissionResponse:
+      x-okta-removed-properties:
+        - field: actions
+          jsonName: actions
+      x-okta-renamed-properties:
+        - oldField: last_updated_by
+          oldJson: lastUpdatedBy
+          newField: updated_by
+          newJson: updatedBy
       type: object
       properties:
         apiService:
@@ -102922,6 +102978,11 @@ components:
             type: string
             description: URL of the entitlement type endpoint
           attributes:
+            x-okta-renamed-properties:
+              - oldField: multivalued
+                oldJson: multivalued
+                newField: multi_valued
+                newJson: multiValued
             type: object
             description: Attributes for the entitlement type
             properties:

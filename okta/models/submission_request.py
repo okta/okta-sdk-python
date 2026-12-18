@@ -25,9 +25,16 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Optional, Set
+from typing import Any, ClassVar, Dict, List, Optional, Set, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictStr,
+    model_validator,
+)
 from typing_extensions import Annotated, Self
 
 from okta.models.api_service import ApiService
@@ -42,6 +49,16 @@ from okta.models.submission_response_app_contact_details_inner import (
     SubmissionResponseAppContactDetailsInner,
 )
 from okta.models.xaa import Xaa
+from okta.schema_compat import (
+    BUILD_ERRORS,
+    RenamedField,
+    is_lenient,
+    map_removed_fields,
+    map_renamed_fields,
+    removed_field_property,
+    renamed_field_property,
+    validate_model,
+)
 
 
 class SubmissionRequest(BaseModel):
@@ -177,7 +194,38 @@ class SubmissionRequest(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+        RenamedField("last_updated_by", "lastUpdatedBy", "updated_by", "updatedBy"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+
+    last_updated_by = renamed_field_property(
+        "SubmissionRequest", "last_updated_by", "updated_by"
+    )
+
+    # fields 3.x had that the API schema removed in v4.0.0 (x-okta-removed-properties in openapi/api.yaml). Reading
+    # one returns the raw value if the API still sends it; setting one sends it. Deprecated until v5.0.0.
+    __removed_fields: ClassVar[List[Tuple[str, str]]] = [
+        ("actions", "actions"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_removed_fields(cls, data: Any) -> Any:
+        return map_removed_fields(cls, data, cls.__removed_fields)
+
+    actions = removed_field_property("SubmissionRequest", "actions", "actions")
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -210,6 +258,7 @@ class SubmissionRequest(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set(
             [
@@ -229,6 +278,12 @@ class SubmissionRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
         # override the default output from pydantic by calling `to_dict()` of api_service
         if self.api_service:
             if not isinstance(self.api_service, dict):
@@ -310,8 +365,17 @@ class SubmissionRequest(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate(
-            {
+        # keep fields the schema doesn't define; they are stored as pydantic extras
+        _extra = {
+            _key: _value
+            for _key, _value in obj.items()
+            if _key not in cls.__properties and _key not in cls.model_fields
+        }
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
+                **_extra,
                 "apiService": (
                     ApiService.from_dict(obj["apiService"])
                     if obj.get("apiService") is not None
@@ -384,5 +448,11 @@ class SubmissionRequest(BaseModel):
                     Xaa.from_dict(obj["xaa"]) if obj.get("xaa") is not None else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj

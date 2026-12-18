@@ -11,6 +11,26 @@ import json
 {{/vendorExtensions.x-py-model-imports}}
 from typing import Optional, Set
 from typing_extensions import Self
+{{#hasChildren}}
+{{#discriminator}}
+from {{packageName}}.schema_compat import handle_unknown_discriminator, validate_model
+{{/discriminator}}
+{{/hasChildren}}
+{{^hasChildren}}
+from {{packageName}}.schema_compat import BUILD_ERRORS, is_lenient, validate_model
+{{/hasChildren}}
+{{#isAdditionalPropertiesTrue}}
+from typing import TYPE_CHECKING
+{{/isAdditionalPropertiesTrue}}
+{{#vendorExtensions.x-okta-renamed-properties.size}}
+from pydantic import model_validator
+from {{packageName}}.schema_compat import RenamedField, map_renamed_fields, renamed_field_property
+{{/vendorExtensions.x-okta-renamed-properties.size}}
+{{#vendorExtensions.x-okta-removed-properties.size}}
+from typing import Tuple
+from pydantic import model_validator
+from {{packageName}}.schema_compat import map_removed_fields, removed_field_property
+{{/vendorExtensions.x-okta-removed-properties.size}}
 
 {{#hasChildren}}
 {{#discriminator}}
@@ -91,7 +111,74 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
+{{#isAdditionalPropertiesTrue}}
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        # An attribute the schema doesn't define (for example a custom profile attribute) is stored in
+        # additional_properties, where from_dict() puts the ones the API returns. Setting it on a fetched model
+        # (profile.customAttr = "x") then changes the value to_dict() sends.
+        if name.startswith("_") or name in type(self).model_fields or isinstance(getattr(type(self), name, None), property):
+            super().__setattr__(name, value)
+            return
+        extra = self.__pydantic_extra__
+        if extra is not None:
+            extra.pop(name, None)
+        self.additional_properties[name] = value
+
+    if not TYPE_CHECKING:
+        # defined like pydantic's own __getattr__, so type checkers keep checking attribute names
+        def __getattr__(self, name: str) -> Any:
+            # read an attribute the schema doesn't define from additional_properties (profile.customAttr)
+            try:
+                return super().__getattr__(name)
+            except AttributeError:
+                additional = self.__dict__.get("additional_properties")
+                if additional is not None and name in additional:
+                    return additional[name]
+                raise
+{{/isAdditionalPropertiesTrue}}
+{{#vendorExtensions.x-okta-renamed-properties.size}}
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+{{#vendorExtensions.x-okta-renamed-properties}}
+        RenamedField("{{oldField}}", "{{oldJson}}", "{{newField}}", "{{newJson}}"),
+{{/vendorExtensions.x-okta-renamed-properties}}
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+{{#vendorExtensions.x-okta-renamed-properties}}
+
+    {{oldField}} = renamed_field_property("{{classname}}", "{{oldField}}", "{{newField}}")
+{{/vendorExtensions.x-okta-renamed-properties}}
+{{/vendorExtensions.x-okta-renamed-properties.size}}
+{{#vendorExtensions.x-okta-removed-properties.size}}
+
+    # fields 3.x had that the API schema removed in v4.0.0 (x-okta-removed-properties in openapi/api.yaml). Reading
+    # one returns the raw value if the API still sends it; setting one sends it. Deprecated until v5.0.0.
+    __removed_fields: ClassVar[List[Tuple[str, str]]] = [
+{{#vendorExtensions.x-okta-removed-properties}}
+        ("{{field}}", "{{jsonName}}"),
+{{/vendorExtensions.x-okta-removed-properties}}
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_removed_fields(cls, data: Any) -> Any:
+        return map_removed_fields(cls, data, cls.__removed_fields)
+{{#vendorExtensions.x-okta-removed-properties}}
+
+    {{field}} = removed_field_property("{{classname}}", "{{field}}", "{{jsonName}}")
+{{/vendorExtensions.x-okta-removed-properties}}
+{{/vendorExtensions.x-okta-removed-properties.size}}
 
 {{#hasChildren}}
 {{#discriminator}}
@@ -143,6 +230,7 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         {{#isAdditionalPropertiesTrue}}
         * Fields in `self.additional_properties` are added to the output dict.
         {{/isAdditionalPropertiesTrue}}
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         {{#vendorExtensions.x-json-converter}}
         from {{packageName}}.models.application_json_converter import {{{.}}}
@@ -163,6 +251,14 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
             exclude=excluded_fields,
             exclude_none=True,
         )
+        {{^isAdditionalPropertiesTrue}}
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
+        {{/isAdditionalPropertiesTrue}}
         {{#allVars}}
         {{#isContainer}}
         {{#isArray}}
@@ -273,13 +369,20 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
         if object_type == '{{{modelName}}}':
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.{{modelName}}.from_dict(obj)
         {{/mappedModels}}
 
-        raise ValueError("{{{classname}}} failed to lookup discriminator value from " +
-                            json.dumps(obj) + ". Discriminator property name: " + cls.__discriminator_property_name +
-                            ", mapping: " + json.dumps(cls.__discriminator_value_class_map))
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
+            "{{{classname}}} failed to lookup discriminator value from " +
+            json.dumps(obj) + ". Discriminator property name: " + cls.__discriminator_property_name +
+            ", mapping: " + json.dumps(cls.__discriminator_value_class_map),
+        )
         {{/discriminator}}
         {{/vendorExtensions.x-json-converter}}
     {{/hasChildren}}
@@ -302,7 +405,21 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
 
         {{/isAdditionalPropertiesTrue}}
         {{/disallowAdditionalPropertiesIfNotPresent}}
-        _obj = cls.model_validate({
+        {{^isAdditionalPropertiesTrue}}
+        # keep fields the schema doesn't define; they are stored as pydantic extras
+        _extra = {
+            _key: _value
+            for _key, _value in obj.items()
+            if _key not in cls.__properties and _key not in cls.model_fields
+        }
+        {{/isAdditionalPropertiesTrue}}
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
+            {{^isAdditionalPropertiesTrue}}
+            **_extra,
+            {{/isAdditionalPropertiesTrue}}
             {{#allVars}}
             {{#isContainer}}
             {{#isArray}}
@@ -397,7 +514,14 @@ class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}BaseModel{{/parent}}
             {{/isPrimitiveType}}
             {{/isContainer}}
             {{/allVars}}
-        })
+            }
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         {{#isAdditionalPropertiesTrue}}
         # store additional fields in additional_properties
         for _key in obj.keys():

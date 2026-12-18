@@ -1,6 +1,9 @@
 from __future__ import annotations
 import json
 from enum import Enum
+{{#vendorExtensions.x-okta-enum-aliases.size}}
+import warnings
+{{/vendorExtensions.x-okta-enum-aliases.size}}
 {{#vendorExtensions.x-py-other-imports}}
 {{{.}}}
 {{/vendorExtensions.x-py-other-imports}}
@@ -19,6 +22,25 @@ class {{classname}}({{vendorExtensions.x-py-enum-type}}, Enum):
     {{#enumVars}}
     {{{name}}} = {{{value}}}
     {{/enumVars}}
+    {{#vendorExtensions.x-okta-enum-aliases}}
+    # deprecated 3.x name, an alias of {{value}} (x-okta-enum-aliases in openapi/api.yaml); removed in v5.0.0
+    {{name}} = "{{value}}"
+    {{/vendorExtensions.x-okta-enum-aliases}}
+    {{#vendorExtensions.x-okta-enum-aliases.size}}
+
+    @classmethod
+    def _missing_(cls, value):
+        # the 3.x values of the deprecated names above, given as strings (for example in a dict request body)
+        aliases = { {{#vendorExtensions.x-okta-enum-aliases}}"{{name}}": "{{value}}", {{/vendorExtensions.x-okta-enum-aliases}}}
+        if value in aliases:
+            warnings.warn(
+                f"{cls.__name__} value {value!r} is deprecated and will be removed in v5.0.0; use {aliases[value]!r}.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return cls(aliases[value])
+        return None
+    {{/vendorExtensions.x-okta-enum-aliases.size}}
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

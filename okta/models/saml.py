@@ -27,12 +27,20 @@ import pprint
 import re  # noqa: F401
 from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
 from typing_extensions import Annotated, Self
 
 from okta.models.saml_acs_urls_inner import SamlAcsUrlsInner
 from okta.models.saml_claims_inner import SamlClaimsInner
 from okta.models.saml_groups_inner import SamlGroupsInner
+from okta.schema_compat import (
+    BUILD_ERRORS,
+    RenamedField,
+    is_lenient,
+    map_renamed_fields,
+    renamed_field_property,
+    validate_model,
+)
 
 
 class Saml(BaseModel):
@@ -79,7 +87,23 @@ class Saml(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
+
+    # 3.x names of fields that v4.0.0 renamed (x-okta-renamed-properties in openapi/api.yaml). They still work as
+    # keyword arguments, JSON keys and attributes, with a DeprecationWarning, until v5.0.0 (okta/schema_compat.py).
+    __renamed_fields: ClassVar[List[RenamedField]] = [
+        RenamedField("acs", "acs", "acs_urls", "acsUrls"),
+    ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _map_renamed_fields(cls, data: Any) -> Any:
+        return map_renamed_fields(cls, data, cls.__renamed_fields)
+
+    acs = renamed_field_property("Saml", "acs", "acs_urls")
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -104,6 +128,7 @@ class Saml(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set([])
 
@@ -112,6 +137,12 @@ class Saml(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
         # override the default output from pydantic by calling `to_dict()` of each item in acs_urls (list)
         _items = []
         if self.acs_urls:
@@ -144,8 +175,17 @@ class Saml(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate(
-            {
+        # keep fields the schema doesn't define; they are stored as pydantic extras
+        _extra = {
+            _key: _value
+            for _key, _value in obj.items()
+            if _key not in cls.__properties and _key not in cls.model_fields
+        }
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
+                **_extra,
                 "acsUrls": (
                     [SamlAcsUrlsInner.from_dict(_item) for _item in obj["acsUrls"]]
                     if obj.get("acsUrls") is not None
@@ -164,5 +204,11 @@ class Saml(BaseModel):
                     else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj

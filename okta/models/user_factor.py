@@ -34,6 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from okta.models.user_factor_links import UserFactorLinks
 from okta.models.user_factor_status import UserFactorStatus
 from okta.models.user_factor_type import UserFactorType
+from okta.schema_compat import handle_unknown_discriminator, validate_model
 
 if TYPE_CHECKING:
     from okta.models.user_factor_call import UserFactorCall
@@ -100,6 +101,9 @@ class UserFactor(BaseModel):  # noqa: F811  # fmt: skip
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
 
     # JSON field name that stores the object type
@@ -175,6 +179,7 @@ class UserFactor(BaseModel):  # noqa: F811  # fmt: skip
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set(
             [
@@ -191,6 +196,12 @@ class UserFactor(BaseModel):  # noqa: F811  # fmt: skip
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
         # override the default output from pydantic by calling `to_dict()` of links
         if self.links:
             if not isinstance(self.links, dict):
@@ -226,74 +237,79 @@ class UserFactor(BaseModel):  # noqa: F811  # fmt: skip
         if object_type == "UserFactorCall":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorCall.from_dict(obj)
         if object_type == "UserFactorEmail":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorEmail.from_dict(obj)
         if object_type == "UserFactorPush":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorPush.from_dict(obj)
         if object_type == "UserFactorSecurityQuestion":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorSecurityQuestion.from_dict(obj)
         if object_type == "UserFactorSignedNonce":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorSignedNonce.from_dict(obj)
         if object_type == "UserFactorSMS":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorSMS.from_dict(obj)
         if object_type == "UserFactorToken":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorToken.from_dict(obj)
         if object_type == "UserFactorTokenHardware":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorTokenHardware.from_dict(obj)
         if object_type == "UserFactorTokenHOTP":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorTokenHOTP.from_dict(obj)
         if object_type == "UserFactorTokenSoftwareTOTP":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorTokenSoftwareTOTP.from_dict(obj)
         if object_type == "UserFactorU2F":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorU2F.from_dict(obj)
         if object_type == "UserFactorWeb":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorWeb.from_dict(obj)
         if object_type == "UserFactorWebAuthn":
             # Check if the discriminator maps to the same class to avoid infinite recursion
             if object_type == cls.__name__:
-                return cls.model_validate(obj)
+                return validate_model(cls, obj)
             return models.UserFactorWebAuthn.from_dict(obj)
 
-        raise ValueError(
+        # Unknown discriminator value: raises, except while an API response is parsed leniently, where it
+        # returns this base model and reports the value in a SchemaDriftWarning (see okta/schema_compat.py)
+        return handle_unknown_discriminator(
+            cls,
+            obj,
+            cls.__discriminator_property_name,
             "UserFactor failed to lookup discriminator value from "
             + json.dumps(obj)
             + ". Discriminator property name: "
             + cls.__discriminator_property_name
             + ", mapping: "
-            + json.dumps(cls.__discriminator_value_class_map)
+            + json.dumps(cls.__discriminator_value_class_map),
         )

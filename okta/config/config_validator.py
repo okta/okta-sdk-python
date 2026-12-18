@@ -94,6 +94,8 @@ class ConfigValidator:
                 )
             ]
 
+        errors += self._validate_strict_deserialization(client)
+
         if errors:  # raise exception and stop program if errors
             newline = "\n"
             raise ValueError(
@@ -242,6 +244,34 @@ class ConfigValidator:
                 proxy_errors.append(ERROR_MESSAGE_PROXY_INVALID_PORT)
 
         return proxy_errors
+
+    def _validate_strict_deserialization(self, client):
+        """
+        Validate ``strictDeserialization``, coercing the string value of an environment variable to a bool
+        ("true"/"false", case-insensitive). The coerced value is written back into *client*.
+
+        Args:
+            client (dict): Client configuration dict (mutated in-place).
+
+        Returns:
+            list: List of error messages (empty if valid)
+        """
+        value = client.get("strictDeserialization", False)
+        if value in ("", None):
+            client["strictDeserialization"] = False
+            return []
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized not in ("true", "false"):
+                return [f"strictDeserialization must be true or false, but got {value!r}"]
+            client["strictDeserialization"] = normalized == "true"
+            return []
+        if not isinstance(value, bool):
+            return [
+                "strictDeserialization must be a boolean (True/False), "
+                f"but got {type(value).__name__}: {value!r}"
+            ]
+        return []
 
     def _validate_dpop_config(self, client):
         """

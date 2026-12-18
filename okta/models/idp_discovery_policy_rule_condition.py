@@ -40,6 +40,7 @@ from okta.models.policy_network_condition import PolicyNetworkCondition
 from okta.models.user_identifier_policy_rule_condition import (
     UserIdentifierPolicyRuleCondition,
 )
+from okta.schema_compat import BUILD_ERRORS, is_lenient, validate_model
 
 
 class IdpDiscoveryPolicyRuleCondition(BaseModel):
@@ -59,6 +60,9 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
         populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
+        # Keep fields the schema doesn't define (custom profile attributes, newer API fields) and send them back
+        # in to_dict(), instead of silently dropping them.
+        extra="allow",
     )
 
     def to_str(self) -> str:
@@ -84,6 +88,7 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields the schema doesn't define (pydantic extras) are added to the output dict.
         """
         excluded_fields: Set[str] = set([])
 
@@ -92,6 +97,12 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # An `additional_properties` dict passed to this model (which has no such field) is sent at the top
+        # level, the same way models that define `additional_properties` send it. Defined fields take precedence.
+        _additional = _dict.pop("additional_properties", None)
+        if isinstance(_additional, dict):
+            for _key, _value in _additional.items():
+                _dict.setdefault(_key, _value)
         # override the default output from pydantic by calling `to_dict()` of app
         if self.app:
             if not isinstance(self.app, dict):
@@ -131,8 +142,17 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate(
-            {
+        # keep fields the schema doesn't define; they are stored as pydantic extras
+        _extra = {
+            _key: _value
+            for _key, _value in obj.items()
+            if _key not in cls.__properties and _key not in cls.model_fields
+        }
+        # validate_model() is model_validate(), except while an API response is parsed leniently: then values that
+        # don't match this model are kept as raw values and reported in a SchemaDriftWarning (okta/schema_compat.py)
+        try:
+            _data = {
+                **_extra,
                 "app": (
                     AppAndInstancePolicyRuleCondition.from_dict(obj["app"])
                     if obj.get("app") is not None
@@ -154,5 +174,11 @@ class IdpDiscoveryPolicyRuleCondition(BaseModel):
                     else None
                 ),
             }
-        )
+        except BUILD_ERRORS:
+            # a nested value has an unexpected shape (for example a string where a list is expected)
+            if not is_lenient():
+                raise
+            _obj = validate_model(cls, obj)
+        else:
+            _obj = validate_model(cls, _data)
         return _obj
