@@ -14,6 +14,7 @@
 - [Getting Started](#getting-started)
 - [Usage Guide](#usage-guide)
 - [Exceptions](#exceptions)
+- [Responses that don't match the models](#responses-that-dont-match-the-models)
 - [Pagination](#pagination)
 - [Logging](#logging)
 - [Configuration Reference](#configuration-reference)
@@ -534,6 +535,22 @@ class MyHTTPException(HTTPException):
 raise MyHTTPException('My HTTP Exception')
 ```
 
+## Responses that don't match the models
+
+If an API response contains a value the SDK models don't expect (for example a new enum value or a missing required field), the call still returns. Values that don't match are kept as raw values in the model's `model_extra`, missing required fields are `None`, and one `okta.schema_compat.SchemaDriftWarning` lists every mismatched field of that call:
+
+```python
+import logging
+import warnings
+
+from okta.schema_compat import SchemaDriftWarning
+
+logging.captureWarnings(True)                         # route warnings to the "py.warnings" logger
+warnings.simplefilter("ignore", SchemaDriftWarning)   # or silence them
+```
+
+To raise an error instead, as SDK 3.x did, set `strictDeserialization: true` in the client configuration (see [Configuration reference](#configuration-reference)). Calling `Model.from_dict()` directly is always strict. See [Backward compatibility](UPGRADE_GUIDE.md#backward-compatibility) in the upgrade guide for details.
+
 ## Pagination
 
 This guide demonstrates how to use pagination with the Okta SDK for Python.
@@ -1021,6 +1038,7 @@ okta:
     requestTimeout: 0 # seconds
     rateLimit:
       maxRetries: 4
+    strictDeserialization: false # true: raise on API responses that don't match the models
     logging:
       enabled: true
       logLevel: INFO
@@ -1052,6 +1070,7 @@ okta:
     requestTimeout: 0 # seconds
     rateLimit:
       maxRetries: 4
+    strictDeserialization: false # true: raise on API responses that don't match the models
     logging:
       enabled: true
       logLevel: INFO
@@ -1080,6 +1099,7 @@ Each one of the configuration values above can be turned into an environment var
 - `OKTA_CLIENT_PROXY_USERNAME`
 - `OKTA_CLIENT_PROXY_PASSWORD`
 - `OKTA_CLIENT_RATELIMIT_MAXRETRIES`
+- `OKTA_CLIENT_STRICTDESERIALIZATION`
 - `OKTA_TESTING_TESTINGDISABLEHTTPSCHECK`
 
 ### Other configuration options

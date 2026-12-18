@@ -6,6 +6,8 @@
 
 This major release regenerates the SDK from the latest Okta Management API specification (`okta-oas3` `494bc3d5`, published as spec version 5.1.0). It adds 15 new API classes and 386 new models, and removes or reshapes several APIs and models to match the published spec. Review **BREAKING CHANGES** and the [Upgrade Guide](UPGRADE_GUIDE.md#upgrading-from-3x-to-400) before upgrading.
 
+To keep existing 3.x code working, fields the models don't define (such as custom profile attributes) are now kept and sent, API responses that don't match the models are returned with a `SchemaDriftWarning` instead of failing the call, and the 3.x names of renamed or removed fields and enum values still work with a `DeprecationWarning`. See [Backward compatibility](UPGRADE_GUIDE.md#backward-compatibility).
+
 ## BREAKING CHANGES
 
 ### Removed APIs and methods
@@ -45,7 +47,7 @@ Importing a removed model (`from okta.models import X` or `okta.X`) now raises `
 ### Changed models
 * `OAuth2ClientJsonSigningKeyRequest` and `OAuth2ClientJsonSigningKeyResponse` are now `oneOf` wrappers over the RSA and EC key models. Build an `OAuth2ClientJsonWebKeyRsaRequest` or `OAuth2ClientJsonWebKeyECRequest` and pass it as `actual_instance`. The JWK request models no longer have `alg`, `use` or `discriminator`, and the EC models no longer have `crv`.
 * `Saml`: `acs` is replaced by the required `acs_urls` (`acs` still works as a deprecated alias), and `groups` items are now `SamlGroupsInner` objects.
-* Newly required fields: `AgentAction` (`id`, `parameters`), `AppConfig.type`, `AppServiceAccount.password`, `Parameters` (`action`, `attribute`, `values`), `SamlClaimsInner` (`name`, `values`), `UserRiskRequest.risk_level`, `DevicePostureChecksRemediationSettings` (`link`, `message`), `AvailableActionProvider.link` and `WorkflowsValidationDetailProvider` (`code`, `flow_name`, `link`, `message`).
+* Newly required fields (building a model without them raises `ValidationError`; an API response that lacks one is returned with the field set to `None` and a `SchemaDriftWarning`): `AgentAction` (`id`, `parameters`), `AppConfig.type`, `AppServiceAccount.password`, `Parameters` (`action`, `attribute`, `values`), `SamlClaimsInner` (`name`, `values`), `UserRiskRequest.risk_level`, `DevicePostureChecksRemediationSettings` (`link`, `message`), `AvailableActionProvider.link` and `WorkflowsValidationDetailProvider` (`code`, `flow_name`, `link`, `message`).
 * Renamed fields. The 3.x name still works as a deprecated alias (keyword argument, JSON key and attribute) until v5.0.0:
   * `AvailableActionProvider.url` → `link` (also on `WorkflowAvailableActionProvider`)
   * `DevicePostureCheck.last_update` → `last_updated`

@@ -6,6 +6,8 @@ Version 4.0.0 regenerates the SDK from the latest Okta Management API specificat
 
 The complete list of removed, added and modified API methods and models is in [CHANGELOG.md](CHANGELOG.md#400), under **API AND SCHEMA CHANGES FROM VERSION 3.4.7 TO 4.0.0**. This guide covers the changes most likely to need code updates.
 
+Version 4.0.0 also keeps a lot of 3.x code working: custom attributes and other fields the models don't define are sent, responses that don't match the models are returned with a warning instead of an error, and the 3.x names of renamed or removed fields and enum values still work. See [Backward compatibility](#backward-compatibility) at the end of this guide.
+
 ## Step 1: Update the SDK version
 
 ```
@@ -183,30 +185,42 @@ The `RoleBTarget*Api` target-listing methods now accept `limit` up to 20 (it was
 
 ## Step 5: Review model field changes
 
-These changes affect code that builds models or reads their fields:
+These changes affect code that builds models or reads their fields. The 3.x names of the renamed fields, of the removed fields marked \*, and of the two enum values below still work in 4.x with a `DeprecationWarning` (see [Deprecated field names and enum values](#deprecated-field-names-and-enum-values)). Update them before v5.0.0.
 
-- **`Saml`:** `acs` is replaced by the required `acs_urls`, and `groups` items are `SamlGroupsInner` objects.
-- **Newly required fields** (constructing without them raises `ValidationError`):
+- **Renamed fields:**
+  - `AvailableActionProvider.url` → `link` (also on `WorkflowAvailableActionProvider`)
+  - `DevicePostureCheck.last_update` → `last_updated`
+  - `EntitlementTypesInnerAttributes.multivalued` → `multi_valued`
+  - `Saml.acs` → the required `acs_urls`. `Saml.groups` items are now `SamlGroupsInner` objects.
+  - `SubmissionRequest`/`SubmissionResponse`: `last_updated_by` → `updated_by`
+- **Newly required fields.** Building a model without them raises `ValidationError`. An API response that lacks one is still returned, with the field set to `None` (see [Responses that don't match the models](#responses-that-dont-match-the-models)).
   - `AgentAction`: `id`, `parameters`
   - `AppConfig`: `type`
   - `AppServiceAccount`: `password`
+  - `AvailableActionProvider`: `link`
+  - `BaseEmailServer`: `auth_type`
   - `Parameters`: `action`, `attribute`, `values`
   - `SamlClaimsInner`: `name`, `values`
   - `UserRiskRequest`: `risk_level`
   - `DevicePostureChecksRemediationSettings`: `link`, `message`
   - `WorkflowsValidationDetailProvider`: `code`, `flow_name`, `link`, `message`
-- **Removed fields:**
-  - `ActionProvider.url`
+- **Removed fields.** The ones marked \* are deprecated attributes in 4.x: reading one returns the value if the API still sends it, and setting one sends it, although the API may ignore it.
+  - `ActionProvider.url` \* (also on `WorkflowActionProvider`)
   - `DeviceAssurance.device_posture_checks`
-  - `DevicePostureCheck.last_update`
-  - `OktaActiveDirectoryGroupProfile`: `group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid`. Arbitrary extra attributes are also no longer kept.
-  - `OktaUserGroupProfile.object_class`
+  - `OktaActiveDirectoryGroupProfile`: `group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid` \*
+  - `OktaUserGroupProfile.object_class` \*
   - `Scim.auth_mode`
-  - `SubmissionRequest`/`SubmissionResponse`: `actions`, `last_updated_by`
+  - `SubmissionRequest`/`SubmissionResponse`: `actions` \*
+  - `WorkflowsValidationDetailProvider.result`
+- **Tighter validation:**
+  - `UserProfile.login` has a maximum length of 100.
+  - `AuthorizationServer.audiences` has at most 100 items.
+  - `AppInstanceProperty.name` must be 1–1024 characters.
+  - `ServiceAccountDetailsOktaUserAccountSub.okta_user_id` must be exactly 20 characters.
 - **`GracePeriodExpiry`:** wraps a `datetime` (date-time expiry) or an ISO-8601 duration `str` (`"P7D"`) instead of `ByDateTimeExpiry`/`ByDurationExpiry`.
 - **Enums:**
-  - `BehaviorRuleType.ANOMALOUS_ASN` is now `NEW_ASN`.
-  - `PolicyPlatformOperatingSystemType.OSX` is removed.
+  - `BehaviorRuleType.ANOMALOUS_ASN` is now `NEW_ASN`. The API no longer accepts `ANOMALOUS_ASN`; in 4.x the old name is an alias of `NEW_ASN`.
+  - `PolicyPlatformOperatingSystemType.OSX` is replaced by `MACOS`, and `LINUX` and `CHROMEOS` are new. In 4.x `OSX` is an alias of `MACOS`, which is also how the API stores `OSX`.
   - Use `PolicyType.DEVICE_SIGNAL_COLLECTION`.
 
 **Before:**
@@ -228,6 +242,7 @@ These still work in 4.x but emit a `DeprecationWarning`:
 | `OAuth.get_access_token()`, returning `(token, error)` | `OAuth.get_oauth_token()`, returning `(token, token_type, error)` |
 | `okta.api_response.OktaAPIResponse` | `okta.api_response.ApiResponse` |
 | A legacy string OAuth token in a custom cache | Cache `(token, token_type)` tuples, which the SDK has written since 3.4.0 |
+| 3.x names of renamed and removed model fields and enum values ([Step 5](#step-5-review-model-field-changes)) | The 4.x names; see [Deprecated field names and enum values](#deprecated-field-names-and-enum-values) |
 
 **Before:**
 ```python
@@ -244,6 +259,112 @@ To find remaining uses, run your tests with `python -W error::DeprecationWarning
 ## Step 7: Test thoroughly
 
 Run your test suite against a non-production org. Most upgrade problems surface as `ImportError` (a removed model), `TypeError` (a renamed parameter) or pydantic `ValidationError` (a newly required field).
+
+Also watch for two kinds of warning:
+- a `DeprecationWarning` means your code still uses a 3.x name; `-W error::DeprecationWarning` turns each one into an error;
+- a `SchemaDriftWarning` means an API response from your org didn't match the models ([Responses that don't match the models](#responses-that-dont-match-the-models)); `-W error::okta.schema_compat.SchemaDriftWarning` turns each one into an error.
+
+## Backward compatibility
+
+Version 4.0.0 keeps three kinds of 3.x code working, so most integrations upgrade without changes beyond Steps 2–5.
+
+### Fields the models don't define are kept and sent
+
+In 3.x, a dict request body, a nested dict passed to a model, and unknown keyword arguments silently lost every field the schema didn't define, including custom user profile attributes. In 4.x those fields are kept on the model and sent:
+
+```python
+user, resp, err = await client.create_user(
+    body={"profile": {"login": "jane.doe@example.com", "email": "jane.doe@example.com",
+                      "firstName": "Jane", "lastName": "Doe", "costCenter": "CC-1"}},  # costCenter is sent
+    activate=False,
+)
+```
+
+Custom attributes returned by the API are in `additional_properties` on `UserProfile` and on the group profiles (`OktaUserGroupProfile`, `OktaActiveDirectoryGroupProfile`), as in 3.x. They can also be read and set as attributes, and a changed value is sent:
+
+```python
+user, resp, err = await client.get_user(user_id)
+user.profile.costCenter = "CC-2"                  # same as user.profile.additional_properties["costCenter"] = "CC-2"
+user.profile.first_name = "Janet"
+user, resp, err = await client.replace_user(user_id, models.UpdateUserRequest.from_dict(user.to_dict()))
+
+group, resp, err = await client.get_group(group_id)
+print(group.profile.actual_instance.additional_properties.get("costCenter"))
+```
+
+**Check your code for:**
+- **Keys that 3.x dropped and 4.x sends.** A misspelled or outdated key in a dict body used to be ignored. It is now sent, and the API may reject the request, for example with `Property name 'x' is not defined` on a user profile.
+- **Assigning an attribute the model doesn't define** (`profile.customAttr = "x"`) no longer raises `ValidationError`. The value is stored and sent. Assigning a wrong type to a defined field still raises `ValidationError`.
+
+### Responses that don't match the models
+
+The Okta API can return values the SDK models don't expect: a new enum value, a field of a different type, a missing required field, a new polymorphic type, or a oneOf/anyOf value that matches no variant. In 3.x, one such value raised `ValidationError` or `ValueError` and the whole response was lost. Seen on live orgs: `list_applications()` with an OIN password-based (SWA) app, and `list_policy_rules()` with `factorMode: 2FA_If_Possible`.
+
+In 4.x the response is returned:
+- **Values that don't match** are kept as raw values in the model's `model_extra`, and `to_dict()` sends them back unchanged.
+- **Missing required fields** are `None`.
+- **An unknown discriminator value** returns the base model, for example `Policy` for a new policy type.
+- **Only the affected object is degraded**; the rest of the response is parsed normally.
+
+Each API call that hits a mismatch emits one `okta.schema_compat.SchemaDriftWarning` listing every mismatched field. To keep customer data out of logs, the warning shows enum-style values only; other values are described by their type:
+
+```
+list_policy_rules: the API response didn't match the SDK models in 1 place(s). The response was returned anyway: ...
+  AssuranceMethod.factor_mode (JSON "factorMode") = '2FA_If_Possible': Input should be '1FA' or '2FA'
+Set strictDeserialization to true in the client configuration to raise an error instead.
+```
+
+**Check your code for** fields it assumes are never `None`: a required field the API left out is now `None`, where 3.x raised.
+
+To handle the warning:
+
+```python
+import logging
+import warnings
+
+from okta.schema_compat import SchemaDriftWarning
+
+logging.captureWarnings(True)                         # route warnings to the "py.warnings" logger
+warnings.simplefilter("ignore", SchemaDriftWarning)   # or silence them
+```
+
+In a test suite, `filterwarnings = error::okta.schema_compat.SchemaDriftWarning` (pytest) makes any mismatch fail the test.
+
+To keep the 3.x behaviour of raising, set `strictDeserialization` to `true`:
+- in the configuration dict: `Client({"orgUrl": ..., "token": ..., "strictDeserialization": True})`;
+- in `okta.yaml`: `okta.client.strictDeserialization: true`;
+- or with the environment variable `OKTA_CLIENT_STRICTDESERIALIZATION=true`.
+
+Calling `Model.from_dict()` or a model constructor directly is always strict.
+
+### Deprecated field names and enum values
+
+The 3.x names of the fields and enum values that 4.0.0 renamed or removed ([Step 5](#step-5-review-model-field-changes)) still work and emit a `DeprecationWarning` that names the replacement. They are planned for removal in v5.0.0.
+
+| 3.x name | 4.x | What still works |
+|---|---|---|
+| `AvailableActionProvider.url` | `link` | Old name as a keyword argument, a JSON key in `from_dict()`, and an attribute |
+| `DevicePostureCheck.last_update` | `last_updated` | Same |
+| `EntitlementTypesInnerAttributes.multivalued` | `multi_valued` | Same |
+| `Saml.acs` | `acs_urls` | Same; the `{index, url}` items are converted |
+| `SubmissionRequest`/`SubmissionResponse.last_updated_by` | `updated_by` | Same |
+| `ActionProvider.url`, `OktaActiveDirectoryGroupProfile` (`group_scope`, `group_type`, `managed_by`, `object_class`, `object_sid`), `OktaUserGroupProfile.object_class`, `SubmissionRequest`/`SubmissionResponse.actions` | Removed | Deprecated attribute: reading it returns the value if the API still sends it; setting it, or passing it as a keyword argument, sends it under its JSON name (the API may ignore it) |
+| `PolicyPlatformOperatingSystemType.OSX` | `MACOS` | `OSX` is an alias of `MACOS`, and the string `"OSX"` is accepted |
+| `BehaviorRuleType.ANOMALOUS_ASN` | `NEW_ASN` | `ANOMALOUS_ASN` is an alias of `NEW_ASN`, and the string `"ANOMALOUS_ASN"` is accepted |
+
+**Before** (3.x, still works in 4.x with a `DeprecationWarning`):
+```python
+check = models.DevicePostureCheck(last_update="2025-01-01T00:00:00.000Z")
+os_type = models.PolicyPlatformOperatingSystemType.OSX
+```
+
+**After:**
+```python
+check = models.DevicePostureCheck(last_updated="2025-01-01T00:00:00.000Z")
+os_type = models.PolicyPlatformOperatingSystemType.MACOS
+```
+
+To find every remaining use, run your tests with `python -W error::DeprecationWarning -m pytest`.
 
 ---
 
