@@ -25,7 +25,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Optional, Set
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing_extensions import Self
@@ -55,6 +55,34 @@ class OAuth2SettingsPublicKey(BaseModel):
         # in to_dict(), instead of silently dropping them.
         extra="allow",
     )
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        # An attribute the schema doesn't define (for example a custom profile attribute) is stored in
+        # additional_properties, where from_dict() puts the ones the API returns. Setting it on a fetched model
+        # (profile.customAttr = "x") then changes the value to_dict() sends.
+        if (
+            name.startswith("_")
+            or name in type(self).model_fields
+            or isinstance(getattr(type(self), name, None), property)
+        ):
+            super().__setattr__(name, value)
+            return
+        extra = self.__pydantic_extra__
+        if extra is not None:
+            extra.pop(name, None)
+        self.additional_properties[name] = value
+
+    if not TYPE_CHECKING:
+        # defined like pydantic's own __getattr__, so type checkers keep checking attribute names
+        def __getattr__(self, name: str) -> Any:
+            # read an attribute the schema doesn't define from additional_properties (profile.customAttr)
+            try:
+                return super().__getattr__(name)
+            except AttributeError:
+                additional = self.__dict__.get("additional_properties")
+                if additional is not None and name in additional:
+                    return additional[name]
+                raise
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

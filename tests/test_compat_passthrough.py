@@ -133,6 +133,57 @@ class TestAdditionalPropertiesModelsUnchanged:
         assert profile.to_dict()["customAttr"] == "custom-value"
 
 
+class TestCustomAttributesOnFetchedModels:
+    """On models with ``additional_properties`` (such as ``UserProfile``), custom attributes the API returns are in
+    ``additional_properties``. Setting or reading them as attributes must use that same place."""
+
+    @staticmethod
+    def _fetched() -> UserProfile:
+        profile = UserProfile.from_dict(dict(PROFILE))
+        assert profile is not None
+        return profile
+
+    def test_assigning_a_custom_attribute_on_a_fetched_profile_is_sent(self):
+        profile = self._fetched()
+        setattr(profile, "customAttr", "changed")
+        assert profile.to_dict()["customAttr"] == "changed"
+        assert profile.additional_properties["customAttr"] == "changed"
+
+    def test_reading_a_custom_attribute_on_a_fetched_profile(self):
+        assert getattr(self._fetched(), "customAttr") == "custom-value"
+
+    def test_assigning_a_new_custom_attribute_on_a_fetched_profile_is_sent(self):
+        profile = self._fetched()
+        setattr(profile, "anotherAttr", 7)
+        assert profile.to_dict()["anotherAttr"] == 7
+        assert getattr(profile, "anotherAttr") == 7
+
+    def test_assigning_after_a_constructor_keyword_argument_is_sent(self):
+        profile = UserProfile(**PROFILE)
+        setattr(profile, "customAttr", "changed")
+        assert profile.to_dict()["customAttr"] == "changed"
+        assert getattr(profile, "customAttr") == "changed"
+
+    def test_get_modify_update_flow_sends_the_changed_custom_attribute(self):
+        user = User.from_dict({"id": "00u1", "status": "ACTIVE", "profile": dict(PROFILE)})
+        assert user is not None and user.profile is not None
+        setattr(user.profile, "customAttr", "changed")
+        out = CreateUserRequest.from_dict(user.to_dict())
+        assert out is not None
+        assert out.to_dict()["profile"]["customAttr"] == "changed"
+
+    def test_defined_fields_are_still_validated(self):
+        profile = self._fetched()
+        profile.first_name = "Janet"
+        assert profile.to_dict()["firstName"] == "Janet"
+        with pytest.raises(ValidationError):
+            profile.first_name = 123  # type: ignore[assignment]
+
+    def test_unknown_attribute_that_is_not_set_still_raises(self):
+        with pytest.raises(AttributeError):
+            getattr(self._fetched(), "notThere")
+
+
 class TestAdditionalPropertiesArgumentOnOtherModels:
     """``additional_properties=`` on a model without that field is sent at the top level, not nested."""
 
